@@ -1,7 +1,7 @@
 provenance_record: archetypes/surfaces/evetr/helsinki-finland--mixed-evergreen-trees-jarvi-et-al-2014
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:a8bf046b569435dd483dff0e9506450e400e901ffb0562271b3cfe12d4e792da
+record_revision: sha256:00a4675505a7c4464c53c41816bcfd837ce356c415512c6beb4521a3a85df44f
 dependency_revisions:
   sources: {}
   places:
@@ -9,8 +9,6 @@ dependency_revisions:
   records:
     archetypes/surfaces/evetr/helsinki-finland--evergreen-street-trees-havu-et-al-2022: sha256:f09cd2030a94be38383a7fa7ca77904345ca6bfa54260f8dd18fe2e588a73650
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
-    ? records/ohm/generic--unreferenced--all-vegetation--vegetation-average-200-this-is-the-average-of-codes-20-30-50-51-52-53-60-i-e-includes-soil-and-water
-    : sha256:dd41cc1b253e83f29fe5d2ff442d6853f4c1563853fda5285fc58bd913f11fd2
     records/surfaces/evetr/generic--unreferenced--porosity: sha256:f39fa7f5617d2a49c5716789470db32b64c93e5c011d5001318910d9cef000fa
     records/surfaces/evetr/helsinki--havu-m2024--biogen-co2--evergreen-trees-street: sha256:8569731d017f27d91401e5a477ff7a156f6e136bce644f5f0e6a6fcc9d1100a7
     records/surfaces/evetr/helsinki--havu-m2024--lai-power: sha256:beddf5d1e4afcef15fbf6dc11ad383b6101d010616cd2da763cc17eeacda788a
@@ -42,30 +40,27 @@ assessment:
         leaf_growth_power.
         Albedo, emissivity and leaf_area_index declare jarvi2011; water_storage declares ward2018; biogen_co2
         declares havu-m2024; drainage declares jarvi2011; and max_vegetation_conductance declares breuer2003.
-        Grimmond1991b supplies the coefficient record filling summer_wet; unreferenced supplies porosity
-        and the coefficient record filling the other three OHM positions. The biogen_co2 slot in particular
+        Grimmond1991b supplies the coefficient record filling
+        all four OHM positions; unreferenced supplies porosity. The biogen_co2 slot in particular
         takes records/surfaces/evetr/helsinki--havu-m2024--biogen-co2--evergreen-trees-street, a record
         named "Evergreen trees - street", in a composite labelled mixed. Whether the label is an inherited
         typology name or a claim about where the values came from is not something the entries settle.'
     target:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
-      - component-ohm-generic-unreferenced-all-vegetation-vegetation-average-200
       - component-surfaces-evetr-se-england-ward2016-lai
       - component-surfaces-evetr-helsinki-havu-m2024-lai-power
       note: 'The composite declares target land_cover.evetr, every non-OHM component declares that same
         target, and the OHM positions take records declaring target ohm_coefficients, so slot types are
         right. leaf_area_index and leaf_growth_power both declare lai.lai_type 1, which satisfies the
         leaf_area_index coupling rule in schema/parameter_groups.yml, which makes an archetype whose two
-        LAI components carry different lai_type values internally contradictory. The season and wet/dry
-        mapping is where this composite differs from its siblings. summer_wet takes records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985
-        while summer_dry, winter_wet and winter_dry take records/ohm/generic--unreferenced--all-vegetation--vegetation-average-200-this-is-the-average-of-codes-20-30-50-51-52-53-60-i-e-includes-soil-and-water.
-        Neither record carries a season_label or any wetness declaration, so nothing in either supports
-        splitting the summer pair while leaving the winter pair joined, and the two describe different
-        surfaces: one a mixed forest, the other an average its own name says includes soil and water.
-        A maintainer has to say which set the composite intends, because the entries give no ground for
-        choosing.'
+        LAI components carry different lai_type values internally contradictory. All four OHM positions take
+        records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985, the set every
+        other Helsinki evergreen-tree composite takes. summer_wet already took it; summer_dry,
+        winter_wet and winter_dry previously took the legacy code 200 vegetation average, which included
+        bare soil and water and has been removed from the database. The change ends the asymmetric
+        mapping and changes the a1, a2 and a3 values this composite exports.'
     values:
       conclusion: not_applicable
       note: The composite declares no parameters of its own, so every value it delivers is the component's.
@@ -85,9 +80,7 @@ assessment:
         which now correctly declares place generic, representativeness generic and applicable_scale land_cover;
         its retained London origin records later application rather than parameter location. max_vegetation_conductance
         also takes a generic record. Albedo, emissivity and snow_lim_patch are generic, leaf_area_index is regional,
-        and water_storage is a site-scoped Swindon value. Moving that site result into a Helsinki city
-        archetype needs an explicit composition decision; the separate OHM-selection question is recorded
-        under target.'
+        and water_storage is a site-scoped Swindon value. Moving that site result into a Helsinki city archetype needs an explicit composition decision.'
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -111,7 +104,6 @@ assessment:
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
       - component-surfaces-evetr-helsinki-jarvi2014-phenology
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
-      - component-ohm-generic-unreferenced-all-vegetation-vegetation-average-200
       note: An assembly of existing records into slots; the composite asserts no value of its own.
     identity:
       conclusion: supported
@@ -128,7 +120,6 @@ assessment:
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
       - component-surfaces-evetr-helsinki-jarvi2014-phenology
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
-      - component-ohm-generic-unreferenced-all-vegetation-vegetation-average-200
       note: The composite fills all eleven named slots and the four OHM positions, which is the slot set
         every deciduous-tree, evergreen-tree and grass archetype in this database uses, so the assembly
         is complete. The porosity slot takes records/surfaces/evetr/generic--unreferenced--porosity, whose
@@ -136,7 +127,7 @@ assessment:
         is a Dummy Variable", so that slot contributes no value by design rather than by omission. It
         is the only one of the four Helsinki evergreen-tree composites not built on the Havu et al. drainage
         and conductance rows, and although it shares its biogenic CO2 record with archetypes/surfaces/evetr/helsinki-finland--evergreen-street-trees-havu-et-al-2022
-        it differs from it in drainage, maximum conductance and three OHM positions, so it is not a duplicate.
+        it differs from it in drainage and maximum conductance, so it is not a duplicate.
       related_records:
       - archetypes/surfaces/evetr/helsinki-finland--evergreen-street-trees-havu-et-al-2022
   evidence:
@@ -201,28 +192,18 @@ assessment:
   - id: component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
     record: records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985
     role: component
-    note: Fills ohm.summer_wet. The record declares target ohm_coefficients and is named "Mixed Forest
+    note: Fills ohm.summer_wet, ohm.summer_dry, ohm.winter_wet and ohm.winter_dry. The record declares
+      target ohm_coefficients and is named "Mixed Forest
       [20]  McCaughey (1985)"; its source field reads grimmond1991b, it declares method fitted, it carries
       no season_label and it declares no place or representativeness.
-  - id: component-ohm-generic-unreferenced-all-vegetation-vegetation-average-200
-    record: records/ohm/generic--unreferenced--all-vegetation--vegetation-average-200-this-is-the-average-of-codes-20-30-50-51-52-53-60-i-e-includes-soil-and-water
-    role: component
-    note: Fills ohm.summer_dry, ohm.winter_wet and ohm.winter_dry. The record declares target ohm_coefficients
-      and is named "Vegetation (average). [200] This is the average of Codes 20, 30, 50, 51, 52, 53, 60
-      (i.e. includes soil and water)."; its source field reads unreferenced, it carries no season_label
-      and it declares no place or representativeness.
-  scientific_note: 'Two things in this composite need a maintainer, and neither is a component''s value.
-    The OHM mapping is asymmetric: summer_wet takes a mixed-forest coefficient set and the other three
-    positions take a vegetation average whose own name says it includes soil and water, while neither
-    record declares a season or a wetness state, so nothing justifies splitting the summer pair and joining
-    the winter one. And the label cites Järvi et al. (2014) while three of the thirteen components declare
+  scientific_note: 'One thing in this composite needs a maintainer, and it is not a component''s value. The label cites Järvi et al. (2014) while three of the thirteen components declare
     that source and the biogenic CO2 component is named for street trees. The drainage selection no longer
     creates a place or scale problem: its component is now correctly classified as a generic Järvi et al.
     literature tuple applicable to the evergreen-tree land-cover class, while its London origin preserves
-    later application history. What is sound is the slot set, which is complete, the LAI pair, which agrees
-    on lai_type 1, and the generic drainage and maximum-conductance rows. The remaining questions are about
-    selection and mapping, so they can be settled inside the composite without touching any record. Snowpack
+    later application history. What is sound is the slot set, which is complete, the LAI pair, which agrees on lai_type 1, the OHM mapping, which now takes the mixed-forest set in
+    all four positions in place of the removed code 200 vegetation average, and the generic drainage and
+    maximum-conductance rows. The remaining question is about selection, so it can be settled inside the composite without touching any record. Snowpack
     limit is now explicitly the generic Järvi land-cover default.'
-  evidence_revision: sha256:a38412dea7f347ee0899fc6d25b5aded67f181867eadea117cd6f557dea610dd
+  evidence_revision: sha256:d9393e277de43cc132e95d086fe9e45a81294c3eb8338ac8c4841f501dc5f758
 verification:
   attestations: []

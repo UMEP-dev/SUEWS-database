@@ -1,15 +1,14 @@
 provenance_record: archetypes/surfaces/grass/helsinki-finland--irrigated-grass-jarvi-et-al-2014
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:ba53c61fa1f73f003d63ad9783953b31e690a0dd2a575561198b60d41b3c0d77
+record_revision: sha256:15bfecf32aac32bf28987f9767c3bc797a54fd11fa98ddf9000efba2a3c951f3
 dependency_revisions:
   sources: {}
   places:
     helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
   records:
-    archetypes/surfaces/grass/helsinki-finland--unirrigated-grass-jarvi-et-al-2014: sha256:fa311ef89032729e95317d5d4ba67fae9ea28f81401ddecf085a5acf2d09a901
-    ? records/ohm/generic--unreferenced--all-vegetation--vegetation-average-200-this-is-the-average-of-codes-20-30-50-51-52-53-60-i-e-includes-soil-and-water
-    : sha256:dd41cc1b253e83f29fe5d2ff442d6853f4c1563853fda5285fc58bd913f11fd2
+    archetypes/surfaces/grass/helsinki-finland--unirrigated-grass-jarvi-et-al-2014: sha256:5fa5b0861f0c8814f8ca9eb514b3d085957ab64301d9866a23117a56fe8ac3e1
+    records/ohm/generic--unreferenced--grass: sha256:cbc7a879d6bca55549668ed974825618db00e187281040aaf1cac90472c5c33b
     records/surfaces/grass/generic--unreferenced--porosity: sha256:4602e1781769cfe582816b1068d260a0157a49a45beb62be6767377eb3d60b0d
     records/surfaces/grass/helsinki--havu-m2024--biogen-co2: sha256:c173d882f4b7ed8489cf229d5a18e7b8f728b2b797e94ad74cc0a7ff1dd47912
     records/surfaces/grass/helsinki--havu-m2024--lai-power: sha256:186a3e2a4293c1356710940d1f3db34188da2015a8411e790ce9ee519d40f71a
@@ -51,9 +50,9 @@ assessment:
         in the database, so the albedo slot had no alternative. Its corrected name, "Grassland/herbaceous",
         makes no irrigation claim and is therefore neutral rather than contradictory within this assembly.'
     target:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids: &id001
-      - component-ohm-generic-unreferenced-all-vegetation-vegetation-average-200-this-is-the-average-of-codes-20-30-50-51-52-53-60-i-e-includes-soil-and-water
+      - component-ohm-generic-unreferenced-grass
       - component-surfaces-grass-generic-unreferenced-porosity
       - component-surfaces-grass-helsinki-havu-m2024-biogen-co2
       - component-surfaces-grass-helsinki-havu-m2024-lai-power
@@ -66,24 +65,15 @@ assessment:
       - component-surfaces-grass-se-england-ward2016-water-storage
       - component-surfaces-grass-vancouver-jarvi2011-max-conductance
       note: 'The composite declares target land_cover.grass. Eleven of the twelve components declare target
-        land_cover.grass and the twelfth, records/ohm/generic--unreferenced--all-vegetation--vegetation-average-200-this-is-the-average-of-codes-20-30-50-51-52-53-60-i-e-includes-soil-and-water,
-        declares target ohm_coefficients, which is what the ohm slot takes: docs/FORMAT.md puts the four
+        land_cover.grass and the twelfth, records/ohm/generic--unreferenced--grass, declares target ohm_coefficients, which is what the ohm slot takes: docs/FORMAT.md puts the four
         season and wetness positions of supy''s ohm_coef on the archetype rather than on the coefficient
         records. Surface records carry no attaches_to field, which in this database appears only on the
         profile records under records/profiles/, so the slot check rests on the parameter names each component
-        carries, and every slot receives a component holding the fields that slot names. The ohm slot
-        is the one that does not sit right. It receives the a1, a2 and a3 coefficients it names, but from
-        a set whose declared scope is wider than the composite''s surface: the component is named "Vegetation
-        (average). [200] This is the average of Codes 20, 30, 50, 51, 52, 53, 60 (i.e. includes soil and
-        water).", so the record itself states that it averages vegetated, bare-soil and water surfaces,
-        and it fills all four season and wetness positions of a composite whose target is land_cover.grass.
-        The database holds a grass-specific unreferenced set, records/ohm/generic--unreferenced--grass,
-        named "Short grass [30]", which five of the nine grass composites take; archetypes/surfaces/grass/helsinki-finland--irrigated-grass-jarvi-et-al-2014
-        and archetypes/surfaces/grass/helsinki-finland--unirrigated-grass-jarvi-et-al-2014 are the only
-        two taking the vegetation average. Substituting one for the other changes a model input, so it
-        is not a correction to make from a composition review. A maintainer should decide whether the
-        vegetation-average set is what the legacy composite rows intended for these two entries or an
-        artefact of the migration, and settle both together.'
+        carries, and every slot receives a component holding the fields that slot names. The ohm slot takes records/ohm/generic--unreferenced--grass, named "Short grass [30]", in all
+        four season and wetness positions, the grass-specific set that seven of the nine grass
+        composites now take. It previously took the legacy code 200 vegetation average, which included
+        bare soil and water and has been removed from the database; this entry and its unirrigated
+        sibling were changed together, and the change alters the a1, a2 and a3 values both export.'
     values:
       conclusion: not_applicable
       note: The composite declares no parameters of its own, so it overrides no component value; the exported
@@ -144,13 +134,14 @@ assessment:
         unirrigated") and records/surfaces/grass/vancouver--jarvi2011--max-conductance--unirrigated-grass
         ("Unirrigated Grass"). The pair is a deliberate irrigated and unirrigated split, not a duplication.
   evidence:
-  - id: component-ohm-generic-unreferenced-all-vegetation-vegetation-average-200-this-is-the-average-of-codes-20-30-50-51-52-53-60-i-e-includes-soil-and-water
-    record: records/ohm/generic--unreferenced--all-vegetation--vegetation-average-200-this-is-the-average-of-codes-20-30-50-51-52-53-60-i-e-includes-soil-and-water
+  - id: component-ohm-generic-unreferenced-grass
+    record: records/ohm/generic--unreferenced--grass
     role: component
     note: Fills all four ohm positions, summer_wet, summer_dry, winter_wet and winter_dry. The record
-      declares target ohm_coefficients, name "Vegetation (average). [200] This is the average of Codes
-      20, 30, 50, 51, 52, 53, 60 (i.e. includes soil and water)." and source unreferenced; it carries
-      no place or representativeness field. This choice is the subject of the target finding.
+      declares target ohm_coefficients, name "Short grass [30]", applicable_scale land_cover, source
+      grimmond1991b and method fitted; it carries no place, representativeness or season_label. It
+      replaced the legacy code 200 vegetation average, which also included bare soil and water and has
+      been removed from the database.
   - id: component-surfaces-grass-generic-unreferenced-porosity
     record: records/surfaces/grass/generic--unreferenced--porosity
     role: component
@@ -221,12 +212,9 @@ assessment:
     is a site-scoped Swindon import that needs a Helsinki composition rationale. The label is looser than the assembly: only two of twelve components declare
     source jarvi2014, two more declare havu-m2024, the leaf-growth-power record declares havu-m2024-data,
     and the albedo slot takes the irrigation-neutral
-    Vargo grassland class because it is the only Helsinki-path grass albedo record there is. What a maintainer
-    has to settle is the ohm slot. All four season and wetness positions take records/ohm/generic--unreferenced--all-vegetation--vegetation-average-200-this-is-the-average-of-codes-20-30-50-51-52-53-60-i-e-includes-soil-and-water,
-    a set the record itself describes as an average that includes soil and water, while five of the nine
-    grass composites take the grass-specific "Short grass [30]" set instead. Only this entry and its unirrigated
-    sibling take the average. Changing it would change a model input, so the decision is a maintainer''s
-    and should be taken for both entries at once.'
-  evidence_revision: sha256:e8b23af246fe2dc4bba56380f4285557f0cda9cca62ef5b7ef2b3a1dbd16bfd3
+    Vargo grassland class because it is the only Helsinki-path grass albedo record there is. The ohm slot now takes the grass-specific "Short grass [30]" set in all four positions, as seven of
+    the nine grass composites do, in place of the removed code 200 vegetation average that included bare
+    soil and water.'
+  evidence_revision: sha256:08edc56b84342d00a459cf36f31ceb81c8c78634c38633b94825ff678219631d
 verification:
   attestations: []
