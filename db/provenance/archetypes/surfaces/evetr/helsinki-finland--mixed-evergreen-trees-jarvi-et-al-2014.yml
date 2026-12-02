@@ -36,7 +36,7 @@ assessment:
       - component-surfaces-evetr-helsinki-jarvi2014-phenology
       - component-surfaces-evetr-helsinki-havu-m2024-biogen-co2-evergreen-trees
       note: 'The composite is named "Mixed Evergreen Trees, Järvi et al (2014)" and declares place helsinki.
-        Three of its thirteen components declare source jarvi2014: snow_lim_patch, vegetation_growth and
+        Three of its twelve components declare source jarvi2014: snow_lim_patch, vegetation_growth and
         leaf_growth_power.
         Albedo, emissivity and leaf_area_index declare jarvi2011; water_storage declares ward2018; biogen_co2
         declares havu-m2024; drainage declares jarvi2011; and max_vegetation_conductance declares breuer2003.
@@ -196,14 +196,16 @@ assessment:
       target ohm_coefficients and is named "Mixed Forest
       [20]  McCaughey (1985)"; its source field reads grimmond1991b, it declares method fitted, it carries
       no season_label and it declares no place or representativeness.
-  scientific_note: 'One thing in this composite needs a maintainer, and it is not a component''s value. The label cites Järvi et al. (2014) while three of the thirteen components declare
-    that source and the biogenic CO2 component is named for street trees. The drainage selection no longer
+  scientific_note: 'Two things in this composite need a maintainer, and neither is a component''s value. The label cites
+    Järvi et al. (2014) while three of the twelve components declare that source and the biogenic CO2 component is named for street trees. The drainage selection no longer
     creates a place or scale problem: its component is now correctly classified as a generic Järvi et al.
     literature tuple applicable to the evergreen-tree land-cover class, while its London origin preserves
     later application history. What is sound is the slot set, which is complete, the LAI pair, which agrees on lai_type 1, the OHM mapping, which now takes the mixed-forest set in
     all four positions in place of the removed code 200 vegetation average, and the generic drainage and
-    maximum-conductance rows. The remaining question is about selection, so it can be settled inside the composite without touching any record. Snowpack
+    maximum-conductance rows. The site-scoped Swindon water-storage import still needs a
+    composition rationale for a Helsinki city archetype. Both remaining questions are about selection, so
+    they can be settled inside the composite without touching any record. Snowpack
     limit is now explicitly the generic Järvi land-cover default.'
-  evidence_revision: sha256:d9393e277de43cc132e95d086fe9e45a81294c3eb8338ac8c4841f501dc5f758
+  evidence_revision: sha256:9f3678ae43d6b945f261fe388f6d9239fc83e2d9e1c6bc2c9dac37589d7f9da9
 verification:
   attestations: []
