@@ -1,7 +1,7 @@
 provenance_record: records/ohm/generic--unreferenced--all-vegetation--vegetation-average-200-this-is-the-average-of-codes-20-30-50-51-52-53-60-i-e-includes-soil-and-water
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:dd41cc1b253e83f29fe5d2ff442d6853f4c1563853fda5285fc58bd913f11fd2
+record_revision: sha256:33a148db1f1c23d029bf5504711305d24dd3c80a6b7d733b67e8fd0006ff880c
 dependency_revisions:
   sources:
     grimmond1999: sha256:b17eb734e176c6c87f64f182ada3678426075b4fcf0612c1dd73318a341240f3
@@ -24,7 +24,8 @@ assessment:
       conclusion: supported
       evidence_ids:
       - grimmond-table-4
-      note: The name preserves legacy code 200 and states the seven component surface codes exactly.
+      note: The name marks the set as archived, preserves legacy code 200 and states the seven component
+        surface codes exactly.
     target:
       conclusion: supported
       evidence_ids:
@@ -113,7 +114,9 @@ assessment:
     - {id: code53-a3, evidence_id: grimmond-table-4, parameter: a3, value: -42.4}
   scientific_note: Grimmond and Oke publish the seven component triplets, while legacy SUEWS code 200 is
     their internally calculated, component-wise rounded mean. Current atomic records preserve codes 20, 30,
-    50 and 60; external table inputs preserve codes 51-53. No parameter value has changed.
-  evidence_revision: sha256:f7518761cf8bfb0e08750d72bb5afe3dc048680ea6c8c83cdcb2a1aaea6a21eb
+    50 and 60; external table inputs preserve codes 51-53. No parameter value has changed. The set is
+    archived. It mixes forest, grass, bare soil and water, so it is not recommended for new configurations;
+    it is kept because the four Helsinki surface archetypes attributed to Järvi et al. (2014) take it.
+  evidence_revision: sha256:47465c7b0f9cbed80312f52f4d87025f7612007b7c9f221aa64c0c660ed61a82
 verification:
   attestations: []

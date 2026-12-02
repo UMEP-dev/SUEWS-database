@@ -10,7 +10,7 @@ dependency_revisions:
     archetypes/surfaces/evetr/helsinki-finland--evergreen-street-trees-havu-et-al-2022: sha256:f09cd2030a94be38383a7fa7ca77904345ca6bfa54260f8dd18fe2e588a73650
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     ? records/ohm/generic--unreferenced--all-vegetation--vegetation-average-200-this-is-the-average-of-codes-20-30-50-51-52-53-60-i-e-includes-soil-and-water
-    : sha256:dd41cc1b253e83f29fe5d2ff442d6853f4c1563853fda5285fc58bd913f11fd2
+    : sha256:33a148db1f1c23d029bf5504711305d24dd3c80a6b7d733b67e8fd0006ff880c
     records/surfaces/evetr/generic--unreferenced--porosity: sha256:f39fa7f5617d2a49c5716789470db32b64c93e5c011d5001318910d9cef000fa
     records/surfaces/evetr/helsinki--havu-m2024--biogen-co2--evergreen-trees-street: sha256:8569731d017f27d91401e5a477ff7a156f6e136bce644f5f0e6a6fcc9d1100a7
     records/surfaces/evetr/helsinki--havu-m2024--lai-power: sha256:beddf5d1e4afcef15fbf6dc11ad383b6101d010616cd2da763cc17eeacda788a
@@ -208,8 +208,7 @@ assessment:
     record: records/ohm/generic--unreferenced--all-vegetation--vegetation-average-200-this-is-the-average-of-codes-20-30-50-51-52-53-60-i-e-includes-soil-and-water
     role: component
     note: Fills ohm.summer_dry, ohm.winter_wet and ohm.winter_dry. The record declares target ohm_coefficients
-      and is named "Vegetation (average). [200] This is the average of Codes 20, 30, 50, 51, 52, 53, 60
-      (i.e. includes soil and water)."; its source field reads unreferenced, it carries no season_label
+      and is named "Archived vegetation average [200], the mean of codes 20, 30, 50, 51, 52, 53 and 60 (includes soil and water)"; its source field reads unreferenced, it carries no season_label
       and it declares no place or representativeness.
   scientific_note: 'Two things in this composite need a maintainer, and neither is a component''s value.
     The OHM mapping is asymmetric: summer_wet takes a mixed-forest coefficient set and the other three
@@ -223,6 +222,6 @@ assessment:
     on lai_type 1, and the generic drainage and maximum-conductance rows. The remaining questions are about
     selection and mapping, so they can be settled inside the composite without touching any record. Snowpack
     limit is now explicitly the generic Järvi land-cover default.'
-  evidence_revision: sha256:a38412dea7f347ee0899fc6d25b5aded67f181867eadea117cd6f557dea610dd
+  evidence_revision: sha256:24a3640219d88b7b7b5b73e0c0002a1e97089048151662c79f93c722fe94e0e2
 verification:
   attestations: []
