@@ -10,7 +10,7 @@ publish issues, or create human sign-offs.
 
 The runner keeps the two review layers separate:
 
-- `evidence` covers all 848 atomic entries under `db/records/`;
+- `evidence` covers all 847 atomic entries under `db/records/`;
 - `composition` covers all 317 curated entries under `db/archetypes/`.
 
 Check the current coverage without writing anything:
