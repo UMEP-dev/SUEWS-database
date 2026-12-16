@@ -18,7 +18,7 @@ dependency_revisions:
     records/surfaces/bldgs/swindon--ward2016--emissivity: sha256:e5154665c3a9444d4ea00b23fe9d0c59b5d0d0eb3f51e94963f4938055cbf33e
 assessment:
   status: curation_required
-  assessed_at: '2026-08-24T17:31:58Z'
+  assessed_at: '2026-12-16T13:18:41Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -39,7 +39,25 @@ assessment:
         composite claims and marks itself as a sample run, while records/constructions holds twelve uk--hertwig2024a
         residential records, several of them pitched-roof terraced, detached and semi-detached sets. Which
         of those describes Swindon's suburban fabric, if any, is a curation decision about build period
-        and roof form that this review cannot make.
+        and roof form that this review cannot make. The construction is a generic stand-in, not a Swindon
+        selection. The composite (legacy_id 20240021) took it, legacy_id 37240894, in the UMEP workbook
+        before the 2025 changes (checked at the parent of UMEP commit cbff10a), and the same record fills
+        the construction slot of the central London, Zurich city centre, Beijing city centre and Helsinki
+        Kumpula buildings composites. The database holds no Swindon construction. The site sources describe
+        the fabric but give no build period. The eddy-covariance mast stood in a residential garden about
+        3 km north of the town centre, at 51°35'4.6" N, 1°47'53.2" W (ward2013), in the Moredon and Rodbourne
+        Cheney area, where buildings are mostly 1-2 storeys, with more single-storey housing to the north
+        and compact new-build homes between older developments (Ward's 2013 PhD thesis, King's College
+        London, section 4.2, pp. 59-60). Across Swindon's suburbs the thesis describes houses as mostly
+        brick with tiled roofs, 1-3 storeys, semi-detached or terraced (section 2.1, p. 36; section 5.2,
+        p. 100), and notes that housing gets younger away from the town centre. On that description the
+        closest record is records/constructions/uk--hertwig2024a--residential-1945-1964-pitched-roof-type-terraced-detached-semi-detached,
+        but its build period is inferred rather than stated for the mast area, and the record itself is
+        not yet checked against its source (its clay-tile roof layer has zero thickness). Switching to
+        it changes exported values and is left to a separate change with its own evidence; until then
+        the London construction stays, recorded here as a stand-in.
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
       conclusion: supported
       evidence_ids:
@@ -97,9 +115,9 @@ assessment:
       - component-ohm-generic-ward2016-buildings
       - component-ohm-generic-ward2016-buildings-code-798-x-multiplier-for-winter-7982
       note: The composite declares representativeness city. The albedo is site evidence; emissivity and
-        snow limit are generic; construction is city; and water storage and drainage are regional.
-        Extending the fitted site albedo to the city composite requires curation. The two OHM records declare
-        no representativeness, leaving how far their coefficients were meant to travel undeclared.
+        snow limit are generic; construction is city; and water storage and drainage are regional. Extending
+        the fitted site albedo to the city composite requires curation. The two OHM records declare no
+        representativeness, leaving how far their coefficients were meant to travel undeclared.
     method:
       conclusion: supported
       evidence_ids:
@@ -127,7 +145,8 @@ assessment:
     record: records/surfaces/bldgs/swindon--ward2016--albedo
     role: component
     note: Fills albedo. The record is named 'Suburban residential', declares target land_cover.bldgs,
-      place swindon, representativeness site, applicable_scale land_cover, source ward2016 and method fitted.
+      place swindon, representativeness site, applicable_scale land_cover, source ward2016 and method
+      fitted.
   - id: component-surfaces-bldgs-swindon-ward2016-emissivity
     record: records/surfaces/bldgs/swindon--ward2016--emissivity
     role: component
@@ -171,17 +190,21 @@ assessment:
       representativeness.
   scientific_note: 'Most of this composite is anchored in the place it claims. Its fitted albedo is a
     site-scoped Swindon row named ''Suburban residential'', emissivity is a generic jarvi2011 literature
-    value, and its water storage and drainage are SE England rows,
-    and its OHM mapping is confirmed by the components themselves: the summer positions take the record
-    declaring season_label Summer and the winter positions the record declaring season_label Winter. The generic Järvi snowpack default is the only buildings snowpack_limit record, so that slot could not
-    have been filled otherwise. What does not follow is
-    the construction. A composite labelled suburban residential takes records/constructions/uk--lindberg-f2020--central-london-sample-run,
-    a record that names a different settlement type and flags itself as a sample run, while twelve uk--hertwig2024a
-    residential construction records sit unused. Choosing among those means choosing a build period and
-    a roof form, which is a maintainer''s decision and not one this review should make on resemblance.
-    The city-wide use of a site-fitted albedo is a second explicit curation question. Nothing here requires
-    a component value to change, and the components'' own values remain subject
+    value, and its water storage and drainage are SE England rows, and its OHM mapping is confirmed by
+    the components themselves: the summer positions take the record declaring season_label Summer and
+    the winter positions the record declaring season_label Winter. The generic Järvi snowpack default
+    is the only buildings snowpack_limit record, so that slot could not have been filled otherwise. What
+    does not follow is the construction. A composite labelled suburban residential takes records/constructions/uk--lindberg-f2020--central-london-sample-run,
+    a record that names a different settlement type and flags itself as a sample run. It is a generic
+    stand-in, the same construction the database uses for central London, Zurich, Beijing and Helsinki
+    Kumpula, and no Swindon construction exists. The site sources (ward2013 and Ward''s 2013 thesis) describe
+    brick, tiled-roof, 1-3 storey semi-detached and terraced housing but give no build period, so the
+    closest UK record on that description, the 1945-1964 pitched-roof residential construction, is a candidate
+    for a later change of its own once it has been checked against its source. Choosing it means choosing
+    a build period and a roof form, which is a maintainer''s decision and not one this review should make
+    on resemblance. The city-wide use of a site-fitted albedo is a second explicit curation question.
+    Nothing here requires a component value to change, and the components'' own values remain subject
     to their evidence assessments.'
-  evidence_revision: sha256:c6f1b53ccb3234d53a6a26f1faae1400bc5143af9273238babe32ab0da85fc96
+  evidence_revision: sha256:c549b90c521e57342590f9a508824ba7481ef14c798e10bf7097e7c08d0306a7
 verification:
   attestations: []
