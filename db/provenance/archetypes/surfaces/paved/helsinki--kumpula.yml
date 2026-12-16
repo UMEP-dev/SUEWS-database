@@ -115,7 +115,7 @@ assessment:
       note: An assembly of seven existing records into eleven slot positions; the composite produces no
         value of its own.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-surfaces-paved-helsinki--jarvi2014--albedo
       - component-surfaces-paved-helsinki--jarvi2014--emissivity
@@ -127,16 +127,21 @@ assessment:
       related_records:
       - archetypes/surfaces/paved/helsinki--city-centre
       - archetypes/surfaces/paved/zurich--city-centre
-      note: The composite fills all seven slots the land_cover.paved archetypes use, so the assembly is
-        complete, but it is not unique. archetypes/surfaces/paved/helsinki--city-centre declares the same
-        place helsinki, the same representativeness city and a byte-identical uses block, and neither
+      note: 'The composite fills all seven slots the land_cover.paved archetypes use, so the assembly
+        is complete, but it is not unique. archetypes/surfaces/paved/helsinki--city-centre declares the
+        same place helsinki, the same representativeness city and a byte-identical uses block, and neither
         entry declares parameters of its own, so the two export the same fragment and differ only in name,
-        Kumpula against 'City centre ', and in legacy_id, 20240015 against 20240019. archetypes/surfaces/paved/zurich--city-centre
+        Kumpula against ''City centre '', and in legacy_id, 20240015 against 20240019. archetypes/surfaces/paved/zurich--city-centre
         takes the same seven records under a different place. A maintainer has to decide whether a district-scale
         label and a city-centre label should remain separate entries when no value distinguishes them.
         records/surfaces/paved/se-england--ward2016--water-state carries state_limit and is referenced
         by no archetype, but no land_cover.paved archetype anywhere declares a water_state slot, so that
-        is a target-wide design question rather than an omission in this entry.
+        is a target-wide design question rather than an omission in this entry. Maintainer decision (16
+        December 2026, issue 990): both entries are kept. This entry exports the same fragment as archetypes/surfaces/paved/helsinki--city-centre;
+        the two are two labels for one parameter set, not independent evidence for Kumpula and the city
+        centre.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
   evidence:
   - id: component-surfaces-paved-helsinki--jarvi2014--albedo
     record: records/surfaces/paved/helsinki--jarvi2014--albedo
@@ -200,6 +205,6 @@ assessment:
     needs an explicit rationale before either composite can present it as city-representative. The drainage
     record is documented as generic literature evidence; the OHM record still declares source unreferenced,
     a question for that record's own evidence review.
-  evidence_revision: sha256:35222a3b59ea22f3fb5f02bb6bc43d0ecdfdd7205b7d962aeb0697d331bcf379
+  evidence_revision: sha256:a9d588b27e2182b11e1eadd37c8e79868cb1887fb076a3fe56c51d4e5767a446
 verification:
   attestations: []

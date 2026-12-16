@@ -138,7 +138,7 @@ assessment:
       - component-ohm-generic-ward2016-all-vegetation-code-201-x-multiplier-for
       note: An assembly of existing records into slots; the composite asserts no value of its own.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-surfaces-evetr-se-england-ward2016-albedo
       - component-surfaces-evetr-se-england-ward2016-emissivity
@@ -153,8 +153,8 @@ assessment:
       - component-surfaces-evetr-helsinki-jarvi2014-phenology
       - component-ohm-generic-ward2016-all-vegetation
       - component-ohm-generic-ward2016-all-vegetation-code-201-x-multiplier-for
-      note: The composite fills all eleven named slots and the four OHM positions, which is the slot set
-        every deciduous-tree, evergreen-tree and grass archetype in this database uses, so the assembly
+      note: 'The composite fills all eleven named slots and the four OHM positions, which is the slot
+        set every deciduous-tree, evergreen-tree and grass archetype in this database uses, so the assembly
         is complete. The porosity slot takes records/surfaces/evetr/generic--unreferenced--porosity, whose
         parameters block is empty and whose origin reads "Porisity only used for Deciduous Tree. This
         is a Dummy Variable", so that slot contributes no value by design rather than by omission. The
@@ -166,9 +166,13 @@ assessment:
         and archetypes/surfaces/dectr/swindon-uk--deciduous-tree-ward-et-al-2016, and archetypes/surfaces/grass/london-uk--grass-ward-et-al-2016
         and archetypes/surfaces/grass/swindon-uk--grass-ward-et-al-2016 each share a uses block. Whether
         these pairs should stay as two site labels pointing at one regional parameterisation or be merged
-        is a curation decision, and it should be taken once across the four classes.
+        is a curation decision, and it should be taken once across the four classes. Maintainer decision
+        (16 December 2026, issue 990): both site entries are kept as two labels for one SE England parameterisation.
+        This entry exports the same fragment as archetypes/surfaces/evetr/london-uk--evergreen-tree-ward-et-al-2016.'
       related_records:
       - archetypes/surfaces/evetr/london-uk--evergreen-tree-ward-et-al-2016
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
   evidence:
   - id: component-surfaces-evetr-se-england-ward2016-albedo
     record: records/surfaces/evetr/se-england--ward2016--albedo
@@ -259,6 +263,6 @@ assessment:
     deciduous-tree and grass classes. All three questions are about selection, not about any component''s
     value, and are better settled once across the Ward et al. (2016) archetypes than one composite at a
     time. Snowpack_limit is the generic Järvi land-cover default.'
-  evidence_revision: sha256:c96c310977a89f14933a972b371a64b2321da70403bcb9b1f0eb9406ff2d5f10
+  evidence_revision: sha256:8592432f98c66dd27fd780d83c47b8a73c11d33acdd73c6292b77b0b352c30ab
 verification:
   attestations: []

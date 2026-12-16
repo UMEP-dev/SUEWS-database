@@ -90,7 +90,7 @@ assessment:
       conclusion: supported
       note: An assembly of existing records into slots; the composite produces no value of its own.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-surfaces-bldgs-london-ward2016-albedo
       - component-surfaces-bldgs-helsinki-jarvi2014-emissivity
@@ -101,7 +101,7 @@ assessment:
       - component-ohm-helsinki-jarvi2014-buildings
       related_records:
       - archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
-      note: All seven slots are filled, and the four ohm slots take one record, which is consistent with
+      note: 'All seven slots are filled, and the four ohm slots take one record, which is consistent with
         records/ohm/helsinki--jarvi2014--buildings declaring no season_label. The composite is not unique.
         archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood carries a uses block
         identical to this one, reference for reference, and a sweep of every archetype in the repository
@@ -109,7 +109,11 @@ assessment:
         archetypes. They differ only in name, in place, helsinki against sweden, and in representativeness,
         city against regional. The same seven records are therefore published twice under two different
         place and scale claims, and a maintainer must decide whether both should exist and, if so, what
-        distinguishes them.
+        distinguishes them. Maintainer decision (16 December 2026, issue 990): both entries are kept.
+        This entry exports the same fragment as archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood;
+        the two are two labels for one parameter set, not independent evidence for Helsinki and Sweden.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
   evidence:
   - id: component-surfaces-bldgs-london-ward2016-albedo
     record: records/surfaces/bldgs/london--ward2016--albedo
@@ -169,6 +173,6 @@ assessment:
     row declares source jarvi2014. And this city-scale composite
     is the buildings default for two region archetypes, western Europe and northern Europe, which stretches
     one Helsinki city centre across a continent. This review does not revisit any component value.'
-  evidence_revision: sha256:57eb0582eafe93856dae50528bb7589c5a51ecdd41a1d79b704a9cfdd95b9040
+  evidence_revision: sha256:3db51916686bd6abb27e7c50439c3f794842c05806ec77940b067f343c00aa75
 verification:
   attestations: []

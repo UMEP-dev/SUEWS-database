@@ -122,9 +122,21 @@ assessment:
         and assembled is the method a composition sidecar takes. The composite produces no value of its
         own.
     identity:
-      conclusion: curation_required
-      evidence_ids: *id001
-      note: The uses block fills all twelve slots the vegetation archetypes use, namely albedo, emissivity,
+      conclusion: supported
+      evidence_ids:
+      - component-ohm-generic-unreferenced-grass
+      - component-surfaces-grass-generic-unreferenced-porosity
+      - component-surfaces-grass-helsinki-jarvi2014-phenology
+      - component-surfaces-grass-helsinki-jarvi2014-snow-lim
+      - component-surfaces-grass-lethbridge-flanagan2002-biogen-co2
+      - component-surfaces-grass-london-jarvi2011-drainage
+      - component-surfaces-grass-se-england-havu-m2024-lai
+      - component-surfaces-grass-se-england-ward2016-albedo
+      - component-surfaces-grass-se-england-ward2016-emissivity
+      - component-surfaces-grass-se-england-ward2016-water-storage
+      - component-surfaces-grass-vancouver-jarvi2011-lai-power
+      - component-surfaces-grass-vancouver-jarvi2011-max-conductance
+      note: 'The uses block fills all twelve slots the vegetation archetypes use, namely albedo, emissivity,
         water_storage, leaf_area_index, leaf_growth_power, drainage, max_vegetation_conductance, porosity,
         biogen_co2, snow_lim_patch, vegetation_growth and ohm, which is the slot vocabulary every land_cover.grass,
         land_cover.dectr and land_cover.evetr archetype in the database uses, so no slot is missing. The
@@ -134,7 +146,11 @@ assessment:
         as a suspect name, and it is published beside entries that describe real sites with nothing but
         that name to distinguish it. Whether a demonstration configuration should stand in the published
         archetype set, and if it should whether it needs marking beyond its name, is a curation decision
-        this review cannot take.
+        this review cannot take. Maintainer decision (16 December 2026, issue 990): the entry is kept
+        as a demonstration configuration. Its name marks it as a sample run, and it is not evidence for
+        an irrigated Vancouver site.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
   evidence:
   - id: component-ohm-generic-unreferenced-grass
     record: records/ohm/generic--unreferenced--grass
@@ -222,6 +238,6 @@ assessment:
     site water-storage import needs a Vancouver composition rationale. And whether a sample-run configuration
     belongs in the published archetype set beside descriptions of real sites is a curation decision of
     the same kind.'
-  evidence_revision: sha256:18452cd7624c449dfeafc73144a1accf54f4c18da34c9f7b37e3eb1928fb83b4
+  evidence_revision: sha256:8e7d122d326c903a64459df7472c995aca851ee7ae019c2d7b92725e02e1b7df
 verification:
   attestations: []

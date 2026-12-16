@@ -146,8 +146,21 @@ assessment:
         the ohm slot taking a summer set and a winter set, and assembled is the method a composition sidecar
         takes. The composite produces no value of its own.
     identity:
-      conclusion: curation_required
-      evidence_ids: *id001
+      conclusion: supported
+      evidence_ids:
+      - component-ohm-generic-ward2016-all-vegetation
+      - component-ohm-generic-ward2016-all-vegetation-code-201-x-multiplier-for-winter-2012
+      - component-surfaces-common-se-england-ruimy1995-biogen-co2
+      - component-surfaces-grass-generic-unreferenced-porosity
+      - component-surfaces-grass-helsinki-jarvi2014-phenology
+      - component-surfaces-grass-helsinki-jarvi2014-snow-lim
+      - component-surfaces-grass-se-england-ward2016-albedo
+      - component-surfaces-grass-se-england-ward2016-drainage
+      - component-surfaces-grass-se-england-ward2016-emissivity
+      - component-surfaces-grass-se-england-ward2016-lai
+      - component-surfaces-grass-se-england-ward2016-lai-power
+      - component-surfaces-grass-se-england-ward2016-max-conductance
+      - component-surfaces-grass-se-england-ward2016-water-storage
       related_records:
       - archetypes/surfaces/grass/london-uk--grass-ward-et-al-2016
       note: 'The uses block fills all twelve slots the vegetation archetypes use, namely albedo, emissivity,
@@ -159,14 +172,18 @@ assessment:
         a byte-identical uses block and the identical name field, "Grass Ward et al. (2016)", differing
         from this entry only in archetype path, place, origin and legacy_id, this one declaring legacy_id
         24240025. Because the entries select the same components, neither holds anything specific to its
-        city, so the two published typologies are the same values presented
-        twice. The same pair of cities repeats this in three other surfaces: archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016
+        city, so the two published typologies are the same values presented twice. The same pair of cities
+        repeats this in three other surfaces: archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016
         and archetypes/surfaces/bsoil/swindon-uk--suburban-residential-ward-et-al-2016, archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016
         and archetypes/surfaces/dectr/swindon-uk--deciduous-tree-ward-et-al-2016, and archetypes/surfaces/evetr/london-uk--evergreen-tree-ward-et-al-2016
         and archetypes/surfaces/evetr/swindon-uk--evergreen-tree-ward-et-al-2016 each carry an identical
         uses block. The duplicate-value quality warning in scripts/check_db.py scans entries under records/
         only, so make check does not report this. Whether to keep two city entries, collapse them into
-        one SE England regional archetype, or differentiate them is a curation decision.'
+        one SE England regional archetype, or differentiate them is a curation decision. Maintainer decision
+        (16 December 2026, issue 990): both site entries are kept as two labels for one SE England parameterisation.
+        This entry exports the same fragment as archetypes/surfaces/grass/london-uk--grass-ward-et-al-2016.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
   evidence:
   - id: component-ohm-generic-ward2016-all-vegetation
     record: records/ohm/generic--ward2016--all-vegetation
@@ -267,6 +284,6 @@ assessment:
     evetr archetypes for the same two cities, so the pattern should be settled once rather than surface
     by surface. Neither question can be closed from the composition layer: exchanging the phenology component
     changes a model input, and collapsing or differentiating two published typologies is a curation decision.'
-  evidence_revision: sha256:066b889d1255df6a5933b020e8c41466c464c8cac946933392364c79788aeaac
+  evidence_revision: sha256:f7dbc63a6cf64eedc4de6c256231483f1b07ec1bc2bf78c380f2f5348dd15a1c
 verification:
   attestations: []

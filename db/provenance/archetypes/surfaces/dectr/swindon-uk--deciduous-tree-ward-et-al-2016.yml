@@ -125,7 +125,7 @@ assessment:
         each season, which is all the entries allow, since no OHM record in the database declares a wet
         or dry label.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       note: 'Thirteen distinct records fill the fifteen slot positions, and every slot the deciduous-tree
         composites use is filled. Uniqueness is not satisfied: archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016
         carries the identical name "Deciduous Tree Ward et al. (2016)" and an identical uses block, component
@@ -134,9 +134,13 @@ assessment:
         the generic Oke literature value, so it does not distinguish the two compositions. A maintainer
         should either differentiate them or record that one entry serves both sites. scripts/export_record.py
         also recognises a water_state slot and db/records/surfaces/dectr holds records/surfaces/dectr/se-england--ward2016--water-state,
-        which no deciduous-tree composite references.'
+        which no deciduous-tree composite references. Maintainer decision (16 December 2026, issue 990):
+        both site entries are kept as two labels for one SE England parameterisation. This entry exports
+        the same fragment as archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016.'
       related_records:
       - archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
   evidence:
   - id: component-ohm-generic-ward2016-all-vegetation
     record: records/ohm/generic--ward2016--all-vegetation
@@ -236,6 +240,6 @@ assessment:
     A maintainer should settle the phenology and mixed-scope biogenic tuple, and decide whether the two
     site typologies should differ at all. The components'' values remain subject to their own evidence
     assessments; this review does not revisit them.'
-  evidence_revision: sha256:986df4ec303027fbc48c1f0253092344d1747306a9cee6f69460ecdc6fc0c01a
+  evidence_revision: sha256:72fe54606e6d2077d2d632b7c0a25f109a810af95f5b4c6bed1319491098145b
 verification:
   attestations: []

@@ -99,7 +99,7 @@ assessment:
         fills all four ohm positions, so the composite draws no summer/winter and no wet/dry distinction,
         and that record declares no season_label of its own.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-surfaces-bldgs-london-ward2016-albedo
       - component-surfaces-bldgs-helsinki-jarvi2014-emissivity
@@ -108,16 +108,21 @@ assessment:
       - component-constructions-uk-lindberg-f2020-central-london-sample-run
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-beijing-zheng-y2023-buildings
-      note: All seven slots are filled, but the composite is barely distinguishable from two others. archetypes/surfaces/bldgs/helsinki--kumpula
-        selects the same record in every slot except ohm, where it takes records/ohm/helsinki--jarvi2014--buildings
-        rather than records/ohm/beijing--zheng-y2023--buildings. archetypes/surfaces/bldgs/beijing--city-centre
-        selects the same record in every slot except albedo, where it takes records/surfaces/bldgs/shanghai--ao2016--albedo
-        rather than records/surfaces/bldgs/london--ward2016--albedo. What makes Zurich's city centre a
-        separate typology here is therefore a single coefficient record selected for Beijing, and a maintainer
-        should decide whether that sustains a distinct entry.
+      note: 'All seven slots are filled, but the composite is barely distinguishable from two others.
+        archetypes/surfaces/bldgs/helsinki--kumpula selects the same record in every slot except ohm,
+        where it takes records/ohm/helsinki--jarvi2014--buildings rather than records/ohm/beijing--zheng-y2023--buildings.
+        archetypes/surfaces/bldgs/beijing--city-centre selects the same record in every slot except albedo,
+        where it takes records/surfaces/bldgs/shanghai--ao2016--albedo rather than records/surfaces/bldgs/london--ward2016--albedo.
+        What makes Zurich''s city centre a separate typology here is therefore a single coefficient record
+        selected for Beijing, and a maintainer should decide whether that sustains a distinct entry. Maintainer
+        decision (16 December 2026, issue 990): the entry is kept. It is a near-duplicate, differing from
+        archetypes/surfaces/bldgs/helsinki--kumpula only in the ohm record and from archetypes/surfaces/bldgs/beijing--city-centre
+        only in albedo, and it is not independent evidence for Zurich.'
       related_records:
       - archetypes/surfaces/bldgs/beijing--city-centre
       - archetypes/surfaces/bldgs/helsinki--kumpula
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
   evidence:
   - id: component-surfaces-bldgs-london-ward2016-albedo
     record: records/surfaces/bldgs/london--ward2016--albedo
@@ -179,6 +184,6 @@ assessment:
     A maintainer must decide which records should stand in for Zurich, whether their reach supports a
     city composite and whether the entry earns a separate identity once that is decided. The components'' own values remain subject to their evidence
     assessments; this review does not revisit them.'
-  evidence_revision: sha256:c5836385be9860b2fdb6c1b3efa09f50194ee56280d65ae21bb435525ced80ab
+  evidence_revision: sha256:529345b8f0cf56e6ec15e0fbd776fbd576b1fbc610b510363b6b9740e276a417
 verification:
   attestations: []

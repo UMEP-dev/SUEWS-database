@@ -93,7 +93,7 @@ assessment:
         fills all four ohm positions, so the composite draws no summer/winter and no wet/dry distinction,
         and that record declares no season_label of its own.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-surfaces-bldgs-london-ward2016-albedo
       - component-surfaces-bldgs-helsinki-jarvi2014-emissivity
@@ -110,9 +110,14 @@ assessment:
         declaring name ''City centre '', place helsinki and representativeness city. They therefore deliver
         the same parameter set under two identities. This composite''s legacy_id, 20258001, also departs
         from the 202400xx form every other building composite carries. A maintainer must decide whether
-        one of the two should select different components or whether one should go.'
+        one of the two should select different components or whether one should go. Maintainer decision
+        (16 December 2026, issue 990): both entries are kept. This entry exports the same fragment as
+        archetypes/surfaces/bldgs/helsinki--city-centre; the two are two labels for one parameter set,
+        not independent evidence for Sweden and Helsinki.'
       related_records:
       - archetypes/surfaces/bldgs/helsinki--city-centre
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
   evidence:
   - id: component-surfaces-bldgs-london-ward2016-albedo
     record: records/surfaces/bldgs/london--ward2016--albedo
@@ -167,6 +172,6 @@ assessment:
     its siblings either, which is consistent with a later addition. Whether the duplication is intended,
     and which of the two should change, is a curation decision; nothing here calls for a component value
     to change, and the components'' own values remain subject to their evidence assessments.'
-  evidence_revision: sha256:60811eb3e4afa99745cf2710cfab4b544a5456e3b7382c0c0b937407894cb57d
+  evidence_revision: sha256:eb97cbafd0e426c595040fe90f5bcfbafc0be6fbac3603cefe3b83792f933f20
 verification:
   attestations: []
