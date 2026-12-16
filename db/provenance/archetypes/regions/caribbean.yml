@@ -1,12 +1,12 @@
 provenance_record: archetypes/regions/caribbean
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:b17ea8fda108d7c14ae0ef18ecebbcf329da8d467781dc3f0f847cc5e8f0bd43
+record_revision: sha256:dcda846946f745a8d22027695935cad1321f5274edf7b2e80420c4958dd0d882
 dependency_revisions:
   sources: {}
   places: {}
   records:
-    archetypes/regions/oceania: sha256:2c983341e92c71cc8e612bb9398b0e3293b4615dbb40ee4fb62841d78f7545a3
+    archetypes/regions/oceania: sha256:669dae040835a4bfc0cb632329c651c54873b0ffa6eae8731a9f3d5d8f36a907
     archetypes/snow/helsinki--snow: sha256:0359e6b231a5ede34f3794564fe631be9ed9e4255fecce0214bdfde8ba1bdb29
     archetypes/surfaces/bldgs/beijing--city-centre: sha256:f82020c4d1d9277e287e36617a6eab2582f8cba19d6d037d2cba004530052978
     archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016: sha256:87c22ea834c9dbf28895706d6c362823f8ea7d47bda01b0dd320d0ddfae6ff5d
@@ -24,7 +24,7 @@ dependency_revisions:
     records/surfaces/common/se-england--ward2016--soil: sha256:42602b5fd153d3f5c9a27104534ef10d57d467184995626518c392a22ed9b3e8
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T13:43:03Z'
+  assessed_at: '2026-12-16T13:58:54Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -79,19 +79,21 @@ assessment:
       conclusion: curation_required
       note: 'The composite declares one set of overrides of its own:
         anthropogenic_emissions.heat.baset_heating and anthropogenic_emissions.heat.baset_cooling,
-        each 18.2 for both working_day and holiday. Until this change they were 7, migrated from the
-        legacy Region table''s TCritic_* columns. As
-        https://github.com/UMEP-dev/SUEWS-database/issues/1191 traces, 7 °C is the critical
-        temperature of the Loridan et al. (2011) temperature-slope method (Table 1, the Lodz runs),
-        not a degree-day base. The anthropogenic_emissions slot takes
+        each 18.2 for both working_day and holiday. These fields were first migrated from the legacy
+        Region table''s TCritic_* columns, which hold 7; the entry''s legacy block keeps those
+        cells. As https://github.com/UMEP-dev/SUEWS-database/issues/1191 traces, 7 °C is the
+        critical temperature of the Loridan et al. (2011) temperature-slope method (Table 1, the
+        Lodz runs), not a degree-day base. The anthropogenic_emissions slot takes
         records/anthropogenic/london--ward2016, which declares qf_model 2 and carries the Ward et
-        al. (2016) degree-day coefficients with no base temperature of its own. That method counts
-        heating and cooling degree days from one base temperature, which Järvi et al. (2011), Table
-        2b, p. 223, and Järvi et al. (2014), Table 4b, give as 18.2 °C (TBaseQF), and the entry''s
-        own legacy block records the same value as BaseT_HC 18.2. The overrides therefore now carry
-        the row''s own migrated degree-day base in the fields SUEWS reads for it. The finding stays
-        open until the data owner approves the change, and because one value repeated in all
-        twenty-two region defaults conveys nothing region-specific.'
+        al. (2016) degree-day coefficients with no base temperature of its own. SUEWS counts that
+        method''s heating and cooling degree days from baset_heating and baset_cooling, and Järvi et
+        al. (2011), Table 2b, p. 223, and Järvi et al. (2014), Table 4b, give its base as 18.2 °C
+        (TBaseQF); the same row''s legacy BaseT_HC column holds 18.2. Three things keep the finding
+        open. The data owner has not yet approved the value. docs/FORMAT.md asks that a value a
+        composite introduces be represented and evidence-reviewed as a record first; 18.2 is the
+        row''s own migrated BaseT_HC rather than a new number, but whether the region layer or the
+        selected anthropogenic record should carry a base temperature is a maintainer decision. And
+        one value repeated in all twenty-two region defaults conveys nothing region-specific.'
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/1191
     source:
@@ -303,13 +305,13 @@ assessment:
     allows. Two defects need no judgement about the region at all. The profiles.water_use_manual slot
     takes its holiday half from a record declared attaches_to irrigation.wuprofa_24hr and the profiles.water_use_automatic
     slot takes its working_day half from a record declared attaches_to irrigation.wuprofm_24hr, and no
-    record in the database can close either gap. The composite also asserts baset_heating and baset_cooling of 18.2, the degree-day base of the method its anthropogenic record uses, as traced on https://github.com/UMEP-dev/SUEWS-database/issues/1191, though, identical in all twenty-two region defaults. Nor is the entry distinct: its uses,
+    record in the database can close either gap. The composite also asserts baset_heating and baset_cooling of 18.2, the degree-day base of the method its anthropogenic record uses, as traced on https://github.com/UMEP-dev/SUEWS-database/issues/1191, a value identical in all twenty-two region defaults. Nor is the entry distinct: its uses,
     parameters and legacy blocks match archetypes/regions/oceania exactly. One selection deserves a maintainer''s
     eye beyond this entry: all twenty-two region defaults take archetypes/snow/helsinki--snow, whose place
     helsinki carries koppen Dfb, while archetypes/snow/suews--no-snow exists with target snow and is referenced
     by none of them, though it carries no melt parameters at all and its legacy block holds -999 throughout,
     so substituting it would be a decision rather than a repair. The components'' own values remain subject
     to their evidence assessments; this review does not revisit them.'
-  evidence_revision: sha256:9e72c12d52a4d0cd9f82d656d08a6dd696cb44aa8da9da11d0ee54228def4302
+  evidence_revision: sha256:dff54c2be381d1fee3a35fd74691d4e0e305dc0dba0afd6de79b0220fd610243
 verification:
   attestations: []

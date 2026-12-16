@@ -427,7 +427,10 @@ tables:
       Scalar columns (TCritic_*, BaseT_HC, Traffic_multiplier_OSM) carry
       region-default values; migrated into the archetype's parameters block
       using the AnthropogenicEmission mapping where a path exists, legacy
-      otherwise.
+      otherwise. Exception (UMEP-dev/SUEWS-database#1191): every region
+      selects a qf_model 2 (degree-day) emission set, so its baset_* carry
+      the row's BaseT_HC (18.2), the degree-day base, and the TCritic_*
+      cells (7) are kept under legacy.
   Country:
     file: country.yml
     role: archetype                  # -> archetypes/countries/

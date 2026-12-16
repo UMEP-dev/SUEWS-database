@@ -1,7 +1,7 @@
 provenance_record: archetypes/regions/western-europe
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:31e1141594de9f2d0ba22ed23eaee231c60c972dac64761add22be80b37f251b
+record_revision: sha256:bbb7c4c3493fa6ea13a9316e0eedf6a80fe2d28320b2b8d85fb7887e915a4748
 dependency_revisions:
   sources: {}
   places: {}
@@ -23,7 +23,7 @@ dependency_revisions:
     records/surfaces/common/se-england--ward2016--soil: sha256:42602b5fd153d3f5c9a27104534ef10d57d467184995626518c392a22ed9b3e8
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T13:43:03Z'
+  assessed_at: '2026-12-16T13:58:54Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -109,19 +109,21 @@ assessment:
       - component-records-profiles-water-use-automatic-los-angeles-lindberg2013-old-code-12
       note: 'The composite declares one set of overrides of its own:
         anthropogenic_emissions.heat.baset_heating and anthropogenic_emissions.heat.baset_cooling,
-        each 18.2 for both working_day and holiday. Until this change they were 7, migrated from the
-        legacy Region table''s TCritic_* columns. As
-        https://github.com/UMEP-dev/SUEWS-database/issues/1191 traces, 7 °C is the critical
-        temperature of the Loridan et al. (2011) temperature-slope method (Table 1, the Lodz runs),
-        not a degree-day base. The anthropogenic_emissions slot takes
+        each 18.2 for both working_day and holiday. These fields were first migrated from the legacy
+        Region table''s TCritic_* columns, which hold 7; the entry''s legacy block keeps those
+        cells. As https://github.com/UMEP-dev/SUEWS-database/issues/1191 traces, 7 °C is the
+        critical temperature of the Loridan et al. (2011) temperature-slope method (Table 1, the
+        Lodz runs), not a degree-day base. The anthropogenic_emissions slot takes
         records/anthropogenic/london--ward2016, which declares qf_model 2 and carries the Ward et
-        al. (2016) degree-day coefficients with no base temperature of its own. That method counts
-        heating and cooling degree days from one base temperature, which Järvi et al. (2011), Table
-        2b, p. 223, and Järvi et al. (2014), Table 4b, give as 18.2 °C (TBaseQF), and the entry''s
-        own legacy block records the same value as BaseT_HC 18.2. The overrides therefore now carry
-        the row''s own migrated degree-day base in the fields SUEWS reads for it. The finding stays
-        open until the data owner approves the change, and because one value repeated in all
-        twenty-two region defaults conveys nothing region-specific.'
+        al. (2016) degree-day coefficients with no base temperature of its own. SUEWS counts that
+        method''s heating and cooling degree days from baset_heating and baset_cooling, and Järvi et
+        al. (2011), Table 2b, p. 223, and Järvi et al. (2014), Table 4b, give its base as 18.2 °C
+        (TBaseQF); the same row''s legacy BaseT_HC column holds 18.2. Three things keep the finding
+        open. The data owner has not yet approved the value. docs/FORMAT.md asks that a value a
+        composite introduces be represented and evidence-reviewed as a record first; 18.2 is the
+        row''s own migrated BaseT_HC rather than a new number, but whether the region layer or the
+        selected anthropogenic record should carry a base temperature is a maintainer decision. And
+        one value repeated in all twenty-two region defaults conveys nothing region-specific.'
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/1191
     source:
@@ -329,8 +331,7 @@ assessment:
     cities in two different regions is done by only one other region default, archetypes/regions/eastern-europe.
     On top of that sit the crossed water-use slots common to all 22 region defaults, which cannot be repaired
     by exchanging the two records because each holds only one day-type, thirteen single-city components
-    carrying a regional default, and two base temperatures declared on the composite with no recorded
-    origin. These remaining questions need a curator.'
-  evidence_revision: sha256:db324399b62412b837e0d41067b2f376fa1e138e39f0d57bc5bed70f34529d56
+    carrying a regional default, and two base temperatures declared on the composite, awaiting approval on https://github.com/UMEP-dev/SUEWS-database/issues/1191. These remaining questions need a curator.'
+  evidence_revision: sha256:437d0040fa21319958c7629d4ef698e64eb9948b3431dda87d2d152380df5603
 verification:
   attestations: []

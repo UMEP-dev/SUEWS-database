@@ -1,22 +1,22 @@
 provenance_record: archetypes/regions/southern-africa
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:59c7096a3d2de0eb785193cfdfce85ad610aa0868e398d6c5cbe52419477afd5
+record_revision: sha256:c48036b3228198338fe864ceec79c50f6d4551966829a7b74bc332ac3a7810f5
 dependency_revisions:
   sources: {}
   places: {}
   records:
-    archetypes/regions/central-africa: sha256:87c1793bddc6e99109c8eb49be6bc39ae6a9f12a9d9fc24673683d98fd00cca6
-    archetypes/regions/central-america: sha256:e6ebc00720b73c9b5801b18703e4d823929d5aee9ad0cc6c5869640c9a85464a
-    archetypes/regions/central-south-america: sha256:5b1a06d36a6c44a5f57b6f305093734c90c716abd244dcae17a66acd483b1db5
-    archetypes/regions/eastern-africa: sha256:d4a222a01d10112310f3fdb2f90cbee7de8ff1fdc865e3e04cb0c316269ed3be
-    archetypes/regions/middle-east: sha256:45460468262a1fbfc68ab43fe8368579ef6b2aafec75d2dfbaf66cf39fd9ce1d
-    archetypes/regions/north-america: sha256:f8f1cb2b6e0fbde5349c79e399a6bb4339c897c470426e6df98c6335d0fa3281
-    archetypes/regions/northern-africa: sha256:a3d20d21108527f02d13a1e91a77354a410fb21288e86fec21486783158d61e0
-    archetypes/regions/northern-south-america: sha256:3c91c0c9206e58649590e011cca0a9484cc2fe6290a3eecd8cdf9685874d434b
-    archetypes/regions/southern-south-america: sha256:30886a8349a4f79b4bb9d92f2295f5ecaae0fc5999af072751caa5538347158a
-    archetypes/regions/west-africa: sha256:1c771a10a01e80fffac76ca63d7ef153de3f55857599b3e9477a479fe24027ea
-    archetypes/regions/western-south-america: sha256:86206dc5d783221a4600268bfefb5bbf137b013f92ed068d5050fffc132505ed
+    archetypes/regions/central-africa: sha256:0fd9487bb9d162042e7649370e28e164fe8006a978ce8e0e1bea27237fafbf25
+    archetypes/regions/central-america: sha256:7b3b46a7dd7d7e397433b2b2ca64712f418c6588b2ea5c921868028242eba5a2
+    archetypes/regions/central-south-america: sha256:7c94ab1e264b2944e14a64f4602faf5e06a64d55063f788f2e3ce839911e1338
+    archetypes/regions/eastern-africa: sha256:7d1b5d18c866c465dc2639592624e6b1c976c140197526ebd002dabe8c17400c
+    archetypes/regions/middle-east: sha256:fe0857ed0aa207d590ac36a99c35010ed050108180d0c369926e00821642b61e
+    archetypes/regions/north-america: sha256:c150dfac91171b807ea339c33d27b17c196c3b38bcd9c556f503ef21fccd477e
+    archetypes/regions/northern-africa: sha256:69e1bd91102191c651e3d5b6e75a5c356e31da1210353c9a18a51f01925180eb
+    archetypes/regions/northern-south-america: sha256:eb5c54ab1348c312bd37508dfbdc9e775260cb3dc018b441363423ad5dba5e89
+    archetypes/regions/southern-south-america: sha256:87adae58917b4ecd5b5c1a91daed9bfdb8bb1c7c21f0d852b4f9aec1f94b6d9f
+    archetypes/regions/west-africa: sha256:709c9e96c55864caec68c0eb9a218e5bf9578f776a86e7a28ece7ae204e7f5a3
+    archetypes/regions/western-south-america: sha256:0aa6b9e2cfe79129e413ed4677cf1e8a8fe158d8701fb30aa766d23bef13d9ca
     archetypes/snow/helsinki--snow: sha256:0359e6b231a5ede34f3794564fe631be9ed9e4255fecce0214bdfde8ba1bdb29
     archetypes/surfaces/bldgs/london-uk--central-london-ward-et-al-2016: sha256:64b267270f8833ad255e7f62f7931a80042575d1d8d8abae58660a9297b691ef
     archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016: sha256:87c22ea834c9dbf28895706d6c362823f8ea7d47bda01b0dd320d0ddfae6ff5d
@@ -34,7 +34,7 @@ dependency_revisions:
     records/surfaces/common/se-england--ward2016--soil: sha256:42602b5fd153d3f5c9a27104534ef10d57d467184995626518c392a22ed9b3e8
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T13:43:03Z'
+  assessed_at: '2026-12-16T13:58:54Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -118,19 +118,21 @@ assessment:
       - component-records-profiles-water-use-automatic-los-angeles-lindberg2013-old-code-12
       note: 'The composite declares one set of overrides of its own:
         anthropogenic_emissions.heat.baset_heating and anthropogenic_emissions.heat.baset_cooling,
-        each 18.2 for both working_day and holiday. Until this change they were 7, migrated from the
-        legacy Region table''s TCritic_* columns. As
-        https://github.com/UMEP-dev/SUEWS-database/issues/1191 traces, 7 °C is the critical
-        temperature of the Loridan et al. (2011) temperature-slope method (Table 1, the Lodz runs),
-        not a degree-day base. The anthropogenic_emissions slot takes
+        each 18.2 for both working_day and holiday. These fields were first migrated from the legacy
+        Region table''s TCritic_* columns, which hold 7; the entry''s legacy block keeps those
+        cells. As https://github.com/UMEP-dev/SUEWS-database/issues/1191 traces, 7 °C is the
+        critical temperature of the Loridan et al. (2011) temperature-slope method (Table 1, the
+        Lodz runs), not a degree-day base. The anthropogenic_emissions slot takes
         records/anthropogenic/london--ward2016, which declares qf_model 2 and carries the Ward et
-        al. (2016) degree-day coefficients with no base temperature of its own. That method counts
-        heating and cooling degree days from one base temperature, which Järvi et al. (2011), Table
-        2b, p. 223, and Järvi et al. (2014), Table 4b, give as 18.2 °C (TBaseQF), and the entry''s
-        own legacy block records the same value as BaseT_HC 18.2. The overrides therefore now carry
-        the row''s own migrated degree-day base in the fields SUEWS reads for it. The finding stays
-        open until the data owner approves the change, and because one value repeated in all
-        twenty-two region defaults conveys nothing region-specific.'
+        al. (2016) degree-day coefficients with no base temperature of its own. SUEWS counts that
+        method''s heating and cooling degree days from baset_heating and baset_cooling, and Järvi et
+        al. (2011), Table 2b, p. 223, and Järvi et al. (2014), Table 4b, give its base as 18.2 °C
+        (TBaseQF); the same row''s legacy BaseT_HC column holds 18.2. Three things keep the finding
+        open. The data owner has not yet approved the value. docs/FORMAT.md asks that a value a
+        composite introduces be represented and evidence-reviewed as a record first; 18.2 is the
+        row''s own migrated BaseT_HC rather than a new number, but whether the region layer or the
+        selected anthropogenic record should carry a base temperature is a maintainer decision. And
+        one value repeated in all twenty-two region defaults conveys nothing region-specific.'
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/1191
     source:
@@ -352,9 +354,9 @@ assessment:
     water-use slots as every region default, with irrigation.wuprofm_24hr fed by a record declaring attaches_to
     irrigation.wuprofa_24hr and the converse, and the two records between them supply only one day-type
     each, so the defect cannot be closed by exchanging them. Thirteen of the fifteen components are single-city
-    rows and the composite's own two base temperatures have no recorded origin. The selection is a placeholder
+    rows and the composite's own two base temperatures await approval on https://github.com/UMEP-dev/SUEWS-database/issues/1191. The selection is a placeholder
     and needs a curator's decision; none of this bears on whether the components' own values are right,
     which their evidence assessments settle.
-  evidence_revision: sha256:84dd8faa0601cc08fec4ddb356108fdd41e73856b1450914ea261f08bd616161
+  evidence_revision: sha256:3c381d485fecc47c1442f92a5953b826bd6135a15a3a6d387c41ce04bcc81641
 verification:
   attestations: []
