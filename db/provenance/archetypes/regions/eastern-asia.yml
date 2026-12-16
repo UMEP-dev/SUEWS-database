@@ -100,7 +100,7 @@ assessment:
         explains why these particular rows were chosen. The components' own sources belong to their evidence
         assessments, not to this review.
     place:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids:
       - component-archetypes-snow-helsinki--snow
       - component-archetypes-surfaces-bldgs-beijing--city-centre
@@ -134,7 +134,10 @@ assessment:
         row. Maintainer decision (16 December 2026, issue 990): region defaults are generic placeholders,
         the fallbacks docs/FORMAT.md describes, not claims that every selected component was measured
         in, or shown to represent, the named region. Each component keeps its own declared place, and
-        the entry claims nothing about the region beyond being its fallback.'
+        the entry claims nothing about the region beyond being its fallback. Swapping a component for
+        one from inside the region would change exported values and is not part of this ruling. For this
+        entry the finding stays open: whether the default should take records/irrigation/beijing--zheng-y2023,
+        an irrigation row from inside the region, remains a maintainer question.'
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
@@ -331,6 +334,6 @@ assessment:
     referenced by none of them, though it carries no melt parameters and its legacy block holds -999 throughout.
     The components'' own values remain subject to their evidence assessments; this review does not revisit
     them.'
-  evidence_revision: sha256:cd7851232946914ab5160f037d940f27a813167a786b0879ec20747bdf756044
+  evidence_revision: sha256:eb6e02255d1c9c91a2aaaa282ae9374c2ec66aefd48a189a5aeb8efc2d3a9ba6
 verification:
   attestations: []
