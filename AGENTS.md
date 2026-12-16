@@ -54,6 +54,13 @@ Two corollaries:
   format currently cannot express this case at all; see the escalation rule
   below.
 
+The same care applies to labels. **Never change an entry's `name` or
+`description` from its contents alone**: a label that disagrees with what the
+entry holds shows that something needs checking, not which side is wrong.
+Trace the entry's source first, as
+`.agents/skills/mend-record/reference/problem-classes.md` sets out under "The
+name or description is wrong".
+
 Escalating a problem you cannot settle is a **successful** outcome, not a
 failure. Say what you found, what would settle it, and who could settle it.
 
