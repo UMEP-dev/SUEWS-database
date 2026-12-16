@@ -17,11 +17,11 @@ dependency_revisions:
     records/surfaces/grass/helsinki--vargo2013--albedo: sha256:86904115545a68179ef83dab377e9f0be0280cb9f0539ddd20524e89174c6f5a
     records/surfaces/grass/london--havu-m2024--drainage: sha256:69e6d1e8b45069dee97da41aaa90004596cda10b825b5cc6656da0b2eed0abe9
     records/surfaces/grass/se-england--ward2016--emissivity: sha256:b86e994e12bd5565a64fd94450a022eef8a9d2bf62fda52847be57bdc8a9796f
-    records/surfaces/grass/se-england--ward2016--lai: sha256:5f5ff315352b24722f18ff4904437b82f144a453dea78f2988cd7230b69a6482
+    records/surfaces/grass/se-england--ward2016--lai: sha256:b8d69cbe17c53145876f958979c2f1004f86b7c81ac9df475b5ed74e3649c563
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
 assessment:
   status: curation_required
-  assessed_at: '2026-08-24T17:10:04Z'
+  assessed_at: '2026-12-16T23:00:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -36,12 +36,12 @@ assessment:
       - component-surfaces-grass-beijing-zheng-y2023-biogen-co2
       note: The composite's name reads Grass, its place reads beijing and its origin reads Beijing, China,
         so the label together with the entry path identifies a grass surface for Beijing. The label on
-        its own is the barest of the nine grass composites, the other eight naming a study or a qualifier,
+        its own is the barest of the eight grass composites, the other seven naming a study or a qualifier,
         so the place field and the path carry the distinction. Two components declare place beijing and
         source zheng-y2023; the third Zheng-sourced component is now correctly scoped to its Espoo evidence
         site while retaining its stable Beijing path.
     target:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids: &id001
       - component-ohm-generic-unreferenced-grass
       - component-surfaces-grass-beijing-zheng-y2023-biogen-co2
@@ -60,10 +60,15 @@ assessment:
         which is what the ohm slot takes: docs/FORMAT.md puts the four season and wetness positions of
         supy''s ohm_coef on the archetype rather than on the coefficient records. Surface records carry
         no attaches_to field, which in this database appears only on the profile records under records/profiles/,
-        so the slot check rests on the parameter names each component carries, and every slot receives
-        a component holding the fields that slot names. The ohm component is named "Short grass [30]",
-        the grass-specific coefficient set rather than a vegetation average, and it fills all four positions
-        because it declares no season_label and no wet or dry distinction.'
+        so the slot check rests on the parameter names each component carries: every populated slot receives
+        a component holding the fields that slot names (with porosity filled structurally by the deliberately
+        empty Dummy value adapter, parameters: {}), EXCEPT that leaf_area_index (records/surfaces/grass/se-england--ward2016--lai,
+        lai_type: 1) and leaf_growth_power (records/surfaces/grass/beijing--zheng-y2023--lai-power, lai_type:
+        0) disagree on the LAI equation selector. That coupling contradiction is explicitly flagged by
+        schema/parameter_groups.yml (linkage warning) and requires maintainer adjudication rather than
+        being cleared here. The ohm component is named "Short grass [30]", the grass-specific coefficient
+        set rather than a vegetation average, and it fills all four positions because it declares no season_label
+        and no wet or dry distinction.'
     values:
       conclusion: not_applicable
       note: The composite declares no parameters of its own, so it overrides no component value; the exported
@@ -147,8 +152,8 @@ assessment:
     record: records/surfaces/grass/generic--unreferenced--porosity
     role: component
     note: Fills the porosity slot structurally. The assumed, unreferenced "Dummy value" adapter has an
-      empty parameters mapping and only preserved legacy -999 sentinels, so it contributes no active
-      parameter and makes no literature-value claim.
+      empty parameters mapping and only preserved legacy -999 sentinels, so it contributes no active parameter
+      and makes no literature-value claim.
   - id: component-surfaces-grass-helsinki-jarvi2014-phenology
     record: records/surfaces/grass/helsinki--jarvi2014--phenology
     role: component
@@ -179,29 +184,31 @@ assessment:
     record: records/surfaces/grass/se-england--ward2016--lai
     role: component
     note: Fills the leaf_area_index slot. The stable migration path retains SE England, while the record
-      declares target land_cover.grass, name "Grass", place generic, representativeness generic,
-      applicable_scale land_cover, source jarvi2011 and method literature.
+      declares target land_cover.grass, name "Grass", place generic, representativeness generic, applicable_scale
+      land_cover, source jarvi2011 and method literature; parameter_provenance attributes lai.lai_type
+      1 to umep-dev2020a-docs.
   - id: component-surfaces-grass-se-england-ward2016-water-storage
     record: records/surfaces/grass/se-england--ward2016--water-storage
     role: component
     note: Fills the water_storage slot. The stable path retains SE England migration lineage, while the
-      record declares target land_cover.grass, name "Grass", place swindon, representativeness site,
-      source ward2018 and method literature.
-  scientific_note: 'The mapping is sound and the selection is defensible, but the entry is only in part
-    a Beijing set. Two of its twelve components declare place beijing, filling leaf_growth_power and max_vegetation_conductance
-    from zheng-y2023. The Zheng-sourced biogen_co2 component retains its stable Beijing path but is now
-    correctly scoped to the Espoo lawn where beta was fitted, so the other ten slots have no Beijing evidence.
-    The radiative and hydrological slots are mostly generic literature inputs, with site-scoped water
-    storage from Swindon; phenology comes from Helsinki while snowpack limit is generic, and the ohm
-    slot takes an unreferenced generic set named "Short grass [30]".
-    A reader should treat the composite as the phenology and conductance parameters zheng-y2023 fitted
-    for Beijing, carried on borrowed values elsewhere, rather than as a set observed in Beijing; every
-    component''s own place is declared on its record, so the transfer is visible rather than hidden. The
-    leaf_growth_power component is a one-park site fit, the biogenic CO2 component is one-lawn site evidence
-    and the water-storage component is site-scoped to Swindon inside this city-classed composite, which
-    requires explicit composition curation rather
-    than being treated as city-wide evidence. The drainage component
-    is openly generic literature evidence rather than a Beijing observation.'
-  evidence_revision: sha256:53f02180a024e4be874f1f448b9efed3ccad2e85bc2ec4eab4fda9c7481a7c3c
+      record declares target land_cover.grass, name "Grass", place swindon, representativeness site, source
+      ward2018 and method literature.
+  scientific_note: 'The slot selection is only in part a Beijing set and carries one unresolved LAI-equation
+    coupling contradiction: leaf_area_index (records/surfaces/grass/se-england--ward2016--lai) declares
+    lai_type 1 whereas leaf_growth_power (records/surfaces/grass/beijing--zheng-y2023--lai-power) declares
+    lai_type 0, as flagged by schema/parameter_groups.yml. Two of the twelve components declare place
+    beijing: leaf_growth_power (fitted by Zheng et al. for one Beijing park) and max_vegetation_conductance
+    (a literature-derived species average compiled by Zheng et al.). The Zheng-sourced biogen_co2 component
+    retains its stable Beijing path but carries mixed site-scoped evidence (an Espoo lawn fit for beta_bio_co2,
+    Helsinki fits for resp_a and resp_b, and a Finnish assumption for min_res_bioco2), so the other ten
+    slots have no Beijing evidence. The radiative and hydrological slots are mostly generic literature
+    inputs, with site-scoped water storage from Swindon; porosity uses the deliberately empty assumed
+    Dummy value adapter; phenology comes from Helsinki while snowpack limit is generic; and the ohm slot
+    takes "Short grass [30]", which declares source grimmond1991b and method fitted with no place or representativeness
+    (retaining unreferenced only in its stable path). Eleven components declare a place on their record
+    while the OHM component declares none. The site-scoped leaf_growth_power, mixed-site biogen_co2 and
+    Swindon water-storage inputs inside this city-classed composite, together with the lai_type 1 vs 0
+    mismatch, require explicit composition curation.'
+  evidence_revision: sha256:d6cc55eef2f538a0afc617e7d3db7f275cb683a47e90bfe319f02aaab6f7be71
 verification:
   attestations: []
