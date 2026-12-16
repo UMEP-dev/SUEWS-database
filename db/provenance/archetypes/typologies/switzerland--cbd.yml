@@ -11,7 +11,7 @@ dependency_revisions:
     archetypes/surfaces/paved/zurich--city-centre: sha256:fd6cb2199c5f1a160e5a866d5491452af212729e33fcf42e5444b7d9913c88ec
     archetypes/typologies/china--cbd: sha256:c532dac2a6e13cabd974294145a91edbe66be82019a1295155da8aaee752fed9
     archetypes/typologies/finland--cbd: sha256:d24d3aeb8ad889d4a3f5a8d063bda9cab7a50ac4d1033b0f8109228f3b6c384d
-    archetypes/typologies/uk--cbd-sample-run: sha256:9b45fdc2ff3bd3e606296fd49383e4f276b5fcd4757cde4c81da2c307d82aa65
+    archetypes/typologies/uk--cbd-sample-run: sha256:ad7963df1aa170883e03f58449d7797800353ffd5371f511010e20bbf355c224
 assessment:
   status: curation_required
   assessed_at: '2026-08-23T01:20:00Z'
@@ -26,19 +26,19 @@ assessment:
       evidence_ids:
       - component-surfaces-bldgs-zurich-city-centre
       - component-surfaces-paved-zurich-city-centre
-      note: 'The composite is named ''CBD'' and described as ''Central Zurich''. Both slots take Zurich
-        city-centre archetypes, archetypes/surfaces/bldgs/zurich--city-centre and archetypes/surfaces/paved/zurich--city-centre,
-        each named ''City centre'', so the name and the description agree with what is assembled. The
-        composite also declares profile_type ''Residential''. That field is descriptive metadata migrated
-        from the legacy Types table''s ProfileType column by scripts/migrate_to_records.py and is read
-        by nothing else under scripts/, so it selects no record; it is nevertheless what the entry says
-        about the activity its urban type represents, and the four entries named ''CBD'' disagree. archetypes/typologies/finland--cbd
-        and archetypes/typologies/uk--cbd-sample-run declare ''Commercial''; this composite and archetypes/typologies/china--cbd
-        declare ''Residential''. A maintainer should decide what a central-business-district typology
-        means here and make the four consistent. Maintainer decision (16 December 2026, issue 990): renamed
-        from ''CBD'' to ''City centre, Zurich'' so that the name describes what the entry assembles; no
-        component or exported value changed. The entry no longer uses the CBD label, so its profile_type
-        ''Residential'' no longer conflicts with it; profile_type is left as migrated.'
+      note: The composite is named 'CBD' and described as 'Central Zurich'. Both slots take Zurich city-centre
+        archetypes, archetypes/surfaces/bldgs/zurich--city-centre and archetypes/surfaces/paved/zurich--city-centre,
+        each named 'City centre', so the name and the description agree with what is assembled. The composite
+        also declares profile_type 'Residential'. That field is descriptive metadata migrated from the
+        legacy Types table's ProfileType column by scripts/migrate_to_records.py and is read by nothing
+        else under scripts/, so it selects no record; it is nevertheless what the entry says about the
+        activity its urban type represents, and the four entries named 'CBD' disagree. archetypes/typologies/finland--cbd
+        and archetypes/typologies/uk--cbd-sample-run declare 'Commercial'; this composite and archetypes/typologies/china--cbd
+        declare 'Residential'. A maintainer should decide what a central-business-district typology means
+        here and make the four consistent. Under the maintainer's ruling on issue 990 (16 December 2026)
+        that a name should describe what the entry assembles, it was renamed from 'CBD' to 'City centre,
+        Zurich'; no component or exported value changed. The entry no longer uses the CBD label, so its
+        profile_type 'Residential' no longer conflicts with it; profile_type is left as migrated.
       related_records:
       - archetypes/typologies/china--cbd
       - archetypes/typologies/finland--cbd
@@ -134,6 +134,6 @@ assessment:
     is inherited descriptive metadata that resolves to no record here. A maintainer should decide both,
     ideally once for the whole CBD family. No component value is at issue; those remain subject to their
     own assessments.'
-  evidence_revision: sha256:d4e394d14faf75f7fd73ae017617266cd7d2c11f9256ac4a01d86367ad2d6913
+  evidence_revision: sha256:19d217a21db0724665b1157da992ada213b746fe54f2b326e9e2c170d7ebe55a
 verification:
   attestations: []

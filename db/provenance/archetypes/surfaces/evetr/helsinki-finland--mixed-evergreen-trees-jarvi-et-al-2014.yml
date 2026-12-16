@@ -7,7 +7,7 @@ dependency_revisions:
   places:
     helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
   records:
-    archetypes/surfaces/evetr/helsinki-finland--evergreen-street-trees-havu-et-al-2022: sha256:1ff2e28eb198ed5d60ed17f23b7b24ae223b8571834ba339840f2d1383a1a5fa
+    archetypes/surfaces/evetr/helsinki-finland--evergreen-street-trees-havu-et-al-2022: sha256:f09cd2030a94be38383a7fa7ca77904345ca6bfa54260f8dd18fe2e588a73650
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/evetr/generic--unreferenced--porosity: sha256:f39fa7f5617d2a49c5716789470db32b64c93e5c011d5001318910d9cef000fa
     records/surfaces/evetr/helsinki--havu-m2024--biogen-co2--evergreen-trees-street: sha256:8569731d017f27d91401e5a477ff7a156f6e136bce644f5f0e6a6fcc9d1100a7
@@ -30,7 +30,7 @@ assessment:
   method: assembled
   findings:
     name:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids:
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
       - component-surfaces-evetr-helsinki-jarvi2014-phenology
@@ -43,11 +43,12 @@ assessment:
         unreferenced supplies porosity. The biogen_co2 slot in particular takes records/surfaces/evetr/helsinki--havu-m2024--biogen-co2--evergreen-trees-street,
         a record named "Evergreen trees - street", in a composite labelled mixed. Whether the label is
         an inherited typology name or a claim about where the values came from is not something the entries
-        settle. Maintainer decision (16 December 2026, issue 990): renamed from ''Mixed Evergreen Trees,
-        Järvi et al (2014)'' to ''Mixed evergreen trees, Helsinki'' so that the name describes what the
-        entry assembles; no component or exported value changed. The new name no longer credits one study
-        for a selection drawn from several; the biogen_co2 slot still takes the ''Evergreen trees - street''
-        record.'
+        settle. Under the maintainer''s ruling on issue 990 (16 December 2026) that a name should describe
+        what the entry assembles, it was renamed from ''Mixed Evergreen Trees, Järvi et al (2014)'' to
+        ''Mixed evergreen trees, Helsinki''; no component or exported value changed. The new name no longer
+        credits one study for a selection drawn from several. The finding stays open for one question:
+        a composite labelled mixed takes the ''Evergreen trees - street'' biogenic CO2 record, which the
+        street-tree composite also takes.'
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
@@ -211,6 +212,6 @@ assessment:
     composition rationale for a Helsinki city archetype. Both remaining questions are about selection, so
     they can be settled inside the composite without touching any record. Snowpack
     limit is now explicitly the generic Järvi land-cover default.'
-  evidence_revision: sha256:43bcf2cb98cf811d93c8cd00d28182410ec7619a6615abf1ca99b8283e32e26b
+  evidence_revision: sha256:b9f38a12c201000aac3ad8d089294bff48e9b363807df168882f0843f31db27e
 verification:
   attestations: []

@@ -1,7 +1,7 @@
 provenance_record: archetypes/surfaces/dectr/helsinki-finland--deciduous-street-trees-havu-et-al-2022
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:554f7575850c10a1eb840b855d00554b851549a7f55872a32e0133911c8b02ba
+record_revision: sha256:a4c4bccd6e7b906ee40bde8c64cf5f300f337e146d7ee2ad4d0458c30a590c0d
 dependency_revisions:
   sources: {}
   places:
@@ -50,14 +50,13 @@ assessment:
         named "Deciduous trees - street", exists under the same source and the same place and is selected
         instead by archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014. A street-tree
         typology not taking the street-tree record, while a mixed-deciduous typology does, reads as a
-        swap, and a maintainer should confirm or correct it. Maintainer decision (16 December 2026, issue
-        990): renamed from ''Deciduous Street trees, Havu et al. 2022'' to ''Deciduous street trees, Havu
-        et al. (2024)'' so that the name describes what the entry assembles; no component or exported
-        value changed. The year now matches the havu-m2024 source its Havu components declare. The name
-        stays curation_required for one remaining question: the biogen_co2 slot takes the ''Deciduous
-        trees + grass'' record while archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014
-        takes the ''Deciduous trees - street'' record. Swapping them would change exported values and
-        is left open.'
+        swap, and a maintainer should confirm or correct it. Correction (16 December 2026, issue 990):
+        db/sources.yml does register a 2022 Havu paper, havu2022 (Havu et al. 2022, ''Carbon sequestration
+        potential of street tree plantings in Helsinki'', Biogeosciences, doi 10.5194/bg-19-2121-2022),
+        so the year in this label names a registered street-tree study and the entry keeps its name. The
+        finding stays open for the biogenic CO2 question: the ''Deciduous trees - street'' record, whose
+        leaf-level source includes havu2022, is taken by archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014
+        rather than by this entry. Swapping them would change exported values and is left open.'
       related_records:
       - records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-street
       - archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014
@@ -216,6 +215,6 @@ assessment:
     question, and it is cheap for a maintainer to settle by reading the two typologies against the publication.
     The components'' values remain subject to their own evidence assessments; this review does not revisit
     them.'
-  evidence_revision: sha256:b482076d35942f1f65d0d505e3f8ca01072fc2851ee50909a3ee0a3427db9070
+  evidence_revision: sha256:210eb8bdb406920bf17b1dee3dc1853448d00b743dea63a43d5297b293c5ce9a
 verification:
   attestations: []

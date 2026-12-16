@@ -17,7 +17,7 @@ dependency_revisions:
     records/surfaces/bldgs/swindon--ward2016--albedo: sha256:09fb8e757f0b95d9b0f1eff5d4c4ef050f0df1aa8397f19a18bd5a9b074d8ee1
     records/surfaces/bldgs/swindon--ward2016--emissivity: sha256:e5154665c3a9444d4ea00b23fe9d0c59b5d0d0eb3f51e94963f4938055cbf33e
 assessment:
-  status: agent_assessed
+  status: curation_required
   assessed_at: '2026-08-24T17:31:58Z'
   assessor:
     kind: agent
@@ -26,23 +26,24 @@ assessment:
   method: assembled
   findings:
     name:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids:
       - component-surfaces-bldgs-swindon-ward2016-albedo
       - component-surfaces-bldgs-swindon-ward2016-emissivity
       - component-constructions-uk-lindberg-f2020-central-london-sample-run
-      note: 'The composite is named ''Suburban residential, Ward et al. (2016)''. Its albedo and emissivity
+      note: The composite is named 'Suburban residential, Ward et al. (2016)'. Its albedo and emissivity
         slots take records/surfaces/bldgs/swindon--ward2016--albedo and records/surfaces/bldgs/swindon--ward2016--emissivity,
-        both named ''Suburban residential'', both place swindon and both sourced to ward2016, so the label
+        both named 'Suburban residential', both place swindon and both sourced to ward2016, so the label
         matches those slots exactly. The construction slot takes records/constructions/uk--lindberg-f2020--central-london-sample-run,
-        named ''Central London [sample run]'', which names a different settlement type from the one the
+        named 'Central London [sample run]', which names a different settlement type from the one the
         composite claims and marks itself as a sample run, while records/constructions holds twelve uk--hertwig2024a
         residential records, several of them pitched-roof terraced, detached and semi-detached sets. Which
-        of those describes Swindon''s suburban fabric, if any, is a curation decision about build period
-        and roof form that this review cannot make. Maintainer decision (16 December 2026, issue 990):
-        renamed from ''Suburban residential, Ward et al. (2016)'' to ''Suburban residential, Ward et al.
-        (2016), central London construction'' so that the name describes what the entry assembles; no
-        component or exported value changed.'
+        of those describes Swindon's suburban fabric, if any, is a curation decision about build period
+        and roof form that this review cannot make. Under the maintainer's ruling on issue 990 (16 December
+        2026) that a name should describe what the entry assembles, it was renamed from 'Suburban residential,
+        Ward et al. (2016)' to 'Suburban residential, Ward et al. (2016), central London construction';
+        no component or exported value changed. The finding stays open because the underlying choice of
+        a construction for Swindon, recorded under place, is still a curation decision.
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
@@ -187,6 +188,6 @@ assessment:
     The city-wide use of a site-fitted albedo is a second explicit curation question. Nothing here requires
     a component value to change, and the components'' own values remain subject
     to their evidence assessments.'
-  evidence_revision: sha256:c16a9b89ef8e6e78bdaa1ac6478c51e0063bb6be618797ea30f0d3a9fda43b4a
+  evidence_revision: sha256:ce6df014a5607d42b03573c82bc8ad7f818f0ddf1d72f114451d4deff013b778
 verification:
   attestations: []
