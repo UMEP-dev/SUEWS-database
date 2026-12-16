@@ -14,7 +14,7 @@ dependency_revisions:
     records/snow/helsinki--jarvi2014--emissivity: sha256:5630f4ff544637547e33cd9fdc2c6e7555b422904228798c9dd45f450d62ecc5
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T10:25:20Z'
+  assessed_at: '2026-12-16T11:40:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -22,7 +22,7 @@ assessment:
   method: assembled
   findings:
     name:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids:
       - component-snow-helsinki-jarvi2014-albedo
       - component-snow-helsinki-jarvi2014-emissivity
@@ -38,7 +38,8 @@ assessment:
         block does not belong here, is not something these files settle. Under the maintainer''s ruling
         on issue 990 (16 December 2026) that a name should describe what the entry assembles, it was renamed
         from ''No Snow'' to ''No snow, with snow albedo and emissivity''; no component or exported value
-        changed.'
+        changed. The rename settles the label only. Whether the uses block belongs here is still open,
+        so the finding stays open.'
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
@@ -142,8 +143,8 @@ assessment:
     and narp_emissivity_snow present is a question about SUEWS rather than about this database: if it
     does, the components are a reasonable stand-in, and the renamed label now says that the entry assembles
     snow albedo and emissivity; if it does not, the uses block should not be here at all. A maintainer
-    with the model''s requirements to hand can settle the remaining place and representativeness findings
-    in one decision.'
-  evidence_revision: sha256:589b8f08ee12f6f1047aa6b7550b0f234f1336720b9f824de04b3ae497119c69
+    with the model''s requirements to hand can settle the remaining name, place and representativeness
+    findings in one decision.'
+  evidence_revision: sha256:18d5c16103b1f2e6d1736389c4e83ce9aa1f86593068af0fa493b5a6fcca1a19
 verification:
   attestations: []

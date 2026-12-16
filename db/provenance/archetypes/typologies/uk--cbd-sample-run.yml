@@ -11,7 +11,7 @@ dependency_revisions:
     archetypes/surfaces/paved/london-uk--central-london-ward-et-al-2016: sha256:2905e4be32d1d41c9e3d3a2fa1f889007609acda6243ca5914e5db11fa66b06b
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T10:26:31Z'
+  assessed_at: '2026-12-16T11:40:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -19,7 +19,7 @@ assessment:
   method: assembled
   findings:
     name:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids:
       - component-surfaces-bldgs-london-uk-central-london-ward-et-al-2016
       - component-surfaces-paved-london-uk-central-london-ward-et-al-2016
@@ -33,12 +33,13 @@ assessment:
         report that construction record; the check inspects only the name field, which read ''CBD'' and
         now reads ''Central London, demonstration configuration'', neither of which contains a listed
         marker, so the composite itself passes silently. Until the rename, a reader choosing this entry
-        from the site saw ''CBD'' and a UK regional class, not a demonstration dataset. A maintainer should
-        decide whether the entry is a publishable urban type. Under the maintainer''s ruling on issue
-        990 (16 December 2026) that a name should describe what the entry assembles, it was renamed from
-        ''CBD'' to ''Central London, demonstration configuration''; no component or exported value changed.
-        The name now says, as the description already did, that this is the Central London sample configuration,
-        and it no longer uses the CBD label for two components named Central London.'
+        from the site saw ''CBD'' and a UK regional class, not a demonstration dataset. Under the maintainer''s
+        ruling on issue 990 (16 December 2026) that a name should describe what the entry assembles, it
+        was renamed from ''CBD'' to ''Central London, demonstration configuration''; no component or exported
+        value changed. The name now says, as the description already did, that this is the Central London
+        sample configuration, and it no longer uses the CBD label for two components named Central London.
+        The rename settles the label only. Whether a demonstration configuration should be published as
+        a UK urban type is still a maintainer''s decision, so the finding stays open.'
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
@@ -127,6 +128,6 @@ assessment:
     The remaining curation decisions are whether demonstration data should be published as a UK urban
     type at all and, if so, how far it may travel. None of that depends on a component's values, which
     remain subject to their own assessments.
-  evidence_revision: sha256:36ce5fc8d96df050ba6779df4b08ee3ad66e05e329101aa2bb8342a4534e74d0
+  evidence_revision: sha256:3dde5253993910ae1deab9fe9e554f66971048f9c2dfcc115612632c0df26e39
 verification:
   attestations: []
