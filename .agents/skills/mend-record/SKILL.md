@@ -1,6 +1,6 @@
 ---
 name: mend-record
-description: Take a reported problem with a SUEWS parameter database record from noticing to merged fix — record it as a structured issue, investigate it against the actual sources, and open a PR that closes it. Never invents a citation; escalates what the evidence cannot settle. Use when someone reports a wrong value, a missing or wrong citation, a derived-not-measured parameter, a duplicate, or a suspect test record in UMEP-dev/SUEWS-database.
+description: Take a reported problem with a SUEWS parameter database record from noticing to merged fix — record it as a structured issue, investigate it against the actual sources, and open a PR that closes it. Never invents a citation; escalates what the evidence cannot settle. Use when someone reports a wrong value, a missing or wrong citation, a derived-not-measured parameter, a duplicate, a wrong name or description, or a suspect test record in UMEP-dev/SUEWS-database.
 argument-hint: '[#issue | record path | a description of the problem]'
 ---
 
@@ -142,7 +142,9 @@ Fix in this run only when **all** of these hold:
 - the correct value or citation is established by a source you have actually
   read or verified, not inferred;
 - the change is confined to the reported record, or to `db/sources.yml` where a
-  verified source must be added;
+  verified source must be added (re-collecting the provenance sidecars that a
+  relabel leaves stale, as `reference/problem-classes.md` describes under "The
+  name or description is wrong", counts as confined);
 - the record's schema can express the correction without a format change;
 - nothing about the fix requires choosing between two defensible readings.
 

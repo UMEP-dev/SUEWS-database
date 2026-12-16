@@ -2,10 +2,9 @@
 
 One recipe per option in the report form's dropdown, with "Something else"
 split into its two common cases: a wrong name or description, and a suspect
-name. Each states what to read,
-what would settle the question, and what would not. The last column is the one
-that matters: most wrong fixes come from treating suggestive evidence as
-conclusive.
+name. Each states what to read, what would settle the question, and what would
+not. The last column is the one that matters: most wrong fixes come from
+treating suggestive evidence as conclusive.
 
 The queue as it stands (from `make check` and the record survey): 40 records
 with `source: unreferenced`, 35 cross-record duplicate value sets, 2
@@ -96,10 +95,11 @@ source. That is a scientific disagreement, not a data error.
 
 ## The name or description is wrong
 
-Reported as "Something else". This covers an entry's `name` or `description`
-that disagrees with what the entry holds, including the suspicion that two
-entries were swapped. It does not cover renaming a file: record paths are
-identity and stay put.
+Reported as "Something else". This covers an entry's `name`, or a
+typology's `description`, that disagrees with what the entry holds, including
+the suspicion that two entries were swapped. It does not cover renaming a file: record paths are
+identity and stay put. A name that reads as a test fixture or sample run is
+not a wrong name: it follows "Suspect names" below, never this recipe.
 
 **Read, in this order, before proposing anything**:
 
@@ -109,13 +109,17 @@ identity and stay put.
   (`suews_database_manager/data/database.xlsx` in `UMEP-dev/UMEP`; every
   committed version is retrievable). `legacy_id` is the value in the sheet's
   ID column. The version the database was migrated from is the one whose
-  sha256 matches `schema/provenance.yml`; IDs were renumbered in November 2024,
-  so match earlier versions by name. Note when the label and the selection
+  sha256 matches `schema/provenance.yml`. Most sheets were renumbered in
+  November 2024, and names are not unique within a sheet, so match earlier
+  versions on name, surface and origin together. Earlier history may sit under
+  other file paths in that repository. Note when the label and the selection
   each took their present form, and what was added in the same change. If the
   history starts with the label already in place, it settles nothing either
-  way;
-- the photograph of the typology, or, for a surface archetype, of the
-  typologies that select it (follow `uses:` upward). `db/images.yml` holds the
+  way. An entry without a `legacy_id` has no workbook history: skip this step
+  and say so in the pull request;
+- the photograph of the entry if it is a typology, and of every typology that
+  uses it, directly or through other entries (follow `uses:` upward). If no
+  typology uses it, there is no photograph to read; say so. `db/images.yml` holds the
   `caption` and `description_page`, or the reason an image is unresolved; the
   typology file keeps the legacy `url` and `image_source`. Look at the
   photograph itself as well as its caption: it often shows the building type
@@ -129,10 +133,18 @@ identity and stay put.
 
 **What settles it**: the traced sources say what the entry was meant to
 describe, and the selection matches that while the label does not. The fix is
-then a new label. It changes no exported value, but it does change the entry's
-record revision, so every sidecar that fingerprints the entry, or quotes its
-old label, is re-collected through `scripts/provenance_runner.py` in the same
-pull request.
+then a new label, worded from what the traced sources say, never composed from
+the components. It changes no parameter value, though the release bundle and
+the site show the new label. It does change the entry's record revision, so
+every sidecar that fingerprints the entry, or quotes its old label, goes stale
+and is re-collected in the same pull request, following
+`docs/PROVENANCE_RUNNER.md`: `prepare --reassess-existing` (without it, entries
+that already have a sidecar are skipped), a fresh response for each affected
+entry, `collect`, then copying the candidates into `db/provenance/` by hand,
+because the runner never edits the database. Re-collection changes those
+entries' evidence revisions, so any verifier attestation on them becomes
+stale; say so in the pull request. Phase 3 in SKILL.md counts this
+re-collection as part of the relabel.
 
 **What does not settle it**: the mismatch itself. A label that disagrees with
 its components can be an incomplete label, a wrong selection, a deliberate
@@ -142,7 +154,7 @@ between two entries is not evidence that they were exchanged.
 **Escalate when** the traced sources point both ways, or when the label is
 right and the selection is wrong. Choosing another component changes exported
 values and is usually a choice among several candidates, so it goes to a
-human under Phase 3, never into a relabelling pull request.
+human under Phase 3 in SKILL.md, never into a relabelling pull request.
 
 **State in the pull request** which sources were traced, what each showed
 (with locators), and what remains inferred.
