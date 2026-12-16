@@ -1,19 +1,19 @@
 provenance_record: records/surfaces/evetr/se-england--ward2016--max-conductance
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:55e0cb9863f351fe6802a49505a0f764f0daf8be82f87be43946949751a772d9
+record_revision: sha256:08cfd816519fff49694280fae28cbe57f7175e0771167af330cc55823f5b27f8
 dependency_revisions:
   sources:
     breuer2003: sha256:bc93e69b047884d6ad6dbab7429e60aa4af9b6dcf2cc6ac39a8d6bfacff224ef
     jarvi2011: sha256:c40522e721c027767eae1b9cd73748f954472b84ca83c411715958a70101f97f
     ward2016: sha256:97c6129cb1bb06cc999b0e872c8a65bcd030705ca488daa18abc881580ae1da9
   places:
-    se-england: sha256:9b3e4357b7b191d1bec5e46ff80080a36b4658bf9c587e12915116d1a9619961
+    generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
   records:
     records/surfaces/evetr/vancouver--jarvi2011--max-conductance: sha256:12cd9fe96f1d725b9187a1630d333cce27dddb8bf3836d84a8d334fb8196069e
 assessment:
   status: curation_required
-  assessed_at: '2026-08-24T07:16:33Z'
+  assessed_at: '2026-12-16T11:58:12Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -25,8 +25,8 @@ assessment:
       evidence_ids:
       - breuer-table-7
       - ward-context
-      note: Evergreen Tree matches the coniferous-forest category used by Breuer, but the SE England
-        qualifier is application context rather than the scope of the published statistic.
+      note: Evergreen Tree matches the coniferous-forest category used by Breuer, but the SE England qualifier
+        is application context rather than the scope of the published statistic.
     target:
       conclusion: supported
       evidence_ids:
@@ -49,19 +49,28 @@ assessment:
       note: Breuer et al. directly publish the exact maximum. Järvi et al. later compile 7.4 into the
         SUEWS vegetation table, while Ward et al. apply the configuration without republishing the parameter.
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - breuer-table-7
       - ward-context
-      note: Breuer reports a global temperate coniferous-forest statistic, not an SE England determination.
-        The stable place retains later application context and still needs curation.
+      note: A maintainer ruling of 16 December 2026 under issue 990 sets place and representativeness
+        to where a value was determined, with the application kept as context; Breuer et al. (2003) Table
+        7 reports the 7.4 mm s-1 coniferous-forest maximum as a statistic for global temperate ecosystems,
+        not a determination for SE England. The record now declares place generic; origin SE England keeps
+        the application context, where Ward et al. apply the configuration in the UK runs.
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - breuer-table-7
       - ward-context
-      note: The parameter is a literature maximum compiled across temperate coniferous forests. Calling
-        the migrated application record regional SE England evidence is not established by the source.
+      note: A maintainer ruling of 16 December 2026 under issue 990 sets place and representativeness
+        to where a value was determined, with the application kept as context; a literature value compiled
+        or published for general use is generic. The record now declares generic representativeness, which
+        does not exceed the source scope.
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     method:
       conclusion: supported
       evidence_ids:
@@ -106,11 +115,12 @@ assessment:
       page: 6
       url: https://doi.org/10.1016/j.uclim.2016.05.001
       note: Establishes the later two-site UK application context but does not publish the 7.4 conductance.
-  scientific_note: 'The citation defect is settled without changing the value: Breuer et al. (2003)
-    publishes the exact 7.4 mm s-1 coniferous-forest maximum and Järvi et al. later compile it for SUEWS;
-    Ward et al. do not publish it. The stable SE England path, name, place and regional class are retained
-    as migration/application identity rather than being treated as Breuer evidence. Human curation is
-    still required because an equivalent generic Breuer record already exists.'
-  evidence_revision: sha256:9783c8ff0ff6f204f87f44c4de42f2e5950680ce940cf6a2603d359ee151ed03
+  scientific_note: 'The citation defect is settled without changing the value: Breuer et al. (2003) publishes
+    the exact 7.4 mm s-1 coniferous-forest maximum and Järvi et al. later compile it for SUEWS; Ward et
+    al. do not publish it. Since 16 December 2026 the record declares a generic place and representativeness,
+    and origin SE England keeps the application context. The stable SE England path and name are retained
+    as migration identity. Human curation is still required because an equivalent generic Breuer record
+    already exists.'
+  evidence_revision: sha256:e8109abde5aa4e3a921c033491f6fba43397609f1edcd7b7403d72acaf6af480
 verification:
   attestations: []

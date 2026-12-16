@@ -19,11 +19,11 @@ dependency_revisions:
     records/surfaces/evetr/london--havu-m2024--drainage: sha256:5d971c9b24cc831208b16b2dd8f30ca05dd8dd42da6a5c8930fba899d1ec9d2b
     records/surfaces/evetr/se-england--ward2016--albedo: sha256:fc1d092d48ddc163f7178ed91b49ae81c1b8524297d04860b1c5f993039527e8
     records/surfaces/evetr/se-england--ward2016--emissivity: sha256:ceb78079a770f2f28ad1e311cf345aba626ebc9fd6cb2f35e243d7e8b81c5920
-    records/surfaces/evetr/se-england--ward2016--lai: sha256:b178e6d7d90d451eb9493365044d21626d5c9aca785fcac6fa9e5754e1ceb7dc
+    records/surfaces/evetr/se-england--ward2016--lai: sha256:2cd2f985656c457574a049ca133fb7eaa9c637a5f63148e4844ae85f2f21c2bd
     records/surfaces/evetr/se-england--ward2016--water-storage: sha256:a229a675eb04c5412b98dbd3214105307f09ba70d90824ea4cf7df9ee90e37be
 assessment:
   status: curation_required
-  assessed_at: '2026-09-02T16:17:07Z'
+  assessed_at: '2026-12-16T11:56:28Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -75,10 +75,11 @@ assessment:
       - component-surfaces-evetr-london-havu-m2024-drainage
       - component-surfaces-evetr-se-england-ward2016-albedo
       - component-surfaces-evetr-se-england-ward2016-lai
-      note: 'Four components take Helsinki rows. Albedo, emissivity, drainage and snow limit are generic literature
-        parameters, and leaf area index is a regional SE England row. Water storage is a site-scoped
-        Swindon value; using that site result in a Helsinki city archetype needs an explicit composition
-        decision because the database records no Helsinki alternative or published transfer rationale.'
+      note: Four components take Helsinki rows. Albedo, emissivity, drainage, snow limit and leaf area
+        index are generic literature parameters; the leaf area index record keeps its SE England application
+        in origin. Water storage is a site-scoped Swindon value; using that site result in a Helsinki
+        city archetype needs an explicit composition decision because the database records no Helsinki
+        alternative or published transfer rationale.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -95,7 +96,7 @@ assessment:
       - component-surfaces-evetr-helsinki-jarvi2014-phenology
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
       note: The composite declares representativeness city. Four Helsinki rows are city; albedo, emissivity,
-        drainage, snow limit and porosity are generic; leaf area index is regional; and water storage is a site-scoped
+        leaf area index, drainage, snow limit and porosity are generic; and water storage is a site-scoped
         Swindon result. That site-to-city transfer requires human curation; the OHM record carries no
         representativeness.
     method:
@@ -155,14 +156,14 @@ assessment:
   - id: component-surfaces-evetr-se-england-ward2016-water-storage
     record: records/surfaces/evetr/se-england--ward2016--water-storage
     role: component
-    note: Fills water_storage. The record declares target land_cover.evetr, place se-england and representativeness
-      regional, and is named "Evergreen Tree"; its source field reads jarvi2011.
+    note: Fills water_storage. The record declares target land_cover.evetr, place swindon and representativeness
+      site, and is named "Evergreen Tree"; its source field reads ward2018.
   - id: component-surfaces-evetr-se-england-ward2016-lai
     record: records/surfaces/evetr/se-england--ward2016--lai
     role: component
-    note: Fills leaf_area_index. The record declares target land_cover.evetr, place se-england and representativeness
-      regional, and is named "Evergreen Tree (SE England)"; it carries source jarvi2011 and declares
-      method literature.
+    note: Fills leaf_area_index. The record declares target land_cover.evetr, place generic and representativeness
+      generic, and is named "Evergreen Tree (SE England)"; its origin keeps the SE England application,
+      and it carries source jarvi2011 and declares method literature.
   - id: component-surfaces-evetr-helsinki-havu-m2024-lai-power
     record: records/surfaces/evetr/helsinki--havu-m2024--lai-power
     role: component
@@ -171,8 +172,8 @@ assessment:
   - id: component-surfaces-evetr-london-havu-m2024-drainage
     record: records/surfaces/evetr/london--havu-m2024--drainage
     role: component
-    note: Fills drainage. The record is the generic, land-cover-scale EvergreenTree literature tuple
-      compiled by Järvi et al.; Havu's archive is retained as later Helsinki application evidence.
+    note: Fills drainage. The record is the generic, land-cover-scale EvergreenTree literature tuple compiled
+      by Järvi et al.; Havu's archive is retained as later Helsinki application evidence.
   - id: component-surfaces-evetr-helsinki-havu-m2024-max-conductance
     record: records/surfaces/evetr/helsinki--havu-m2024--max-conductance
     role: component
@@ -206,13 +207,14 @@ assessment:
       target ohm_coefficients and is named "Mixed Forest [20]  McCaughey (1985)"; its source field reads
       grimmond1991b, it declares method fitted, it carries no season_label and it declares no place or
       representativeness.
-  scientific_note: 'This is a well-formed Helsinki composite. The slots that carry the typology, leaf
-    growth power, maximum conductance and biogenic CO2 all take Helsinki rows sourced to havu-m2024,
-    the biogenic CO2 record is the one named for forest. Slots without Helsinki rows use generic albedo
-    albedo, emissivity and snow limit, regional SE England leaf area index, and site-scoped Swindon water storage; the last
-    transfer requires curation. The two LAI components agree on lai_type 1, the slot set is
-    complete, and one unlabelled coefficient record fills all four OHM positions. Drainage is openly
-    generic land-cover literature evidence, while its sidecar records Havu''s later Helsinki application.'
-  evidence_revision: sha256:87a737bd8fc757bf47cd1a3ae0d1b4241759a4616afd8c70c2103cd76d28287c
+  scientific_note: This is a well-formed Helsinki composite. The slots that carry the typology, leaf growth
+    power, maximum conductance and biogenic CO2 all take Helsinki rows sourced to havu-m2024, the biogenic
+    CO2 record is the one named for forest. Slots without Helsinki rows use generic albedo, emissivity,
+    snow limit and leaf area index, the last keeping its SE England application in origin, and site-scoped
+    Swindon water storage; the last transfer requires curation. The two LAI components agree on lai_type
+    1, the slot set is complete, and one unlabelled coefficient record fills all four OHM positions. Drainage
+    is openly generic land-cover literature evidence, while its sidecar records Havu's later Helsinki
+    application.
+  evidence_revision: sha256:d2afc1fe9e8196e6fdd907c928ee02b798e1e2b4fde1aa100b0dad065d9d2223
 verification:
   attestations: []

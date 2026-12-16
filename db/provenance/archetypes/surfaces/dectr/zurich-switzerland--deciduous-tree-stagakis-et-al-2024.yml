@@ -19,10 +19,10 @@ dependency_revisions:
     records/surfaces/dectr/zurich--jarvi2011--lai: sha256:669ffe9b3871af7ee48bb73c4a54443b4ce339d868e3ce7eed447eb90e789fe2
     records/surfaces/dectr/zurich--stagakis-s2024--biogen-co2: sha256:f7c3fe36b5879b40a16d9f6f7e77042285e5e186d946e663b9344d7f35fbf247
     records/surfaces/dectr/zurich--stagakis-s2024--lai-power: sha256:720c62cdb681b4577473d261f8563bc7f70e6ebe5466e4d89b0f2c84c6b4234d
-    records/surfaces/dectr/zurich--stagakis-s2024--max-conductance: sha256:97f58953282d688f623209f9f891f115d668b8e69fdec1793060b057b191cbd6
+    records/surfaces/dectr/zurich--stagakis-s2024--max-conductance: sha256:d84613876aebdcce3b07bd186703a999173e4d858a80436d6f78b766e162c133
 assessment:
   status: curation_required
-  assessed_at: '2026-08-24T15:19:59Z'
+  assessed_at: '2026-12-16T11:56:23Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -43,10 +43,11 @@ assessment:
         Chen J., Emberger S. and Kulmala L., "Intercomparison of biogenic CO2 flux models in four urban
         parks in the city of Zurich", Biogeosciences, with year 2025 and doi 10.5194/bg-22-2133-2025,
         so the year in the label and the year in the registry disagree. Which of the two moves remains
-        a label-curation question. The label also covers only two of the four Zurich slots: the leaf_area_index
-        component is records/surfaces/dectr/zurich--jarvi2011--lai, an archived unreferenced sample whose
-        0/4.8 range differs from the 0.66/4.8 Trees range in Stagakis Supplement Table S3, while the maximum
-        conductance is sourced breuer2003.'
+        a label-curation question. The label also covers only two of the four slots filled by records
+        with Zurich paths and origins: the leaf_area_index component is records/surfaces/dectr/zurich--jarvi2011--lai,
+        an archived unreferenced sample whose 0/4.8 range differs from the 0.66/4.8 Trees range in Stagakis
+        Supplement Table S3, while the maximum conductance is a generic breuer2003 literature value whose
+        origin records the Zurich application.'
     target:
       conclusion: supported
       evidence_ids:
@@ -77,14 +78,15 @@ assessment:
       - component-surfaces-dectr-london-jarvi2011-porosity
       - component-surfaces-dectr-se-england-ward2016-water-storage
       note: 'The composite claims place zurich, registered in db/places.yml with Köppen class Cfb, and
-        four of its twelve components carry that place: the leaf area index, the leaf growth power, the
-        maximum conductance and the biogenic CO2 set. One carries place helsinki, registered Dfb; one
-        site-scoped water-storage record carries place swindon; five are generic; and the OHM record carries
-        no place. The remaining Helsinki climate import is records/surfaces/dectr/helsinki--jarvi2014--phenology,
-        whose growing- and senescing-degree-day thresholds were set for a Nordic city and carried here
-        into a temperate one. Snowpack limit and drainage are generic land-cover literature inputs and
-        create no Helsinki- or London-to-Zurich transfer. The Swindon site water-storage import also needs
-        a Zurich composition rationale. A maintainer should settle both selections.'
+        three of its twelve components carry that place: the leaf area index, the leaf growth power and
+        the biogenic CO2 set. One carries place helsinki, registered Dfb; one site-scoped water-storage
+        record carries place swindon; six are generic, including the maximum conductance, whose origin
+        records the Zurich application; and the OHM record carries no place. The remaining Helsinki climate
+        import is records/surfaces/dectr/helsinki--jarvi2014--phenology, whose growing- and senescing-degree-day
+        thresholds were set for a Nordic city and carried here into a temperate one. Snowpack limit and
+        drainage are generic land-cover literature inputs and create no Helsinki- or London-to-Zurich
+        transfer. The Swindon site water-storage import also needs a Zurich composition rationale. A maintainer
+        should settle both selections.'
     representativeness:
       conclusion: correction_required
       evidence_ids:
@@ -92,7 +94,7 @@ assessment:
       - component-surfaces-dectr-helsinki-vargo2013-albedo
       - component-surfaces-dectr-london-jarvi2011-porosity
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey-1985
-      note: The composite claims representativeness city. Five components are generic, four are city,
+      note: The composite claims representativeness city. Six components are generic, three are city,
         two are site-scoped and the OHM component declares no class. The site-scoped records are the Zurich
         leaf-growth fit and the Swindon water-storage input; both are narrower than the city claim and
         need composition-level adjudication.
@@ -162,9 +164,9 @@ assessment:
   - id: component-surfaces-dectr-se-england-ward2016-water-storage
     record: records/surfaces/dectr/se-england--ward2016--water-storage
     role: component
-    note: Fills water_storage. The record declares target land_cover.dectr, place se-england and representativeness
-      regional. It carries source jarvi2011 and is the store_min and store_max entry of every deciduous-tree
-      composite.
+    note: Fills water_storage. The stable record path retains its SE England/Ward 2016 migration lineage,
+      but the record declares target land_cover.dectr, place swindon and representativeness site. It carries
+      source ward2018 and is the store_min and store_max entry of every deciduous-tree composite.
   - id: component-surfaces-dectr-zurich-jarvi2011-lai
     record: records/surfaces/dectr/zurich--jarvi2011--lai
     role: component
@@ -189,24 +191,25 @@ assessment:
   - id: component-surfaces-dectr-zurich-stagakis-s2024-max-conductance
     record: records/surfaces/dectr/zurich--stagakis-s2024--max-conductance
     role: component
-    note: Fills max_vegetation_conductance. The record declares target land_cover.dectr, place zurich
-      and representativeness city. It carries source breuer2003 and method literature.
+    note: Fills max_vegetation_conductance. The record declares target land_cover.dectr, place generic
+      and representativeness generic, with origin Zurich recording the application. It carries source
+      breuer2003 and method literature.
   scientific_note: The Zurich-specific content is the configuration and application context rather than
     a single common parameter source. The leaf-growth-power record contains the exact mixed Stagakis/Järvi
     tuple used in Zurich, and the biogenic CO2 set comes from a stagakis-s2024 record placed at Zurich;
-    maximum conductance is a Breuer 2003 literature value applied there; albedo is a generic Vargo literature
-    constant; and the leaf area index is a Zurich-labelled archived sample with source unreferenced rather
-    than a Stagakis parameter. The LAI pair agrees on lai.lai_type 1, the targets are right and the OHM
-    mapping is the only one the entries allow. Two things need a decision. The label reads 2024 while
-    db/sources.yml registers stagakis-s2024 with year 2025 and a 2025 Biogeosciences doi, and the composite
-    label still says 2024. The four degree-day thresholds are a Helsinki record standing in a Cfb city,
-    which is the same phenology transfer the Beijing composite makes; snowpack limit and drainage are
-    explicit generic literature evidence, while water storage is site-scoped to Swindon. The corrected
-    leaf-growth-power record is site-scoped to four parks, so using it under this city-level composite
-    is a further composition decision. None of these questions touches a stored value. The components'
-    values remain subject to their own evidence assessments; this review does not revisit them. The corrected
-    biogen_co2 component has three values directly supported by Supplement Table S3 and three retained
-    values whose provenance remains unresolved.
-  evidence_revision: sha256:4407ccbe45b0ce7d22d7795fe8f7c47b791bd1b3f897ccc2ba3ebca1efa58f8e
+    maximum conductance is a generic Breuer 2003 literature value whose origin records the Zurich application;
+    albedo is a generic Vargo literature constant; and the leaf area index is a Zurich-labelled archived
+    sample with source unreferenced rather than a Stagakis parameter. The LAI pair agrees on lai.lai_type
+    1, the targets are right and the OHM mapping is the only one the entries allow. Two things need a
+    decision. The label reads 2024 while db/sources.yml registers stagakis-s2024 with year 2025 and a
+    2025 Biogeosciences doi, and the composite label still says 2024. The four degree-day thresholds are
+    a Helsinki record standing in a Cfb city, which is the same phenology transfer the Beijing composite
+    makes; snowpack limit and drainage are explicit generic literature evidence, while water storage is
+    site-scoped to Swindon. The corrected leaf-growth-power record is site-scoped to four parks, so using
+    it under this city-level composite is a further composition decision. None of these questions touches
+    a stored value. The components' values remain subject to their own evidence assessments; this review
+    does not revisit them. The corrected biogen_co2 component has three values directly supported by Supplement
+    Table S3 and three retained values whose provenance remains unresolved.
+  evidence_revision: sha256:04c8a6cfe2cda7848840009ac937d28acea02ca450cd23bd5ffcabdfe370cb2e
 verification:
   attestations: []

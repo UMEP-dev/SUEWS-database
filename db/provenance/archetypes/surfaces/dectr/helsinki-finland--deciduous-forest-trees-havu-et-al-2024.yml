@@ -19,11 +19,11 @@ dependency_revisions:
     records/surfaces/dectr/london--havu-m2024--drainage: sha256:72da5083a8f9eafce6ef846d43998c7b299b7e1bb513995db56c34ff74beccb7
     records/surfaces/dectr/london--jarvi2011--porosity: sha256:a8ff5d7348b751b745fb269a4d65e3a98a81439388f987802ce7f7fd99c3dd78
     records/surfaces/dectr/london--ward2016--emissivity: sha256:1e8a4522cc509cb1c7aeb1dd71e4daf105df2ab5147814f033b7270f11f29bb3
-    records/surfaces/dectr/se-england--ward2016--lai: sha256:4ec4ea9ebbc77be638fe8dca2a6291e1356a37f6a2870d33bd5a7252d3d82e2b
+    records/surfaces/dectr/se-england--ward2016--lai: sha256:cb9d1feff12a2279ce6f528309bd6ae5d0589677961adb1570742db20f576509
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
 assessment:
   status: curation_required
-  assessed_at: '2026-08-24T15:19:59Z'
+  assessed_at: '2026-12-16T11:56:23Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -75,14 +75,15 @@ assessment:
       - component-surfaces-dectr-london-havu-m2024-drainage
       - component-surfaces-dectr-london-jarvi2011-porosity
       - component-surfaces-dectr-helsinki-vargo2013-albedo
-      note: 'The composite claims place helsinki, and four of its twelve components carry that place.
-        The four degree-day thresholds are a Helsinki record, while snowpack_limit is a generic Järvi
-        land-cover default; neither imports evidence from another named place. One component carries place
-        swindon (water storage), one carries place se-england (leaf area index), five are generic, and
-        the OHM record carries no place. The site-scoped Swindon water-storage import needs an explicit
-        composition rationale. The leaf_area_index import is forced: db/records/surfaces/dectr holds leaf-area-index
-        records placed at beijing, se-england, shanghai and zurich and none placed at helsinki, so that
-        slot cannot be filled from the composite''s own city.'
+      note: The composite claims place helsinki, and four of its twelve components carry that place. The
+        four degree-day thresholds are a Helsinki record, while snowpack_limit is a generic Järvi land-cover
+        default; neither imports evidence from another named place. One component carries place swindon
+        (water storage), six are generic, including the leaf area index, and the OHM record carries no
+        place. The site-scoped Swindon water-storage import needs an explicit composition rationale. The
+        leaf_area_index slot takes a generic Järvi et al. (2011) pair whose origin records the SE England
+        application, so it imports no evidence from another named place; db/records/surfaces/dectr holds
+        leaf-area-index records placed at shanghai and zurich, two generic ones and none placed at helsinki,
+        so that slot cannot be filled from the composite's own city.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -91,9 +92,9 @@ assessment:
       - component-surfaces-dectr-helsinki-vargo2013-albedo
       - component-surfaces-dectr-london-jarvi2011-porosity
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey-1985
-      note: The composite claims representativeness city. Four components are city, one is regional, five
-        are generic, the Swindon water-storage record is site-scoped and the OHM record declares no class.
-        The site result is narrower than the city archetype and needs composition-level adjudication.
+      note: The composite claims representativeness city. Four components are city, six are generic, the
+        Swindon water-storage record is site-scoped and the OHM record declares no class. The site result
+        is narrower than the city archetype and needs composition-level adjudication.
     method:
       conclusion: supported
       evidence_ids:
@@ -177,28 +178,29 @@ assessment:
   - id: component-surfaces-dectr-se-england-ward2016-lai
     record: records/surfaces/dectr/se-england--ward2016--lai
     role: component
-    note: Fills leaf_area_index. The record declares target land_cover.dectr, place se-england and representativeness
-      regional. It is named "Deciduous Tree (SE England)", carries source jarvi2011, declares method literature
-      and has lai.lai_type 1.
+    note: Fills leaf_area_index. The record declares target land_cover.dectr, place generic and representativeness
+      generic, with origin SE England recording the application. It is named "Deciduous Tree (SE England)",
+      carries source jarvi2011, declares method literature and has lai.lai_type 1.
   - id: component-surfaces-dectr-se-england-ward2016-water-storage
     record: records/surfaces/dectr/se-england--ward2016--water-storage
     role: component
-    note: Fills water_storage. The record declares target land_cover.dectr, place se-england and representativeness
-      regional. It carries source jarvi2011 and is the store_min and store_max entry of every deciduous-tree
-      composite.
+    note: Fills water_storage. The stable record path retains its SE England/Ward 2016 migration lineage,
+      but the record declares target land_cover.dectr, place swindon and representativeness site. It carries
+      source ward2018 and is the store_min and store_max entry of every deciduous-tree composite.
   scientific_note: This is the cleanest of the eight deciduous-tree composites. Its label names Havu et
     al. 2024, and the three slots that carry the vegetation behaviour of a forest canopy take havu-m2024
     records placed at Helsinki, two of them named for a forest in their own right. The degree-day thresholds
     are a Helsinki record, while snowpack limit is a generic Järvi land-cover default, so neither slot
     imports evidence from another named place. The non-Helsinki inputs are the site-scoped water storage
-    from Swindon, regional leaf area index from SE England, generic emissivity and drainage, a generic
-    snowpack limit, a generic Vargo albedo, generic implementation porosity and one generic storage-heat
-    set. The leaf-area-index import is unavoidable because the database holds no Helsinki deciduous-tree
-    leaf-area-index record at all. The two LAI records agree on lai.lai_type 1, so the slot pair does
-    not mix equations. What is missing is only the written rationale for the imports, which no composite
-    in this family carries and which the format expects a composition sidecar to supply. The Swindon site
-    water-storage import also needs that rationale. The components' values remain subject to their own
-    evidence assessments; this review does not revisit them.
-  evidence_revision: sha256:097d2b8c838518dd974faf3733d8cfab1f3490f8141fbbd5c1de43cd04254024
+    from Swindon, a generic leaf area index whose origin records the SE England application, generic emissivity
+    and drainage, a generic snowpack limit, a generic Vargo albedo, generic implementation porosity and
+    one generic storage-heat set. The leaf area index has to come from outside Helsinki because the database
+    holds no Helsinki deciduous-tree leaf-area-index record at all, and the slot takes a generic one.
+    The two LAI records agree on lai.lai_type 1, so the slot pair does not mix equations. What is missing
+    is only the written rationale for the imports, which no composite in this family carries and which
+    the format expects a composition sidecar to supply. The Swindon site water-storage import also needs
+    that rationale. The components' values remain subject to their own evidence assessments; this review
+    does not revisit them.
+  evidence_revision: sha256:2690d145d5d4202a1a51fa6b0601181bc05e533807270fc103b73386d5c92071
 verification:
   attestations: []

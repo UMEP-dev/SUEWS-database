@@ -17,12 +17,12 @@ dependency_revisions:
     records/surfaces/evetr/london--jarvi2011--drainage: sha256:fa50f1584a2e5f7624a500f1d6d30383bfec6f54eeac147de6ef4720862384ca
     records/surfaces/evetr/se-england--ward2016--albedo: sha256:fc1d092d48ddc163f7178ed91b49ae81c1b8524297d04860b1c5f993039527e8
     records/surfaces/evetr/se-england--ward2016--emissivity: sha256:ceb78079a770f2f28ad1e311cf345aba626ebc9fd6cb2f35e243d7e8b81c5920
-    records/surfaces/evetr/se-england--ward2016--lai: sha256:b178e6d7d90d451eb9493365044d21626d5c9aca785fcac6fa9e5754e1ceb7dc
+    records/surfaces/evetr/se-england--ward2016--lai: sha256:2cd2f985656c457574a049ca133fb7eaa9c637a5f63148e4844ae85f2f21c2bd
     records/surfaces/evetr/se-england--ward2016--water-storage: sha256:a229a675eb04c5412b98dbd3214105307f09ba70d90824ea4cf7df9ee90e37be
     records/surfaces/evetr/vancouver--jarvi2011--max-conductance: sha256:12cd9fe96f1d725b9187a1630d333cce27dddb8bf3836d84a8d334fb8196069e
 assessment:
   status: curation_required
-  assessed_at: '2026-09-02T16:17:07Z'
+  assessed_at: '2026-12-16T11:56:28Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -37,30 +37,29 @@ assessment:
       - component-surfaces-evetr-helsinki-havu-m2024-biogen-co2-evergreen-trees
       note: 'The composite is named "Mixed Evergreen Trees, Järvi et al (2014)" and declares place helsinki.
         Three of its twelve components declare source jarvi2014: snow_lim_patch, vegetation_growth and
-        leaf_growth_power.
-        Albedo, emissivity and leaf_area_index declare jarvi2011; water_storage declares ward2018; biogen_co2
-        declares havu-m2024; drainage declares jarvi2011; and max_vegetation_conductance declares breuer2003.
-        Grimmond1991b supplies the coefficient record filling
-        all four OHM positions; unreferenced supplies porosity. The biogen_co2 slot in particular
-        takes records/surfaces/evetr/helsinki--havu-m2024--biogen-co2--evergreen-trees-street, a record
-        named "Evergreen trees - street", in a composite labelled mixed. Whether the label is an inherited
-        typology name or a claim about where the values came from is not something the entries settle.'
+        leaf_growth_power. Albedo, emissivity and leaf_area_index declare jarvi2011; water_storage declares
+        ward2018; biogen_co2 declares havu-m2024; drainage declares jarvi2011; and max_vegetation_conductance
+        declares breuer2003. Grimmond1991b supplies the coefficient record filling all four OHM positions;
+        unreferenced supplies porosity. The biogen_co2 slot in particular takes records/surfaces/evetr/helsinki--havu-m2024--biogen-co2--evergreen-trees-street,
+        a record named "Evergreen trees - street", in a composite labelled mixed. Whether the label is
+        an inherited typology name or a claim about where the values came from is not something the entries
+        settle.'
     target:
       conclusion: supported
       evidence_ids:
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
       - component-surfaces-evetr-se-england-ward2016-lai
       - component-surfaces-evetr-helsinki-havu-m2024-lai-power
-      note: 'The composite declares target land_cover.evetr, every non-OHM component declares that same
+      note: The composite declares target land_cover.evetr, every non-OHM component declares that same
         target, and the OHM positions take records declaring target ohm_coefficients, so slot types are
         right. leaf_area_index and leaf_growth_power both declare lai.lai_type 1, which satisfies the
         leaf_area_index coupling rule in schema/parameter_groups.yml, which makes an archetype whose two
-        LAI components carry different lai_type values internally contradictory. All four OHM positions take
-        records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985, the set every
-        other Helsinki evergreen-tree composite takes. summer_wet already took it; summer_dry,
-        winter_wet and winter_dry previously took the legacy code 200 vegetation average, which included
-        bare soil and water and has been removed from the database. The change ends the asymmetric
-        mapping and changes the a1, a2 and a3 values this composite exports.'
+        LAI components carry different lai_type values internally contradictory. All four OHM positions
+        take records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985, the set
+        every other Helsinki evergreen-tree composite takes. summer_wet already took it; summer_dry, winter_wet
+        and winter_dry previously took the legacy code 200 vegetation average, which included bare soil
+        and water and has been removed from the database. The change ends the asymmetric mapping and changes
+        the a1, a2 and a3 values this composite exports.
     values:
       conclusion: not_applicable
       note: The composite declares no parameters of its own, so every value it delivers is the component's.
@@ -76,19 +75,21 @@ assessment:
       - component-surfaces-evetr-vancouver-jarvi2011-max-conductance
       - component-surfaces-evetr-se-england-ward2016-albedo
       note: 'The composite claims helsinki, and three slots take Helsinki rows: leaf_growth_power, biogen_co2
-        and vegetation_growth. drainage takes records/surfaces/evetr/london--jarvi2011--drainage,
-        which now correctly declares place generic, representativeness generic and applicable_scale land_cover;
+        and vegetation_growth. drainage takes records/surfaces/evetr/london--jarvi2011--drainage, which
+        now correctly declares place generic, representativeness generic and applicable_scale land_cover;
         its retained London origin records later application rather than parameter location. max_vegetation_conductance
-        also takes a generic record. Albedo, emissivity and snow_lim_patch are generic, leaf_area_index is regional,
-        and water_storage is a site-scoped Swindon value. Moving that site result into a Helsinki city archetype needs an explicit composition decision.'
+        also takes a generic record. Albedo, emissivity, snow_lim_patch and leaf_area_index are generic,
+        the leaf_area_index record keeping its SE England application in origin, and water_storage is
+        a site-scoped Swindon value. Moving that site result into a Helsinki city archetype needs an explicit
+        composition decision.'
     representativeness:
       conclusion: curation_required
       evidence_ids:
       - component-surfaces-evetr-london-jarvi2011-drainage
-      note: 'The composite declares representativeness city. The Helsinki rows are city; albedo, emissivity,
-        drainage, snow limit, max_vegetation_conductance and porosity are generic; leaf_area_index is regional; and
+      note: The composite declares representativeness city. The Helsinki rows are city; albedo, emissivity,
+        leaf_area_index, drainage, snow limit, max_vegetation_conductance and porosity are generic; and
         water_storage is a site-scoped Swindon result. The site-to-city water-storage transfer needs human
-        curation.'
+        curation.
     method:
       conclusion: supported
       evidence_ids:
@@ -145,14 +146,14 @@ assessment:
   - id: component-surfaces-evetr-se-england-ward2016-water-storage
     record: records/surfaces/evetr/se-england--ward2016--water-storage
     role: component
-    note: Fills water_storage. The record declares target land_cover.evetr, place se-england and representativeness
-      regional, and is named "Evergreen Tree"; its source field reads jarvi2011.
+    note: Fills water_storage. The record declares target land_cover.evetr, place swindon and representativeness
+      site, and is named "Evergreen Tree"; its source field reads ward2018.
   - id: component-surfaces-evetr-se-england-ward2016-lai
     record: records/surfaces/evetr/se-england--ward2016--lai
     role: component
-    note: Fills leaf_area_index. The record declares target land_cover.evetr, place se-england and representativeness
-      regional, and is named "Evergreen Tree (SE England)"; it carries source jarvi2011 and declares
-      method literature.
+    note: Fills leaf_area_index. The record declares target land_cover.evetr, place generic and representativeness
+      generic, and is named "Evergreen Tree (SE England)"; its origin keeps the SE England application,
+      and it carries source jarvi2011 and declares method literature.
   - id: component-surfaces-evetr-helsinki-havu-m2024-lai-power
     record: records/surfaces/evetr/helsinki--havu-m2024--lai-power
     role: component
@@ -193,19 +194,20 @@ assessment:
     record: records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985
     role: component
     note: Fills ohm.summer_wet, ohm.summer_dry, ohm.winter_wet and ohm.winter_dry. The record declares
-      target ohm_coefficients and is named "Mixed Forest
-      [20]  McCaughey (1985)"; its source field reads grimmond1991b, it declares method fitted, it carries
-      no season_label and it declares no place or representativeness.
-  scientific_note: 'Two things in this composite need a maintainer, and neither is a component''s value. The label cites
-    Järvi et al. (2014) while three of the twelve components declare that source and the biogenic CO2 component is named for street trees. The drainage selection no longer
-    creates a place or scale problem: its component is now correctly classified as a generic Järvi et al.
-    literature tuple applicable to the evergreen-tree land-cover class, while its London origin preserves
-    later application history. What is sound is the slot set, which is complete, the LAI pair, which agrees on lai_type 1, the OHM mapping, which now takes the mixed-forest set in
-    all four positions in place of the removed code 200 vegetation average, and the generic drainage and
-    maximum-conductance rows. The site-scoped Swindon water-storage import still needs a
-    composition rationale for a Helsinki city archetype. Both remaining questions are about selection, so
-    they can be settled inside the composite without touching any record. Snowpack
-    limit is now explicitly the generic Järvi land-cover default.'
-  evidence_revision: sha256:9f3678ae43d6b945f261fe388f6d9239fc83e2d9e1c6bc2c9dac37589d7f9da9
+      target ohm_coefficients and is named "Mixed Forest [20]  McCaughey (1985)"; its source field reads
+      grimmond1991b, it declares method fitted, it carries no season_label and it declares no place or
+      representativeness.
+  scientific_note: 'Two things in this composite need a maintainer, and neither is a component''s value.
+    The label cites Järvi et al. (2014) while three of the twelve components declare that source and the
+    biogenic CO2 component is named for street trees. The drainage selection no longer creates a place
+    or scale problem: its component is now correctly classified as a generic Järvi et al. literature tuple
+    applicable to the evergreen-tree land-cover class, while its London origin preserves later application
+    history. What is sound is the slot set, which is complete, the LAI pair, which agrees on lai_type
+    1, the OHM mapping, which now takes the mixed-forest set in all four positions in place of the removed
+    code 200 vegetation average, and the generic drainage and maximum-conductance rows. The site-scoped
+    Swindon water-storage import still needs a composition rationale for a Helsinki city archetype. Both
+    remaining questions are about selection, so they can be settled inside the composite without touching
+    any record. Snowpack limit is now explicitly the generic Järvi land-cover default.'
+  evidence_revision: sha256:a1b09fc2d06699bc8abbaec1891e04925ba03caef21a8e585195f860704fb088
 verification:
   attestations: []

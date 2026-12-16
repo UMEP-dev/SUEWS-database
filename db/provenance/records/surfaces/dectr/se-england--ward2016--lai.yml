@@ -1,7 +1,7 @@
 provenance_record: records/surfaces/dectr/se-england--ward2016--lai
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:4ec4ea9ebbc77be638fe8dca2a6291e1356a37f6a2870d33bd5a7252d3d82e2b
+record_revision: sha256:cb9d1feff12a2279ce6f528309bd6ae5d0589677961adb1570742db20f576509
 dependency_revisions:
   sources:
     breuer2003: sha256:bc93e69b047884d6ad6dbab7429e60aa4af9b6dcf2cc6ac39a8d6bfacff224ef
@@ -9,13 +9,13 @@ dependency_revisions:
     jarvi2014: sha256:745a5f003c8127da65fc8fc3c76a3d1d0367e2223bb5c57abf770aa7b11f24ed
     ward2016: sha256:97c6129cb1bb06cc999b0e872c8a65bcd030705ca488daa18abc881580ae1da9
   places:
-    se-england: sha256:9b3e4357b7b191d1bec5e46ff80080a36b4658bf9c587e12915116d1a9619961
+    generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
   records:
     records/surfaces/dectr/beijing--ward2013--lai: sha256:0e594f9120547c56dbd483b638c381bd1063fe40ad827f0562c3f5d535755f5e
     records/surfaces/dectr/shanghai--ao2018--lai: sha256:8f2534c7adeb6c3f1778056045814823c42a87bd423b8e903b70a26bad33b587
 assessment:
   status: curation_required
-  assessed_at: '2026-08-24T07:53:20Z'
+  assessed_at: '2026-12-16T11:58:12Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -57,19 +57,28 @@ assessment:
         Järvi et al. (2014) explicitly reuse the earlier source set, while Ward et al. evaluate seasonal
         timing without publishing these bounds as a new SE England fit.
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - jarvi-table-2
       - ward-phenology
-      note: Järvi Table 2 publishes general SUEWS model parameters, not an SE England determination.
-        Ward establishes the UK application context but does not establish the bounds as regional evidence.
+      note: A maintainer ruling of 16 December 2026 under issue 990 sets place and representativeness
+        to where a value was determined, with the application kept as context; Järvi et al. (2011) Table
+        2 publishes these bounds as general SUEWS model values, not as a determination for SE England.
+        The record now declares place generic; origin SE England keeps the application context, where
+        Ward et al. apply them in the UK runs.
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - jarvi-table-2
       - ward-phenology
-      note: The values are literature/default bounds reused in later applications. Calling the stable
-        migration record regional SE England evidence is not established by the sources.
+      note: A maintainer ruling of 16 December 2026 under issue 990 sets place and representativeness
+        to where a value was determined, with the application kept as context; a literature value compiled
+        or published for general use is generic. The record now declares generic representativeness, which
+        does not exceed the source scope.
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     method:
       conclusion: supported
       evidence_ids:
@@ -84,8 +93,8 @@ assessment:
       - records/surfaces/dectr/shanghai--ao2018--lai
       note: The Shanghai Xujiahui record and stable Beijing-path record now carry the same thermal-only
         selector and 1/5.5 bounds under different application identities, while this SE England record
-        retains the day-length selector 1 with the same bounds. Whether the stable SE England path is a
-        quoted default or distinct regional evidence requires curation; this correction neither merges nor
+        retains the day-length selector 1 with the same bounds. Whether the stable SE England path should
+        remain a separate quoted-default record requires curation; the place ruling neither merges nor
         deletes any record.
   evidence:
   - id: jarvi-table-2
@@ -115,8 +124,8 @@ assessment:
       label: Table 4, parameters used in SUEWS by surface
       page: 1701
       url: https://doi.org/10.5194/gmd-7-1691-2014
-      note: Repeats LAImax,dec 5.5 and LAImin,dec 1.0 and states that values use Järvi et al. (2011)
-        sources unless otherwise indicated.
+      note: Repeats LAImax,dec 5.5 and LAImin,dec 1.0 and states that values use Järvi et al. (2011) sources
+        unless otherwise indicated.
   - id: ward-phenology
     source: ward2016
     role: validation
@@ -129,9 +138,10 @@ assessment:
         degree-day temperatures, but does not publish 1/5.5 as newly fitted SE England bounds.
   scientific_note: 'The complete LAI pair is sourced to Järvi et al. (2011), not to Breuer alone: Breuer
     supports the maximum 5.5 but not the minimum 1. Järvi et al. (2014) repeat both values, and Ward et
-    al. evaluate phenological timing without republishing the bounds. The stable path, name, place and
-    regional class are retained as migration/application identity and remain curation-required because
-    overlapping migrated records exist.'
-  evidence_revision: sha256:7805251ea08a4b3090ad5df4d5ac980aaf09231c864bb31e763ece910292997a
+    al. evaluate phenological timing without republishing the bounds. Since 16 December 2026 the record
+    declares a generic place and representativeness, and origin SE England keeps the application context.
+    The stable path and name are retained as migration identity and remain curation-required because overlapping
+    migrated records exist.'
+  evidence_revision: sha256:02dadf88fd7471ad5992a35badcdcc023109520483cf8e02f99ffaecb052570d
 verification:
   attestations: []

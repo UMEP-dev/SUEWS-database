@@ -17,13 +17,13 @@ dependency_revisions:
     records/surfaces/evetr/se-england--ward2016--albedo: sha256:fc1d092d48ddc163f7178ed91b49ae81c1b8524297d04860b1c5f993039527e8
     records/surfaces/evetr/se-england--ward2016--drainage: sha256:9271895dc36ee103a1ef407655f92d9870a11a448aed10f3e9ed6646e33a13a1
     records/surfaces/evetr/se-england--ward2016--emissivity: sha256:ceb78079a770f2f28ad1e311cf345aba626ebc9fd6cb2f35e243d7e8b81c5920
-    records/surfaces/evetr/se-england--ward2016--lai: sha256:b178e6d7d90d451eb9493365044d21626d5c9aca785fcac6fa9e5754e1ceb7dc
+    records/surfaces/evetr/se-england--ward2016--lai: sha256:2cd2f985656c457574a049ca133fb7eaa9c637a5f63148e4844ae85f2f21c2bd
     records/surfaces/evetr/se-england--ward2016--lai-power: sha256:a77ba019fe475460c0bbeb9155b9a8c21e61a5ba75a5eeefa1b6845b08c67b9b
-    records/surfaces/evetr/se-england--ward2016--max-conductance: sha256:55e0cb9863f351fe6802a49505a0f764f0daf8be82f87be43946949751a772d9
+    records/surfaces/evetr/se-england--ward2016--max-conductance: sha256:08cfd816519fff49694280fae28cbe57f7175e0771167af330cc55823f5b27f8
     records/surfaces/evetr/se-england--ward2016--water-storage: sha256:a229a675eb04c5412b98dbd3214105307f09ba70d90824ea4cf7df9ee90e37be
 assessment:
   status: curation_required
-  assessed_at: '2026-09-02T16:17:07Z'
+  assessed_at: '2026-12-16T11:56:28Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -82,21 +82,21 @@ assessment:
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
       - component-surfaces-evetr-se-england-ward2016-albedo
       - component-surfaces-common-se-england-ruimy1995-biogen-co2
-      note: The composite claims london. Albedo, emissivity, porosity, biogenic CO2 and snow limit are
-        generic at record level; leaf area index and maximum conductance are regional SE England rows;
-        leaf-growth power is a site-scoped SE England application; water storage and drainage are
-        site-scoped Swindon rows; and phenology is a Helsinki row. The three site values and Helsinki
-        selection have no published London transfer rationale. snow_lim_patch takes the generic Järvi
-        land-cover default. vegetation_growth is not forced. It takes records/surfaces/evetr/helsinki--jarvi2014--phenology,
-        which declares place helsinki with lai.base_temperature 5 and lai.base_temperature_senescence
-        10, while records/surfaces/evetr/se-england--ward2016--phenology exists, declares place se-england
-        and source ward2016 with lai.base_temperature 6 and lai.base_temperature_senescence 11, and is
-        selected by no archetype in the database. schema/parameter_groups.yml classes the degree-day thresholds
-        as a tight group whose members have to be chosen consistently, so a Ward et al. (2016) composite
-        taking Helsinki base temperatures while its own region's record goes unused is a selection a maintainer
-        should confirm or correct. The biogen_co2 slot likewise combines Ruimy's generic light-response pair
-        with Schmid's site-scoped Morgan-Monroe respiration pair and Järvi's site-scoped Finnish minimum
-        respiration floor, so those cross-site selections also need adjudication.
+      note: The composite claims london. Albedo, emissivity, leaf area index, maximum conductance, porosity,
+        biogenic CO2 and snow limit are generic at record level, the leaf area index and maximum conductance
+        records keeping their SE England application in origin; leaf-growth power is a site-scoped SE
+        England application; water storage and drainage are site-scoped Swindon rows; and phenology is
+        a Helsinki row. The three site values and Helsinki selection have no published London transfer
+        rationale. snow_lim_patch takes the generic Järvi land-cover default. vegetation_growth is not
+        forced. It takes records/surfaces/evetr/helsinki--jarvi2014--phenology, which declares place helsinki
+        with lai.base_temperature 5 and lai.base_temperature_senescence 10, while records/surfaces/evetr/se-england--ward2016--phenology
+        exists, declares place se-england and source ward2016 with lai.base_temperature 6 and lai.base_temperature_senescence
+        11, and is selected by no archetype in the database. schema/parameter_groups.yml classes the degree-day
+        thresholds as a tight group whose members have to be chosen consistently, so a Ward et al. (2016)
+        composite taking Helsinki base temperatures while its own region's record goes unused is a selection
+        a maintainer should confirm or correct. The biogen_co2 slot likewise combines Ruimy's generic
+        light-response pair with Schmid's site-scoped Morgan-Monroe respiration pair and Järvi's site-scoped
+        Finnish minimum respiration floor, so those cross-site selections also need adjudication.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -113,13 +113,13 @@ assessment:
       - component-surfaces-evetr-helsinki-jarvi2014-phenology
       - component-ohm-generic-ward2016-all-vegetation
       - component-ohm-generic-ward2016-all-vegetation-code-201-x-multiplier-for
-      note: The composite declares representativeness city. Five record-level components are generic,
-        two are regional, the LAI-power record and two Swindon records are site-scoped, one is city-scoped
-        to Helsinki, and the two OHM records carry no representativeness. The biogen_co2 component has
-        mixed scope. Ruimy's alpha_bio_co2 and
-        beta_bio_co2 are generic, but Schmid's resp_a and resp_b and Järvi's min_res_bioco2 are
-        site-scoped. The LAI-power record and those site results are narrower than the city composite, and no published composition
-        rationale documents the transplant, so city representativeness needs maintainer adjudication.
+      note: The composite declares representativeness city. Seven record-level components are generic,
+        the LAI-power record and two Swindon records are site-scoped, one is city-scoped to Helsinki,
+        and the two OHM records carry no representativeness. The biogen_co2 component has mixed scope.
+        Ruimy's alpha_bio_co2 and beta_bio_co2 are generic, but Schmid's resp_a and resp_b and Järvi's
+        min_res_bioco2 are site-scoped. The LAI-power record and those site results are narrower than
+        the city composite, and no published composition rationale documents the transplant, so city representativeness
+        needs maintainer adjudication.
     method:
       conclusion: supported
       evidence_ids:
@@ -165,7 +165,7 @@ assessment:
         and archetypes/surfaces/bsoil/swindon-uk--suburban-residential-ward-et-al-2016, archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016
         and archetypes/surfaces/dectr/swindon-uk--deciduous-tree-ward-et-al-2016, and archetypes/surfaces/grass/london-uk--grass-ward-et-al-2016
         and archetypes/surfaces/grass/swindon-uk--grass-ward-et-al-2016 each share a uses block. Whether
-        these pairs should stay as two site labels pointing at one regional parameterisation or be merged
+        these pairs should stay as two site labels pointing at one shared parameterisation or be merged
         is a curation decision, and it should be taken once across the four classes.
       related_records:
       - archetypes/surfaces/evetr/swindon-uk--evergreen-tree-ward-et-al-2016
@@ -184,31 +184,31 @@ assessment:
   - id: component-surfaces-evetr-se-england-ward2016-water-storage
     record: records/surfaces/evetr/se-england--ward2016--water-storage
     role: component
-    note: Fills water_storage. The record declares target land_cover.evetr, place se-england and representativeness
-      regional, and is named "Evergreen Tree"; its source field reads jarvi2011.
+    note: Fills water_storage. The record declares target land_cover.evetr, place swindon and representativeness
+      site, and is named "Evergreen Tree"; its source field reads ward2018.
   - id: component-surfaces-evetr-se-england-ward2016-lai
     record: records/surfaces/evetr/se-england--ward2016--lai
     role: component
-    note: Fills leaf_area_index. The record declares target land_cover.evetr, place se-england and representativeness
-      regional, and is named "Evergreen Tree (SE England)"; it carries source jarvi2011 and declares
-      method literature.
+    note: Fills leaf_area_index. The record declares target land_cover.evetr, place generic and representativeness
+      generic, and is named "Evergreen Tree (SE England)"; its origin keeps the SE England application,
+      and it carries source jarvi2011 and declares method literature.
   - id: component-surfaces-evetr-se-england-ward2016-lai-power
     record: records/surfaces/evetr/se-england--ward2016--lai-power
     role: component
-    note: Fills leaf_growth_power. The record declares target land_cover.evetr, place se-england,
-      representativeness site, source jarvi2014 and method fitted. Official SUEWS documentation supplies
-      the lai.lai_type 1 selector, matching the leaf_area_index component.
+    note: Fills leaf_growth_power. The record declares target land_cover.evetr, place se-england, representativeness
+      site, source jarvi2014 and method fitted. Official SUEWS documentation supplies the lai.lai_type
+      1 selector, matching the leaf_area_index component.
   - id: component-surfaces-evetr-se-england-ward2016-drainage
     record: records/surfaces/evetr/se-england--ward2016--drainage
     role: component
-    note: Fills drainage. The record declares target land_cover.evetr, place se-england and representativeness
-      regional, and is named "Evergreen Tree"; its source field reads ward2018 and its method is literature.
+    note: Fills drainage. The record declares target land_cover.evetr, place swindon and representativeness
+      site, and is named "Evergreen Tree"; its source field reads ward2018 and its method is literature.
   - id: component-surfaces-evetr-se-england-ward2016-max-conductance
     record: records/surfaces/evetr/se-england--ward2016--max-conductance
     role: component
-    note: Fills max_vegetation_conductance. The record declares target land_cover.evetr, place se-england
-      and representativeness regional, and is named "Evergreen Tree (SE England)"; it carries source
-      breuer2003 and declares method literature.
+    note: Fills max_vegetation_conductance. The record declares target land_cover.evetr, place generic
+      and representativeness generic, and is named "Evergreen Tree (SE England)"; its origin keeps the
+      SE England application, and it carries source breuer2003 and declares method literature.
   - id: component-surfaces-evetr-generic-unreferenced-porosity
     record: records/surfaces/evetr/generic--unreferenced--porosity
     role: component
@@ -218,9 +218,9 @@ assessment:
     record: records/surfaces/common/se-england--ruimy1995--biogen-co2
     role: component
     note: Fills biogen_co2. The record declares target land_cover.common and mixed leaf-level provenance.
-      Ruimy supplies the generic light-response pair, Schmid supplies the site-scoped Morgan-Monroe
-      respiration pair, and Järvi supplies the site-scoped Finnish minimum-respiration floor. It is named
-      "Plant canopies"; the cross-site selection remains a composition-level curation question.
+      Ruimy supplies the generic light-response pair, Schmid supplies the site-scoped Morgan-Monroe respiration
+      pair, and Järvi supplies the site-scoped Finnish minimum-respiration floor. It is named "Plant canopies";
+      the cross-site selection remains a composition-level curation question.
   - id: component-surfaces-evetr-helsinki-jarvi2014-snow-lim
     record: records/surfaces/evetr/helsinki--jarvi2014--snow-lim
     role: component
@@ -246,19 +246,19 @@ assessment:
       Winter and it declares no place or representativeness.
   scientific_note: 'This composite''s label records configuration lineage rather than the source of every
     value: only its two OHM components now cite ward2016, while the remaining components retain their
-    field-level sources. Its two OHM records carry
-    season_label Summer and Winter and are mapped to exactly those positions, and its two LAI components
-    agree on lai_type 1. The first point is the phenology: vegetation_growth takes the Helsinki record
-    when records/surfaces/evetr/se-england--ward2016--phenology, from the composite''s own region and
-    source, exists and is used by no archetype at all, and the degree-day thresholds are a tight group
-    in schema/parameter_groups.yml. The second is the biogen_co2 tuple, which combines Ruimy''s generic
-    fit with site-scoped Schmid respiration coefficients and a site-scoped Järvi minimum-respiration
-    floor without a published composition rationale. The third is duplication: this composite and its counterpart carry
-    identical uses blocks, the identical name "Evergreen Tree Ward et al. (2016)", and no parameters of
-    their own, so they deliver identical values under two labels, and the same pairing recurs in the bare-soil,
-    deciduous-tree and grass classes. All three questions are about selection, not about any component''s
-    value, and are better settled once across the Ward et al. (2016) archetypes than one composite at a
-    time. Snowpack_limit is the generic Järvi land-cover default.'
-  evidence_revision: sha256:1f0ea18197f597532c4a199583d7bb7a6a5428ff073e074c66ac3338141989bc
+    field-level sources. Its two OHM records carry season_label Summer and Winter and are mapped to exactly
+    those positions, and its two LAI components agree on lai_type 1. The first point is the phenology:
+    vegetation_growth takes the Helsinki record when records/surfaces/evetr/se-england--ward2016--phenology,
+    from the composite''s own region and source, exists and is used by no archetype at all, and the degree-day
+    thresholds are a tight group in schema/parameter_groups.yml. The second is the biogen_co2 tuple, which
+    combines Ruimy''s generic fit with site-scoped Schmid respiration coefficients and a site-scoped Järvi
+    minimum-respiration floor without a published composition rationale. The third is duplication: this
+    composite and its counterpart carry identical uses blocks, the identical name "Evergreen Tree Ward
+    et al. (2016)", and no parameters of their own, so they deliver identical values under two labels,
+    and the same pairing recurs in the bare-soil, deciduous-tree and grass classes. All three questions
+    are about selection, not about any component''s value, and are better settled once across the Ward
+    et al. (2016) archetypes than one composite at a time. Snowpack_limit is the generic Järvi land-cover
+    default.'
+  evidence_revision: sha256:dd2febe86fe5afe1ca621987a2065fcf4b91ee1fcd4f1560ef481ff180b506c1
 verification:
   attestations: []
