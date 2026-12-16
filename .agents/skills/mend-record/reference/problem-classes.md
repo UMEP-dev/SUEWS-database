@@ -148,8 +148,9 @@ describe, and the selection matches that while the label does not. The fix is
 then a new label, worded from what the traced sources say, never composed from
 the components. Where one traced identity governs both an entry's `name` and
 its paired typology's `description`, both edits may travel in the same pull
-request with the shared evidence. It changes no parameter value, though the
-release bundle and the site show the new label. It does change the entry's
+request with the shared evidence. It changes no parameter value. The release
+bundle carries the corrected label, and the browse site displays corrected
+names. It does change the entry's
 record revision, so every sidecar that fingerprints the entry, or quotes its
 old label, goes stale and is re-collected in the same pull request. `make check`
 after the edit reports sidecars with stale fingerprints (note that
