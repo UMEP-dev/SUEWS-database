@@ -11,7 +11,7 @@ dependency_revisions:
   records: {}
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T11:58:12Z'
+  assessed_at: '2026-12-16T12:13:15Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -46,8 +46,8 @@ assessment:
       evidence_ids:
       - jarvi-table-2
       - stagakis-context
-      note: A maintainer ruling of 16 December 2026 under issue 990 sets place and representativeness
-        to where a value was determined, with the application kept as context; Järvi et al. (2011) Table
+      note: The maintainer's 16 December 2026 plan on issue 990 states that `place` and `source` will
+        say where a value was determined, with the application kept as context; Järvi et al. (2011) Table
         2 publishes the 7.4 mm s-1 conifer value as a general SUEWS model parameter, not a determination
         for Zurich. The record now declares place generic; origin Zurich keeps the application context,
         where Stagakis et al. evaluate four Zurich parks and do not print a maximum conductance.
@@ -56,11 +56,12 @@ assessment:
     representativeness:
       conclusion: supported
       evidence_ids:
+      - jarvi-table-2
       - stagakis-context
-      note: A maintainer ruling of 16 December 2026 under issue 990 sets place and representativeness
-        to where a value was determined, with the application kept as context; a literature value compiled
-        or published for general use is generic. The record now declares generic representativeness, which
-        does not exceed the source scope.
+      note: 'With place now generic under the maintainer''s 16 December 2026 plan on issue 990, generic
+        representativeness follows: Järvi et al. (2011) Table 2 publishes the 7.4 mm s-1 conifer value
+        as a general SUEWS model parameter, not a determination for Zurich. The record now declares generic
+        representativeness, which does not exceed the source scope.'
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
     method:
@@ -104,6 +105,6 @@ assessment:
     2026 the record declares a generic place and representativeness, and origin Zurich keeps the application
     context. Human curation is still needed for the separate evergreen identity, because Stagakis parameterises
     one Trees class rather than distinct evergreen and deciduous classes.'
-  evidence_revision: sha256:955e75f166cb174b8e4ede6356907ec63ff6c1dcb726cfdf60ce1f6f916b8bd5
+  evidence_revision: sha256:5a2b01cbb5bef9d62fb0e5c2e46fb8bc364157e318ac6e63949d36b88ce4eaf3
 verification:
   attestations: []
