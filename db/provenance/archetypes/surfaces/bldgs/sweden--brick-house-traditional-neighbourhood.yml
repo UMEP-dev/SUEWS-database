@@ -18,7 +18,7 @@ dependency_revisions:
     records/surfaces/bldgs/london--ward2016--albedo: sha256:c8672d5e57524679e92d314ed210df6db2f43822e3669d986cf634d584a61df1
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T13:18:41Z'
+  assessed_at: '2026-12-16T13:33:48Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -31,28 +31,29 @@ assessment:
       - component-constructions-gothenburg-bjork2002-traditional-neighbourhood
       related_records:
       - archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
-      note: 'The composite was named ''Brick House, Traditional Neighbourhood'' until 16 December 2026
-        and is now named ''Landshövdingehus, Traditional Neighbourhood''. Its construction slot takes
-        records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s, named ''Archived
-        UMEP 4.4.3 Traditional Neighbourhood construction'', whose wall stack is records/materials/generic--cibse2015--wood
+      note: 'The composite was formerly named ''Brick House, Traditional Neighbourhood'' and is now named
+        ''Landshövdingehus, Traditional Neighbourhood''. Its construction slot takes records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s,
+        named ''Archived UMEP 4.4.3 Traditional Neighbourhood construction'', whose wall stack is records/materials/generic--cibse2015--wood
         at 0.025 m, records/materials/generic--hertwig2024a--felt-sheathing at 0.001 m, records/materials/generic--cibse2015--wood
         at 0.075 m, records/materials/generic--cibse2015--wood at 0.025 m and records/materials/generic--hertwig2024a--plaster-dense
         at 0.025 m, under a clay-tile roof; no layer is brick or stone. Tracing the entry''s source shows
-        that this selection is intended and that the old label was incomplete, not that two selections
-        were exchanged. In the UMEP workbook (suews_database_manager/data/database.xlsx in UMEP-dev/UMEP)
-        the entry, legacy_id 20240005, already took this construction, legacy_id 37243437, before commit
-        cbff10a (9 June 2025). That commit rewrote the construction as the present Gothenburg timber wall
-        and, in the same change, added the brick construction records/constructions/gothenburg--bjork2002--traditional-stone-neighbourhood-city-late-1800s-early-1900s
+        that this selection is intended and that the old label named only part of the building, not that
+        two selections were exchanged. In the UMEP workbook (suews_database_manager/data/database.xlsx
+        in UMEP-dev/UMEP) the entry, legacy_id 20240005, already took this construction, legacy_id 37243437,
+        before commit cbff10a (9 June 2025). That commit rewrote the construction as the present Gothenburg
+        timber wall and, in the same change, added the brick construction records/constructions/gothenburg--bjork2002--traditional-stone-neighbourhood-city-late-1800s-early-1900s
         (37259482), the archetype archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
         (20258001) and the typology archetypes/typologies/sweden--traditional-stone-house-neighbourhood
         (12251392), linked to one another as they are now. The typology that selects this entry, archetypes/typologies/sweden--traditional-neighborhood,
-        is illustrated by Kvarteret Åkermyntan, Lugnet 8, Gothenburg, built 1931-1934 (db/images.yml),
-        which Wikimedia Commons files under Landshövdingehus: a type with a stone or brick ground floor
-        and timber upper storeys. The timber wall is consistent with the upper storeys, which make up
-        most of the facade; the stone ground floor is not represented, because one construction can describe
-        only one wall. ''Brick House'' named the ground floor alone. Under the maintainer''s ruling on
-        issue 990 (16 December 2026) that a name should describe what the entry assembles, the entry was
-        renamed for its building type; no component or exported value changed.'
+        is illustrated by a photograph of Kvarteret Åkermyntan, Lugnet 8, Gothenburg, built 1931-1934
+        (db/images.yml), which Wikimedia Commons files in its category Landshövdingehus. The photograph
+        shows a brick ground floor under two storeys clad in vertical timber boarding, which matches the
+        type as Swedish Wikipedia (''Landshövdingehus'') defines it: a masonry ground floor with timber
+        upper storeys. The timber wall is consistent with the upper storeys, which make up most of the
+        facade; the brick ground floor is not represented, because one construction can describe only
+        one wall. ''Brick House'' named the ground floor alone. Under item A4 of the plan on issue 990,
+        that a name should describe what the entry assembles, the entry was renamed for its building type;
+        no component or exported value changed.'
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
@@ -184,15 +185,15 @@ assessment:
     but the source trace rules it out: the UMEP workbook history (commit cbff10a, 9 June 2025) shows the
     timber construction kept on this entry and the brick construction, the ''Stone Houses'' archetype
     and its typology added together and linked as they are now, and the photograph of the typology that
-    selects this entry shows a Gothenburg landshövdingehus, stone below and timber above. The entry is
+    selects this entry shows a Gothenburg landshövdingehus, brick below and timber above. The entry is
     now named ''Landshövdingehus, Traditional Neighbourhood''. Its one construction represents the timber
-    storeys, and the stone ground floor is not represented. The second problem is scale and place together.
+    storeys, and the brick ground floor is not represented. The second problem is scale and place together.
     The composite claims a Swedish regional typology, yet exactly one component is Swedish; one component
     is site evidence, two are city evidence and four are generic, so the country default remains assembled
     from narrower or non-Swedish evidence. Some of that is forced by what the database holds, but the
     albedo is not: two generic archived configurations with Gothenburg lineage exist, Wood and ''Industry,
     dark roofs'', and neither was taken. The whole Swedish buildings family shares this shape, so it should
     be settled once rather than seven times. This review does not revisit any component value.'
-  evidence_revision: sha256:cbdd1cadc1001ceae64f263071f7bec904a862532b51e5aeae8c8f079b75bcd6
+  evidence_revision: sha256:6498a387141a5fda48546edc4949bd8c482f781e2ee7cf6d106489c806afa0f0
 verification:
   attestations: []
