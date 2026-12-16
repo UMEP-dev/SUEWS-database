@@ -32,7 +32,7 @@ KYOTO = "records/ohm/tokyo--unreferenced--buildings"
 RELATED = "records/ohm/generic--ward2016--buildings"
 CURATION = "records/surfaces/paved/london--ward2016--emissivity"
 BSOIL_SNOW_LIM = "records/surfaces/bsoil/helsinki--jarvi2014--snow-lim"
-COMPOSITE = "archetypes/surfaces/evetr/tropics--broad-leaf"
+COMPOSITE = "archetypes/surfaces/evetr/beijing-china--mixed-evergreen-trees"
 REGION = "archetypes/regions/central-africa"
 UNIQUE_REGION = "archetypes/regions/eastern-europe"
 
