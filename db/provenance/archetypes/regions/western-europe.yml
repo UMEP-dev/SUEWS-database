@@ -124,7 +124,7 @@ assessment:
         for a region-scale default; the uses block is the only statement of what a region inherits. The
         components' own sources belong to their evidence assessments, not to this review.
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -149,17 +149,23 @@ assessment:
         come from two different cities in two different regions. Only one other region default does that,
         archetypes/regions/eastern-europe, which takes paving from london and buildings from zurich; the
         remaining twenty take both from the same city. The bsoil and dectr archetypes and the anthropogenic_emissions
-        record carry place london, the grass, evetr and water archetypes carry place swindon, and the soil
-        record carries place se-england, all country united-kingdom and assigned
-        to northern-europe; the snow archetype and the snow-clearing profile carry place helsinki. records/irrigation/vancouver--unreferenced
+        record carry place london, the grass, evetr and water archetypes carry place swindon, and the
+        soil record carries place se-england, all country united-kingdom and assigned to northern-europe;
+        the snow archetype and the snow-clearing profile carry place helsinki. records/irrigation/vancouver--unreferenced
         carries place vancouver, which places.yml gives country canada and the country archetypes assign
         to archetypes/regions/north-america, and both water-use profiles carry place los-angeles, country
         united-states-of-america, likewise north-america. records/conductance/generic--ward2016 carries
         place generic, a row that names no country at all. Zurich rows for grass, evetr and dectr exist
         in the database and are used by the southern-europe default, so the mixture here is a choice a
-        maintainer should confirm rather than a lack of material.'
+        maintainer should confirm rather than a lack of material. Maintainer decision (16 December 2026,
+        issue 990): region defaults are generic placeholders, the fallbacks docs/FORMAT.md describes rather
+        than claims that a component was measured in, or shown to represent, the named region. Each component
+        keeps its own declared place, and this entry does not present any of them as coming from that
+        region.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -186,7 +192,11 @@ assessment:
         (one) and land_cover.evetr (one), and a regional snow archetype in archetypes/snow/se-england--not-used,
         although for land_cover.bsoil, land_cover.dectr, land_cover.grass and land_cover.water every archetype
         in the database is classed city. A maintainer must decide whether city rows may carry a regional
-        default or whether the generalisation should be recorded.'
+        default or whether the generalisation should be recorded. Maintainer decision (16 December 2026,
+        issue 990): as a generic placeholder, this entry keeps each component''s declared representativeness
+        and does not offer any of them as typical of the region it is the default for.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     method:
       conclusion: supported
       evidence_ids:
@@ -325,6 +335,6 @@ assessment:
     by exchanging the two records because each holds only one day-type, thirteen single-city components
     carrying a regional default, and two base temperatures declared on the composite with no recorded
     origin. These remaining questions need a curator.'
-  evidence_revision: sha256:9a745bf011179cdb3cd7ca2cc214ae83314800832a4be16459b368cadb5dbcbb
+  evidence_revision: sha256:3aae3934be9df6fc786364e44b6040c05652fbe191e66e8bec7404a8226cd25f
 verification:
   attestations: []

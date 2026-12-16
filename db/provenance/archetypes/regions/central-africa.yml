@@ -108,7 +108,7 @@ assessment:
         explains why these particular rows were chosen. The components' own sources belong to their evidence
         assessments, not to this review.
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-archetypes-snow-helsinki--snow
       - component-archetypes-surfaces-bldgs-london-uk--central-london-ward-et-al-2016
@@ -136,9 +136,14 @@ assessment:
         conductance, snow or soil value, the only entries on that chain being nine profile.human-activity
         and nine profile.traffic records, which the country layer uses and this composite does not. Whether
         rows from these places may stand as the Central Africa default is a decision a maintainer has
-        to take and record.'
+        to take and record. Maintainer decision (16 December 2026, issue 990): region defaults are generic
+        placeholders, the fallbacks docs/FORMAT.md describes rather than claims that a component was measured
+        in, or shown to represent, the named region. Each component keeps its own declared place, and
+        this entry does not present any of them as coming from that region.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-archetypes-snow-helsinki--snow
       - component-archetypes-surfaces-bldgs-london-uk--central-london-ward-et-al-2016
@@ -155,16 +160,21 @@ assessment:
       - component-records-profiles-water-use-automatic-los-angeles--lindberg2013--old-code-12
       - component-records-profiles-water-use-manual-los-angeles--loridan2011--old-code-11
       - component-records-surfaces-common-se-england--ward2016--soil
-      note: The composite is the default for a whole region, but thirteen of its fifteen components are
+      note: 'The composite is the default for a whole region, but thirteen of its fifteen components are
         classed city and none is classed regional except records/surfaces/common/se-england--ward2016--soil,
         which reads regional. The remaining one, records/conductance/generic--ward2016, reads generic
-        with place generic and the name Ward et al. (2016) generic surface conductance parameterisation (gsModel=2). docs/FORMAT.md
-        defines representativeness as how far a value travels, site through city, regional and generic,
-        precisely so that a rooftop measurement and a value offered as typical of a region are no longer
-        indistinguishable. A city row placed in a region default travels further than its own declaration
-        allows, and it does so here for every land-cover surface, for the anthropogenic, irrigation and
-        snow slots and for all three profile positions. Whether that is acceptable as a stated fallback,
-        or whether these entries should be reclassified or replaced, is a maintainer decision.
+        with place generic and the name Ward et al. (2016) generic surface conductance parameterisation
+        (gsModel=2). docs/FORMAT.md defines representativeness as how far a value travels, site through
+        city, regional and generic, precisely so that a rooftop measurement and a value offered as typical
+        of a region are no longer indistinguishable. A city row placed in a region default travels further
+        than its own declaration allows, and it does so here for every land-cover surface, for the anthropogenic,
+        irrigation and snow slots and for all three profile positions. Whether that is acceptable as a
+        stated fallback, or whether these entries should be reclassified or replaced, is a maintainer
+        decision. Maintainer decision (16 December 2026, issue 990): as a generic placeholder, this entry
+        keeps each component''s declared representativeness and does not offer any of them as typical
+        of the region it is the default for.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     method:
       conclusion: supported
       evidence_ids:
@@ -188,7 +198,7 @@ assessment:
         under values rather than treated as a production method, because docs/FORMAT.md allows a migrated
         composite row to carry its own scalars.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-archetypes-snow-helsinki--snow
       - component-archetypes-surfaces-bldgs-london-uk--central-london-ward-et-al-2016
@@ -214,7 +224,12 @@ assessment:
         region vocabulary carries only seven distinct compositions. scripts/check_db.py reports duplicate
         value sets only for paths beginning records/, so this duplication is invisible to make check.
         A maintainer has to decide whether these entries should be differentiated or documented as deliberately
-        identical.'
+        identical. Maintainer decision (16 December 2026, issue 990): the entry is kept as a distinct
+        routing identity, because country archetypes point to it, and this page records that its composition
+        is identical to those of archetypes/regions/central-america, archetypes/regions/central-south-america,
+        archetypes/regions/eastern-africa, archetypes/regions/middle-east, archetypes/regions/north-america,
+        archetypes/regions/northern-africa, archetypes/regions/northern-south-america, archetypes/regions/southern-africa,
+        archetypes/regions/southern-south-america, archetypes/regions/west-africa, archetypes/regions/western-south-america.'
       related_records:
       - archetypes/regions/central-america
       - archetypes/regions/central-south-america
@@ -227,6 +242,8 @@ assessment:
       - archetypes/regions/southern-south-america
       - archetypes/regions/west-africa
       - archetypes/regions/western-south-america
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
   evidence:
   - id: component-archetypes-snow-helsinki--snow
     record: archetypes/snow/helsinki--snow
@@ -327,6 +344,6 @@ assessment:
     Dfb, while archetypes/snow/suews--no-snow exists with target snow and is referenced by none of them,
     though it carries no melt parameters at all and its legacy block holds -999 throughout. The components''
     own values remain subject to their evidence assessments; this review does not revisit them.'
-  evidence_revision: sha256:50b308759ad9d4e279b997cd8dea61ba7b9a681a4bc3bd115d2b3089372345ec
+  evidence_revision: sha256:fc865145f55a9e8429a63454231ba7c97337b275af36d44c40fb4cf660fa1fd6
 verification:
   attestations: []

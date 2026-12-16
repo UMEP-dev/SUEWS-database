@@ -125,7 +125,7 @@ assessment:
         for a region-scale default; the uses block is the only statement of what a region inherits. The
         components' own sources belong to their evidence assessments, not to this review.
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -158,9 +158,15 @@ assessment:
         place helsinki; the database also holds archetypes/snow/se-england--not-used, classed regional,
         and archetypes/snow/suews--no-snow, classed generic, so a Helsinki snow parameterisation is one
         choice of three rather than the only one available. A maintainer must decide whether Beijing surfaces
-        are an accepted stand-in for South-Central Asia or a gap to be filled.'
+        are an accepted stand-in for South-Central Asia or a gap to be filled. Maintainer decision (16
+        December 2026, issue 990): region defaults are generic placeholders, the fallbacks docs/FORMAT.md
+        describes rather than claims that a component was measured in, or shown to represent, the named
+        region. Each component keeps its own declared place, and this entry does not present any of them
+        as coming from that region.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -187,7 +193,11 @@ assessment:
         (one) and land_cover.evetr (one), and a regional snow archetype in archetypes/snow/se-england--not-used,
         although for land_cover.bsoil, land_cover.dectr, land_cover.grass and land_cover.water every archetype
         in the database is classed city. A maintainer must decide whether city rows may carry a regional
-        default or whether the generalisation should be recorded.'
+        default or whether the generalisation should be recorded. Maintainer decision (16 December 2026,
+        issue 990): as a generic placeholder, this entry keeps each component''s declared representativeness
+        and does not offer any of them as typical of the region it is the default for.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     method:
       conclusion: supported
       evidence_ids:
@@ -210,7 +220,7 @@ assessment:
         is the right method. Its only values of its own are the two anthropogenic base-temperature overrides,
         which are declared directly rather than derived from any component and are dealt with under values.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -238,11 +248,16 @@ assessment:
         and archetypes/regions/southeast-asia. Four region defaults covering the whole of Asia hand their
         countries the same components, so at this layer the database draws no distinction between them,
         and the Beijing surfaces that are in-region for eastern-asia are inherited unchanged by the other
-        three. A maintainer must decide whether that is intended or whether the four should diverge.'
+        three. A maintainer must decide whether that is intended or whether the four should diverge. Maintainer
+        decision (16 December 2026, issue 990): the entry is kept as a distinct routing identity, because
+        country archetypes point to it, and this page records that its composition is identical to those
+        of archetypes/regions/central-asia, archetypes/regions/eastern-asia, archetypes/regions/southeast-asia.'
       related_records:
       - archetypes/regions/central-asia
       - archetypes/regions/eastern-asia
       - archetypes/regions/southeast-asia
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
   evidence:
   - id: component-records-anthropogenic-london-ward2016
     record: records/anthropogenic/london--ward2016
@@ -333,6 +348,6 @@ assessment:
     by exchanging the two records because each carries only half the day-types. Add thirteen single-city
     rows carrying a regional default and two unsourced base temperatures, and what the file needs is a
     curator''s decision on the region layer rather than any change to the components'' values.'
-  evidence_revision: sha256:6f76b3d9c819f51e66c9ad70c93002b97b2f119a3ceba46c264c3507cbfabb4b
+  evidence_revision: sha256:ea46df684aae569ef41c60a8c64b9b30030e67eb1466eba51a7b3deca4b6e470
 verification:
   attestations: []

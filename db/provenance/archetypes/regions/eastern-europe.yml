@@ -97,7 +97,7 @@ assessment:
         explains why these particular rows were chosen. The components' own sources belong to their evidence
         assessments, not to this review.
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-archetypes-snow-helsinki--snow
       - component-archetypes-surfaces-bldgs-zurich--city-centre
@@ -114,8 +114,8 @@ assessment:
       - component-records-profiles-water-use-automatic-los-angeles--lindberg2013--old-code-12
       - component-records-profiles-water-use-manual-los-angeles--loridan2011--old-code-11
       - component-records-surfaces-common-se-england--ward2016--soil
-      note: db/places.yml resolves each component's place, and a place chains to a region through its
-        country's region_ref in db/archetypes/countries. On that chain none of the fifteen components
+      note: 'db/places.yml resolves each component''s place, and a place chains to a region through its
+        country''s region_ref in db/archetypes/countries. On that chain none of the fifteen components
         belongs to Eastern Europe. The four Zurich surface archetypes that distinguish this composite
         carry place zurich, whose country switzerland carries region_ref archetypes/regions/western-europe;
         london, swindon, se-england and helsinki chain to archetypes/regions/northern-europe; vancouver
@@ -126,9 +126,15 @@ assessment:
         and each carries a thermal_layers block alone rather than the complete surface description a land_cover
         slot is given, so neither could replace a component here without an archetype being built around
         it. A maintainer has to decide whether the Zurich reach is the intended one and whether the Lodz
-        records should be assembled into surface archetypes for this region.
+        records should be assembled into surface archetypes for this region. Maintainer decision (16 December
+        2026, issue 990): region defaults are generic placeholders, the fallbacks docs/FORMAT.md describes
+        rather than claims that a component was measured in, or shown to represent, the named region.
+        Each component keeps its own declared place, and this entry does not present any of them as coming
+        from that region.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-archetypes-snow-helsinki--snow
       - component-archetypes-surfaces-bldgs-zurich--city-centre
@@ -145,16 +151,21 @@ assessment:
       - component-records-profiles-water-use-automatic-los-angeles--lindberg2013--old-code-12
       - component-records-profiles-water-use-manual-los-angeles--loridan2011--old-code-11
       - component-records-surfaces-common-se-england--ward2016--soil
-      note: The composite is the default for a whole region, but twelve of its fifteen components are
+      note: 'The composite is the default for a whole region, but twelve of its fifteen components are
         classed city, the Zurich grass archetype is classed site, and only records/surfaces/common/se-england--ward2016--soil
-        is classed regional. The remaining one, records/conductance/generic--ward2016, reads generic
-        with place generic and the name Ward et al. (2016) generic surface conductance parameterisation (gsModel=2). docs/FORMAT.md
-        defines representativeness as how far a value travels, site through city, regional and generic,
-        precisely so that a rooftop measurement and a value offered as typical of a region are no longer
-        indistinguishable. A city row placed in a region default travels further than its own declaration
-        allows, and it does so here for every land-cover surface, for the anthropogenic, irrigation and
-        snow slots and for all three profile positions. Whether that is acceptable as a stated fallback,
-        or whether these entries should be reclassified or replaced, is a maintainer decision.
+        is classed regional. The remaining one, records/conductance/generic--ward2016, reads generic with
+        place generic and the name Ward et al. (2016) generic surface conductance parameterisation (gsModel=2).
+        docs/FORMAT.md defines representativeness as how far a value travels, site through city, regional
+        and generic, precisely so that a rooftop measurement and a value offered as typical of a region
+        are no longer indistinguishable. A city row placed in a region default travels further than its
+        own declaration allows, and it does so here for every land-cover surface, for the anthropogenic,
+        irrigation and snow slots and for all three profile positions. Whether that is acceptable as a
+        stated fallback, or whether these entries should be reclassified or replaced, is a maintainer
+        decision. Maintainer decision (16 December 2026, issue 990): as a generic placeholder, this entry
+        keeps each component''s declared representativeness and does not offer any of them as typical
+        of the region it is the default for.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     method:
       conclusion: supported
       evidence_ids:
@@ -301,6 +312,6 @@ assessment:
     is referenced by none of them, though it carries no melt parameters and its legacy block holds -999
     throughout. The components'' own values remain subject to their evidence assessments; this review
     does not revisit them.'
-  evidence_revision: sha256:5c7a573c158922b84dc22e5f3e3ba5b75925953c9e58f2a1fbc68c501ece14d9
+  evidence_revision: sha256:15701679efab0db96f84d732e64568a6068c03924e77fb21d8c9dc30e1f503eb
 verification:
   attestations: []

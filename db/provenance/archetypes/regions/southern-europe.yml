@@ -122,7 +122,7 @@ assessment:
         for a region-scale default; the uses block is the only statement of what a region inherits. The
         components' own sources belong to their evidence assessments, not to this review.
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -155,9 +155,15 @@ assessment:
         and the snow slot takes archetypes/snow/helsinki--snow, place helsinki; the database also holds
         archetypes/snow/se-england--not-used, classed regional, and archetypes/snow/suews--no-snow, classed
         generic, so a Helsinki snow parameterisation is one choice of three rather than the only one available.
-        A maintainer must decide whether the Zurich rows are an accepted stand-in for Southern Europe.'
+        A maintainer must decide whether the Zurich rows are an accepted stand-in for Southern Europe.
+        Maintainer decision (16 December 2026, issue 990): region defaults are generic placeholders, the
+        fallbacks docs/FORMAT.md describes rather than claims that a component was measured in, or shown
+        to represent, the named region. Each component keeps its own declared place, and this entry does
+        not present any of them as coming from that region.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -178,14 +184,18 @@ assessment:
         17 countries whose country archetypes carry region_ref archetypes/regions/southern-europe, so
         it operates at regional scale. Of its 15 distinct components, 12 are classed city, the Zurich
         grass archetype is classed site, records/surfaces/common/se-england--ward2016--soil is classed
-        regional and records/conductance/generic--ward2016 is classed generic. Every land_cover
-        slot and the snow slot is therefore filled by a single-city or single-site archetype presented, with nothing
+        regional and records/conductance/generic--ward2016 is classed generic. Every land_cover slot and
+        the snow slot is therefore filled by a single-city or single-site archetype presented, with nothing
         in the entry saying so, as the value a whole region inherits. The choice is not forced: the database
         holds surface archetypes classed regional for land_cover.bldgs (seven of them), land_cover.paved
         (one) and land_cover.evetr (one), and a regional snow archetype in archetypes/snow/se-england--not-used,
         although for land_cover.bsoil, land_cover.dectr, land_cover.grass and land_cover.water every archetype
         in the database is classed city. A maintainer must decide whether city rows may carry a regional
-        default or whether the generalisation should be recorded.'
+        default or whether the generalisation should be recorded. Maintainer decision (16 December 2026,
+        issue 990): as a generic placeholder, this entry keeps each component''s declared representativeness
+        and does not offer any of them as typical of the region it is the default for.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     method:
       conclusion: supported
       evidence_ids:
@@ -326,6 +336,6 @@ assessment:
     components standing for a region and two unsourced base temperatures declared on the composite itself,
     the file needs a curator to confirm or replace the Zurich selection rather than any change to the
     components'' values.'
-  evidence_revision: sha256:a0d384b723145ecdf30693b631514793e27db10f746970bc0c58297939cf0d43
+  evidence_revision: sha256:11f68513d23911848273c80e1f54c45c1569db8c7d520034b3dad42c995b3bb0
 verification:
   attestations: []

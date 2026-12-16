@@ -122,7 +122,7 @@ assessment:
         for a region-scale default; the uses block is the only statement of what a region inherits. The
         components' own sources belong to their evidence assessments, not to this review.
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -151,9 +151,15 @@ assessment:
         place generic, a row that names no country at all. Whether a Vancouver irrigation regime and Los
         Angeles water-use profiles may stand as the water-side default for Northern Europe is a maintainer''s
         decision rather than a defect this review can settle, and because the same three components appear
-        in all 22 region defaults it should be settled once.'
+        in all 22 region defaults it should be settled once. Maintainer decision (16 December 2026, issue
+        990): region defaults are generic placeholders, the fallbacks docs/FORMAT.md describes rather
+        than claims that a component was measured in, or shown to represent, the named region. Each component
+        keeps its own declared place, and this entry does not present any of them as coming from that
+        region.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -180,7 +186,11 @@ assessment:
         (one) and land_cover.evetr (one), and a regional snow archetype in archetypes/snow/se-england--not-used,
         although for land_cover.bsoil, land_cover.dectr, land_cover.grass and land_cover.water every archetype
         in the database is classed city. A maintainer must decide whether city rows may carry a regional
-        default or whether the generalisation should be recorded.'
+        default or whether the generalisation should be recorded. Maintainer decision (16 December 2026,
+        issue 990): as a generic placeholder, this entry keeps each component''s declared representativeness
+        and does not offer any of them as typical of the region it is the default for.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     method:
       conclusion: supported
       evidence_ids:
@@ -324,6 +334,6 @@ assessment:
     values the composite declares itself have no recorded origin. None of those is a value error, and
     this review does not touch the components' own numbers, but each needs a curator's decision rather
     than an agent's.
-  evidence_revision: sha256:a116bcff1d1976ef703b7355e9e017068b90d3c36bbb3c51f663f46419adcc7c
+  evidence_revision: sha256:f26ef397bd6c29a379a7ef3e972d0a715f5c91c82f67a96ecba359cf6d69bfd1
 verification:
   attestations: []

@@ -133,7 +133,7 @@ assessment:
         for a region-scale default; the uses block is the only statement of what a region inherits. The
         components' own sources belong to their evidence assessments, not to this review.
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -150,7 +150,7 @@ assessment:
       - component-records-profiles-snow-removal-helsinki-jarvi2014-snow-removed-daytime
       - component-records-profiles-water-use-manual-los-angeles-loridan2011-old-code-11
       - component-records-profiles-water-use-automatic-los-angeles-lindberg2013-old-code-12
-      note: No component carries a place that the country archetypes assign to archetypes/regions/west-africa,
+      note: 'No component carries a place that the country archetypes assign to archetypes/regions/west-africa,
         the composite that sixteen countries from Senegal and Mali to Nigeria and Ghana defer to. The
         anthropogenic_emissions record and the paved, bldgs, bsoil, grass, evetr and dectr archetypes
         all carry place london, the water archetype carries place swindon and the soil record place se-england;
@@ -166,9 +166,14 @@ assessment:
         place helsinki; the database also holds archetypes/snow/se-england--not-used, classed regional,
         and archetypes/snow/suews--no-snow, classed generic, so a Helsinki snow parameterisation is one
         choice of three rather than the only one available. A maintainer must decide whether this is an
-        accepted fallback or a gap to be filled.
+        accepted fallback or a gap to be filled. Maintainer decision (16 December 2026, issue 990): region
+        defaults are generic placeholders, the fallbacks docs/FORMAT.md describes rather than claims that
+        a component was measured in, or shown to represent, the named region. Each component keeps its
+        own declared place, and this entry does not present any of them as coming from that region.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -195,7 +200,11 @@ assessment:
         (one) and land_cover.evetr (one), and a regional snow archetype in archetypes/snow/se-england--not-used,
         although for land_cover.bsoil, land_cover.dectr, land_cover.grass and land_cover.water every archetype
         in the database is classed city. A maintainer must decide whether city rows may carry a regional
-        default or whether the generalisation should be recorded.'
+        default or whether the generalisation should be recorded. Maintainer decision (16 December 2026,
+        issue 990): as a generic placeholder, this entry keeps each component''s declared representativeness
+        and does not offer any of them as typical of the region it is the default for.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     method:
       conclusion: supported
       evidence_ids:
@@ -218,7 +227,7 @@ assessment:
         is the right method. Its only values of its own are the two anthropogenic base-temperature overrides,
         which are declared directly rather than derived from any component and are dealt with under values.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -248,7 +257,12 @@ assessment:
         twelve times under twelve names. Twelve of the 22 regions therefore hand their countries an identical
         configuration spanning Africa, the Americas and the Middle East, which is the largest undifferentiated
         block in the region layer and the single fact a maintainer should weigh before treating any of
-        these twelve as a regional statement.'
+        these twelve as a regional statement. Maintainer decision (16 December 2026, issue 990): the entry
+        is kept as a distinct routing identity, because country archetypes point to it, and this page
+        records that its composition is identical to those of archetypes/regions/central-africa, archetypes/regions/central-america,
+        archetypes/regions/central-south-america, archetypes/regions/eastern-africa, archetypes/regions/middle-east,
+        archetypes/regions/north-america, archetypes/regions/northern-africa, archetypes/regions/northern-south-america,
+        archetypes/regions/southern-africa, archetypes/regions/southern-south-america, archetypes/regions/western-south-america.'
       related_records:
       - archetypes/regions/central-africa
       - archetypes/regions/central-america
@@ -261,6 +275,8 @@ assessment:
       - archetypes/regions/southern-africa
       - archetypes/regions/southern-south-america
       - archetypes/regions/western-south-america
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
   evidence:
   - id: component-records-anthropogenic-london-ward2016
     record: records/anthropogenic/london--ward2016
@@ -351,6 +367,6 @@ assessment:
     default, unrepairable by swapping the two records because each supplies only one day-type. Thirteen
     single-city components stand for the region and the composite''s own two base temperatures have no
     recorded origin. Everything here is a question of selection and mapping, not of the components'' values.'
-  evidence_revision: sha256:220ac2d12ea2f39d61f6b0555d72b5ee8b44f2f2a1a3c182b609153b3c306524
+  evidence_revision: sha256:f6dec50793bdd2a469719d98d4c1c4a1e3b62a84296a9d25b5c580c391c251a5
 verification:
   attestations: []

@@ -123,7 +123,7 @@ assessment:
         for a region-scale default; the uses block is the only statement of what a region inherits. The
         components' own sources belong to their evidence assessments, not to this review.
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -140,7 +140,7 @@ assessment:
       - component-records-profiles-snow-removal-helsinki-jarvi2014-snow-removed-daytime
       - component-records-profiles-water-use-manual-los-angeles-loridan2011-old-code-11
       - component-records-profiles-water-use-automatic-los-angeles-lindberg2013-old-code-12
-      note: No component carries a place that the country archetypes assign to archetypes/regions/oceania,
+      note: 'No component carries a place that the country archetypes assign to archetypes/regions/oceania,
         and 23 countries defer to this composite, Australia and New Zealand among them. The paved and
         bldgs archetypes carry place beijing, which places.yml gives country china and region_ref assigns
         to archetypes/regions/eastern-asia. The anthropogenic_emissions record and the bsoil, grass, evetr
@@ -156,9 +156,14 @@ assessment:
         place helsinki; the database also holds archetypes/snow/se-england--not-used, classed regional,
         and archetypes/snow/suews--no-snow, classed generic, so a Helsinki snow parameterisation is one
         choice of three rather than the only one available. A maintainer must decide whether that is an
-        accepted fallback or a gap to be filled.
+        accepted fallback or a gap to be filled. Maintainer decision (16 December 2026, issue 990): region
+        defaults are generic placeholders, the fallbacks docs/FORMAT.md describes rather than claims that
+        a component was measured in, or shown to represent, the named region. Each component keeps its
+        own declared place, and this entry does not present any of them as coming from that region.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -185,7 +190,11 @@ assessment:
         (one) and land_cover.evetr (one), and a regional snow archetype in archetypes/snow/se-england--not-used,
         although for land_cover.bsoil, land_cover.dectr, land_cover.grass and land_cover.water every archetype
         in the database is classed city. A maintainer must decide whether city rows may carry a regional
-        default or whether the generalisation should be recorded.'
+        default or whether the generalisation should be recorded. Maintainer decision (16 December 2026,
+        issue 990): as a generic placeholder, this entry keeps each component''s declared representativeness
+        and does not offer any of them as typical of the region it is the default for.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     method:
       conclusion: supported
       evidence_ids:
@@ -208,7 +217,7 @@ assessment:
         is the right method. Its only values of its own are the two anthropogenic base-temperature overrides,
         which are declared directly rather than derived from any component and are dealt with under values.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -235,9 +244,14 @@ assessment:
         fields, archetypes/regions/oceania and archetypes/regions/caribbean are the same file. Two region
         defaults with different labels hand their countries an identical set of components, so at this
         layer the database draws no distinction between Oceania and the Caribbean. A maintainer must decide
-        whether that is intended or whether one of the two should carry components of its own.'
+        whether that is intended or whether one of the two should carry components of its own. Maintainer
+        decision (16 December 2026, issue 990): the entry is kept as a distinct routing identity, because
+        country archetypes point to it, and this page records that its composition is identical to that
+        of archetypes/regions/caribbean.'
       related_records:
       - archetypes/regions/caribbean
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
   evidence:
   - id: component-records-anthropogenic-london-ward2016
     record: records/anthropogenic/london--ward2016
@@ -329,6 +343,6 @@ assessment:
     means a straight swap will not fix it. Thirteen of fifteen components are single-city rows standing
     for a region, and the two base temperatures the composite declares have no recorded origin. The selection
     needs a curator, not a value correction.'
-  evidence_revision: sha256:d2a75793715d3c4e3b8d09740ec72d7e0e1c62b3ebcbe435b3ec4d998785b16e
+  evidence_revision: sha256:d848555ff1bf59d3e6eb069cb09c4a932355479c8fe4cdae7ea3dbcc6aa0b7f7
 verification:
   attestations: []
