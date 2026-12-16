@@ -105,26 +105,31 @@ not a wrong name: it follows "Suspect names" below, never this recipe.
 
 - the entry, every component it selects, and the entries that select it or
   share its components;
+- the entry's own history in this repository (`git log --follow` on its file)
+  and its existing provenance sidecar, whose findings often hold the original
+  reasoning and issue links;
 - its history in the UMEP workbook it was migrated from
-  (`suews_database_manager/data/database.xlsx` in `UMEP-dev/UMEP`; every
-  committed version is retrievable). `legacy_id` is the value in the sheet's
-  ID column. The version the database was migrated from is the one whose
-  sha256 matches `schema/provenance.yml`. Most sheets were renumbered in
+  (`suews_database_manager/data/database.xlsx` in `UMEP-dev/UMEP`). Its
+  history is not on the default branch, where the file was re-added in one
+  2026 commit: use `git log --all -- <path>` (the `QGIS4` branch carries it).
+  The version the database was migrated from is UMEP commit `699d90b`, whose
+  sha256 matches `schema/provenance.yml`; the same file is kept in this
+  repository's history at `746dcd5:database.xlsx`. `legacy_id` holds the
+  value, or values, in the sheet's ID column. Most sheets were renumbered in
   November 2024, and names are not unique within a sheet, so match earlier
-  versions on name, surface and origin together. Earlier history may sit under
-  other file paths in that repository. Note when the label and the selection
+  versions on name, surface and origin together. Note when the label and the selection
   each took their present form, and what was added in the same change. If the
   history starts with the label already in place, it settles nothing either
   way. An entry without a `legacy_id` has no workbook history: skip this step
   and say so in the pull request;
 - the photograph of the entry if it is a typology, and of every typology that
-  uses it, directly or through other entries (follow `uses:` upward). If no
-  typology uses it, there is no photograph to read; say so. `db/images.yml` holds the
+  uses it, directly or through other entries (follow `uses:` upward). Not
+  every typology has one; where none exists, say so. `db/images.yml` holds the
   `caption` and `description_page`, or the reason an image is unresolved; the
   typology file keeps the legacy `url` and `image_source`. Look at the
   photograph itself as well as its caption: it often shows the building type
   outright;
-- the publications the entry, its components or its place cite. Obtain and
+- the publications the entry or its components cite. Obtain and
   read the full text, theses and books included, rather than an abstract or a
   citing paper. If one cannot be obtained, say so and escalate, as for a
   missing citation;
@@ -137,9 +142,11 @@ then a new label, worded from what the traced sources say, never composed from
 the components. It changes no parameter value, though the release bundle and
 the site show the new label. It does change the entry's record revision, so
 every sidecar that fingerprints the entry, or quotes its old label, goes stale
-and is re-collected in the same pull request, following
-`docs/PROVENANCE_RUNNER.md`: `prepare --reassess-existing` (without it, entries
-that already have a sidecar are skipped), a fresh response for each affected
+and is re-collected in the same pull request. `make check` after the edit
+lists the sidecars with stale fingerprints; sidecars that only quote the old
+label are caught by no check, so search `db/provenance/` for it. Follow
+`docs/PROVENANCE_RUNNER.md`: `prepare --reassess-existing` (without it,
+entries that already have a sidecar are not queued as pending), a fresh response for each affected
 entry, `collect`, then copying the candidates into `db/provenance/` by hand,
 because the runner never edits the database. Re-collection changes those
 entries' evidence revisions, so any verifier attestation on them becomes

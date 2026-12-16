@@ -139,8 +139,8 @@ Two rules cut across every class:
 
 Fix in this run only when **all** of these hold:
 
-- the correct value or citation is established by a source you have actually
-  read or verified, not inferred;
+- the correct value, citation or label is established by a source you have
+  actually read or verified, not inferred;
 - the change is confined to the reported record, or to `db/sources.yml` where a
   verified source must be added (re-collecting the provenance sidecars that a
   relabel leaves stale, as `reference/problem-classes.md` describes under "The
