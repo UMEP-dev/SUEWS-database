@@ -1,17 +1,20 @@
 provenance_record: records/surfaces/evetr/zurich--stagakis-s2024--max-conductance
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:070b5ef8c0326d83dfb688d2d7603e2d91351a84f5e62687943777b70d2c51c1
+record_revision: sha256:a3d5d5f3a9d46d81e6972ca52df735c95747056e6093d96e7ac3765b04452e64
 dependency_revisions:
   sources:
+    breuer2003: sha256:bc93e69b047884d6ad6dbab7429e60aa4af9b6dcf2cc6ac39a8d6bfacff224ef
     jarvi2011: sha256:c40522e721c027767eae1b9cd73748f954472b84ca83c411715958a70101f97f
     stagakis-s2024: sha256:184d3eaffbf3877b3d5ca00f289ceffe7380cfd11b749de4eebf22aee5433f25
   places:
-    zurich: sha256:ac3f30c60ab7b645281123d92f506c840b79885cbe720a54b085fc28088e1408
-  records: {}
+    generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
+  records:
+    records/surfaces/evetr/se-england--ward2016--max-conductance: sha256:c1459ffd28bffa61f3e390ba9ef8f4e6be06ae854f48fd7ad661cb04cfebdff1
+    records/surfaces/evetr/vancouver--jarvi2011--max-conductance: sha256:12cd9fe96f1d725b9187a1630d333cce27dddb8bf3836d84a8d334fb8196069e
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T16:33:03Z'
+  assessed_at: '2026-12-16T23:00:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -21,83 +24,115 @@ assessment:
     name:
       conclusion: supported
       evidence_ids:
+      - breuer-table-7
       - jarvi-table-2
-      note: Evergreen Tree matches the coniferous-tree category used for the published conductance value.
+      note: Evergreen Tree matches the Breuer et al. (2003) Table 7 coniferous-forest category and SUEWS's
+        evergreen-tree surface class, with no city qualifier to contradict the generic literature scope.
     target:
       conclusion: supported
       evidence_ids:
-      - jarvi-table-2
+      - breuer-table-7
       note: Maximum vegetation conductance is a property of the land_cover.evetr target.
     values:
       conclusion: supported
       evidence_ids:
-      - jarvi-table-2
-      note: Järvi et al. (2011) Table 2 publishes conifer maximum conductance as 7.4 mm s-1, exactly matching
-        the stored value.
+      - breuer-table-7
+      note: Breuer et al. (2003) Table 7 (p. 286) publishes a maximum stomatal conductance of 7.4 mm s-1
+        for coniferous forest (mean 2.5, min 0.5, median 2.0, SD 1.6, N = 53), matching the stored value
+        exactly. Table 4 (p. 273) traces this maximum to greenhouse-grown (GRH) Pinus sylvestris (Sandford
+        and Jarvis 1986).
     source:
       conclusion: supported
       evidence_ids:
+      - breuer-table-7
       - jarvi-table-2
-      - stagakis-context
-      note: Järvi et al. (2011) is the publication that prints 7.4. Stagakis et al. is retained as the
-        later Zurich application context; its article and Supplement Table S3 do not publish maximum
-        conductance.
+      note: Breuer et al. (2003) Table 7 is the checked primary compilation publishing 7.4 mm s-1. Järvi
+        et al. (2011) Table 2(a) (p. 223) explicitly marks 7.4 with footnote c attributing it to Breuer
+        et al. (2003), correcting the earlier citation to jarvi2011. Stagakis et al. (2025) and Supplement
+        Table S3 do not print maximum conductance.
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
+      - breuer-table-7
       - jarvi-table-2
-      - stagakis-context
-      note: The value is a published conifer model parameter rather than a Zurich-derived measurement.
-        Stagakis establishes Zurich application context but does not document this value in its parameter
-        table.
+      note: Generic matches Breuer et al.'s global-temperate literature compilation (underlying Table
+        4 entry measured in a greenhouse, GRH) adopted as SUEWS's conifer default. The stable Zurich path,
+        origin Zurich and legacy_id 33240009 retain the later Zurich application lineage without claiming
+        a Zurich measurement.
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
-      - stagakis-context
-      note: The Zurich study evaluates four urban parks and does not establish a city-wide evergreen conductance
-        value; whether a literature default applied there should remain city-classed requires curation.
+      - breuer-table-7
+      - jarvi-table-2
+      note: Independently of place, generic accurately describes the evidence reach of this compiled greenhouse-grown
+        conifer maximum reused as a general SUEWS default rather than a Zurich city-scale or four-park
+        measurement.
     method:
       conclusion: supported
       evidence_ids:
-      - jarvi-table-2
-      note: The record transcribes a parameter published in earlier literature.
+      - breuer-table-7
+      note: The record transcribes a published literature compilation maximum without fitting or recalculation,
+        so literature is the supported method.
     identity:
       conclusion: curation_required
       evidence_ids:
-      - stagakis-context
-      note: Stagakis uses a single Trees parameter class even though this database keeps separate Zurich
-        deciduous and evergreen conductance records. The source correction does not settle whether both
-        identities should remain.
+      - breuer-table-7
+      - jarvi-table-2
+      related_records:
+      - records/surfaces/evetr/se-england--ward2016--max-conductance
+      - records/surfaces/evetr/vancouver--jarvi2011--max-conductance
+      note: Two other generic Breuer et al. (2003) evergreen-tree records carry the identical value (7.4
+        mm s-1) and source (breuer2003) at records/surfaces/evetr/vancouver--jarvi2011--max-conductance
+        and records/surfaces/evetr/se-england--ward2016--max-conductance. Separately, Stagakis et al.
+        (2025) Supplement Table S3 parameterises a single Trees class (without printing gmax) whereas
+        the database keeps separate Zurich evergreen and deciduous conductance records. Whether this stable
+        Zurich application path should remain as a retained-lineage record or be merged is a curation
+        decision; this change neither deletes nor merges any record.
   evidence:
-  - id: jarvi-table-2
-    source: jarvi2011
+  - id: breuer-table-7
+    source: breuer2003
     role: parameter_source
     locators:
     - kind: table
-      label: Table 2, model parameter values by surface type
-      page: 223
-      url: https://doi.org/10.1016/j.jhydrol.2011.10.001
-      note: Publishes gi,max 7.4 mm s-1 for coniferous trees.
-  - id: stagakis-context
-    source: stagakis-s2024
+      label: Table 7, parameter values for land covers in global temperate ecosystems
+      page: 286
+      url: https://doi.org/10.1016/S0304-3800(03)00274-6
+      note: Publishes maximum stomatal conductance gs of 7.4 mm s-1 for coniferous forest (mean 2.5, min
+        0.5, median 2.0, SD 1.6, N = 53).
+    - kind: table
+      label: Table 4, stomatal conductance entries
+      page: 273
+      url: https://doi.org/10.1016/S0304-3800(03)00274-6
+      note: Records the underlying 7.4 mm s-1 entry for Pinus sylvestris measured in a greenhouse (GRH;
+        Sandford and Jarvis 1986).
+  - id: jarvi-table-2
+    source: jarvi2011
     role: compilation
     locators:
-    - kind: supplementary
-      label: Supplement Table S3, Parameters used by SUEWS model
-      page: 3
-      url: https://doi.org/10.5194/bg-22-2133-2025-supplement
-      note: Gives one Trees column and no maximum-conductance or G1 row.
-    - kind: section
-      label: Title, abstract and Sect. 2.4.1
-      page: 2133, 2140
-      url: https://doi.org/10.5194/bg-22-2133-2025
-      note: Establishes application to four Zurich urban parks and a single model Trees class.
-  scientific_note: 'The parameter source is now settled: Järvi et al. (2011) publishes the exact 7.4
-    mm s-1 conifer value, while the later Zurich study does not print maximum conductance. The stable
-    path and Zurich place retain the application context, not an assertion that the value was derived
-    in Zurich. Human curation is still needed for the city-scale claim and for the separate evergreen
-    identity, because Stagakis evaluates four parks and parameterises one Trees class rather than distinct
-    evergreen and deciduous classes.'
-  evidence_revision: sha256:ce303c4c111815dfdd15098472de39e881f07144cb4f86ecbfcd98b35446d21d
+    - kind: table
+      label: Table 2(a), model parameter values by surface type
+      page: 223
+      url: https://doi.org/10.1016/j.jhydrol.2011.10.001
+      note: Republishes gi,max 7.4 mm s-1 for coniferous/evergreen trees with footnote c attributing the
+        value to Breuer et al. (2003).
+  attempted_sources:
+  - source: stagakis-s2024
+    url: https://doi.org/10.5194/bg-22-2133-2025-supplement
+    attempted_at: '2026-12-16T23:00:00Z'
+    outcome: incomplete
+    note: Checked Stagakis et al. (2025) (doi:10.5194/bg-22-2133-2025, Sect. 2.4.1 p. 2140) and Supplement
+      Table S3 (p. 3); the study evaluates four Zurich urban parks with a single Trees class and prints
+      no maximum-conductance or gmax row.
+  scientific_note: Breuer et al. (2003) Table 7 (p. 286) publishes 7.4 mm s-1 as the coniferous-forest
+    maximum across N = 53 compiled temperate entries, traced in Table 4 (p. 273) to greenhouse-grown (GRH)
+    Pinus sylvestris (Sandford and Jarvis 1986). Järvi et al. (2011) Table 2(a) (p. 223, footnote c) compiles
+    7.4 as the SUEWS evergreen-tree default and explicitly cites Breuer et al. (2003), correcting the
+    earlier jarvi2011 citation on this record; Stagakis et al. (2025) and Supplement Table S3 evaluate
+    four Zurich urban parks with a single Trees class and do not print maximum conductance. Active place
+    and representativeness are generic, matching the published literature scope, while the stable path,
+    name, origin and legacy_id are preserved. Human curation remains required under identity because two
+    other generic Breuer 7.4 records exist (vancouver and se-england) and Stagakis parameterises one Trees
+    class.
+  evidence_revision: sha256:dc5adcecf24b73c93a5ece35392dacc3e5df296527d6ff963d0b1c6e3601c507
 verification:
   attestations: []
