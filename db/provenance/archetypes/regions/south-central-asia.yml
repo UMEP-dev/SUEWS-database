@@ -1,14 +1,14 @@
 provenance_record: archetypes/regions/south-central-asia
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:228309371b0f4cc8c447741d4816b5a06dbb803558652655f50982a6f51b6fd2
+record_revision: sha256:63476dadb7495320c81c86ef234aa715a140eb5cc72f0778b0073f1461e890c7
 dependency_revisions:
   sources: {}
   places: {}
   records:
-    archetypes/regions/central-asia: sha256:f94fbf7070461189d78c9825dbdd38b1def79a4885745f31e1edbc5a346c3846
-    archetypes/regions/eastern-asia: sha256:bfeec0922104d9a5652738acdaf612f8c3b14f2de73aae2f42600355bd0de5e8
-    archetypes/regions/southeast-asia: sha256:f3f03818cbc6ec6dae6791c6cc4432d80a389ff4a9fc0ea80500e27e3ce009cd
+    archetypes/regions/central-asia: sha256:dc8be2227d1dd28ef746e76a21cd473776705cc57a0a1f1d2e894043a2aca9fb
+    archetypes/regions/eastern-asia: sha256:0d47ced00d6e7cea77e74c0a3706cdbb02ef0c730643012f1ab7f6958c6ff333
+    archetypes/regions/southeast-asia: sha256:e1e5408a619e1f627072ced7c857cf41f6f31d6c75d3e14b9468c9952f6e92b9
     archetypes/snow/helsinki--snow: sha256:0359e6b231a5ede34f3794564fe631be9ed9e4255fecce0214bdfde8ba1bdb29
     archetypes/surfaces/bldgs/beijing--city-centre: sha256:f82020c4d1d9277e287e36617a6eab2582f8cba19d6d037d2cba004530052978
     archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016: sha256:87c22ea834c9dbf28895706d6c362823f8ea7d47bda01b0dd320d0ddfae6ff5d
@@ -26,7 +26,7 @@ dependency_revisions:
     records/surfaces/common/se-england--ward2016--soil: sha256:42602b5fd153d3f5c9a27104534ef10d57d467184995626518c392a22ed9b3e8
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T01:20:00Z'
+  assessed_at: '2026-12-16T13:43:03Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -108,17 +108,23 @@ assessment:
       - component-records-profiles-snow-removal-helsinki-jarvi2014-snow-removed-daytime
       - component-records-profiles-water-use-manual-los-angeles-loridan2011-old-code-11
       - component-records-profiles-water-use-automatic-los-angeles-lindberg2013-old-code-12
-      note: 'The composite declares one set of overrides of its own: anthropogenic_emissions.heat.baset_heating
-        and anthropogenic_emissions.heat.baset_cooling, each 7 for both working_day and holiday. The entry
-        names no source for them, and the same four numbers appear in all 22 region defaults. They do
-        not displace a component value: schema/table_mapping.yml maps the legacy columns TCritic_Heating_WD,
-        TCritic_Heating_WE, TCritic_Cooling_WD and TCritic_Cooling_WE onto exactly these four fields,
-        and records/anthropogenic/london--ward2016, the record mapped into the anthropogenic_emissions
-        slot, carries all four at -999, so the override fills fields the component leaves unset. The entry''s
-        own legacy block records BaseT_HC 18.2, which the same mapping deliberately retains under legacy
-        as a separate Jarvi-method degree-day base rather than as the origin of these values. Where the
-        7 came from cannot be settled inside the repository, which holds no legacy region table, so a
-        maintainer with the migration source must record its provenance or replace it.'
+      note: 'The composite declares one set of overrides of its own:
+        anthropogenic_emissions.heat.baset_heating and anthropogenic_emissions.heat.baset_cooling,
+        each 18.2 for both working_day and holiday. Until this change they were 7, migrated from the
+        legacy Region table''s TCritic_* columns. As
+        https://github.com/UMEP-dev/SUEWS-database/issues/1191 traces, 7 °C is the critical
+        temperature of the Loridan et al. (2011) temperature-slope method (Table 1, the Lodz runs),
+        not a degree-day base. The anthropogenic_emissions slot takes
+        records/anthropogenic/london--ward2016, which declares qf_model 2 and carries the Ward et
+        al. (2016) degree-day coefficients with no base temperature of its own. That method counts
+        heating and cooling degree days from one base temperature, which Järvi et al. (2011), Table
+        2b, p. 223, and Järvi et al. (2014), Table 4b, give as 18.2 °C (TBaseQF), and the entry''s
+        own legacy block records the same value as BaseT_HC 18.2. The overrides therefore now carry
+        the row''s own migrated degree-day base in the fields SUEWS reads for it. The finding stays
+        open until the data owner approves the change, and because one value repeated in all
+        twenty-two region defaults conveys nothing region-specific.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1191
     source:
       conclusion: not_applicable
       note: The composite claims no composition source, and the repository records no published rationale
@@ -333,6 +339,6 @@ assessment:
     by exchanging the two records because each carries only half the day-types. Add thirteen single-city
     rows carrying a regional default and two unsourced base temperatures, and what the file needs is a
     curator''s decision on the region layer rather than any change to the components'' values.'
-  evidence_revision: sha256:6f76b3d9c819f51e66c9ad70c93002b97b2f119a3ceba46c264c3507cbfabb4b
+  evidence_revision: sha256:bf4c7dc3ebf99ef89e2eac2ea4766b1b5e06754556397edcfe6ba8df8f0edb21
 verification:
   attestations: []

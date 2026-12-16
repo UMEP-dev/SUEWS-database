@@ -1,12 +1,12 @@
 provenance_record: archetypes/regions/oceania
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:7a39d355dca31f69e87f175714d24cd33513e6ffb00e7686e6c1c053f3f28f88
+record_revision: sha256:2c983341e92c71cc8e612bb9398b0e3293b4615dbb40ee4fb62841d78f7545a3
 dependency_revisions:
   sources: {}
   places: {}
   records:
-    archetypes/regions/caribbean: sha256:04e008efacaa405a3a42d3262c3bed13be3e20f160356ddde562550ad8f84e37
+    archetypes/regions/caribbean: sha256:b17ea8fda108d7c14ae0ef18ecebbcf329da8d467781dc3f0f847cc5e8f0bd43
     archetypes/snow/helsinki--snow: sha256:0359e6b231a5ede34f3794564fe631be9ed9e4255fecce0214bdfde8ba1bdb29
     archetypes/surfaces/bldgs/beijing--city-centre: sha256:f82020c4d1d9277e287e36617a6eab2582f8cba19d6d037d2cba004530052978
     archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016: sha256:87c22ea834c9dbf28895706d6c362823f8ea7d47bda01b0dd320d0ddfae6ff5d
@@ -24,7 +24,7 @@ dependency_revisions:
     records/surfaces/common/se-england--ward2016--soil: sha256:42602b5fd153d3f5c9a27104534ef10d57d467184995626518c392a22ed9b3e8
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T01:20:00Z'
+  assessed_at: '2026-12-16T13:43:03Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -106,17 +106,23 @@ assessment:
       - component-records-profiles-snow-removal-helsinki-jarvi2014-snow-removed-daytime
       - component-records-profiles-water-use-manual-los-angeles-loridan2011-old-code-11
       - component-records-profiles-water-use-automatic-los-angeles-lindberg2013-old-code-12
-      note: 'The composite declares one set of overrides of its own: anthropogenic_emissions.heat.baset_heating
-        and anthropogenic_emissions.heat.baset_cooling, each 7 for both working_day and holiday. The entry
-        names no source for them, and the same four numbers appear in all 22 region defaults. They do
-        not displace a component value: schema/table_mapping.yml maps the legacy columns TCritic_Heating_WD,
-        TCritic_Heating_WE, TCritic_Cooling_WD and TCritic_Cooling_WE onto exactly these four fields,
-        and records/anthropogenic/london--ward2016, the record mapped into the anthropogenic_emissions
-        slot, carries all four at -999, so the override fills fields the component leaves unset. The entry''s
-        own legacy block records BaseT_HC 18.2, which the same mapping deliberately retains under legacy
-        as a separate Jarvi-method degree-day base rather than as the origin of these values. Where the
-        7 came from cannot be settled inside the repository, which holds no legacy region table, so a
-        maintainer with the migration source must record its provenance or replace it.'
+      note: 'The composite declares one set of overrides of its own:
+        anthropogenic_emissions.heat.baset_heating and anthropogenic_emissions.heat.baset_cooling,
+        each 18.2 for both working_day and holiday. Until this change they were 7, migrated from the
+        legacy Region table''s TCritic_* columns. As
+        https://github.com/UMEP-dev/SUEWS-database/issues/1191 traces, 7 °C is the critical
+        temperature of the Loridan et al. (2011) temperature-slope method (Table 1, the Lodz runs),
+        not a degree-day base. The anthropogenic_emissions slot takes
+        records/anthropogenic/london--ward2016, which declares qf_model 2 and carries the Ward et
+        al. (2016) degree-day coefficients with no base temperature of its own. That method counts
+        heating and cooling degree days from one base temperature, which Järvi et al. (2011), Table
+        2b, p. 223, and Järvi et al. (2014), Table 4b, give as 18.2 °C (TBaseQF), and the entry''s
+        own legacy block records the same value as BaseT_HC 18.2. The overrides therefore now carry
+        the row''s own migrated degree-day base in the fields SUEWS reads for it. The finding stays
+        open until the data owner approves the change, and because one value repeated in all
+        twenty-two region defaults conveys nothing region-specific.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1191
     source:
       conclusion: not_applicable
       note: The composite claims no composition source, and the repository records no published rationale
@@ -329,6 +335,6 @@ assessment:
     means a straight swap will not fix it. Thirteen of fifteen components are single-city rows standing
     for a region, and the two base temperatures the composite declares have no recorded origin. The selection
     needs a curator, not a value correction.'
-  evidence_revision: sha256:d2a75793715d3c4e3b8d09740ec72d7e0e1c62b3ebcbe435b3ec4d998785b16e
+  evidence_revision: sha256:1d9ce3b381319b7241f2ad991c78de1ab8582b561b65b2fed75a36ea46e04d35
 verification:
   attestations: []

@@ -1,7 +1,7 @@
 provenance_record: archetypes/regions/western-europe
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:9a2ef380b297bab809feb40cb3cd68513c462a111158d17b1429b4a3adafe0a1
+record_revision: sha256:31e1141594de9f2d0ba22ed23eaee231c60c972dac64761add22be80b37f251b
 dependency_revisions:
   sources: {}
   places: {}
@@ -23,7 +23,7 @@ dependency_revisions:
     records/surfaces/common/se-england--ward2016--soil: sha256:42602b5fd153d3f5c9a27104534ef10d57d467184995626518c392a22ed9b3e8
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T08:22:07Z'
+  assessed_at: '2026-12-16T13:43:03Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -107,17 +107,23 @@ assessment:
       - component-records-profiles-snow-removal-helsinki-jarvi2014-snow-removed-daytime
       - component-records-profiles-water-use-manual-los-angeles-loridan2011-old-code-11
       - component-records-profiles-water-use-automatic-los-angeles-lindberg2013-old-code-12
-      note: 'The composite declares one set of overrides of its own: anthropogenic_emissions.heat.baset_heating
-        and anthropogenic_emissions.heat.baset_cooling, each 7 for both working_day and holiday. The entry
-        names no source for them, and the same four numbers appear in all 22 region defaults. They do
-        not displace a component value: schema/table_mapping.yml maps the legacy columns TCritic_Heating_WD,
-        TCritic_Heating_WE, TCritic_Cooling_WD and TCritic_Cooling_WE onto exactly these four fields,
-        and records/anthropogenic/london--ward2016, the record mapped into the anthropogenic_emissions
-        slot, carries all four at -999, so the override fills fields the component leaves unset. The entry''s
-        own legacy block records BaseT_HC 18.2, which the same mapping deliberately retains under legacy
-        as a separate Jarvi-method degree-day base rather than as the origin of these values. Where the
-        7 came from cannot be settled inside the repository, which holds no legacy region table, so a
-        maintainer with the migration source must record its provenance or replace it.'
+      note: 'The composite declares one set of overrides of its own:
+        anthropogenic_emissions.heat.baset_heating and anthropogenic_emissions.heat.baset_cooling,
+        each 18.2 for both working_day and holiday. Until this change they were 7, migrated from the
+        legacy Region table''s TCritic_* columns. As
+        https://github.com/UMEP-dev/SUEWS-database/issues/1191 traces, 7 °C is the critical
+        temperature of the Loridan et al. (2011) temperature-slope method (Table 1, the Lodz runs),
+        not a degree-day base. The anthropogenic_emissions slot takes
+        records/anthropogenic/london--ward2016, which declares qf_model 2 and carries the Ward et
+        al. (2016) degree-day coefficients with no base temperature of its own. That method counts
+        heating and cooling degree days from one base temperature, which Järvi et al. (2011), Table
+        2b, p. 223, and Järvi et al. (2014), Table 4b, give as 18.2 °C (TBaseQF), and the entry''s
+        own legacy block records the same value as BaseT_HC 18.2. The overrides therefore now carry
+        the row''s own migrated degree-day base in the fields SUEWS reads for it. The finding stays
+        open until the data owner approves the change, and because one value repeated in all
+        twenty-two region defaults conveys nothing region-specific.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1191
     source:
       conclusion: not_applicable
       note: The composite claims no composition source, and the repository records no published rationale
@@ -325,6 +331,6 @@ assessment:
     by exchanging the two records because each holds only one day-type, thirteen single-city components
     carrying a regional default, and two base temperatures declared on the composite with no recorded
     origin. These remaining questions need a curator.'
-  evidence_revision: sha256:9a745bf011179cdb3cd7ca2cc214ae83314800832a4be16459b368cadb5dbcbb
+  evidence_revision: sha256:db324399b62412b837e0d41067b2f376fa1e138e39f0d57bc5bed70f34529d56
 verification:
   attestations: []
