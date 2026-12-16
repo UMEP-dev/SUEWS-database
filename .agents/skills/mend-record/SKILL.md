@@ -47,8 +47,11 @@ running it at all, because a wrong citation is invisible once merged.
   first; see "The name or description is wrong" in
   [reference/problem-classes.md](reference/problem-classes.md).
 - **One issue, one PR.** No sweeping several records into one change, however
-  similar they look — each carries its own evidence. The one exception, for
-  source-registry metadata only, is in AGENTS.md § Contributing changes.
+  similar they look — each carries its own evidence. An inseparable paired
+  label edit backed by the same traced sources (as defined in
+  `reference/problem-classes.md` under "The name or description is wrong")
+  counts as one correction; the only batching exception, for source-registry
+  metadata only, is in AGENTS.md § Contributing changes.
 - **Never close the issue by hand.** The PR closes it, via `Fixes #N`, when a
   human merges.
 - **`make check` must exit 0, and the warning count must not rise.** Record the
@@ -142,9 +145,10 @@ Fix in this run only when **all** of these hold:
 - the correct value, citation or label is established by a source you have
   actually read or verified, not inferred;
 - the change is confined to the reported record, or to `db/sources.yml` where a
-  verified source must be added (re-collecting the provenance sidecars that a
-  relabel leaves stale, as `reference/problem-classes.md` describes under "The
-  name or description is wrong", counts as confined);
+  verified source must be added (for a relabel under "The name or description
+  is wrong" in `reference/problem-classes.md`, an inseparable paired label edit
+  supported by the same traced sources and re-collecting the provenance
+  sidecars left stale both count as confined);
 - the record's schema can express the correction without a format change;
 - nothing about the fix requires choosing between two defensible readings.
 

@@ -98,8 +98,11 @@ source. That is a scientific disagreement, not a data error.
 Reported as "Something else". This covers an entry's `name`, or a
 typology's `description`, that disagrees with what the entry holds, including
 the suspicion that two entries were swapped. It does not cover renaming a file: record paths are
-identity and stay put. A name that reads as a test fixture or sample run is
-not a wrong name: it follows "Suspect names" below, never this recipe.
+identity and stay put. An entry that reads as a test fixture or sample run — in
+its `name`, `description`, path, historical name, sidecar or source — is not a
+wrong name: it follows "Suspect names" below, never this recipe. A general
+cleanup plan (such as an umbrella issue) may prioritise which labels to
+investigate, but never replaces tracing each entry's own sources.
 
 **Read, in this order, before proposing anything**:
 
@@ -120,8 +123,10 @@ not a wrong name: it follows "Suspect names" below, never this recipe.
   versions on name, surface and origin together. Note when the label and the selection
   each took their present form, and what was added in the same change. If the
   history starts with the label already in place, it settles nothing either
-  way. An entry without a `legacy_id` has no workbook history: skip this step
-  and say so in the pull request;
+  way. An absent `legacy_id` does not by itself prove there is no workbook
+  lineage: check migration history first; for a genuinely new entry added
+  directly to this repository, trace the introducing pull request and
+  author-supplied evidence instead and say so in the pull request;
 - the photograph of the entry if it is a typology, and of every typology that
   uses it, directly or through other entries (follow `uses:` upward). Not
   every typology has one; where none exists, say so. `db/images.yml` holds the
@@ -129,29 +134,40 @@ not a wrong name: it follows "Suspect names" below, never this recipe.
   typology file keeps the legacy `url` and `image_source`. Look at the
   photograph itself as well as its caption: it often shows the building type
   outright;
-- the publications the entry or its components cite. Obtain and
-  read the full text, theses and books included, rather than an abstract or a
-  citing paper. If one cannot be obtained, say so and escalate, as for a
-  missing citation;
+- the publications needed to establish the entry's intended identity and
+  selection. Obtain and read the full text, theses and books included, rather
+  than an abstract or a citing paper. Publications governing unchanged
+  component values that do not bear on the label need not block a well-backed
+  label fix, but if an unavailable publication could settle a competing reading
+  of the label or selection, say so and escalate, as for a missing citation;
 - the study site: coordinates in the publications or `db/places.yml`, and what
   stood there at the time of the study.
 
 **What settles it**: the traced sources say what the entry was meant to
 describe, and the selection matches that while the label does not. The fix is
 then a new label, worded from what the traced sources say, never composed from
-the components. It changes no parameter value, though the release bundle and
-the site show the new label. It does change the entry's record revision, so
-every sidecar that fingerprints the entry, or quotes its old label, goes stale
-and is re-collected in the same pull request. `make check` after the edit
-lists the sidecars with stale fingerprints; sidecars that only quote the old
-label are caught by no check, so search `db/provenance/` for it. Follow
-`docs/PROVENANCE_RUNNER.md`: `prepare --reassess-existing` (without it,
-entries that already have a sidecar are not queued as pending), a fresh response for each affected
-entry, `collect`, then copying the candidates into `db/provenance/` by hand,
-because the runner never edits the database. Re-collection changes those
-entries' evidence revisions, so any verifier attestation on them becomes
-stale; say so in the pull request. Phase 3 in SKILL.md counts this
-re-collection as part of the relabel.
+the components. Where one traced identity governs both an entry's `name` and
+its paired typology's `description`, both edits may travel in the same pull
+request with the shared evidence. It changes no parameter value, though the
+release bundle and the site show the new label. It does change the entry's
+record revision, so every sidecar that fingerprints the entry, or quotes its
+old label, goes stale and is re-collected in the same pull request. `make check`
+after the edit reports sidecars with stale fingerprints (note that
+`scripts/check_db.py` caps displayed provenance errors at 30, so inspect the
+full count or re-run until zero); sidecars that only quote the old label are
+caught by no check, so search `db/provenance/` for it. Follow
+`docs/PROVENANCE_RUNNER.md`: `prepare --mode composition` (or `--mode evidence`
+for evidence records, or `--mode all` whenever a relabel invalidates both kinds
+of sidecar at once, since collection validates the combined database)
+`--reassess-existing --out <dir>` (without `--reassess-existing`, entries that
+already have a sidecar are not queued as pending), a fresh response for each
+affected entry, `collect --run <dir>`, then copying the candidates into
+`db/provenance/` by hand, because the runner never edits the database. A passing fingerprint does not validate stale prose: check
+every component claim in each reassessed sidecar (`place`, `representativeness`,
+`source`, `name`) against its current canonical YAML. Re-collection changes an
+entry's `evidence_revision` whenever reviewed fields change (`assessed_at` is
+excluded), which makes any verifier attestation on it stale; say so in the pull
+request. Phase 3 in SKILL.md counts this re-collection as part of the relabel.
 
 **What does not settle it**: the mismatch itself. A label that disagrees with
 its components can be an incomplete label, a wrong selection, a deliberate
@@ -168,10 +184,12 @@ human under Phase 3 in SKILL.md, never into a relabelling pull request.
 
 ## Suspect names
 
-Also reported as "Something else". Records whose names read as test fixtures
-or sample runs — `OBTESTCASE`, `[sample run]` — are flagged by `make check`.
-Whether they are deleted, renamed or kept as fixtures is a curation decision
-about what the database is for.
+Also reported as "Something else". Entries that read as test fixtures or sample
+runs — `OBTESTCASE`, `[sample run]`, `(sample data)` — belong here whether the
+marker appears in `name` (which `make check` flags automatically) or in
+`description`, the record path, the pre-migration name, the sidecar, or the
+traced source. Whether they are deleted, renamed or kept as fixtures is a
+curation decision about what the database is for.
 
 **Always escalate.** Never delete a record on this basis: the values may be in
 use in a typology, and `make check`'s linkage pass will not necessarily catch
