@@ -10,13 +10,13 @@ dependency_revisions:
     generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
   records:
     records/surfaces/bldgs/helsinki--jarvi2014--snow-lim: sha256:10b16a93fcc643f7aec6b41713d228b613570e462695eff1fc1362a799534f8b
-    records/surfaces/bsoil/helsinki--jarvi2014--snow-lim: sha256:de37cde3db6d7975c33f28dfbdefb3a7ef3b404c0a598d95a0a4efead1ff06d1
+    records/surfaces/bsoil/helsinki--jarvi2014--snow-lim: sha256:c52155a8c0ddd10cf1f4a2c39c1c475bdd93fcd5c2f50623b169906c128f5fa3
     records/surfaces/evetr/helsinki--jarvi2014--snow-lim: sha256:8d2ef843e57cc68d2fc0b47b5ccf70a0ff642625bf640322f49cc16498374140
     records/surfaces/grass/helsinki--jarvi2014--snow-lim: sha256:a231ae2f6b10bcaa9796cd2c0c39dfb7d43f4565fcc79ddbde25358997bc19c5
     records/surfaces/paved/helsinki--jarvi2014--snow-lim: sha256:94211843325434e3c1873c41626d75d6a21eb7760a3f2c988db044e01968beda
 assessment:
   status: agent_assessed
-  assessed_at: '2026-09-02T14:30:00Z'
+  assessed_at: '2026-12-16T13:04:32Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -43,22 +43,22 @@ assessment:
       evidence_ids:
       - jarvi-table-4a
       - jarvi2011-no-snow
-      note: Järvi et al. (2014) are the first accessible publication of the 190 mm SUEWS threshold.
-        The blanket Table 4 caption cannot make Järvi et al. (2011) its source because that paper explicitly
+      note: Järvi et al. (2014) are the first accessible publication of the 190 mm SUEWS threshold. The
+        blanket Table 4 caption cannot make Järvi et al. (2011) its source because that paper explicitly
         states that snow accumulation and melt were not yet modelled.
     place:
       conclusion: supported
       evidence_ids:
       - jarvi-table-4a
       note: Table 4(a) presents one unqualified deciduous-tree model default used across the Helsinki
-        and Montreal applications. Generic records the absence of a source-specific place claim; it
-        does not assert universal empirical validity.
+        and Montreal applications. Generic records the absence of a source-specific place claim; it does
+        not assert universal empirical validity.
     representativeness:
       conclusion: supported
       evidence_ids:
       - jarvi-table-4a
-      note: The publication gives the threshold as an unqualified model default rather than a fitted
-        Helsinki or Montreal result, so generic is the supported evidence class.
+      note: The publication gives the threshold as an unqualified model default rather than a fitted Helsinki
+        or Montreal result, so generic is the supported evidence class.
     applicable_scale:
       conclusion: supported
       evidence_ids:
@@ -69,16 +69,17 @@ assessment:
       conclusion: supported
       evidence_ids:
       - jarvi-table-4a
-      note: Literature records direct adoption of the published Table 4(a) model input without a new
-        calculation or fit in this database.
+      note: Literature records direct adoption of the published Table 4(a) model input without a new calculation
+        or fit in this database.
     identity:
       conclusion: supported
       evidence_ids:
       - jarvi-table-4a
       note: Table 4(a) assigns 190 mm to buildings, pavement, evergreen trees, deciduous trees, irrigated
         vegetation and grass. The retained target-specific records therefore represent deliberate per-land-cover
-        applications rather than accidental duplicates; the bare-soil sibling remains unsupported because
-        the table has no bare-soil column.
+        applications rather than accidental duplicates; the table has no bare-soil column, so the bare-soil
+        sibling is sourced instead to Järvi et al. (2017) Supplementary Table S4, which has a bare-soil
+        column and gives the same 190 mm.
       related_records:
       - records/surfaces/bldgs/helsinki--jarvi2014--snow-lim
       - records/surfaces/bsoil/helsinki--jarvi2014--snow-lim
@@ -108,12 +109,12 @@ assessment:
       label: Conclusions and future developments
       page: 229
       url: https://doi.org/10.1016/j.jhydrol.2011.10.001
-      note: States that snow accumulation and melt were not yet included in SUEWS, ruling this paper
-        out as the source of a snowpack threshold.
+      note: States that snow accumulation and melt were not yet included in SUEWS, ruling this paper out
+        as the source of a snowpack threshold.
   scientific_note: Järvi et al. (2014) Table 4(a) directly publishes deciduous-tree SWE_i,max as 190 mm.
     It is distinct from the 40/100 mm SWE_Lim snow-transport thresholds discussed elsewhere in the paper.
     The record now treats 190 mm as an unqualified land-cover default rather than a Helsinki city determination.
     No value, stable path, name, target, origin or legacy ID changes.
-  evidence_revision: sha256:466f57d8153e61def99b0a6286e527c1c4be5cd75709a3e774f2e44f8a5e19f0
+  evidence_revision: sha256:1deace672c9f4042231f113a6739f7d23a4b844e38b354625935ce6f781c09f4
 verification:
   attestations: []
