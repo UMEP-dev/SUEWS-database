@@ -92,6 +92,46 @@ the distribution tidy. An outlier with a checked citation stays.
 **Escalate** when the source supports the value and the reporter disputes the
 source. That is a scientific disagreement, not a data error.
 
+## The name or description is wrong
+
+Report-form class: "Something else". This covers a `name` or `description`
+that disagrees with what the entry holds, including the suspicion that two
+entries were swapped.
+
+**Read, in this order, before proposing anything**:
+
+- the entry, every component it selects, and its sibling entries;
+- its history in the UMEP workbook it was migrated from
+  (`suews_database_manager/data/database.xlsx` in `UMEP-dev/UMEP`; every
+  committed version is retrievable, and `legacy_id` is the row). Note when the
+  label and the selection each took their present form, who changed them, and
+  what was added in the same change;
+- for a typology, its photograph and the photograph's description page
+  (`db/images.yml` holds `description_page` and `caption`): the image often
+  names the building type outright;
+- the publications the entry, its components or its place cite. Obtain and
+  read the full text, theses and books included, rather than an abstract or a
+  citing paper;
+- the study site: coordinates in the publications or `db/places.yml`, and what
+  stands there.
+
+**What settles it**: the traced sources say what the entry was meant to
+describe, and either the label or the selection matches that. Then the other
+one is wrong, and the fix follows: a new label (no exported value changes) or
+a new selection (a value change, in its own pull request).
+
+**What does not settle it**: the mismatch itself. A label that disagrees with
+its components can be an incomplete label, a wrong selection, a deliberate
+stand-in, or two entries added together and linked as intended. An
+alphabetical or visual resemblance between two entries is not evidence that
+they were exchanged.
+
+**State in the pull request** which sources were traced, what each showed
+(with locators), and what remains inferred.
+
+**Escalate when** the traced sources point both ways, or the fix needs a
+selection that is not yet evidence-reviewed.
+
 ## Something else, and suspect names
 
 Records whose names read as test fixtures or sample runs — `OBTESTCASE`,

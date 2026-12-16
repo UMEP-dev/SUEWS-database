@@ -43,7 +43,7 @@ review, and it corrupts the one thing this database exists to provide. A source
 key already existing in `db/sources.yml` is *not* evidence that the paper
 contains a given value.
 
-Two corollaries:
+Three corollaries:
 
 - **Never change a parameter value because someone reported it looks wrong.** A
   value changes only when the cited source has been read and shown to say
@@ -53,6 +53,15 @@ Two corollaries:
   crediting the measurer with the coefficient is a fabrication. The record
   format currently cannot express this case at all; see the escalation rule
   below.
+- **Never rename or relabel an entry from its contents alone.** A `name` or
+  `description` that disagrees with what the entry holds shows that something
+  needs checking, not which side is wrong. Before proposing a new label, or
+  concluding that two entries were swapped, trace where the entry came from:
+  its history in the UMEP workbook it was migrated from, the typology
+  photograph and its description page, the publications it or its components
+  cite, and the study site itself. The recipe is in
+  `.agents/skills/mend-record/reference/problem-classes.md`, "The name or
+  description is wrong".
 
 Escalating a problem you cannot settle is a **successful** outcome, not a
 failure. Say what you found, what would settle it, and who could settle it.
