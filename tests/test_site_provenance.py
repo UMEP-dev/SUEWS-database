@@ -29,6 +29,7 @@ MIXED = (
     "mixed-forest-20-mccaughey-1985"
 )
 KYOTO = "records/ohm/tokyo--unreferenced--buildings"
+RELATED = "records/ohm/generic--ward2016--buildings"
 CURATION = "records/surfaces/paved/london--ward2016--emissivity"
 BSOIL_SNOW_LIM = "records/surfaces/bsoil/helsinki--jarvi2014--snow-lim"
 COMPOSITE = "archetypes/surfaces/evetr/tropics--broad-leaf"
@@ -96,9 +97,14 @@ class SiteProvenanceTests(unittest.TestCase):
 
         kyoto = self.render(KYOTO)
         self.assertIn("Awaiting sign-off", kyoto)
-        self.assertIn("Related record", kyoto)
         self.assertNotIn("Possible duplicate", kyoto)
         self.assertIn("class=\"signoff\"", kyoto)
+
+        related = self.render(RELATED)
+        self.assertIn("Awaiting sign-off", related)
+        self.assertIn("Related record", related)
+        self.assertNotIn("Possible duplicate", related)
+        self.assertIn("class=\"signoff\"", related)
 
         curation = self.render(CURATION)
         self.assertIn("Curation required", curation)

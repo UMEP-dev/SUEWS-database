@@ -7,11 +7,10 @@ dependency_revisions:
     yoshida1991: sha256:fcc27d46008f732a089f68bb8ebce7e2b52fdf2e13611266a26002313a7b479e
   places:
     kyoto: sha256:7b0f034fb43f3eadc4e833fd7b3d25adc9252eb1c910e7d4a9e96155502ffc96
-  records:
-    records/ohm/tokyo--unreferenced--buildings--canyon-e-w-japan: sha256:38ada69c9c4827a596150e73e7cc107eda208c86af58c6cbfa3a167e3d802867
+  records: {}
 assessment:
   status: agent_assessed
-  assessed_at: '2026-08-24T19:24:00Z'
+  assessed_at: '2026-12-16T21:02:11Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -72,14 +71,13 @@ assessment:
       conclusion: supported
       evidence_ids:
         - parameter-publication
-        - legacy-row-pair
       note: >-
         Stable path, legacy ID 50240012, name code [10], populated legacy reference and the
-        verified Kyoto source chain preserve this as the evidence-backed row. The separate
-        Ref-null row remains a distinct archived configuration with source unreferenced and method
-        assumed, rather than being deleted, aliased, or credited with this source by value matching alone.
-      related_records:
-        - records/ohm/tokyo--unreferenced--buildings--canyon-e-w-japan
+        verified Kyoto source chain preserve this as the evidence-backed row. The duplicate
+        unnumbered Ref-null Tokyo entry (legacy ID 50240017, previously stored at
+        records/ohm/tokyo--unreferenced--buildings--canyon-e-w-japan) was removed following
+        @suegrimmond's assessment that it looks like a mistake on
+        https://github.com/UMEP-dev/SUEWS-database/issues/12#issuecomment-7784995531.
       issue_urls:
         - https://github.com/UMEP-dev/SUEWS-database/issues/12
         - https://github.com/UMEP-dev/SUEWS-database/issues/738
@@ -108,23 +106,17 @@ assessment:
             Publishes the E-W canyon values a1 = 0.71, a2 = 0.04 h and a3 = -39.7 W m-2,
             marks them as new relative to Grimmond et al. (1991), and lists Canyon as one of the
             individual physical surface types that are area-weighted to form site coefficients.
-    - id: legacy-row-pair
-      record: records/ohm/tokyo--unreferenced--buildings--canyon-e-w-japan
-      role: related
-      note: >-
-        Pre-migration row 50240017 carries the same target and coefficient triplet but omits
-        code [10] and stores Ref null, unlike this row 50240012 with Ref 99240099. It is retained
-        as an archived unreferenced configuration. The pair is visible at
-        https://github.com/UMEP-dev/SUEWS-database/blob/053c004ef46c14194fdc39bbb8932908db294abd/db/ohm.yml#L117-L170.
   scientific_note: >-
     Yoshida et al. (1991) supplies the Kyoto canyon observations but no OHM coefficients.
     Grimmond and Oke (1999) publishes the stored fitted triplet. The corrected origin, resolved
     place and site-specific representativeness now all identify Kyoto while the stable path
     deliberately remains unchanged. The evidence-backed coefficient set applies to the canyon
-    physical component (facet), not directly to a SUEWS land-cover class. The related Ref-null row
-    is retained only as a separate archived configuration with source unreferenced and method assumed.
+    physical component (facet), not directly to a SUEWS land-cover class. The duplicate
+    unnumbered Ref-null Tokyo entry (legacy ID 50240017) was removed following
+    @suegrimmond's assessment that it looks like a mistake on
+    https://github.com/UMEP-dev/SUEWS-database/issues/12#issuecomment-7784995531.
     No source identifies which current building archetype should attach this record, so any such
     attachment remains a separate composition decision.
-  evidence_revision: sha256:58fe0606dee7603b0ca55096e5c894878aaee39a1bee3ef2125767caf023fec3
+  evidence_revision: sha256:54159da70e0ed757d2146c731ecf563c30704eab2df5b9efece33ec857991d97
 verification:
   attestations: []
