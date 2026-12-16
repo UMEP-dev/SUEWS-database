@@ -1,6 +1,8 @@
 # Problem classes
 
-One recipe per option in the report form's dropdown. Each states what to read,
+One recipe per option in the report form's dropdown, with "Something else"
+split into its two common cases: a wrong name or description, and a suspect
+name. Each states what to read,
 what would settle the question, and what would not. The last column is the one
 that matters: most wrong fixes come from treating suggestive evidence as
 conclusive.
@@ -94,49 +96,63 @@ source. That is a scientific disagreement, not a data error.
 
 ## The name or description is wrong
 
-Report-form class: "Something else". This covers a `name` or `description`
+Reported as "Something else". This covers an entry's `name` or `description`
 that disagrees with what the entry holds, including the suspicion that two
-entries were swapped.
+entries were swapped. It does not cover renaming a file: record paths are
+identity and stay put.
 
 **Read, in this order, before proposing anything**:
 
-- the entry, every component it selects, and its sibling entries;
+- the entry, every component it selects, and the entries that select it or
+  share its components;
 - its history in the UMEP workbook it was migrated from
   (`suews_database_manager/data/database.xlsx` in `UMEP-dev/UMEP`; every
-  committed version is retrievable, and `legacy_id` is the row). Note when the
-  label and the selection each took their present form, who changed them, and
-  what was added in the same change;
-- for a typology, its photograph and the photograph's description page
-  (`db/images.yml` holds `description_page` and `caption`): the image often
-  names the building type outright;
+  committed version is retrievable). `legacy_id` is the value in the sheet's
+  ID column. The version the database was migrated from is the one whose
+  sha256 matches `schema/provenance.yml`; IDs were renumbered in November 2024,
+  so match earlier versions by name. Note when the label and the selection
+  each took their present form, and what was added in the same change. If the
+  history starts with the label already in place, it settles nothing either
+  way;
+- the photograph of the typology, or, for a surface archetype, of the
+  typologies that select it (follow `uses:` upward). `db/images.yml` holds the
+  `caption` and `description_page`, or the reason an image is unresolved; the
+  typology file keeps the legacy `url` and `image_source`. Look at the
+  photograph itself as well as its caption: it often shows the building type
+  outright;
 - the publications the entry, its components or its place cite. Obtain and
   read the full text, theses and books included, rather than an abstract or a
-  citing paper;
+  citing paper. If one cannot be obtained, say so and escalate, as for a
+  missing citation;
 - the study site: coordinates in the publications or `db/places.yml`, and what
-  stands there.
+  stood there at the time of the study.
 
 **What settles it**: the traced sources say what the entry was meant to
-describe, and either the label or the selection matches that. Then the other
-one is wrong, and the fix follows: a new label (no exported value changes) or
-a new selection (a value change, in its own pull request).
+describe, and the selection matches that while the label does not. The fix is
+then a new label. It changes no exported value, but it does change the entry's
+record revision, so every sidecar that fingerprints the entry, or quotes its
+old label, is re-collected through `scripts/provenance_runner.py` in the same
+pull request.
 
 **What does not settle it**: the mismatch itself. A label that disagrees with
 its components can be an incomplete label, a wrong selection, a deliberate
-stand-in, or two entries added together and linked as intended. An
-alphabetical or visual resemblance between two entries is not evidence that
-they were exchanged.
+stand-in, or two entries added together and linked as intended. A resemblance
+between two entries is not evidence that they were exchanged.
+
+**Escalate when** the traced sources point both ways, or when the label is
+right and the selection is wrong. Choosing another component changes exported
+values and is usually a choice among several candidates, so it goes to a
+human under Phase 3, never into a relabelling pull request.
 
 **State in the pull request** which sources were traced, what each showed
 (with locators), and what remains inferred.
 
-**Escalate when** the traced sources point both ways, or the fix needs a
-selection that is not yet evidence-reviewed.
+## Suspect names
 
-## Something else, and suspect names
-
-Records whose names read as test fixtures or sample runs — `OBTESTCASE`,
-`[sample run]` — are flagged by `make check`. Whether they are deleted, renamed
-or kept as fixtures is a curation decision about what the database is for.
+Also reported as "Something else". Records whose names read as test fixtures
+or sample runs — `OBTESTCASE`, `[sample run]` — are flagged by `make check`.
+Whether they are deleted, renamed or kept as fixtures is a curation decision
+about what the database is for.
 
 **Always escalate.** Never delete a record on this basis: the values may be in
 use in a typology, and `make check`'s linkage pass will not necessarily catch

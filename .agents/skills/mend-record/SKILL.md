@@ -42,6 +42,10 @@ running it at all, because a wrong citation is invisible once merged.
 - **Never attribute a derived parameter to the source of its underlying
   observations.** See "What the schema cannot express" below; this case is
   escalated, not bodged.
+- **Never change a `name` or `description` from the entry's contents alone.**
+  A label that disagrees with what the entry holds needs its source traced
+  first; see "The name or description is wrong" in
+  [reference/problem-classes.md](reference/problem-classes.md).
 - **One issue, one PR.** No sweeping several records into one change, however
   similar they look — each carries its own evidence. The one exception, for
   source-registry metadata only, is in AGENTS.md § Contributing changes.
@@ -123,18 +127,13 @@ the recipe for the class this issue falls into. It states, per class, what to
 read, what would settle the question, and — more important — what would *not*
 settle it.
 
-Three rules cut across every class:
+Two rules cut across every class:
 
 - **Read the record file itself**, not the site's rendering of it. The site is
   generated and can lag.
 - **Check whether the value is already elsewhere in the database.** A record
   that duplicates another exactly is often the same measurement entered twice,
   and the fix is a merge decision for a human rather than an edit.
-- **Trace the source before proposing any change.** Find out where the entry
-  came from before deciding what is wrong with it: its workbook history, its
-  photograph, its publications and its site, as the problem-classes recipe for
-  names sets out. The record's current contents describe the problem; they
-  rarely settle it.
 
 ## Phase 3 — Classify
 
