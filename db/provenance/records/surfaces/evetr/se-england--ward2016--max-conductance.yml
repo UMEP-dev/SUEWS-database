@@ -1,19 +1,19 @@
 provenance_record: records/surfaces/evetr/se-england--ward2016--max-conductance
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:55e0cb9863f351fe6802a49505a0f764f0daf8be82f87be43946949751a772d9
+record_revision: sha256:c1459ffd28bffa61f3e390ba9ef8f4e6be06ae854f48fd7ad661cb04cfebdff1
 dependency_revisions:
   sources:
     breuer2003: sha256:bc93e69b047884d6ad6dbab7429e60aa4af9b6dcf2cc6ac39a8d6bfacff224ef
     jarvi2011: sha256:c40522e721c027767eae1b9cd73748f954472b84ca83c411715958a70101f97f
-    ward2016: sha256:97c6129cb1bb06cc999b0e872c8a65bcd030705ca488daa18abc881580ae1da9
+    umep-dev2016a: sha256:6a0251f5934f643f4bba1dc2c6d042900cef839fa13f49b6a109d664a5f02451
   places:
-    se-england: sha256:9b3e4357b7b191d1bec5e46ff80080a36b4658bf9c587e12915116d1a9619961
+    generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
   records:
     records/surfaces/evetr/vancouver--jarvi2011--max-conductance: sha256:12cd9fe96f1d725b9187a1630d333cce27dddb8bf3836d84a8d334fb8196069e
 assessment:
   status: curation_required
-  assessed_at: '2026-08-24T07:16:33Z'
+  assessed_at: '2026-12-16T22:26:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -21,12 +21,14 @@ assessment:
   method: literature
   findings:
     name:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - breuer-table-7
-      - ward-context
-      note: Evergreen Tree matches the coniferous-forest category used by Breuer, but the SE England
-        qualifier is application context rather than the scope of the published statistic.
+      - jarvi-table-2
+      note: Evergreen Tree matches the Breuer et al. (2003) Table 7 coniferous-forest category and SUEWS's
+        evergreen-tree surface class. The legacy SE England qualifier has been dropped from name because
+        the stored value is a general temperate literature maximum rather than an SE England determination;
+        origin and the stable path retain the later UK application lineage.
     target:
       conclusion: supported
       evidence_ids:
@@ -36,37 +38,51 @@ assessment:
       conclusion: supported
       evidence_ids:
       - breuer-table-7
-      note: Breuer et al. (2003) Table 7 publishes maximum stomatal conductance of 7.4 mm s-1 for coniferous
-        forest, exactly matching the stored value.
+      note: Breuer et al. (2003) Table 7 (p. 286) publishes a maximum stomatal conductance of 7.4 mm s-1
+        for coniferous forest (mean 2.5, min 0.5, median 2.0, SD 1.6, N = 53), matching the stored value
+        exactly. Table 4 (p. 273) traces this maximum to greenhouse-grown (GRH) Pinus sylvestris (Sandford
+        and Jarvis 1986).
     source:
       conclusion: supported
       evidence_ids:
       - breuer-table-7
       - jarvi-table-2
-      - ward-context
+      - suews2016a-uk-codes
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/149
-      note: Breuer et al. directly publish the exact maximum. Järvi et al. later compile 7.4 into the
-        SUEWS vegetation table, while Ward et al. apply the configuration without republishing the parameter.
+      note: Breuer et al. (2003) directly publish the exact 7.4 mm s-1 coniferous-forest maximum. Järvi
+        et al. (2011) Table 2(a) (footnote c) and the SUEWS v2016a release workbook (SUEWS_Veg codes 551
+        and 661) later compile 7.4 into SUEWS inputs, whereas Ward et al. (2016) Sect. 3.2 (p. 6) apply
+        the UK configuration without printing the conductance (hence ward2016 is not recorded as a source
+        or compilation evidence item).
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - breuer-table-7
-      - ward-context
-      note: Breuer reports a global temperate coniferous-forest statistic, not an SE England determination.
-        The stable place retains later application context and still needs curation.
+      - jarvi-table-2
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      note: 'Breuer et al. (2003) Table 7 reports a global temperate coniferous-forest summary statistic
+        whose maximum comes from a greenhouse (GRH) Pinus sylvestris measurement (Table 4, p. 273), adopted
+        by Järvi et al. (2011) as a general SUEWS default rather than an SE England measurement. Under
+        the #990 A5 plan ("place and source will say where a value was determined, with the application
+        kept as context"), generic is the supported place while origin retains SE England.'
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - breuer-table-7
-      - ward-context
-      note: The parameter is a literature maximum compiled across temperate coniferous forests. Calling
-        the migrated application record regional SE England evidence is not established by the source.
+      - jarvi-table-2
+      note: Breuer et al. (2003) Table 7 (p. 286) presents 7.4 mm s-1 as the upper extreme across N =
+        53 compiled temperate coniferous-forest entries (anchored by a greenhouse Pinus sylvestris entry
+        in Table 4, p. 273), and Järvi et al. (2011) Table 2(a) adopt it as a general model parameter
+        rather than a site, city or regional SE England survey. Generic therefore reflects the evidence
+        reach of this published literature parameter without implying regional SE England representativeness
+        or field-typical behaviour.
     method:
       conclusion: supported
       evidence_ids:
       - breuer-table-7
-      note: The record transcribes a summary statistic published in earlier literature.
+      note: The record adopts a summary maximum published in earlier literature.
     identity:
       conclusion: curation_required
       evidence_ids:
@@ -74,9 +90,10 @@ assessment:
       - jarvi-table-2
       related_records:
       - records/surfaces/evetr/vancouver--jarvi2011--max-conductance
-      note: The related generic record carries the same value and source. Whether this stable SE England
-        application path should remain as a separate quoted-default record is a curation decision; this
-        source correction neither deletes nor merges it.
+      note: The related generic record records/surfaces/evetr/vancouver--jarvi2011--max-conductance carries
+        the same value (7.4 mm s-1) and source (breuer2003). Whether this stable SE England application
+        path should remain as a separate retained-lineage record or be merged is a curation decision;
+        this change neither deletes nor merges it.
   evidence:
   - id: breuer-table-7
     source: breuer2003
@@ -86,31 +103,42 @@ assessment:
       label: Table 7, parameter values for land covers in global temperate ecosystems
       page: 286
       url: https://doi.org/10.1016/S0304-3800(03)00274-6
-      note: Publishes maximum stomatal conductance gs of 7.4 mm s-1 for coniferous forest.
+      note: Publishes maximum stomatal conductance gs of 7.4 mm s-1 for coniferous forest (mean 2.5, min
+        0.5, median 2.0, SD 1.6, N = 53).
+    - kind: table
+      label: Table 4, stomatal conductance entries
+      page: 273
+      url: https://doi.org/10.1016/S0304-3800(03)00274-6
+      note: Records the underlying 7.4 mm s-1 entry for Pinus sylvestris measured in a greenhouse (GRH;
+        Sandford and Jarvis 1986).
   - id: jarvi-table-2
     source: jarvi2011
     role: compilation
     locators:
     - kind: table
-      label: Table 2, model parameter values by surface type
+      label: Table 2(a), model parameter values by surface type
       page: 223
       url: https://doi.org/10.1016/j.jhydrol.2011.10.001
-      note: Republishes gi,max 7.4 mm s-1 for evergreen trees and attributes the vegetation parameter
-        lineage to Breuer et al. (2003).
-  - id: ward-context
-    source: ward2016
+      note: Republishes gi,max 7.4 mm s-1 for coniferous/evergreen trees with footnote c attributing the
+        value to Breuer et al. (2003).
+  - id: suews2016a-uk-codes
+    source: umep-dev2016a
     role: compilation
     locators:
-    - kind: section
-      label: Sect. 3.2, model setup and parameters
-      page: 6
-      url: https://doi.org/10.1016/j.uclim.2016.05.001
-      note: Establishes the later two-site UK application context but does not publish the 7.4 conductance.
-  scientific_note: 'The citation defect is settled without changing the value: Breuer et al. (2003)
-    publishes the exact 7.4 mm s-1 coniferous-forest maximum and Järvi et al. later compile it for SUEWS;
-    Ward et al. do not publish it. The stable SE England path, name, place and regional class are retained
-    as migration/application identity rather than being treated as Breuer evidence. Human curation is
-    still required because an equivalent generic Breuer record already exists.'
-  evidence_revision: sha256:9783c8ff0ff6f204f87f44c4de42f2e5950680ce940cf6a2603d359ee151ed03
+    - kind: dataset
+      label: SUEWS v2016a release workbook, SUEWS_Veg sheet, vegetation codes 551 and 661
+      url: https://github.com/UMEP-dev/SUEWS/blob/a234969dc859b6728767135322b9d9fb4b11bba2/SUEWS_SiteInfo18_Lo.xlsm
+      note: Stores max conductance 7.4 mm s-1 for the Swindon (551) and London (661) evergreen-tree model
+        configurations.
+  scientific_note: Breuer et al. (2003) Table 7 (p. 286) publishes 7.4 mm s-1 as the coniferous-forest
+    maximum across N = 53 compiled temperate entries, traced in Table 4 (p. 273) to greenhouse-grown (GRH)
+    Pinus sylvestris (Sandford and Jarvis 1986). Järvi et al. (2011) Table 2(a) (footnote c) and the SUEWS
+    v2016a release workbook (SUEWS_Veg codes 551 and 661) compile 7.4 as the SUEWS evergreen-tree default,
+    while Ward et al. (2016) Sect. 3.2 (p. 6) apply the UK configuration without printing the parameter.
+    Active place and representativeness are generic, matching the published literature scope, and the
+    legacy SE England qualifier has been dropped from name while preserving the stable path, origin and
+    legacy_id. Human curation remains required under identity because an equivalent generic Breuer record
+    already exists at records/surfaces/evetr/vancouver--jarvi2011--max-conductance.
+  evidence_revision: sha256:3f3d6d7bd901c69f0415771ef12dfacb3609e4f9e41b4b0dad0055879bc2d990
 verification:
   attestations: []
