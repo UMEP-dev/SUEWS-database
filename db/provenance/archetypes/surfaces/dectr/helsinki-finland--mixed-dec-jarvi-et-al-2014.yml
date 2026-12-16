@@ -1,13 +1,13 @@
 provenance_record: archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:4de4bfd7d1350bcbb144e4f1cc2b636466306eb74ade0c8a941e524c0ca489ad
+record_revision: sha256:9938db0a9c22403f6ff8d1958dab515dd5d81f0e6a29b5193eaee7068744fed1
 dependency_revisions:
   sources: {}
   places:
     helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
   records:
-    archetypes/surfaces/dectr/helsinki-finland--deciduous-street-trees-havu-et-al-2022: sha256:a4c4bccd6e7b906ee40bde8c64cf5f300f337e146d7ee2ad4d0458c30a590c0d
+    archetypes/surfaces/dectr/helsinki-finland--deciduous-street-trees-havu-et-al-2022: sha256:554f7575850c10a1eb840b855d00554b851549a7f55872a32e0133911c8b02ba
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-street: sha256:7a33e6f9c8d1329cf3b8e0d8e18a8944a954ac46729461720613cc7acc408d5e
     records/surfaces/dectr/helsinki--havu-m2024--lai-power: sha256:84125eb22856dab494e985356ecf19d2588c12b4e20b74197b931f20be6f1c96
@@ -46,9 +46,17 @@ assessment:
         conductance declares source breuer2003, so a label naming a 2014 study stands over a selection
         made from later and earlier work. The biogenic component is named "Deciduous trees - street",
         which is not a mixed deciduous cover and is the record the street-trees composite does not take.
-        Whether the label or the selection should move is a curation decision.'
+        Whether the label or the selection should move is a curation decision. Maintainer decision (16
+        December 2026, issue 990): renamed from ''Mixed Dec, Järvi et al (2014)'' to ''Mixed deciduous
+        trees, Helsinki'' so that the name describes what the entry assembles; no component or exported
+        value changed. The new name no longer credits one study for a selection drawn from several. The
+        name stays curation_required for one remaining question: the biogen_co2 slot takes the ''Deciduous
+        trees - street'' record while archetypes/surfaces/dectr/helsinki-finland--deciduous-street-trees-havu-et-al-2022
+        does not. Swapping them would change exported values and is left open.'
       related_records:
       - archetypes/surfaces/dectr/helsinki-finland--deciduous-street-trees-havu-et-al-2022
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
       conclusion: supported
       evidence_ids:
@@ -209,6 +217,6 @@ assessment:
     from the entries and are not faults in the stored values. A maintainer should read the two Helsinki
     typologies against their publications together, since a swap in one implies the other. The components''
     values remain subject to their own evidence assessments; this review does not revisit them.'
-  evidence_revision: sha256:120711897f4a09012d8856507cb6e8b57e7f80eb14c75025b2a3a34a782964aa
+  evidence_revision: sha256:3639d1d8769230db201f793492560fb7608b770bd0c48403e2d77358ee92b072
 verification:
   attestations: []

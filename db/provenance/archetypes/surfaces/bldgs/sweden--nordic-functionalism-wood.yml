@@ -1,14 +1,14 @@
 provenance_record: archetypes/surfaces/bldgs/sweden--nordic-functionalism-wood
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:6c25e4f477238aacd946bc7cc48053261f076839411405061101e55b47d5f34e
+record_revision: sha256:03bce18712a82c6088e0f5203742c8496d513347d13cc8b7bd16a05f046899ad
 dependency_revisions:
   sources: {}
   places:
     sweden: sha256:6ea90f635d11649358ce77ad84b1d35252306a1a3fba8ded2f78a4855d1590af
   records:
     archetypes/surfaces/bldgs/sweden--detached-houses-wood: sha256:4177e91fd7df0eda358546fb802d56703fb503c54017fcae81f3a52a972e4cc8
-    archetypes/surfaces/bldgs/sweden--mixed-city: sha256:342bfce26ee05c3bf7b5088110dbf7aa34f3ec8a518969c97be0c15dd56353ee
+    archetypes/surfaces/bldgs/sweden--mixed-city: sha256:63566f6acbd56847f552beab787017f4731cb45fa69bfe4c6c91891f2199074c
     records/constructions/sweden--bjork2002--nordic-functionalism-mid-1900s: sha256:963d9d8604a87241f4d84459869855d24a2ad2fc6b253c75921d083896ff01e1
     records/ohm/helsinki--jarvi2014--buildings: sha256:de4cbdafdfa8a2d9266cc504cdfbb245abdc69a6ec374bd03fadcca2968e68ec
     records/surfaces/bldgs/gothenburg--oke1987--albedo--wood: sha256:e3e4dbff772b33c6ef5a9f31b2df19011a79a86be1c1284fc173b7955c615aba
@@ -26,7 +26,7 @@ assessment:
   method: assembled
   findings:
     name:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-constructions-sweden-bjork2002-nordic-functionalism-mid-1900s
       - component-surfaces-bldgs-gothenburg-oke1987-albedo-wood
@@ -37,7 +37,12 @@ assessment:
         the composite''s Wood qualifier is the albedo row records/surfaces/bldgs/gothenburg--oke1987--albedo--wood,
         named Wood. That construction is also the only Nordic Functionalism record in records/constructions,
         so no wood variant was passed over. A maintainer should decide whether the composite''s name claims
-        more than it assembles or whether a wood-framed fabric record is missing.'
+        more than it assembles or whether a wood-framed fabric record is missing. Maintainer decision
+        (16 December 2026, issue 990): renamed from ''Nordic Functionalism, Wood'' to ''Nordic Functionalism,
+        wood albedo'' so that the name describes what the entry assembles; no component or exported value
+        changed.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
       conclusion: supported
       evidence_ids:
@@ -160,6 +165,6 @@ assessment:
     while one of its seven components is a city row; OHM comes from Helsinki, while albedo,
     emissivity, snowpack_limit, water storage and drainage are generic because no Swedish record for those quantities exists.
     None of this requires a component value to change.
-  evidence_revision: sha256:e0f8add4d92297d67afde8b6ac3580c3ed1d630041b40529875c99bf7fafe547
+  evidence_revision: sha256:14f7662e4811207e62939fb5d595e1546309c1fdff71b4ad20da625cd34a9c01
 verification:
   attestations: []

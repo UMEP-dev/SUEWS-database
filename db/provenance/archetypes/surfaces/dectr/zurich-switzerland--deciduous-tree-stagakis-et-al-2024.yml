@@ -1,7 +1,7 @@
 provenance_record: archetypes/surfaces/dectr/zurich-switzerland--deciduous-tree-stagakis-et-al-2024
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:ff8ca653954309f8d20bfb653a8afb48a8b8220d653acbe15c94675dbbc1eb20
+record_revision: sha256:26b99c4055d3fad29a85285553863dedd365120ab581c3456250039a56364d60
 dependency_revisions:
   sources: {}
   places:
@@ -30,7 +30,7 @@ assessment:
   method: assembled
   findings:
     name:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-surfaces-dectr-zurich-stagakis-s2024-lai-power
       - component-surfaces-dectr-zurich-stagakis-s2024-max-conductance
@@ -46,7 +46,13 @@ assessment:
         a label-curation question. The label also covers only two of the four Zurich slots: the leaf_area_index
         component is records/surfaces/dectr/zurich--jarvi2011--lai, an archived unreferenced sample whose
         0/4.8 range differs from the 0.66/4.8 Trees range in Stagakis Supplement Table S3, while the maximum
-        conductance is sourced breuer2003.'
+        conductance is sourced breuer2003. Maintainer decision (16 December 2026, issue 990): renamed
+        from ''Deciduous Tree Stagakis et al. 2024'' to ''Deciduous Tree, Stagakis et al. (2025)'' so
+        that the name describes what the entry assembles; no component or exported value changed. The
+        year now matches the stagakis-s2024 entry in db/sources.yml, which records year 2025; the entry
+        path keeps 2024.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
       conclusion: supported
       evidence_ids:
@@ -207,6 +213,6 @@ assessment:
     values remain subject to their own evidence assessments; this review does not revisit them. The corrected
     biogen_co2 component has three values directly supported by Supplement Table S3 and three retained
     values whose provenance remains unresolved.
-  evidence_revision: sha256:4407ccbe45b0ce7d22d7795fe8f7c47b791bd1b3f897ccc2ba3ebca1efa58f8e
+  evidence_revision: sha256:b5f12f32ae1203ff551621036e0ebacd4e43fe875de82e871bccdebe7da460bc
 verification:
   attestations: []

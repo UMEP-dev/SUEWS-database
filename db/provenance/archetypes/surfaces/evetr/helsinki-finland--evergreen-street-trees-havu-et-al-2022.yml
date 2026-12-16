@@ -1,7 +1,7 @@
 provenance_record: archetypes/surfaces/evetr/helsinki-finland--evergreen-street-trees-havu-et-al-2022
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:f09cd2030a94be38383a7fa7ca77904345ca6bfa54260f8dd18fe2e588a73650
+record_revision: sha256:1ff2e28eb198ed5d60ed17f23b7b24ae223b8571834ba339840f2d1383a1a5fa
 dependency_revisions:
   sources: {}
   places:
@@ -9,7 +9,7 @@ dependency_revisions:
   records:
     archetypes/surfaces/evetr/helsinki-finland--evergreen-forest-trees-havu-et-al-2024: sha256:e0d05425776ad08c021daddb3a2325d57a9a951d60cd4f063caaf8bb966a19a2
     archetypes/surfaces/evetr/helsinki-finland--evergreenpark-trees-havu-et-al-2024: sha256:b78d5d5e4d429f2988a0e09b00e36a1159d69a48d3518fb732ee9bd20b663496
-    archetypes/surfaces/evetr/helsinki-finland--mixed-evergreen-trees-jarvi-et-al-2014: sha256:00a4675505a7c4464c53c41816bcfd837ce356c415512c6beb4521a3a85df44f
+    archetypes/surfaces/evetr/helsinki-finland--mixed-evergreen-trees-jarvi-et-al-2014: sha256:cfb2d890f31191020c2b4766993fd9affb55c98ee6a0abb158d0a959d3699c57
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/evetr/generic--unreferenced--porosity: sha256:f39fa7f5617d2a49c5716789470db32b64c93e5c011d5001318910d9cef000fa
     records/surfaces/evetr/helsinki--havu-m2024--biogen-co2--evergreen-trees-street: sha256:8569731d017f27d91401e5a477ff7a156f6e136bce644f5f0e6a6fcc9d1100a7
@@ -32,7 +32,7 @@ assessment:
   method: assembled
   findings:
     name:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-surfaces-evetr-helsinki-havu-m2024-biogen-co2-evergreen-trees
       - component-surfaces-evetr-helsinki-havu-m2024-lai-power
@@ -43,9 +43,14 @@ assessment:
         park ones. The year is not. db/sources.yml holds one key naming Havu as first author, havu-m2024,
         recorded with year 2024, and no source in that registry carries year 2022 at all. The street-specific
         biogen_co2 and maximum-conductance components declare source havu-m2024. Either the label''s year
-        is wrong or the composite
-        was built from a publication that was never registered. Naming a candidate 2022 paper would be
-        a fabrication, so a maintainer has to settle it.'
+        is wrong or the composite was built from a publication that was never registered. Naming a candidate
+        2022 paper would be a fabrication, so a maintainer has to settle it. Maintainer decision (16 December
+        2026, issue 990): renamed from ''Evergreen Street trees, Havu et al. 2022'' to ''Evergreen street
+        trees, Havu et al. (2024)'' so that the name describes what the entry assembles; no component
+        or exported value changed. The year now matches the havu-m2024 source its Havu components declare;
+        the entry path keeps 2022.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
       conclusion: supported
       evidence_ids:
@@ -225,6 +230,6 @@ assessment:
     registered. Drainage is now explicitly generic land-cover literature evidence, with Havu's later Helsinki
     application recorded in its own sidecar. Water storage is a Swindon site value used in this Helsinki
     city typology, while snowpack_limit is a generic Järvi default; the site-to-city transfer requires curation.
-  evidence_revision: sha256:dc2e886029fbac1ad6f877f629072221022d40b2b6cfed70fe10216c00cd8c34
+  evidence_revision: sha256:50e96bb755d0c05ce32e0f66a96c7568e0ea23d2665766288fb30107e99ba647
 verification:
   attestations: []
