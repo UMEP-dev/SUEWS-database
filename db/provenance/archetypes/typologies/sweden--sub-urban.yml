@@ -11,7 +11,7 @@ dependency_revisions:
     archetypes/surfaces/paved/sweden--asphalt-mixed-city: sha256:be941d8ae1ea8514ce7629ac3e0c3daa062e394256ab58ecd33bc7ff7f9ed9f5
 assessment:
   status: agent_assessed
-  assessed_at: '2026-12-16T12:52:43Z'
+  assessed_at: '2026-12-16T13:23:29Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -53,8 +53,7 @@ assessment:
       evidence_ids:
       - component-surfaces-bldgs-sweden-detached-houses-wood
       - component-surfaces-paved-sweden-asphalt-mixed-city
-      note: The composite claims place 'sweden', and both components declare place 'sweden', so the typology
-        is assembled from Swedish rows. The paved slot now takes archetypes/surfaces/paved/sweden--asphalt-mixed-city
+      note: The composite claims place 'sweden', and both components declare place 'sweden', so both slots take archetypes declaring place sweden; the paved archetype's own components are borrowed from elsewhere, which its own review leaves open under representativeness. The paved slot now takes archetypes/surfaces/paved/sweden--asphalt-mixed-city
         in place of the Helsinki surface archetypes/surfaces/paved/helsinki--kumpula it took before, as
         agreed on https://github.com/UMEP-dev/SUEWS-database/issues/990 on 16 December 2026. That settles
         the question this finding raised, whether country or sub-urban character should govern the slot,
@@ -118,6 +117,6 @@ assessment:
     rows as the Helsinki paved archetypes; only its emissivity row differs (records/surfaces/paved/generic--kotthaus2014--emissivity--grey-white-concrete-new,
     emis 0.92, against records/surfaces/paved/helsinki--jarvi2014--emissivity, emis 0.91). The components'
     own selections and values remain subject to their own assessments; this review does not revisit them.
-  evidence_revision: sha256:2bd71b8da9ea9ca5f8e49af5bf31f3347597418524e0731e57500a6c33c43d08
+  evidence_revision: sha256:2a919ee5046cf0192a484c4552eab93e02ceec664085e1dba3fb7ab8a3d43ca2
 verification:
   attestations: []

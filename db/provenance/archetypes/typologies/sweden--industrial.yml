@@ -12,8 +12,8 @@ dependency_revisions:
     archetypes/typologies/sweden--sub-urban: sha256:cb919a360afe65eae173d9175e098678e230b596581937b43ffd126c4910b14c
     archetypes/typologies/sweden--traditional-stone-house-neighbourhood: sha256:33aff7d9bcad019060fd741d44b4d06c540972adec8bc8b51c1ec945a4634cf1
 assessment:
-  status: agent_assessed
-  assessed_at: '2026-12-16T12:52:43Z'
+  status: curation_required
+  assessed_at: '2026-12-16T13:23:03Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -47,36 +47,39 @@ assessment:
     source:
       conclusion: not_applicable
       note: The composite claims no composition source, and the repository records no published rationale
-        for pairing these two Swedish archetypes. The choice of paved component was made on the tracking
-        issue recorded under the place finding, which is a maintainer decision rather than a publication.
+        for pairing these two Swedish archetypes. The paved component was switched to match the two entries
+        agreed on the tracking issue recorded under the place finding; for this entry that switch still
+        awaits the data owner's confirmation, which is a maintainer decision rather than a publication.
         The components' own selections belong to their composition assessments, not to this review.
     place:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids:
       - component-surfaces-bldgs-sweden-industry
       - component-surfaces-paved-sweden-asphalt-mixed-city
       note: The composite claims place sweden, and both components declare place sweden. The paved slot
         now takes archetypes/surfaces/paved/sweden--asphalt-mixed-city in place of archetypes/surfaces/paved/helsinki--kumpula,
-        a Helsinki archetype, under the switch agreed on https://github.com/UMEP-dev/SUEWS-database/issues/990
-        on 16 December 2026. The question put on that issue named archetypes/typologies/sweden--sub-urban
-        and archetypes/typologies/sweden--traditional-stone-house-neighbourhood; this entry, which carried
-        the same substitution, was switched together with them. No industrial or warehouse paved archetype
-        exists among the seven under archetypes/surfaces/paved, so the slot takes the generic Swedish
-        asphalt surface that all seven Swedish typologies now share.
+        a Helsinki archetype. The question put on https://github.com/UMEP-dev/SUEWS-database/issues/990
+        named only archetypes/typologies/sweden--sub-urban and archetypes/typologies/sweden--traditional-stone-house-neighbourhood,
+        and the data owner agreed to switch those two on 16 December 2026. This entry carried the same
+        substitution and is switched together with them, but that extension has not yet been confirmed
+        by the data owner, so the finding stays open until the confirmation is recorded. No industrial
+        or warehouse paved archetype exists among the seven under archetypes/surfaces/paved, so the slot
+        takes the generic Swedish asphalt surface that all seven Swedish typologies would then share.
       related_records:
       - archetypes/typologies/sweden--sub-urban
       - archetypes/typologies/sweden--traditional-stone-house-neighbourhood
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids:
       - component-surfaces-bldgs-sweden-industry
       - component-surfaces-paved-sweden-asphalt-mixed-city
       note: The composite declares representativeness regional, and both components declare regional,
         so no single city's archetype stands in a slot of a composite claiming national reach. Before
         the paved slot switched to the Swedish archetype under https://github.com/UMEP-dev/SUEWS-database/issues/990
-        on 16 December 2026, it took a Helsinki archetype declaring city.
+        on 16 December 2026, it took a Helsinki archetype declaring city. This is the same decision as
+        the place finding and stays open with it until the data owner confirms the switch for this entry.
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
     method:
@@ -117,10 +120,11 @@ assessment:
   scientific_note: Sweden's industrial typology is now Swedish on both sides. Its building side is archetypes/surfaces/bldgs/sweden--industry,
     place sweden and representativeness regional, which is what a Swedish national typology should select
     and is the only industrial building archetype the database holds. Its paved side is archetypes/surfaces/paved/sweden--asphalt-mixed-city,
-    place sweden and representativeness regional, the surface all seven Swedish typologies now share.
+    place sweden and representativeness regional, the surface all seven Swedish typologies now take.
     Until 16 December 2026 the slot took archetypes/surfaces/paved/helsinki--kumpula, a Helsinki city
     archetype, and the switch was made together with archetypes/typologies/sweden--sub-urban and archetypes/typologies/sweden--traditional-stone-house-neighbourhood
-    under https://github.com/UMEP-dev/SUEWS-database/issues/990, where the question named those two entries.
+    under https://github.com/UMEP-dev/SUEWS-database/issues/990, where the question named only those two
+    entries; the extension to this entry awaits the data owner's confirmation.
     What remains genuinely unavailable is an industrial paved surface, since none of the seven paved archetypes
     describes one, so the slot takes a generic asphalt surface either way. The Swedish paved archetype
     selects the same albedo, water storage, drainage, construction, snow limit and OHM rows as the Helsinki
@@ -129,6 +133,6 @@ assessment:
     are filled, each takes a component declaring the target that slot needs, and the pair appears in no
     other entry. The components' own compositions and values remain subject to their own assessments;
     this review does not revisit them.
-  evidence_revision: sha256:f20c5d8efb1dda0586a7133b967ef9f6c4495a2f6320fd5ec485c701690cb525
+  evidence_revision: sha256:19fe534d9277002518d542c6f145a16e93df8d741ce61298942780d57ce1b081
 verification:
   attestations: []
