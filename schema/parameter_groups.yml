@@ -84,10 +84,10 @@ groups:
       between lai_min and lai_max under a particular LAI equation.
       Coefficients fitted for one equation do not transfer to another.
     evidence: >
-      lai_type appears in both record families, and check_db currently finds
-      three archetypes that mix equations, the same three the legacy checker
-      found in the table format: grass at Vancouver (irrigated sample run),
-      Swindon and London (the Grass default most Region entries point at).
+      lai_type appears in both record families. The legacy table checker
+      found three mismatches: grass at Vancouver (irrigated sample run),
+      Swindon and London. The current linkage check reports one mismatch,
+      in the Beijing grass archetype.
     related:
       - group: vegetation_growth_thresholds
         linkage: unclassified
@@ -196,5 +196,5 @@ unclassified:
   - records/anthropogenic
   - records/profiles
   - records/constructions
-  - archetypes (all: which record combinations a composite may legitimately
-    bundle)
+  - "archetypes (all: which record combinations a composite may legitimately
+    bundle)"
