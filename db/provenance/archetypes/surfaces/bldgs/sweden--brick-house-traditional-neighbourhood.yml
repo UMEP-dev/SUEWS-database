@@ -1,7 +1,7 @@
 provenance_record: archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:f1d978d90a398d73c2afb30ac14aa27c846f79d63416e6938e2f125233c17ef6
+record_revision: sha256:4e84577f413ae9e6f0ece9fefd58c7fef6402a3d1ba9a044cab7251ef4734e27
 dependency_revisions:
   sources: {}
   places:
@@ -18,7 +18,7 @@ dependency_revisions:
     records/surfaces/bldgs/london--ward2016--albedo: sha256:c8672d5e57524679e92d314ed210df6db2f43822e3669d986cf634d584a61df1
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T01:20:00Z'
+  assessed_at: '2026-12-16T13:48:24Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -26,23 +26,38 @@ assessment:
   method: assembled
   findings:
     name:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-constructions-gothenburg-bjork2002-traditional-neighbourhood
       related_records:
       - archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
-      note: The name field of the composite reads 'Brick House, Traditional Neighbourhood'. Its construction
-        slot takes records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s,
-        whose own name reads 'Archived UMEP 4.4.3 Traditional Neighbourhood construction' and whose wall stack is records/materials/generic--cibse2015--wood
+      note: 'The composite was formerly named ''Brick House, Traditional Neighbourhood'' and is now named
+        ''Landshövdingehus, Traditional Neighbourhood''. Its construction slot takes records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s,
+        named ''Archived UMEP 4.4.3 Traditional Neighbourhood construction'', whose wall stack is records/materials/generic--cibse2015--wood
         at 0.025 m, records/materials/generic--hertwig2024a--felt-sheathing at 0.001 m, records/materials/generic--cibse2015--wood
         at 0.075 m, records/materials/generic--cibse2015--wood at 0.025 m and records/materials/generic--hertwig2024a--plaster-dense
-        at 0.025 m. No layer is brick, and the roof is clay tile over wood. The one bjork2002 construction
-        in the database whose wall does carry brick is records/constructions/gothenburg--bjork2002--traditional-stone-neighbourhood-city-late-1800s-early-1900s,
-        with records/materials/generic--hertwig2024a--brick-protected at 0.29 m, and that record is taken
-        by archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood. The archetype named
-        for brick therefore has a timber wall while the archetype named for stone has a brick wall. This
-        review does not assert that the two selections were exchanged; it records that the name and the
-        selected construction disagree, and a maintainer must decide which of the two is wrong.
+        at 0.025 m, under a clay-tile roof; no layer is brick or stone. Tracing the entry''s source makes
+        an exchange of selections unlikely and suggests that the old label named only part of the building.
+        In the UMEP workbook (suews_database_manager/data/database.xlsx in UMEP-dev/UMEP) the entry, legacy_id
+        20240005, already took the construction with this id, legacy_id 37243437, before commit cbff10a
+        (9 June 2025), when its wall was wood, air, wood, clay tile and air, citing the same Björk et
+        al. book. That commit rewrote the construction as the present Gothenburg timber wall and, in the
+        same change, added the brick construction records/constructions/gothenburg--bjork2002--traditional-stone-neighbourhood-city-late-1800s-early-1900s
+        (37259482), the archetype archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
+        (20258001) and the typology archetypes/typologies/sweden--traditional-stone-house-neighbourhood
+        (12251392), linked to one another as they are now. The typology that selects this entry, archetypes/typologies/sweden--traditional-neighborhood,
+        is illustrated by a photograph of Kvarteret Åkermyntan, Lugnet 8, Gothenburg, built 1931-1934
+        (db/images.yml), which Wikimedia Commons files in its category Landshövdingehus. The photograph
+        shows a brick ground floor under two storeys clad in vertical timber boarding, which matches the
+        type as Swedish Wikipedia (''Landshövdingehus'') defines it: a masonry ground floor with timber
+        upper storeys. The timber wall is consistent with the upper storeys, which make up most of the
+        facade; the brick ground floor is not represented, because one construction can describe only
+        one wall. ''Brick House'' most likely referred to the ground floor alone. Under item A4 of the
+        plan on issue 990, that a name should describe what the entry assembles, the entry was renamed
+        for its building type, of which only the timber storeys are represented; no component or exported
+        value changed.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
       conclusion: supported
       evidence_ids:
@@ -68,7 +83,7 @@ assessment:
     source:
       conclusion: not_applicable
       note: The composite claims no composition source, and the repository records no published rationale
-        for assembling these particular records into a Swedish brick-house traditional neighbourhood.
+        for assembling these particular records into a Swedish landshövdingehus traditional neighbourhood.
         The sources of the components belong to their own evidence assessments, not to this review.
     place:
       conclusion: curation_required
@@ -82,8 +97,8 @@ assessment:
       - component-ohm-helsinki-jarvi2014-buildings
       note: The composite claims Sweden. Construction is the sole Swedish component, with place gothenburg.
         Albedo declares london; OHM declares helsinki; emissivity, water storage, drainage and snow_lim_patch
-        are generic. The snow default is forced because it is the only buildings snowpack_limit record; the
-        London albedo choice and predominantly non-Swedish assembly remain the curation questions.
+        are generic. The snow default is forced because it is the only buildings snowpack_limit record;
+        the London albedo choice and predominantly non-Swedish assembly remain the curation questions.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -94,9 +109,9 @@ assessment:
       - component-constructions-gothenburg-bjork2002-traditional-neighbourhood
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-helsinki-jarvi2014-buildings
-      note: The regional composite has one site component, albedo; two city components, OHM and construction; and four generic components,
-        emissivity, water storage, drainage and snow_lim_patch.
-        None is regional, so the national-scale composition remains a curation decision.
+      note: The regional composite has one site component, albedo; two city components, OHM and construction;
+        and four generic components, emissivity, water storage, drainage and snow_lim_patch. None is regional,
+        so the national-scale composition remains a curation decision.
     method:
       conclusion: supported
       note: An assembly of existing records into slots; the composite produces no value of its own.
@@ -135,9 +150,10 @@ assessment:
   - id: component-surfaces-bldgs-helsinki-ward2016-water-storage
     record: records/surfaces/bldgs/helsinki--ward2016--water-storage
     role: component
-    note: Fills water_storage. The stable Helsinki-path record declares target land_cover.bldgs, name Building,
-      place generic, representativeness generic, applicable_scale land_cover, source jarvi2011 and method literature.
-      Its Helsinki origin preserves migration/application lineage; the value is published as a generic Building parameter.
+    note: Fills water_storage. The stable Helsinki-path record declares target land_cover.bldgs, name
+      Building, place generic, representativeness generic, applicable_scale land_cover, source jarvi2011
+      and method literature. Its Helsinki origin preserves migration/application lineage; the value is
+      published as a generic Building parameter.
   - id: component-surfaces-bldgs-helsinki-jarvi2011-drainage
     record: records/surfaces/bldgs/helsinki--jarvi2011--drainage
     role: component
@@ -146,10 +162,10 @@ assessment:
   - id: component-constructions-gothenburg-bjork2002-traditional-neighbourhood
     record: records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s
     role: component
-    note: Fills construction. The record declares target construction, name 'Archived UMEP 4.4.3
-      Traditional Neighbourhood construction', place gothenburg, origin 'Gothenburg, Sweden',
-      representativeness city, source unreferenced and method assumed; its wall stack is wood, felt
-      sheathing, wood, wood and dense plaster, with no brick layer.
+    note: Fills construction. The record declares target construction, name 'Archived UMEP 4.4.3 Traditional
+      Neighbourhood construction', place gothenburg, origin 'Gothenburg, Sweden', representativeness city,
+      source unreferenced and method assumed; its wall stack is wood, felt sheathing, wood, wood and dense
+      plaster, with no brick layer.
   - id: component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
     record: records/surfaces/bldgs/helsinki--jarvi2014--snow-lim
     role: component
@@ -163,21 +179,24 @@ assessment:
     note: Fills the summer_wet, summer_dry, winter_wet and winter_dry ohm slots. The record declares target
       ohm_coefficients, name 'Roof (own for SMEAR III, Helsinki) [750]', place helsinki, representativeness
       city, source unreferenced and method calculated, and carries no season_label.
-  scientific_note: 'Two things are wrong with this composite and they are independent. The first is the
-    name. The entry is called ''Brick House, Traditional Neighbourhood'', but the construction it selects,
-    records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s, has a wall of
-    wood, felt sheathing, wood, wood and dense plaster under a clay-tile roof, with no brick anywhere
-    in the stack. The bjork2002 construction that does carry brick, records/constructions/gothenburg--bjork2002--traditional-stone-neighbourhood-city-late-1800s-early-1900s
-    with records/materials/generic--hertwig2024a--brick-protected at 0.29 m, is the one taken by the archetype
-    named for stone. That is a striking pattern but it is not proof of a swap, and this review will not
-    assert one: what is established is that the label and the selected construction disagree, and a maintainer
-    must decide whether to rename the archetype or reselect its construction. The second problem is scale
-    and place together. The composite claims a Swedish regional typology, yet exactly one component is
-    Swedish; one component is site evidence, two are city evidence and four are generic, so the country
-    default remains assembled from narrower or non-Swedish evidence. Some of that is forced by what
-    the database holds, but the albedo is not: two generic archived configurations with Gothenburg lineage
-    exist, Wood and ''Industry, dark roofs'', and neither was taken. The whole Swedish buildings family shares this shape, so it should
-    be settled once rather than seven times. This review does not revisit any component value.'
-  evidence_revision: sha256:b5b54f2ed6390666b49e89f1e86b34a54d52eaa3213ee0c89a2f8a0bc40bd7e3
+  scientific_note: 'Two questions were open on this composite and they are independent. The first, the
+    name, is answered. The entry was called ''Brick House, Traditional Neighbourhood'', but the construction
+    it selects, records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s, has
+    a wall of wood, felt sheathing, wood, wood and dense plaster under a clay-tile roof, while the brick
+    bjork2002 construction is taken by the archetype named for stone. That pattern looked like a swap,
+    but the source trace makes one unlikely: the UMEP workbook history (commit cbff10a, 9 June 2025) shows
+    this entry keeping its construction id while that construction was rewritten as timber, and the brick
+    construction, the ''Stone Houses'' archetype and its typology added together and linked as they are
+    now, and the photograph of the typology that selects this entry shows a Gothenburg landshövdingehus,
+    brick below and timber above. The entry is now named ''Landshövdingehus, Traditional Neighbourhood''.
+    Its one construction represents the timber storeys, and the brick ground floor is not represented.
+    The second problem is scale and place together. The composite claims a Swedish regional typology,
+    yet exactly one component is Swedish; one component is site evidence, two are city evidence and four
+    are generic, so the country default remains assembled from narrower or non-Swedish evidence. Some
+    of that is forced by what the database holds, but the albedo is not: two generic archived configurations
+    with Gothenburg lineage exist, Wood and ''Industry, dark roofs'', and neither was taken. The whole
+    Swedish buildings family shares this shape, so it should be settled once rather than seven times.
+    This review does not revisit any component value.'
+  evidence_revision: sha256:c1cbd16dc4dc7b54bcac9138b4789c66401d34210f9ce5b9dc2b18b25255b6de
 verification:
   attestations: []

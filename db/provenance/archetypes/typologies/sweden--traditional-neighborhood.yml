@@ -1,18 +1,18 @@
 provenance_record: archetypes/typologies/sweden--traditional-neighborhood
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:4f3fed8fba678cd69748e91d13c635c2839b9c4357e1fa5f03cee4e734a7548c
+record_revision: sha256:a0250b773543de3c2125ba5fcf409fe2a90953ca7c11d3cc9342646c6635e829
 dependency_revisions:
   sources: {}
   places:
     sweden: sha256:6ea90f635d11649358ce77ad84b1d35252306a1a3fba8ded2f78a4855d1590af
   records:
-    archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood: sha256:f1d978d90a398d73c2afb30ac14aa27c846f79d63416e6938e2f125233c17ef6
+    archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood: sha256:4e84577f413ae9e6f0ece9fefd58c7fef6402a3d1ba9a044cab7251ef4734e27
     archetypes/surfaces/paved/sweden--asphalt-mixed-city: sha256:be941d8ae1ea8514ce7629ac3e0c3daa062e394256ab58ecd33bc7ff7f9ed9f5
     archetypes/typologies/sweden--traditional-stone-house-neighbourhood: sha256:4ead611aa3c47ac1d57475781fb51e45a6ca526bb02a2b05d034cf54c221770d
 assessment:
-  status: curation_required
-  assessed_at: '2026-08-23T01:20:00Z'
+  status: agent_assessed
+  assessed_at: '2026-12-16T13:48:24Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -20,19 +20,29 @@ assessment:
   method: assembled
   findings:
     name:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-surfaces-bldgs-sweden-brick-house-traditional-neighbourhood
-      note: 'The composite is named ''Traditional neighborhood'' and described as ''Traditional neighborhood
-        (Stone houses)''. The bldgs slot takes archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood,
-        named ''Brick House, Traditional Neighbourhood'', whose construction is records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s,
-        named ''Archived UMEP 4.4.3 Traditional Neighbourhood construction''. The description therefore says stone while the
-        component it selects says brick, and this database keeps the two apart: archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
-        exists separately, is named ''Stone Houses, Traditional Neighbourhood'', rests on records/constructions/gothenburg--bjork2002--traditional-stone-neighbourhood-city-late-1800s-early-1900s,
-        and is the bldgs component of archetypes/typologies/sweden--traditional-stone-house-neighbourhood.
-        Either the description names a wall material this composite does not assemble, or the wrong building
-        archetype fills the slot. Nothing in the repository decides which, and the two fixes are not equivalent,
-        so a maintainer must settle it.'
+      note: 'The composite is named ''Traditional neighborhood''. It was formerly described as ''Traditional
+        neighborhood (Stone houses)'' while its bldgs component, archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood,
+        was named ''Brick House, Traditional Neighbourhood'' and rests on a timber construction, records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s.
+        The source trace indicates that the bldgs slot is filled as intended and that neither label described
+        the whole building. The entry''s photograph shows Kvarteret Åkermyntan, Lugnet 8, Gothenburg,
+        built 1931-1934 (db/images.yml), which Wikimedia Commons files in its category Landshövdingehus.
+        The photograph shows a brick ground floor under two storeys clad in vertical timber boarding,
+        which matches the type as Swedish Wikipedia (''Landshövdingehus'') defines it: a masonry ground
+        floor with timber upper storeys. ''Stone houses'' fits only the ground floor, and only in the
+        broad Swedish sense of ''sten'' as masonry; ''Brick House'' most likely referred to the ground
+        floor alone. The UMEP workbook history agrees: this typology (legacy_id 12240002) carried the
+        same photograph and the same bldgs selection (20240005) before commit cbff10a (9 June 2025), which
+        added the stone-city entries separately, as archetypes/typologies/sweden--traditional-stone-house-neighbourhood
+        with its own brick construction. The description now reads ''Traditional neighborhood (landshövdingehus:
+        brick ground floor, timber upper storeys)'' and the component is named ''Landshövdingehus, Traditional
+        Neighbourhood'', under item A4 of the plan on issue 990, that a name should describe what the
+        entry assembles. The component''s one construction represents the timber storeys only, which its
+        own review records. No component or exported value changed.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
       conclusion: supported
       evidence_ids:
@@ -93,17 +103,17 @@ assessment:
         which shares this one''s place ''sweden'', representativeness ''regional'', profile_type ''Residential''
         and period ''Pre80'' and also describes a traditional neighbourhood, but selects different components
         in both slots and carries a distinct legacy_id (12251392 against 12240002 here). The two are separate
-        entries whose descriptions overlap more than their contents do, which is the subject of the name
-        finding rather than a duplication.'
+        entries; their descriptions formerly overlapped more than their contents did, and now that this
+        one says landshövdingehus they no longer do.'
       related_records:
       - archetypes/typologies/sweden--traditional-stone-house-neighbourhood
   evidence:
   - id: component-surfaces-bldgs-sweden-brick-house-traditional-neighbourhood
     record: archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood
     role: component
-    note: Fills bldgs. The archetype is named 'Brick House, Traditional Neighbourhood' and declares target
-      land_cover.bldgs, place 'sweden' and representativeness 'regional'. It declares no attaches_to,
-      and its construction slot takes records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s.
+    note: Fills bldgs. The archetype is named 'Landshövdingehus, Traditional Neighbourhood' (formerly
+      'Brick House, Traditional Neighbourhood') and declares target land_cover.bldgs, place 'sweden' and
+      representativeness 'regional'. It declares no attaches_to, and its construction slot takes records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s.
   - id: component-surfaces-paved-sweden-asphalt-mixed-city
     record: archetypes/surfaces/paved/sweden--asphalt-mixed-city
     role: component
@@ -112,16 +122,17 @@ assessment:
   scientific_note: 'On place and reach this is the cleanest of the Swedish typologies: both components
     declare place ''sweden'' and representativeness ''regional'', so a Swedish country-scale typology
     is assembled entirely from Swedish country-scale surfaces, and the paved component is the same one
-    three sibling Swedish typologies use. The problem is what the entry says it assembles. Its description
-    reads ''Traditional neighborhood (Stone houses)'', but the building archetype it selects is named
-    ''Brick House, Traditional Neighbourhood'' and rests on a construction named ''Archived UMEP 4.4.3
-    Traditional Neighbourhood construction''. The database is not indifferent to that distinction: it holds a separate archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
-    with its own stone construction, and a separate typology, archetypes/typologies/sweden--traditional-stone-house-neighbourhood,
-    that uses it. So either this composite''s description belongs to that other typology and should be
-    corrected here, or the bldgs slot is filled by the wrong archetype and the two Swedish traditional-neighbourhood
-    entries are crossed. The evidence in the repository does not distinguish those two readings, and they
-    have different consequences for anyone selecting this typology, so a maintainer should settle it.
-    Nothing here turns on a component''s values, which remain subject to their own assessments.'
-  evidence_revision: sha256:735b563b7f36fd458d4ecc0fab45a08d7da3d6e6602bcd9a5a6eac5d63ce7fca
+    three sibling Swedish typologies use. The question this review left open, what the entry says it assembles,
+    is answered by tracing its source rather than its contents. Its description read ''Traditional neighborhood
+    (Stone houses)'' while the building archetype it selects was named ''Brick House, Traditional Neighbourhood''
+    and rests on a timber construction, which read either as a wrong description or as two crossed Swedish
+    entries. The photograph the typology carried before the 2025 workbook changes shows a Gothenburg landshövdingehus,
+    brick below and timber above, and the workbook history shows that the separate stone-city typology
+    and its brick construction were added together in June 2025 and linked as they are now. So the selection
+    is most likely intended and both labels were partial; the description and the component''s name now
+    say landshövdingehus. One construction cannot represent both storeys, and the component''s review
+    records that the brick ground floor is not represented. Nothing here turns on a component''s values,
+    which remain subject to their own assessments.'
+  evidence_revision: sha256:a81fb3a956e7be75f219a65652c13830f5c09d0d72ef9b6bddf6790dd6208a80
 verification:
   attestations: []
