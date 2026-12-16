@@ -32,7 +32,7 @@ assessment:
   method: assembled
   findings:
     name:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids:
       - component-surfaces-evetr-helsinki-havu-m2024-biogen-co2-evergreen-trees
       - component-surfaces-evetr-helsinki-havu-m2024-lai-power
@@ -46,9 +46,10 @@ assessment:
         is wrong or the composite was built from a publication that was never registered. Naming a candidate
         2022 paper would be a fabrication, so a maintainer has to settle it. Correction (16 December 2026,
         issue 990): db/sources.yml does register a 2022 Havu paper, havu2022 (Havu et al. 2022, ''Carbon
-        sequestration potential of street tree plantings in Helsinki'', Biogeosciences, doi 10.5194/bg-19-2121-2022),
-        so the year in this label names a registered street-tree study and the entry keeps its name. The
-        street biogenic CO2 component this entry takes cites havu2022 as input data.'
+        sequestration potential of street tree plantings in Helsinki'', Biogeosciences, doi 10.5194/bg-19-2121-2022).
+        No component of this entry uses it as a parameter source, however: the street biogenic CO2 component
+        cites it only as input data, for deciduous street trees. Whether the label should keep crediting
+        Havu et al. 2022, or be renamed to describe what is assembled, is left open.'
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
@@ -230,6 +231,6 @@ assessment:
     registered. Drainage is now explicitly generic land-cover literature evidence, with Havu's later Helsinki
     application recorded in its own sidecar. Water storage is a Swindon site value used in this Helsinki
     city typology, while snowpack_limit is a generic Järvi default; the site-to-city transfer requires curation.
-  evidence_revision: sha256:7de9326a742a12504fe3b3127160334753fb1b49e4f4430fc05292292ee9d09d
+  evidence_revision: sha256:d8f06781a8492148767d54f9f6e1fa5c229086f050893655740528766fa20410
 verification:
   attestations: []
