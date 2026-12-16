@@ -1,19 +1,19 @@
 provenance_record: records/surfaces/dectr/se-england--ward2016--max-conductance
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:4ef25b84129165ceb5be3ac8945325d577e8859546e202bf4675b1d806eec80f
+record_revision: sha256:c678c65ad2aea739352206f76103384fea3134b0966766d9796088e39cf40d01
 dependency_revisions:
   sources:
     breuer2003: sha256:bc93e69b047884d6ad6dbab7429e60aa4af9b6dcf2cc6ac39a8d6bfacff224ef
     jarvi2011: sha256:c40522e721c027767eae1b9cd73748f954472b84ca83c411715958a70101f97f
-    ward2016: sha256:97c6129cb1bb06cc999b0e872c8a65bcd030705ca488daa18abc881580ae1da9
+    umep-dev2016a: sha256:6a0251f5934f643f4bba1dc2c6d042900cef839fa13f49b6a109d664a5f02451
   places:
-    se-england: sha256:9b3e4357b7b191d1bec5e46ff80080a36b4658bf9c587e12915116d1a9619961
+    generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
   records:
     records/surfaces/dectr/vancouver--jarvi2011--max-conductance: sha256:f4571a9f8f86075e0df82cd8e605b30d659bc63c3488a6e50fa17f4003e69fcb
 assessment:
   status: curation_required
-  assessed_at: '2026-08-24T07:07:50Z'
+  assessed_at: '2026-12-16T22:26:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -21,12 +21,14 @@ assessment:
   method: literature
   findings:
     name:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - breuer-table-7
-      - ward-context
-      note: Deciduous Tree matches the Breuer land-cover category, but the SE England qualifier is application
-        context rather than the scope of the published statistic.
+      - jarvi-table-2
+      note: Deciduous Tree matches the Breuer et al. (2003) Table 7 deciduous-forest category and SUEWS's
+        deciduous-tree surface class. The legacy SE England qualifier has been dropped from name because
+        the stored value is a general temperate literature maximum rather than an SE England determination;
+        origin and the stable path retain the later UK application lineage.
     target:
       conclusion: supported
       evidence_ids:
@@ -36,37 +38,51 @@ assessment:
       conclusion: supported
       evidence_ids:
       - breuer-table-7
-      note: Breuer et al. (2003) Table 7 publishes maximum stomatal conductance of 11.7 mm s-1 for deciduous
-        forest, exactly matching the stored value.
+      note: Breuer et al. (2003) Table 7 (p. 286) publishes a maximum stomatal conductance of 11.7 mm
+        s-1 for deciduous forest (mean 3.8, min 0.8, median 3.1, SD 2.5, N = 82), matching the stored
+        value exactly. Table 4 (p. 275) traces this maximum to Liquidambar styraciflua at the Arboretum,
+        Tennessee, USA (Augé et al. 2000), explicitly flagged as an outlier on p. 285.
     source:
       conclusion: supported
       evidence_ids:
       - breuer-table-7
       - jarvi-table-2
-      - ward-context
+      - suews2016a-uk-codes
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/148
-      note: Breuer et al. directly publish the exact maximum. Järvi et al. later compile 11.7 into the
-        SUEWS vegetation table, while Ward et al. apply the configuration without republishing the parameter.
+      note: Breuer et al. (2003) directly publish the exact 11.7 mm s-1 deciduous-forest maximum. Järvi
+        et al. (2011) Table 2(a) (footnote c) and the SUEWS v2016a release workbook (SUEWS_Veg codes 552
+        and 662) later compile 11.7 into SUEWS inputs, whereas Ward et al. (2016) Sect. 3.2 (p. 6) apply
+        the UK configuration without printing the conductance (hence ward2016 is not recorded as a source
+        or compilation evidence item).
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - breuer-table-7
-      - ward-context
-      note: Breuer reports a global temperate deciduous-forest statistic, not an SE England determination.
-        The stable place retains later application context and still needs curation.
+      - jarvi-table-2
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      note: 'Breuer et al. (2003) Table 7 reports a global temperate deciduous-forest summary statistic
+        whose maximum comes from a Tennessee Liquidambar styraciflua measurement (Table 4, p. 275), adopted
+        by Järvi et al. (2011) as a general SUEWS default rather than an SE England measurement. Under
+        the #990 A5 plan ("place and source will say where a value was determined, with the application
+        kept as context"), generic is the supported place while origin retains SE England.'
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - breuer-table-7
-      - ward-context
-      note: The parameter is a literature maximum compiled across temperate deciduous forests. Calling
-        the migrated application record regional SE England evidence is not established by the source.
+      - jarvi-table-2
+      note: Breuer et al. (2003) Table 7 (p. 286) presents 11.7 mm s-1 as the upper extreme across N =
+        82 compiled temperate deciduous-forest entries (anchored by a single flagged outlier in Table
+        4, p. 275 and p. 285), and Järvi et al. (2011) Table 2(a) adopt it as a general model parameter
+        rather than a site, city or regional SE England survey. Generic therefore reflects the evidence
+        reach of this published literature parameter without implying regional SE England representativeness
+        or typicality.
     method:
       conclusion: supported
       evidence_ids:
       - breuer-table-7
-      note: The record transcribes a summary statistic published in earlier literature.
+      note: The record adopts a summary maximum published in earlier literature.
     identity:
       conclusion: curation_required
       evidence_ids:
@@ -74,9 +90,10 @@ assessment:
       - jarvi-table-2
       related_records:
       - records/surfaces/dectr/vancouver--jarvi2011--max-conductance
-      note: The related generic record carries the same value and source. Whether this stable SE England
-        application path should remain as a separate quoted-default record is a curation decision; this
-        source correction neither deletes nor merges it.
+      note: The related generic record records/surfaces/dectr/vancouver--jarvi2011--max-conductance carries
+        the same value (11.7 mm s-1) and source (breuer2003). Whether this stable SE England application
+        path should remain as a separate retained-lineage record or be merged is a curation decision;
+        this change neither deletes nor merges it.
   evidence:
   - id: breuer-table-7
     source: breuer2003
@@ -86,31 +103,47 @@ assessment:
       label: Table 7, parameter values for land covers in global temperate ecosystems
       page: 286
       url: https://doi.org/10.1016/S0304-3800(03)00274-6
-      note: Publishes maximum stomatal conductance gs of 11.7 mm s-1 for deciduous forest.
+      note: Publishes maximum stomatal conductance gs of 11.7 mm s-1 for deciduous forest (mean 3.8, min
+        0.8, median 3.1, SD 2.5, N = 82).
+    - kind: table
+      label: Table 4, stomatal conductance entries
+      page: 275
+      url: https://doi.org/10.1016/S0304-3800(03)00274-6
+      note: Records the underlying 11.7 mm s-1 entry for Liquidambar styraciflua at the Arboretum, Tennessee,
+        USA (Augé et al. 2000).
+    - kind: text
+      label: Outlier discussion for deciduous-forest stomatal conductance
+      page: 285
+      url: https://doi.org/10.1016/S0304-3800(03)00274-6
+      note: Explicitly flags the 11.7 mm s-1 deciduous-forest maximum as an outlier.
   - id: jarvi-table-2
     source: jarvi2011
     role: compilation
     locators:
     - kind: table
-      label: Table 2, model parameter values by surface type
+      label: Table 2(a), model parameter values by surface type
       page: 223
       url: https://doi.org/10.1016/j.jhydrol.2011.10.001
-      note: Republishes gi,max 11.7 mm s-1 for deciduous trees and attributes the vegetation parameter
-        lineage to Breuer et al. (2003).
-  - id: ward-context
-    source: ward2016
+      note: Republishes gi,max 11.7 mm s-1 for deciduous trees with footnote c attributing the value to
+        Breuer et al. (2003).
+  - id: suews2016a-uk-codes
+    source: umep-dev2016a
     role: compilation
     locators:
-    - kind: section
-      label: Sect. 3.2, model setup and parameters
-      page: 6
-      url: https://doi.org/10.1016/j.uclim.2016.05.001
-      note: Establishes the later two-site UK application context but does not publish the 11.7 conductance.
-  scientific_note: 'The citation defect is settled without changing the value: Breuer et al. (2003)
-    publishes the exact 11.7 mm s-1 deciduous-forest maximum and Järvi et al. later compile it for SUEWS;
-    Ward et al. do not publish it. The stable SE England path, name, place and regional class are retained
-    as migration/application identity rather than being treated as Breuer evidence. Human curation is
-    still required because an equivalent generic Breuer record already exists.'
-  evidence_revision: sha256:670312053a7e1e529eeb271d9b13d16fd6009e5a75a5a4222f4adb06ef0e7723
+    - kind: dataset
+      label: SUEWS v2016a release workbook, SUEWS_Veg sheet, vegetation codes 552 and 662
+      url: https://github.com/UMEP-dev/SUEWS/blob/a234969dc859b6728767135322b9d9fb4b11bba2/SUEWS_SiteInfo18_Lo.xlsm
+      note: Stores max conductance 11.7 mm s-1 for the Swindon (552) and London (662) deciduous-tree model
+        configurations.
+  scientific_note: Breuer et al. (2003) Table 7 (p. 286) publishes 11.7 mm s-1 as the deciduous-forest
+    maximum across N = 82 compiled temperate entries, traced in Table 4 (p. 275) to Liquidambar styraciflua
+    in Tennessee, USA (Augé et al. 2000) and explicitly flagged as an outlier on p. 285. Järvi et al.
+    (2011) Table 2(a) (footnote c) and the SUEWS v2016a release workbook (SUEWS_Veg codes 552 and 662)
+    compile 11.7 as the SUEWS deciduous-tree default, while Ward et al. (2016) Sect. 3.2 (p. 6) apply
+    the UK configuration without printing the parameter. Active place and representativeness are generic,
+    matching the published literature scope, and the legacy SE England qualifier has been dropped from
+    name while preserving the stable path, origin and legacy_id. Human curation remains required under
+    identity because an equivalent generic Breuer record already exists at records/surfaces/dectr/vancouver--jarvi2011--max-conductance.
+  evidence_revision: sha256:f1abc048f3bb4235e781be29e2bf2fba2c7fbd59abbaef97389fca6c2ce6e679
 verification:
   attestations: []
