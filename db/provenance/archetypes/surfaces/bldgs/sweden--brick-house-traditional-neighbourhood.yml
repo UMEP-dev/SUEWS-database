@@ -1,7 +1,7 @@
 provenance_record: archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:47f18fd3ee96d8f99e853f7e4084ed38893bb1bb126f04df8112059a628b462e
+record_revision: sha256:f1d978d90a398d73c2afb30ac14aa27c846f79d63416e6938e2f125233c17ef6
 dependency_revisions:
   sources: {}
   places:
@@ -26,31 +26,23 @@ assessment:
   method: assembled
   findings:
     name:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids:
       - component-constructions-gothenburg-bjork2002-traditional-neighbourhood
       related_records:
       - archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
       note: The name field of the composite reads 'Brick House, Traditional Neighbourhood'. Its construction
         slot takes records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s,
-        whose own name reads 'Archived UMEP 4.4.3 Traditional Neighbourhood construction' and whose wall
-        stack is records/materials/generic--cibse2015--wood at 0.025 m, records/materials/generic--hertwig2024a--felt-sheathing
-        at 0.001 m, records/materials/generic--cibse2015--wood at 0.075 m, records/materials/generic--cibse2015--wood
-        at 0.025 m and records/materials/generic--hertwig2024a--plaster-dense at 0.025 m. No layer is
-        brick, and the roof is clay tile over wood. The one bjork2002 construction in the database whose
-        wall does carry brick is records/constructions/gothenburg--bjork2002--traditional-stone-neighbourhood-city-late-1800s-early-1900s,
+        whose own name reads 'Archived UMEP 4.4.3 Traditional Neighbourhood construction' and whose wall stack is records/materials/generic--cibse2015--wood
+        at 0.025 m, records/materials/generic--hertwig2024a--felt-sheathing at 0.001 m, records/materials/generic--cibse2015--wood
+        at 0.075 m, records/materials/generic--cibse2015--wood at 0.025 m and records/materials/generic--hertwig2024a--plaster-dense
+        at 0.025 m. No layer is brick, and the roof is clay tile over wood. The one bjork2002 construction
+        in the database whose wall does carry brick is records/constructions/gothenburg--bjork2002--traditional-stone-neighbourhood-city-late-1800s-early-1900s,
         with records/materials/generic--hertwig2024a--brick-protected at 0.29 m, and that record is taken
         by archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood. The archetype named
         for brick therefore has a timber wall while the archetype named for stone has a brick wall. This
         review does not assert that the two selections were exchanged; it records that the name and the
-        selected construction disagree, and a maintainer must decide which of the two is wrong. Under
-        the maintainer's ruling on issue 990 (16 December 2026) that a name should describe what the entry
-        assembles, it was renamed from 'Brick House, Traditional Neighbourhood' to 'Timber House, Traditional
-        Neighbourhood'; no component or exported value changed. The selected construction has a timber
-        wall. If the Björk (2002) construction pages show that this entry and archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
-        took each other's construction, that is a component change for a separate pull request.
-      issue_urls:
-      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+        selected construction disagree, and a maintainer must decide which of the two is wrong.
     target:
       conclusion: supported
       evidence_ids:
@@ -186,6 +178,6 @@ assessment:
     the database holds, but the albedo is not: two generic archived configurations with Gothenburg lineage
     exist, Wood and ''Industry, dark roofs'', and neither was taken. The whole Swedish buildings family shares this shape, so it should
     be settled once rather than seven times. This review does not revisit any component value.'
-  evidence_revision: sha256:d2a7bc6a84d619e2f234da128fa2f6843343fbc11edeb44303e2998271211cff
+  evidence_revision: sha256:b5b54f2ed6390666b49e89f1e86b34a54d52eaa3213ee0c89a2f8a0bc40bd7e3
 verification:
   attestations: []

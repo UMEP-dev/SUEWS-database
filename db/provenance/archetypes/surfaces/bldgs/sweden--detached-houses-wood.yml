@@ -18,7 +18,7 @@ dependency_revisions:
     records/surfaces/bldgs/helsinki--ward2016--water-storage: sha256:f316a03e797a28e8ef4065243a0b21994553806a901d2b8e9b6f00156d3b8e20
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T01:20:00Z'
+  assessed_at: '2026-12-16T10:24:52Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -70,9 +70,9 @@ assessment:
       - component-constructions-sweden-bjork2002-detached-houses-wood
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-helsinki-jarvi2014-buildings
-      note: The composite claims Sweden. Construction declares sweden; OHM declares helsinki;
-        albedo, emissivity, water storage, drainage and snow_lim_patch are generic. The available record set forces the
-        non-Swedish and default substitutions, whose national-scale use remains a curation decision.
+      note: The composite claims Sweden. Construction declares sweden; OHM declares helsinki; albedo,
+        emissivity, water storage, drainage and snow_lim_patch are generic. The available record set forces
+        the non-Swedish and default substitutions, whose national-scale use remains a curation decision.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -83,9 +83,8 @@ assessment:
       - component-constructions-sweden-bjork2002-detached-houses-wood
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-helsinki-jarvi2014-buildings
-      note: The regional composite rests on one city component, OHM, and six generic
-        components; no selected component declares regional. Their national-scale use remains a curation
-        decision.
+      note: The regional composite rests on one city component, OHM, and six generic components; no selected
+        component declares regional. Their national-scale use remains a curation decision.
     method:
       conclusion: supported
       evidence_ids:
@@ -108,8 +107,8 @@ assessment:
   - id: component-surfaces-bldgs-gothenburg-oke1987-albedo-wood
     record: records/surfaces/bldgs/gothenburg--oke1987--albedo--wood
     role: component
-    note: Fills albedo. The record is named Wood, declares target land_cover.bldgs, place generic,
-      representativeness generic, source unreferenced and method assumed; Gothenburg survives only as origin history.
+    note: Fills albedo. The record is named Wood, declares target land_cover.bldgs, place generic, representativeness
+      generic, source unreferenced and method assumed; Gothenburg survives only as origin history.
   - id: component-surfaces-bldgs-helsinki-jarvi2014-emissivity
     record: records/surfaces/bldgs/helsinki--jarvi2014--emissivity
     role: component
@@ -118,9 +117,10 @@ assessment:
   - id: component-surfaces-bldgs-helsinki-ward2016-water-storage
     record: records/surfaces/bldgs/helsinki--ward2016--water-storage
     role: component
-    note: Fills water_storage. The stable Helsinki-path record declares target land_cover.bldgs, name Building,
-      place generic, representativeness generic, applicable_scale land_cover, source jarvi2011 and method literature.
-      Its Helsinki origin preserves migration/application lineage; the value is published as a generic Building parameter.
+    note: Fills water_storage. The stable Helsinki-path record declares target land_cover.bldgs, name
+      Building, place generic, representativeness generic, applicable_scale land_cover, source jarvi2011
+      and method literature. Its Helsinki origin preserves migration/application lineage; the value is
+      published as a generic Building parameter.
   - id: component-surfaces-bldgs-helsinki-jarvi2011-drainage
     record: records/surfaces/bldgs/helsinki--jarvi2011--drainage
     role: component
@@ -129,9 +129,9 @@ assessment:
   - id: component-constructions-sweden-bjork2002-detached-houses-wood
     record: records/constructions/sweden--bjork2002--detached-houses-wood
     role: component
-    note: Fills construction. The record is named 'Archived Swedish detached-house construction
-      configuration', declares target construction, place sweden and representativeness generic, and three
-      of its five roof layers and three of its five wall layers are records/materials/generic--cibse2015--wood.
+    note: Fills construction. The record is named 'Archived Swedish detached-house construction configuration',
+      declares target construction, place sweden and representativeness generic, and three of its five
+      roof layers and three of its five wall layers are records/materials/generic--cibse2015--wood.
   - id: component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
     record: records/surfaces/bldgs/helsinki--jarvi2014--snow-lim
     role: component
@@ -148,12 +148,13 @@ assessment:
   scientific_note: 'The selection is coherent at the level of archived identity and borrowed at the level
     of evidence reach. The construction, records/constructions/sweden--bjork2002--detached-houses-wood,
     retains a Swedish application identity and mostly wood layers but is now explicitly an unreferenced,
-    assumed configuration with generic reach. The albedo is likewise a generic, unreferenced archived row
-    named Wood whose Gothenburg origin is migration history, so neither identity-bearing slot provides
-    regional evidence. OHM comes from Helsinki; albedo, emissivity, snowpack_limit, water storage and drainage are generic, because the database contains no Swedish record for those quantities and only
-    one building snowpack_limit record in total. That substitution is forced rather
-    than careless, but it is nowhere stated, and it leaves a composite declaring representativeness
-    regional resting on one city row and six generic components. Both questions live in the composite and can be settled without
+    assumed configuration with generic reach. The albedo is likewise a generic, unreferenced archived
+    row named Wood whose Gothenburg origin is migration history, so neither identity-bearing slot provides
+    regional evidence. OHM comes from Helsinki; albedo, emissivity, snowpack_limit, water storage and
+    drainage are generic, because the database contains no Swedish record for those quantities and only
+    one building snowpack_limit record in total. That substitution is forced rather than careless, but
+    it is nowhere stated, and it leaves a composite declaring representativeness regional resting on one
+    city row and six generic components. Both questions live in the composite and can be settled without
     touching a component value: a maintainer should either record that Nordic cross-border substitution
     is the intended policy for these typologies, or narrow what the composite claims to what its components
     support. The components'' own values remain subject to their evidence assessments; this review does

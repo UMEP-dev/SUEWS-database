@@ -15,7 +15,7 @@ dependency_revisions:
     archetypes/typologies/uk--cbd-sample-run: sha256:ad7963df1aa170883e03f58449d7797800353ffd5371f511010e20bbf355c224
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T01:20:00Z'
+  assessed_at: '2026-12-16T10:26:31Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -24,7 +24,7 @@ assessment:
   findings:
     name:
       conclusion: supported
-      evidence_ids: &id001
+      evidence_ids:
       - component-surfaces-bldgs-helsinki-city-centre
       - component-surfaces-paved-helsinki-city-centre
       note: The composite is named CBD, described 'Central Helsinki' and carries profile_type 'Commercial',
@@ -32,7 +32,9 @@ assessment:
         Label, description, profile type and components all describe the same thing.
     target:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-city-centre
+      - component-surfaces-paved-helsinki-city-centre
       note: 'The composite''s own target is typology, and each slot takes a component declared for it:
         the bldgs slot takes an archetype declaring target land_cover.bldgs and the paved slot an archetype
         declaring target land_cover.paved. No archetype in this database declares attaches_to, which is
@@ -49,7 +51,9 @@ assessment:
         not to this review.
     place:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-city-centre
+      - component-surfaces-paved-helsinki-city-centre
       note: The composite claims place finland, and both components declare place helsinki, which db/places.yml
         resolves to country finland. Nothing is imported from outside the country the composite claims.
         The only Finnish building and paved archetypes are the two city-centre entries and the two Kumpula
@@ -57,7 +61,9 @@ assessment:
         database as it stands.
     representativeness:
       conclusion: curation_required
-      evidence_ids: *id001
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-city-centre
+      - component-surfaces-paved-helsinki-city-centre
       note: The composite declares representativeness regional while both components declare city, so
         one city's archetypes stand for a national typology. The database holds no Finnish building or
         paved archetype classed regional, so the substitution was not avoidable, but the national reach
@@ -66,21 +72,28 @@ assessment:
         settle it once across the typology set rather than entry by entry.
     method:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-city-centre
+      - component-surfaces-paved-helsinki-city-centre
       note: An assembly of two existing archetypes into two slots; the composite produces no value of
         its own. A typology carries no seasonal or wet/dry axis, because the four OHM positions live inside
         the surface archetypes, so the only mapping made here is one archetype per slot and each slot
         receives exactly one.
     identity:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-city-centre
+      - component-surfaces-paved-helsinki-city-centre
       note: 'A typology has two component slots and no others: the migration maps the legacy Types table''s
         Buildings and Paved columns into bldgs and paved and nothing else (scripts/migrate_to_records.py),
         and all fourteen entries under archetypes/typologies fill exactly those two. This composite fills
         both, so the assembly is complete. Its pair of components is unique: archetypes/surfaces/bldgs/helsinki--city-centre
         is selected by no other typology, and archetypes/surfaces/paved/helsinki--city-centre is selected
         only by archetypes/typologies/sweden--traditional-stone-house-neighbourhood, which pairs it with
-        a different building archetype. The name CBD alone does not identify the entry, since archetypes/typologies/china--cbd carries it too.'
+        a different building archetype. The name CBD alone does not identify the entry, since archetypes/typologies/china--cbd
+        carries it too, as archetypes/typologies/switzerland--cbd and archetypes/typologies/uk--cbd-sample-run
+        did before they were renamed ''City centre, Zurich'' and ''Central London, demonstration configuration''
+        on 16 December 2026.'
       related_records:
       - archetypes/typologies/china--cbd
       - archetypes/typologies/switzerland--cbd
@@ -109,6 +122,6 @@ assessment:
     is embedded in every typology built on a named city. It should be settled once for the set. The components''
     own compositions and values remain subject to their own assessments; this review does not revisit
     them.'
-  evidence_revision: sha256:cded792f07782b6299e2bc9a07b2b8de4a953d0f060a6b4d37202d33f61972b7
+  evidence_revision: sha256:f6f2c9ae3b5ea285667d109156bced8dd223b2f5211b75d8effa189a344025fc
 verification:
   attestations: []

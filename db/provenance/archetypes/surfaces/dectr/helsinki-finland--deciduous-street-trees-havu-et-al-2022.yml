@@ -25,7 +25,7 @@ dependency_revisions:
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
 assessment:
   status: curation_required
-  assessed_at: '2026-08-24T15:19:59Z'
+  assessed_at: '2026-12-16T10:25:20Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -38,26 +38,24 @@ assessment:
       - component-surfaces-dectr-helsinki-havu-m2024-biogen-co2-deciduous-trees-grass
       - component-surfaces-dectr-helsinki-havu-m2024-lai-power
       - component-surfaces-dectr-helsinki-havu-m2024-max-conductance-dec-tree
-      note: 'Two things in the label do not match what the composite assembles. First, the label reads
-        "Deciduous Street trees, Havu et al. 2022", but db/sources.yml carries no Havu key other than
-        havu-m2024, registered as Havu M., Kulmala L., Lee H.S., Saranko O., Soininen J., Ahongshangbam
-        J. and Järvi L, 2024, "CO2 uptake of urban vegetation in a warming Nordic city", Urban Forestry
-        and Urban Greening, doi 10.1016/j.ufug.2024.128261, and all three Havu components here declare
-        that key. Whether a 2022 Havu publication exists and should be registered and cited, or whether
-        the label should read 2024, cannot be settled from the entries. Second, the biogen_co2 slot takes
-        records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-grass, named "Deciduous
-        trees + grass", while records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-street,
+      note: Two things in the label do not match what the composite assembles. First, the label reads
+        "Deciduous Street trees, Havu et al. 2022", but all three Havu components here declare source
+        havu-m2024, registered in db/sources.yml as Havu M., Kulmala L., Lee H.S., Saranko O., Soininen
+        J., Ahongshangbam J. and Järvi L, 2024, "CO2 uptake of urban vegetation in a warming Nordic city",
+        Urban Forestry and Urban Greening, doi 10.1016/j.ufug.2024.128261. db/sources.yml also registers
+        havu2022, "Carbon sequestration potential of street tree plantings in Helsinki" (Biogeosciences,
+        doi 10.5194/bg-19-2121-2022), but no component of this entry cites it. It is cited at parameter
+        level by records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-street, which
+        archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014 takes instead of this entry.
+        Second, the biogen_co2 slot takes records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-grass,
+        named "Deciduous trees + grass", while records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-street,
         named "Deciduous trees - street", exists under the same source and the same place and is selected
         instead by archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014. A street-tree
         typology not taking the street-tree record, while a mixed-deciduous typology does, reads as a
-        swap, and a maintainer should confirm or correct it. Correction (16 December 2026, issue 990):
-        db/sources.yml does register a 2022 Havu paper, havu2022 (Havu et al. 2022, ''Carbon sequestration
-        potential of street tree plantings in Helsinki'', Biogeosciences, doi 10.5194/bg-19-2121-2022).
-        No component of this entry cites it: the ''Deciduous trees - street'' record, whose leaf-level
-        source includes havu2022, is taken by archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014
-        rather than by this entry. Whether the label should keep crediting Havu et al. 2022, and whether
-        the two entries should swap biogenic CO2 records (which would change exported values), is left
-        open.'
+        swap, and a maintainer should confirm or correct it. Under the maintainer's ruling on issue 990
+        (16 December 2026) this entry keeps its name for now. Whether the label should keep crediting
+        Havu et al. 2022, and whether the two entries should swap biogenic CO2 records (which would change
+        exported values), is left open.
       related_records:
       - records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-street
       - archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014
@@ -206,16 +204,18 @@ assessment:
     default for the climate-conditioned slots, a consistent LAI equation across the two LAI slots, explicit
     site-scoped Swindon water storage, regional and generic imports for the other hydrological and canopy-structure
     slots, a generic Vargo albedo, and a generic mixed-forest storage-heat set in all four OHM positions.
-    The label is what does not hold up. It cites Havu et al. 2022, and no such key exists in db/sources.yml,
-    which carries havu-m2024 alone; all three Havu components here declare that 2024 key. Nothing in the
-    repository establishes that a 2022 Havu publication is the source of anything in this composite, and
-    this review will not supply a citation it has not read. Separately, the slot that should carry what
-    makes street trees different, the biogenic CO2 set, takes the record named for deciduous trees plus
-    grass, while the record named for street deciduous trees sits in the Järvi 2014 mixed-deciduous composite
-    instead. Both records share a source and a place, so this is a selection question rather than a value
-    question, and it is cheap for a maintainer to settle by reading the two typologies against the publication.
-    The components'' values remain subject to their own evidence assessments; this review does not revisit
-    them.'
-  evidence_revision: sha256:f5ca789c723ccdf1bbe70e0457a6b614df9f69449f35aa576fed261540e28d6d
+    The label is what does not hold up. It cites Havu et al. 2022. db/sources.yml registers that paper
+    as havu2022, but no component of this entry uses it as a parameter source: all three Havu components
+    here declare havu-m2024. Nothing in the repository establishes that the 2022 Havu publication is the
+    source of anything in this composite, and this review will not supply a citation it has not read.
+    Separately, the slot that should carry what makes street trees different, the biogenic CO2 set, takes
+    the record named for deciduous trees plus grass, while the record named for street deciduous trees
+    sits in the Helsinki mixed-deciduous composite, archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014
+    (now named "Mixed deciduous trees, Helsinki"; named "Mixed Dec, Järvi et al (2014)" before 16 December
+    2026), instead. Both records share a source and a place, so this is a selection question rather than
+    a value question, and it is cheap for a maintainer to settle by reading the two typologies against
+    the publication. The components'' values remain subject to their own evidence assessments; this review
+    does not revisit them.'
+  evidence_revision: sha256:58e79ebc80fa0e6505ba0a8763af786a48d30e5e42d4b11f6d6c97c37241caa2
 verification:
   attestations: []

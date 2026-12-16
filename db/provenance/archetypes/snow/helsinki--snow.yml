@@ -15,7 +15,7 @@ dependency_revisions:
     records/snow/helsinki--jarvi2014--emissivity: sha256:5630f4ff544637547e33cd9fdc2c6e7555b422904228798c9dd45f450d62ecc5
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T00:26:59Z'
+  assessed_at: '2026-12-16T10:25:20Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -29,7 +29,8 @@ assessment:
       - component-snow-helsinki-jarvi2014-emissivity
       note: The composite's name reads Snow and both components declare target snow, so the label matches
         what it assembles. The label on its own does not distinguish it from the two other snow composites,
-        whose names read Not used and No snow, with snow albedo and emissivity; the place field and the entry path carry that distinction.
+        whose names read "Not used" and "No snow, with snow albedo and emissivity" (named "No Snow" before
+        16 December 2026); the place field and the entry path carry that distinction.
     target:
       conclusion: supported
       evidence_ids:
@@ -52,9 +53,9 @@ assessment:
         be settled by any assessment that currently exists: docs/FORMAT.md requires a value a composite
         introduces to be represented and evidence-reviewed as a record first, and these eleven appear
         nowhere under db/records/. Until they do, a composition review cannot call them supported, and
-        this review does not. Separately, all four legacy OHM condition fields point to ID 50240016,
-        represented by records/ohm/helsinki--jarvi2014--snow; that binding stays in the legacy block and
-        does not enter the assembled fragment.'
+        this review does not. Separately, all four legacy OHM condition fields point to ID 50240016, represented
+        by records/ohm/helsinki--jarvi2014--snow; that binding stays in the legacy block and does not
+        enter the assembled fragment.'
     source:
       conclusion: not_applicable
       note: The composite claims no composition rationale. Its source field, jarvi2014, attributes the
@@ -70,9 +71,9 @@ assessment:
       - legacy-ohm-helsinki--jarvi2014--snow
       note: The composite declares place helsinki. The emissivity component is placeless because Järvi
         et al. (2011) publishes 0.99 as a general model input, while the albedo component declares montreal-suburban
-        because that is where Järvi et al. (2014) determined 0.18 and 0.85. The later article applies both
-        at Helsinki. The legacy OHM fields likewise point to a triplet fitted at the Montreal Pr site
-        and subsequently applied at all sites, so the assembly is a documented Helsinki configuration
+        because that is where Järvi et al. (2014) determined 0.18 and 0.85. The later article applies
+        both at Helsinki. The legacy OHM fields likewise point to a triplet fitted at the Montreal Pr
+        site and subsequently applied at all sites, so the assembly is a documented Helsinki configuration
         rather than a claim that each input was measured there.
     representativeness:
       conclusion: curation_required
@@ -131,18 +132,17 @@ assessment:
   scientific_note: 'The selection is documented but spans evidence scales. archetypes/snow/helsinki--snow
     declares place helsinki, representativeness city and source jarvi2014. Its albedo component now correctly
     declares the Montreal suburban site and site representativeness because that is where Järvi et al.
-    determined 0.18 and 0.85; the paper subsequently checks and applies those values at Helsinki. The mapping holds: the
-    albedo slot takes the record carrying snow_albedo_min and snow_albedo_max, the emissivity slot the
-    record carrying narp_emissivity_snow, and the assembled fragment shows snow_albedo_min 0.18, snow_albedo_max
-    0.85 under jarvi2014 and narp_emissivity_snow 0.99 under jarvi2011, arriving from the components with
-    the composite''s own eleven scalars
-    merged over them. Three things a reader should carry forward without acting on them here. The first
-    is that the albedo''s use in a city configuration promotes site-derived evidence and needs verifier
-    sign-off at the composition layer; the same applies to the Montreal-site OHM record referenced by
-    all four legacy condition fields. The second is that the eleven scalars the composite asserts have
-    no record behind them, so nothing in the database can yet review them. The emissivity component is
-    the database''s only snow emissivity record, and its own evidence review establishes it as a generic
-    literature parameter.'
-  evidence_revision: sha256:07983604779fd1bacfd89548a831bf6f6bef9eebf32ab5eb4f8523472de74804
+    determined 0.18 and 0.85; the paper subsequently checks and applies those values at Helsinki. The
+    mapping holds: the albedo slot takes the record carrying snow_albedo_min and snow_albedo_max, the
+    emissivity slot the record carrying narp_emissivity_snow, and the assembled fragment shows snow_albedo_min
+    0.18, snow_albedo_max 0.85 under jarvi2014 and narp_emissivity_snow 0.99 under jarvi2011, arriving
+    from the components with the composite''s own eleven scalars merged over them. Three things a reader
+    should carry forward without acting on them here. The first is that the albedo''s use in a city configuration
+    promotes site-derived evidence and needs verifier sign-off at the composition layer; the same applies
+    to the Montreal-site OHM record referenced by all four legacy condition fields. The second is that
+    the eleven scalars the composite asserts have no record behind them, so nothing in the database can
+    yet review them. The emissivity component is the database''s only snow emissivity record, and its
+    own evidence review establishes it as a generic literature parameter.'
+  evidence_revision: sha256:cb483dd582969b8326b7f17edb66671e52a98a8443fa69d4d5ce3c1cec00e4cc
 verification:
   attestations: []

@@ -23,7 +23,7 @@ dependency_revisions:
     records/surfaces/common/se-england--ward2016--soil: sha256:42602b5fd153d3f5c9a27104534ef10d57d467184995626518c392a22ed9b3e8
 assessment:
   status: curation_required
-  assessed_at: '2026-08-25T15:42:23Z'
+  assessed_at: '2026-12-16T10:26:31Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -147,14 +147,15 @@ assessment:
       - component-records-surfaces-common-se-england--ward2016--soil
       note: The composite is the default for a whole region, but twelve of its fifteen components are
         classed city, the Zurich grass archetype is classed site, and only records/surfaces/common/se-england--ward2016--soil
-        is classed regional. The remaining one, records/conductance/generic--ward2016, reads generic
-        with place generic and the name Ward et al. (2016) generic surface conductance parameterisation (gsModel=2). docs/FORMAT.md
-        defines representativeness as how far a value travels, site through city, regional and generic,
-        precisely so that a rooftop measurement and a value offered as typical of a region are no longer
-        indistinguishable. A city row placed in a region default travels further than its own declaration
-        allows, and it does so here for every land-cover surface, for the anthropogenic, irrigation and
-        snow slots and for all three profile positions. Whether that is acceptable as a stated fallback,
-        or whether these entries should be reclassified or replaced, is a maintainer decision.
+        is classed regional. The remaining one, records/conductance/generic--ward2016, reads generic with
+        place generic and the name Ward et al. (2016) generic surface conductance parameterisation (gsModel=2).
+        docs/FORMAT.md defines representativeness as how far a value travels, site through city, regional
+        and generic, precisely so that a rooftop measurement and a value offered as typical of a region
+        are no longer indistinguishable. A city row placed in a region default travels further than its
+        own declaration allows, and it does so here for every land-cover surface, for the anthropogenic,
+        irrigation and snow slots and for all three profile positions. Whether that is acceptable as a
+        stated fallback, or whether these entries should be reclassified or replaced, is a maintainer
+        decision.
     method:
       conclusion: supported
       evidence_ids:
@@ -282,9 +283,11 @@ assessment:
     note: Fills soil. The entry declares target land_cover.common, place se-england and representativeness
       regional.
   scientific_note: 'The Eastern Europe default is the only entry in this batch with a composition of its
-    own. Four land-cover slots, bldgs, grass, evetr and dectr, take Zurich archetypes, three of them from
-    Stagakis et al. 2024, and no other region default shares its uses, parameters and legacy blocks. That
-    distinctiveness is not the same as regional fit. Zurich chains through switzerland to archetypes/regions/western-europe,
+    own. Four land-cover slots, bldgs, grass, evetr and dectr, take Zurich archetypes, three of them the
+    vegetation archetypes ''Grass Stagakis et al. 2024'', ''Evergreen Tree Stagakis et al. 2024'' and
+    ''Deciduous trees, Zurich'' (named ''Deciduous Tree Stagakis et al. 2024'' before 16 December 2026),
+    and no other region default shares its uses, parameters and legacy blocks. That distinctiveness is
+    not the same as regional fit. Zurich chains through switzerland to archetypes/regions/western-europe,
     so the four rows that give the entry its character come from a neighbouring region; paved, bsoil,
     the anthropogenic set and the soil come from London and SE England, water from Swindon, the snow set
     and its clearing profile from Helsinki, irrigation from Vancouver and both water-use profiles from
@@ -301,6 +304,6 @@ assessment:
     is referenced by none of them, though it carries no melt parameters and its legacy block holds -999
     throughout. The components'' own values remain subject to their evidence assessments; this review
     does not revisit them.'
-  evidence_revision: sha256:f173c09de1acb30b4ad081134a8fe535ee0b2717ce55aec8d486e7f7ef3ee271
+  evidence_revision: sha256:4c591e41f05ee37671c6fcf5bddc1b40f8f8a7232ac82992663db8a27d7ddfb5
 verification:
   attestations: []

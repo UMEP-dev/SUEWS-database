@@ -24,7 +24,7 @@ dependency_revisions:
     records/surfaces/dectr/vancouver--jarvi2011--max-conductance: sha256:f4571a9f8f86075e0df82cd8e605b30d659bc63c3488a6e50fa17f4003e69fcb
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T01:20:00Z'
+  assessed_at: '2026-12-16T10:25:20Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -39,14 +39,14 @@ assessment:
       - component-surfaces-dectr-helsinki-havu-m2024-lai-power
       - component-surfaces-dectr-helsinki-havu-m2024-biogen-co2-deciduous-trees-street
       - component-surfaces-dectr-vancouver-jarvi2011-max-conductance
-      note: 'The composite is named "Mixed Dec, Järvi et al (2014)", and two components declare source
-        jarvi2014: records/surfaces/dectr/helsinki--jarvi2014--snow-lim and records/surfaces/dectr/helsinki--jarvi2014--phenology.
+      note: 'Until 16 December 2026 the composite was named "Mixed Dec, Järvi et al (2014)", and two components
+        declare source jarvi2014: records/surfaces/dectr/helsinki--jarvi2014--snow-lim and records/surfaces/dectr/helsinki--jarvi2014--phenology.
         The slots that describe how the canopy behaves do not. The leaf growth power and the biogenic
         CO2 set declare source havu-m2024, registered in db/sources.yml with year 2024, and the maximum
-        conductance declares source breuer2003, so a label naming a 2014 study stands over a selection
+        conductance declares source breuer2003, so a label naming a 2014 study stood over a selection
         made from later and earlier work. The biogenic component is named "Deciduous trees - street",
         which is not a mixed deciduous cover and is the record the street-trees composite does not take.
-        Whether the label or the selection should move is a curation decision. Under the maintainer''s
+        Whether the label or the selection should move was a curation decision. Under the maintainer''s
         ruling on issue 990 (16 December 2026) that a name should describe what the entry assembles, it
         was renamed from ''Mixed Dec, Järvi et al (2014)'' to ''Mixed deciduous trees, Helsinki''; no
         component or exported value changed. The new name no longer credits one study for a selection
@@ -65,9 +65,10 @@ assessment:
       - component-surfaces-dectr-se-england-ward2016-lai
       - component-surfaces-dectr-helsinki-havu-m2024-lai-power
       note: The composite's own target is land_cover.dectr. Eleven of its twelve components declare target
-        land_cover.dectr, and the four OHM positions take a record declaring ohm_coefficients, the type that slot carries. The leaf_area_index and leaf_growth_power components both declare lai.lai_type 1, so the
-        pair belongs to one LAI equation, which is the coupling schema/parameter_groups.yml makes a rule
-        for that slot pair.
+        land_cover.dectr, and the four OHM positions take a record declaring ohm_coefficients, the type
+        that slot carries. The leaf_area_index and leaf_growth_power components both declare lai.lai_type
+        1, so the pair belongs to one LAI equation, which is the coupling schema/parameter_groups.yml
+        makes a rule for that slot pair.
     values:
       conclusion: not_applicable
       note: The composite declares no parameter overrides of its own.
@@ -102,8 +103,8 @@ assessment:
       - component-surfaces-dectr-london-jarvi2011-porosity
       note: The composite claims representativeness city. Three components are city, one is regional,
         six are generic, the Swindon water-storage record is site-scoped and the remaining OHM component
-        declares no representativeness. The site result is narrower than the city archetype. The OHM component is the generic mixed-forest set that the other Helsinki tree composites also
-        take.
+        declares no representativeness. The site result is narrower than the city archetype. The OHM component
+        is the generic mixed-forest set that the other Helsinki tree composites also take.
       related_records:
       - records/surfaces/dectr/helsinki--havu-m2024--max-conductance
       - records/surfaces/dectr/helsinki--havu-m2024--max-conductance--dec-tree
@@ -118,24 +119,23 @@ assessment:
     identity:
       conclusion: supported
       note: Twelve distinct records fill the fifteen slot positions the deciduous-tree composites use,
-        and every one of those slots is filled. The composite is the only one of the eight to take records/surfaces/dectr/london--jarvi2011--drainage and
-        records/surfaces/dectr/vancouver--jarvi2011--max-conductance,
-        so it is not a duplicate of any sibling; it is, however, the composite that holds the biogenic
-        CO2 record named for street trees. scripts/export_record.py also recognises a water_state slot
-        and db/records/surfaces/dectr holds records/surfaces/dectr/se-england--ward2016--water-state,
-        which no deciduous-tree composite references.
+        and every one of those slots is filled. The composite is the only one of the eight to take records/surfaces/dectr/london--jarvi2011--drainage
+        and records/surfaces/dectr/vancouver--jarvi2011--max-conductance, so it is not a duplicate of
+        any sibling; it is, however, the composite that holds the biogenic CO2 record named for street
+        trees. scripts/export_record.py also recognises a water_state slot and db/records/surfaces/dectr
+        holds records/surfaces/dectr/se-england--ward2016--water-state, which no deciduous-tree composite
+        references.
       related_records:
       - archetypes/surfaces/dectr/helsinki-finland--deciduous-street-trees-havu-et-al-2022
   evidence:
   - id: component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
     record: records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985
     role: component
-    note: Fills the four OHM positions summer_wet, summer_dry, winter_wet and winter_dry. The record
-      declares target ohm_coefficients and is named "Mixed Forest [20]  McCaughey (1985)"; its source
-      field reads grimmond1991b, it declares method fitted and applicable_scale land_cover, it carries
-      no season_label and it declares no place or representativeness. It replaced the legacy code 200
-      vegetation average, which also included bare soil and water and has been removed from the
-      database.
+    note: Fills the four OHM positions summer_wet, summer_dry, winter_wet and winter_dry. The record declares
+      target ohm_coefficients and is named "Mixed Forest [20]  McCaughey (1985)"; its source field reads
+      grimmond1991b, it declares method fitted and applicable_scale land_cover, it carries no season_label
+      and it declares no place or representativeness. It replaced the legacy code 200 vegetation average,
+      which also included bare soil and water and has been removed from the database.
   - id: component-surfaces-dectr-helsinki-havu-m2024-biogen-co2-deciduous-trees-street
     record: records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-street
     role: component
@@ -204,20 +204,23 @@ assessment:
       and its source is breuer2003, registered in db/sources.yml as "Plant parameter values for models
       in Temperate climates", so the entry is a literature value rather than a Vancouver measurement.
   scientific_note: 'This composite is the least internally consistent of the four placed at Helsinki.
-    Its label names Järvi et al. 2014, and two slots declare source jarvi2014: snowpack limit is a generic
-    land-cover default, while the degree-day thresholds are placed at Helsinki. Both are compatible with
-    the composite''s place claim without importing evidence from another named place. Everything that
-    describes the canopy comes from elsewhere. The leaf growth power and the biogenic CO2 set are havu-m2024
-    records, the maximum conductance is a breuer2003 literature value classed generic, the albedo is a
-    generic Vargo literature constant, porosity is a generic implementation assumption, and the four storage-heat positions take the generic mixed-forest set the other Helsinki tree
-    composites take, in place of the removed code 200 vegetation average. One choice bears directly on
-    what the composite claims to be: the mixed-deciduous typology takes the biogenic record named for street trees while the street-trees
-    typology takes the one named for trees plus grass. The site-scoped Swindon water-storage import also
-    lacks a composition rationale. The generic snowpack limit, conductance, albedo and porosity are broader
-    than a city and do not create a scale contradiction. The unresolved component choices cannot be settled
-    from the entries and are not faults in the stored values. A maintainer should read the two Helsinki
-    typologies against their publications together, since a swap in one implies the other. The components''
-    values remain subject to their own evidence assessments; this review does not revisit them.'
-  evidence_revision: sha256:037c1b2b658b93e9d012fb4e0c710f7512dee3ddf0f7a6cceb35aecc1e06a59c
+    Until 16 December 2026 its label named Järvi et al. 2014 (it was "Mixed Dec, Järvi et al (2014)" and
+    is now "Mixed deciduous trees, Helsinki"), and two slots declare source jarvi2014: snowpack limit
+    is a generic land-cover default, while the degree-day thresholds are placed at Helsinki. Both are
+    compatible with the composite''s place claim without importing evidence from another named place.
+    Everything that describes the canopy comes from elsewhere. The leaf growth power and the biogenic
+    CO2 set are havu-m2024 records, the maximum conductance is a breuer2003 literature value classed generic,
+    the albedo is a generic Vargo literature constant, porosity is a generic implementation assumption,
+    and the four storage-heat positions take the generic mixed-forest set the other Helsinki tree composites
+    take, in place of the removed code 200 vegetation average. One choice bears directly on what the composite
+    claims to be: the mixed-deciduous typology takes the biogenic record named for street trees while
+    the street-trees typology takes the one named for trees plus grass. The site-scoped Swindon water-storage
+    import also lacks a composition rationale. The generic snowpack limit, conductance, albedo and porosity
+    are broader than a city and do not create a scale contradiction. The unresolved component choices
+    cannot be settled from the entries and are not faults in the stored values. A maintainer should read
+    the two Helsinki typologies against their publications together, since a swap in one implies the other.
+    The components'' values remain subject to their own evidence assessments; this review does not revisit
+    them.'
+  evidence_revision: sha256:6e4d2a404e493e9e640e12e41cacea793c3b42927377141dde18d880de46efd3
 verification:
   attestations: []

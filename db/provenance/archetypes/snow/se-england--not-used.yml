@@ -16,7 +16,7 @@ dependency_revisions:
     records/snow/se-england--ward2016--albedo: sha256:2ed6bafe1e4c20f4c28ddf54679ffb2a62c49e29ac4850eec312d43878158324
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T00:26:59Z'
+  assessed_at: '2026-12-16T10:25:20Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -56,8 +56,8 @@ assessment:
       note: 'The composite claims no composition rationale. Its source field, ward2016, attributes the
         parameter block the composite asserts itself. Neither component declares that key: albedo declares
         source jarvi2014 and emissivity declares jarvi2011, so the exported fragment carries its optical
-        properties under those IDs while the eleven asserted scalars carry ID ward2016. What follows from that
-        split is recorded under place.'
+        properties under those IDs while the eleven asserted scalars carry ID ward2016. What follows from
+        that split is recorded under place.'
     place:
       conclusion: curation_required
       evidence_ids:
@@ -73,10 +73,9 @@ assessment:
         an archived application configuration that declares place se-england and representativeness regional,
         carries snow_albedo_min 0.18 and snow_albedo_max 0.80, and is referenced by no archetype; it would
         fill the albedo slot without claiming Ward et al. as its parameter source. There is no SE England
-        snow emissivity record, and records/snow/helsinki--jarvi2014--emissivity
-        is the only snow emissivity record in the database, so the emissivity slot has no local alternative.
-        Re-pointing the albedo slot alone would leave a deliberate generic input but remove the Montreal
-        transplant. A maintainer
+        snow emissivity record, and records/snow/helsinki--jarvi2014--emissivity is the only snow emissivity
+        record in the database, so the emissivity slot has no local alternative. Re-pointing the albedo
+        slot alone would leave a deliberate generic input but remove the Montreal transplant. A maintainer
         has to decide whether the two transplants are deliberate stand-ins or a mis-selection.
     representativeness:
       conclusion: curation_required
@@ -88,10 +87,10 @@ assessment:
       - records/snow/se-england--ward2016--albedo
       note: The composite declares representativeness regional. The albedo component declares site, below
         the composite's scale, while the emissivity component declares generic, above it. The OHM record
-        referenced by the legacy condition fields also declares site, below the composite's
-        regional scale. The unused archived records/snow/se-england--ward2016--albedo is classed regional,
-        so for the albedo slot the class gap and the place gap would close together, although it would also
-        replace the current 0.18/0.85 literature pair with the archived 0.18/0.80 configuration. The emissivity
+        referenced by the legacy condition fields also declares site, below the composite's regional scale.
+        The unused archived records/snow/se-england--ward2016--albedo is classed regional, so for the
+        albedo slot the class gap and the place gap would close together, although it would also replace
+        the current 0.18/0.85 literature pair with the archived 0.18/0.80 configuration. The emissivity
         slot has no regional snow record to take. This rides on the decision recorded under place rather
         than being a separate defect.
     method:
@@ -142,21 +141,21 @@ assessment:
     and both components declare target snow. The selection does not match what the composite claims about
     itself. archetypes/snow/se-england--not-used declares place se-england, representativeness regional
     and source ward2016, then takes a site-classed albedo component from Montreal sourced to jarvi2014
-    and a generic, placeless emissivity component sourced to jarvi2011. The assembled fragment shows the split plainly:
-    snow_albedo_min 0.18 and snow_albedo_max 0.85 arrive under ID jarvi2014 described as montreal-suburban,
-    site, narp_emissivity_snow 0.99 arrives under jarvi2011 described as generic, while the
-    eleven scalars the composite asserts arrive under ID ward2016 described as se-england, regional. A
-    separate legacy binding does not enter that assembled fragment: all four OHM condition fields point
-    to the same Montreal-site triplet under legacy ID 50240016. Two
-    readings fit and the files do not decide between them. The first is that the arrangement is deliberate:
-    the composite is named Not used, so the whole set may be a placeholder whose transplanted components
-    were deliberately retained. The second is that the albedo slot should use the archived SE England
-    configuration, since that record matches the composite on place and regional class and is referenced
-    by no archetype at all. It does not provide independent literature evidence: it is now correctly marked
-    unreferenced and assumed, and selecting it would change the assembled albedo maximum from 0.85 to 0.80.
-    The choice is not free either way: no SE
-    England snow emissivity record exists, but the remaining emissivity is now correctly identified as
-    generic rather than Helsinki evidence. A maintainer should settle the albedo selection knowingly.'
+    and a generic, placeless emissivity component sourced to jarvi2011. The assembled fragment shows the
+    split plainly: snow_albedo_min 0.18 and snow_albedo_max 0.85 arrive under ID jarvi2014 described as
+    montreal-suburban, site, narp_emissivity_snow 0.99 arrives under jarvi2011 described as generic, while
+    the eleven scalars the composite asserts arrive under ID ward2016 described as se-england, regional.
+    A separate legacy binding does not enter that assembled fragment: all four OHM condition fields point
+    to the same Montreal-site triplet under legacy ID 50240016. Two readings fit and the files do not
+    decide between them. The first is that the arrangement is deliberate: the composite is named Not used,
+    so the whole set may be a placeholder whose transplanted components were deliberately retained. The
+    second is that the albedo slot should use the archived SE England configuration, since that record
+    matches the composite on place and regional class and is referenced by no archetype at all. It does
+    not provide independent literature evidence: it is now correctly marked unreferenced and assumed,
+    and selecting it would change the assembled albedo maximum from 0.85 to 0.80. The choice is not free
+    either way: no SE England snow emissivity record exists, but the remaining emissivity is now correctly
+    identified as generic rather than Helsinki evidence. A maintainer should settle the albedo selection
+    knowingly.'
   evidence_revision: sha256:70b926fdcc1e748e83f3b7369e3187fd2baa06885a0c765fd7a11df2f3ed4fd8
 verification:
   attestations: []

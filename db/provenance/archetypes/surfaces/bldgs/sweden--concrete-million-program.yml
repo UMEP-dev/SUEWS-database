@@ -7,7 +7,7 @@ dependency_revisions:
   places:
     sweden: sha256:6ea90f635d11649358ce77ad84b1d35252306a1a3fba8ded2f78a4855d1590af
   records:
-    archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood: sha256:47f18fd3ee96d8f99e853f7e4084ed38893bb1bb126f04df8112059a628b462e
+    archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood: sha256:f1d978d90a398d73c2afb30ac14aa27c846f79d63416e6938e2f125233c17ef6
     archetypes/surfaces/bldgs/sweden--nordic-functionalism-wood: sha256:03bce18712a82c6088e0f5203742c8496d513347d13cc8b7bd16a05f046899ad
     records/constructions/sweden--bjork2002--high-rise-million-program-mid-1900s: sha256:caa258b9c5e1ef9259b94087ee62662d79b3d5debe460970006b80264690fe55
     records/ohm/helsinki--jarvi2014--buildings: sha256:de4cbdafdfa8a2d9266cc504cdfbb245abdc69a6ec374bd03fadcca2968e68ec
@@ -18,7 +18,7 @@ dependency_revisions:
     records/surfaces/bldgs/london--ward2016--albedo: sha256:c8672d5e57524679e92d314ed210df6db2f43822e3669d986cf634d584a61df1
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T01:20:00Z'
+  assessed_at: '2026-12-16T10:24:52Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -73,8 +73,9 @@ assessment:
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-helsinki-jarvi2014-buildings
       note: The composite claims Sweden. Construction is the sole Swedish component and declares place
-        sweden. Albedo declares london; OHM declares helsinki; emissivity, water storage, drainage and snow_lim_patch
-        are generic. The London albedo choice and predominantly non-Swedish assembly remain the curation questions.
+        sweden. Albedo declares london; OHM declares helsinki; emissivity, water storage, drainage and
+        snow_lim_patch are generic. The London albedo choice and predominantly non-Swedish assembly remain
+        the curation questions.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -86,8 +87,8 @@ assessment:
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-helsinki-jarvi2014-buildings
       note: The regional composite has one regional construction, one site albedo, one city component,
-        OHM, and four generic components, emissivity, water storage, drainage and snow_lim_patch.
-        The narrower evidence used in this national-scale composition remains a curation decision.
+        OHM, and four generic components, emissivity, water storage, drainage and snow_lim_patch. The
+        narrower evidence used in this national-scale composition remains a curation decision.
     method:
       conclusion: supported
       note: An assembly of existing records into slots; the composite produces no value of its own.
@@ -125,9 +126,10 @@ assessment:
   - id: component-surfaces-bldgs-helsinki-ward2016-water-storage
     record: records/surfaces/bldgs/helsinki--ward2016--water-storage
     role: component
-    note: Fills water_storage. The stable Helsinki-path record declares target land_cover.bldgs, name Building,
-      place generic, representativeness generic, applicable_scale land_cover, source jarvi2011 and method literature.
-      Its Helsinki origin preserves migration/application lineage; the value is published as a generic Building parameter.
+    note: Fills water_storage. The stable Helsinki-path record declares target land_cover.bldgs, name
+      Building, place generic, representativeness generic, applicable_scale land_cover, source jarvi2011
+      and method literature. Its Helsinki origin preserves migration/application lineage; the value is
+      published as a generic Building parameter.
   - id: component-surfaces-bldgs-helsinki-jarvi2011-drainage
     record: records/surfaces/bldgs/helsinki--jarvi2011--drainage
     role: component
@@ -155,17 +157,16 @@ assessment:
   scientific_note: 'The one slot that carries the identity of this typology is right. records/constructions/sweden--bjork2002--high-rise-million-program-mid-1900s
     is a Swedish record, classed regional, named ''High Rise Million Program, mid 1900s'', with concrete
     tiles as its outermost wall layer, so the label, place and scale of the composite all hold for the
-    component that actually distinguishes it from its siblings. Everything else is borrowed. OHM is a Helsinki city row; emissivity, snowpack_limit, water storage and
-    drainage are generic; and the albedo
-    is records/surfaces/bldgs/london--ward2016--albedo, a Central London site row. Two consequences
-    follow. The composite claims regional but has one regional, one site, one city and four generic components, so a national
-    default rests on city measurements, which is not correctable inside the composite and needs either
-    a narrower class or country-scale rows that do not yet exist. And the albedo selection is the one
-    borrowing that was not forced: two generic archived configurations with Gothenburg lineage exist, Wood
-    and ''Industry, dark roofs'',
-    neither describing a concrete-tile facade, and no file records why the London row was preferred to
-    either. Both points recur across the Swedish buildings family and should be settled once for the family.
-    This review does not revisit any component value.'
-  evidence_revision: sha256:b8bc229bf1c742ca7f14e9525f1137da4b1e97710081c0d13b21d2d5cef6bebc
+    component that actually distinguishes it from its siblings. Everything else is borrowed. OHM is a
+    Helsinki city row; emissivity, snowpack_limit, water storage and drainage are generic; and the albedo
+    is records/surfaces/bldgs/london--ward2016--albedo, a Central London site row. Two consequences follow.
+    The composite claims regional but has one regional, one site, one city and four generic components,
+    so a national default rests on city measurements, which is not correctable inside the composite and
+    needs either a narrower class or country-scale rows that do not yet exist. And the albedo selection
+    is the one borrowing that was not forced: two generic archived configurations with Gothenburg lineage
+    exist, Wood and ''Industry, dark roofs'', neither describing a concrete-tile facade, and no file records
+    why the London row was preferred to either. Both points recur across the Swedish buildings family
+    and should be settled once for the family. This review does not revisit any component value.'
+  evidence_revision: sha256:34a75d4163fce12e55b336a26a979a171f99ee2e28c154c420cf39a7ac1c8663
 verification:
   attestations: []

@@ -14,7 +14,7 @@ dependency_revisions:
     archetypes/typologies/uk--cbd-sample-run: sha256:ad7963df1aa170883e03f58449d7797800353ffd5371f511010e20bbf355c224
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T01:20:00Z'
+  assessed_at: '2026-12-16T10:26:31Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -26,19 +26,19 @@ assessment:
       evidence_ids:
       - component-surfaces-bldgs-zurich-city-centre
       - component-surfaces-paved-zurich-city-centre
-      note: The composite is named 'CBD' and described as 'Central Zurich'. Both slots take Zurich city-centre
-        archetypes, archetypes/surfaces/bldgs/zurich--city-centre and archetypes/surfaces/paved/zurich--city-centre,
+      note: The composite is named 'City centre, Zurich' and described as 'Central Zurich'. Both slots
+        take Zurich city-centre archetypes, archetypes/surfaces/bldgs/zurich--city-centre and archetypes/surfaces/paved/zurich--city-centre,
         each named 'City centre', so the name and the description agree with what is assembled. The composite
         also declares profile_type 'Residential'. That field is descriptive metadata migrated from the
         legacy Types table's ProfileType column by scripts/migrate_to_records.py and is read by nothing
         else under scripts/, so it selects no record; it is nevertheless what the entry says about the
-        activity its urban type represents, and the four entries named 'CBD' disagree. archetypes/typologies/finland--cbd
-        and archetypes/typologies/uk--cbd-sample-run declare 'Commercial'; this composite and archetypes/typologies/china--cbd
-        declare 'Residential'. A maintainer should decide what a central-business-district typology means
-        here and make the four consistent. Under the maintainer's ruling on issue 990 (16 December 2026)
-        that a name should describe what the entry assembles, it was renamed from 'CBD' to 'City centre,
-        Zurich'; no component or exported value changed. The entry no longer uses the CBD label, so its
-        profile_type 'Residential' no longer conflicts with it; profile_type is left as migrated.
+        activity its urban type represents, and the four entries that were named 'CBD' before 16 December
+        2026 disagree. archetypes/typologies/finland--cbd and archetypes/typologies/uk--cbd-sample-run
+        declare 'Commercial'; this composite and archetypes/typologies/china--cbd declare 'Residential'.
+        Under the maintainer's ruling on issue 990 (16 December 2026) that a name should describe what
+        the entry assembles, it was renamed from 'CBD' to 'City centre, Zurich'; no component or exported
+        value changed. The entry no longer uses the CBD label, so its profile_type 'Residential' no longer
+        conflicts with it; profile_type is left as migrated.
       related_records:
       - archetypes/typologies/china--cbd
       - archetypes/typologies/finland--cbd
@@ -106,9 +106,10 @@ assessment:
         Both components come from the same curated Zurich city-centre pair, so the building and paved
         descriptions are drawn from one place and one bundle rather than assembled across sources. This
         is the only typology declaring place ''switzerland'' and the only one taking either Zurich component,
-        so nothing duplicates it. The name ''CBD'' is shared with archetypes/typologies/china--cbd, archetypes/typologies/finland--cbd
-        and archetypes/typologies/uk--cbd-sample-run, which declare different places and different components
-        in both slots.'
+        so nothing duplicates it. Before 16 December 2026 the entry was named ''CBD'', a name it shared
+        with archetypes/typologies/china--cbd, archetypes/typologies/finland--cbd and archetypes/typologies/uk--cbd-sample-run,
+        which declare different places and different components in both slots; it is now named ''City
+        centre, Zurich''.'
   evidence:
   - id: component-surfaces-bldgs-zurich-city-centre
     record: archetypes/surfaces/bldgs/zurich--city-centre
@@ -127,13 +128,14 @@ assessment:
     Both components declare representativeness ''city'' while the composite declares ''regional'', so
     unlike the Swedish typologies, where the building archetype at least carries the composite''s own
     class, nothing here supports a country-scale claim: Switzerland''s single urban type is one city''s
-    central district. And the composite declares profile_type ''Residential'' while calling itself a CBD,
-    a field the four ''CBD'' entries fill two ways, with archetypes/typologies/finland--cbd and archetypes/typologies/uk--cbd-sample-run
-    declaring ''Commercial''. Neither question can be settled from the repository: reclassifying the composite
-    and letting one city stand deliberately for Swiss city centres are both defensible, and profile_type
-    is inherited descriptive metadata that resolves to no record here. A maintainer should decide both,
-    ideally once for the whole CBD family. No component value is at issue; those remain subject to their
-    own assessments.'
-  evidence_revision: sha256:19d217a21db0724665b1157da992ada213b746fe54f2b326e9e2c170d7ebe55a
+    central district. And the composite declares profile_type ''Residential'', a field the four entries
+    named ''CBD'' before 16 December 2026 fill two ways, with archetypes/typologies/finland--cbd and archetypes/typologies/uk--cbd-sample-run
+    declaring ''Commercial''; since its rename under issue 990 the composite no longer calls itself a
+    CBD, so its own name and profile_type no longer conflict. Neither question can be settled from the
+    repository: reclassifying the composite and letting one city stand deliberately for Swiss city centres
+    are both defensible, and profile_type is inherited descriptive metadata that resolves to no record
+    here. A maintainer should decide both, ideally once for the four entries that were named ''CBD''.
+    No component value is at issue; those remain subject to their own assessments.'
+  evidence_revision: sha256:b23c3d76fcb28f79af10eb35aba285a990a8bff82ea2266e2bdd43fbda5e276e
 verification:
   attestations: []

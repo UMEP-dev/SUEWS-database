@@ -14,7 +14,7 @@ dependency_revisions:
     records/snow/helsinki--jarvi2014--emissivity: sha256:5630f4ff544637547e33cd9fdc2c6e7555b422904228798c9dd45f450d62ecc5
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T00:26:59Z'
+  assessed_at: '2026-12-16T10:25:20Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -26,18 +26,19 @@ assessment:
       evidence_ids:
       - component-snow-helsinki-jarvi2014-albedo
       - component-snow-helsinki-jarvi2014-emissivity
-      note: 'The composite''s name reads No Snow and its legacy block sets every snow scalar it carries,
-        RadMeltFactor, TempMeltFactor, tau_a, tau_f, PrecipLimAlb, SnowDensMin, SnowDensMax, tau_r, CRWMin,
-        CRWMax and PrecipLimSnow, to -999. It nevertheless selects two components, and because it declares
-        no parameters block of its own the assembled fragment is exactly what they supply: snow_albedo_min
-        0.18 and snow_albedo_max 0.85 referenced to jarvi2014, plus narp_emissivity_snow 0.99 referenced
-        to jarvi2011. The albedo pair is described as montreal-suburban, site, while emissivity is generic
-        and placeless. A no-snow default therefore publishes a site-derived albedo and a general emissivity
-        and nothing else. Whether SUEWS still needs those fields populated when the snow module is off,
-        which would make the selection right and the label misleading, or whether the uses block does
-        not belong here, is not something these files settle. Under the maintainer''s ruling on issue
-        990 (16 December 2026) that a name should describe what the entry assembles, it was renamed from
-        ''No Snow'' to ''No snow, with snow albedo and emissivity''; no component or exported value changed.'
+      note: 'Until 16 December 2026 the composite was named No Snow, and its legacy block sets every snow
+        scalar it carries, RadMeltFactor, TempMeltFactor, tau_a, tau_f, PrecipLimAlb, SnowDensMin, SnowDensMax,
+        tau_r, CRWMin, CRWMax and PrecipLimSnow, to -999. It nevertheless selects two components, and
+        because it declares no parameters block of its own the assembled fragment is exactly what they
+        supply: snow_albedo_min 0.18 and snow_albedo_max 0.85 referenced to jarvi2014, plus narp_emissivity_snow
+        0.99 referenced to jarvi2011. The albedo pair is described as montreal-suburban, site, while emissivity
+        is generic and placeless. A no-snow default therefore publishes a site-derived albedo and a general
+        emissivity and nothing else. Whether SUEWS still needs those fields populated when the snow module
+        is off, which would make the selection right and the former label misleading, or whether the uses
+        block does not belong here, is not something these files settle. Under the maintainer''s ruling
+        on issue 990 (16 December 2026) that a name should describe what the entry assembles, it was renamed
+        from ''No Snow'' to ''No snow, with snow albedo and emissivity''; no component or exported value
+        changed.'
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
@@ -70,9 +71,9 @@ assessment:
         with no coordinates, country or Koppen class. Its albedo component declares montreal-suburban
         and its emissivity component declares no place, so one component matches the generic scope while
         the other remains site-specific. Its four legacy OHM condition fields also point to a triplet
-        fitted at the Montreal Pr site. No snow record in the database
-        declares a generic place, the only three being the two Helsinki records and records/snow/se-england--ward2016--albedo,
-        so this cannot be closed by re-selection and turns on the decision recorded under name.
+        fitted at the Montreal Pr site. No snow record in the database declares a generic place, the only
+        three being the two Helsinki records and records/snow/se-england--ward2016--albedo, so this cannot
+        be closed by re-selection and turns on the question about the uses block recorded under name.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -82,9 +83,9 @@ assessment:
       note: The composite declares representativeness generic, the broadest class the format offers. Its
         emissivity component also declares generic, while its albedo component declares site and therefore
         stands in below the default's claimed scale. The OHM record referenced by all four legacy condition
-        fields likewise declares site.
-        No snow record classed generic exists, and the only one classed regional, records/snow/se-england--ward2016--albedo,
-        carries albedo alone, so as with place the gap cannot be closed by re-selection.
+        fields likewise declares site. No snow record classed generic exists, and the only one classed
+        regional, records/snow/se-england--ward2016--albedo, carries albedo alone, so as with place the
+        gap cannot be closed by re-selection.
     method:
       conclusion: supported
       evidence_ids:
@@ -130,17 +131,19 @@ assessment:
     two snow composites. Because it declares no parameters block of its own, what it assembles is those
     components and nothing more: the fragment exports snow_albedo_min 0.18, snow_albedo_max 0.85 and narp_emissivity_snow
     0.99; the albedo is referenced to jarvi2014 and described as montreal-suburban, site, while the emissivity
-    is referenced to jarvi2011 and described as generic, and the -999 sentinels never leave the legacy block. An entry named
-    No Snow, placed generic and classed generic, therefore resolves under the modern schema to specific-place
-    snow optical properties alone. Its four legacy OHM condition fields additionally point to the Montreal-site
+    is referenced to jarvi2011 and described as generic, and the -999 sentinels never leave the legacy
+    block. An entry named No Snow until 16 December 2026, and now "No snow, with snow albedo and emissivity",
+    placed generic and classed generic, therefore resolves under the modern schema to specific-place snow
+    optical properties alone. Its four legacy OHM condition fields additionally point to the Montreal-site
     triplet under legacy ID 50240016, but that binding does not enter the modern fragment. Two things
     follow, neither of them settled by the files. The database holds no snow record with a generic place
     or a generic class, so the place and class gaps cannot be closed by choosing different components.
     And whether a configuration running with the snow module off still needs snow_albedo_min, snow_albedo_max
     and narp_emissivity_snow present is a question about SUEWS rather than about this database: if it
-    does, the components are a reasonable stand-in and it is the label that misleads; if it does not,
-    the uses block should not be here at all. A maintainer with the model''s requirements to hand can
-    settle all three findings in one decision.'
-  evidence_revision: sha256:9dfebb5d559c95abe386f296b2f8a736f81382294a894b3f495b72e8785d4394
+    does, the components are a reasonable stand-in, and the renamed label now says that the entry assembles
+    snow albedo and emissivity; if it does not, the uses block should not be here at all. A maintainer
+    with the model''s requirements to hand can settle the remaining place and representativeness findings
+    in one decision.'
+  evidence_revision: sha256:589b8f08ee12f6f1047aa6b7550b0f234f1336720b9f824de04b3ae497119c69
 verification:
   attestations: []

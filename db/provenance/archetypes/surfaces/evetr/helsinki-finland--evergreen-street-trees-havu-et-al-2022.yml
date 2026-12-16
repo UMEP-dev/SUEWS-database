@@ -24,7 +24,7 @@ dependency_revisions:
     records/surfaces/evetr/se-england--ward2016--water-storage: sha256:a229a675eb04c5412b98dbd3214105307f09ba70d90824ea4cf7df9ee90e37be
 assessment:
   status: curation_required
-  assessed_at: '2026-09-02T16:17:07Z'
+  assessed_at: '2026-12-16T10:25:20Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -40,16 +40,14 @@ assessment:
       note: 'The composite is named "Evergreen Street trees, Havu et al. 2022". The street half is borne
         out: biogen_co2 takes records/surfaces/evetr/helsinki--havu-m2024--biogen-co2--evergreen-trees-street,
         named "Evergreen trees - street", which is what tells this composite apart from the forest and
-        park ones. The year is not. db/sources.yml holds one key naming Havu as first author, havu-m2024,
-        recorded with year 2024, and no source in that registry carries year 2022 at all. The street-specific
-        biogen_co2 and maximum-conductance components declare source havu-m2024. Either the label''s year
-        is wrong or the composite was built from a publication that was never registered. Naming a candidate
-        2022 paper would be a fabrication, so a maintainer has to settle it. Correction (16 December 2026,
-        issue 990): db/sources.yml does register a 2022 Havu paper, havu2022 (Havu et al. 2022, ''Carbon
-        sequestration potential of street tree plantings in Helsinki'', Biogeosciences, doi 10.5194/bg-19-2121-2022).
-        No component of this entry uses it as a parameter source, however: the street biogenic CO2 component
-        cites it only as input data, for deciduous street trees. Whether the label should keep crediting
-        Havu et al. 2022, or be renamed to describe what is assembled, is left open.'
+        park ones. The year is not. The street-specific biogen_co2 and maximum-conductance components
+        declare source havu-m2024, recorded in db/sources.yml with year 2024. db/sources.yml also registers
+        havu2022, "Carbon sequestration potential of street tree plantings in Helsinki" (Biogeosciences,
+        doi 10.5194/bg-19-2121-2022), but no component of this entry uses it as a parameter source. The
+        street biogenic CO2 component''s own evidence assessment cites it only as input data, for coefficients
+        fitted to deciduous street trees. Under the maintainer''s ruling on issue 990 (16 December 2026)
+        this entry keeps its name for now. Whether the label should keep crediting Havu et al. 2022, or
+        be renamed to describe what is assembled, is left open.'
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
     target:
@@ -88,10 +86,10 @@ assessment:
       - component-surfaces-evetr-london-havu-m2024-drainage
       - component-surfaces-evetr-se-england-ward2016-albedo
       - component-surfaces-evetr-se-england-ward2016-lai
-      note: 'Four components take Helsinki rows. Albedo, emissivity, drainage and snow limit are generic literature
-        parameters, and leaf area index is a regional SE England row. Water storage is a site-scoped
+      note: Four components take Helsinki rows. Albedo, emissivity, drainage and snow limit are generic
+        literature parameters, and leaf area index is a regional SE England row. Water storage is a site-scoped
         Swindon value; using that site result in a Helsinki city archetype needs an explicit composition
-        decision because the database records no Helsinki alternative or published transfer rationale.'
+        decision because the database records no Helsinki alternative or published transfer rationale.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -108,9 +106,9 @@ assessment:
       - component-surfaces-evetr-helsinki-jarvi2014-phenology
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
       note: The composite declares representativeness city. Four Helsinki rows are city; albedo, emissivity,
-        drainage, snow limit and porosity are generic; leaf area index is regional; and water storage is a site-scoped
-        Swindon result. That site-to-city transfer requires human curation; the OHM record carries no
-        representativeness.
+        drainage, snow limit and porosity are generic; leaf area index is regional; and water storage
+        is a site-scoped Swindon result. That site-to-city transfer requires human curation; the OHM record
+        carries no representativeness.
     method:
       conclusion: supported
       evidence_ids:
@@ -150,8 +148,7 @@ assessment:
         differs from the Helsinki forest and park composites in exactly one component, biogen_co2, and
         takes the biogenic CO2 record named for street trees, so the three are distinct and correctly
         told apart. The same street record also fills the biogen_co2 slot of archetypes/surfaces/evetr/helsinki-finland--mixed-evergreen-trees-jarvi-et-al-2014,
-        which is not a duplication of this composite: the two differ in drainage and maximum
-        conductance.'
+        which is not a duplication of this composite: the two differ in drainage and maximum conductance.'
       related_records:
       - archetypes/surfaces/evetr/helsinki-finland--evergreen-forest-trees-havu-et-al-2024
       - archetypes/surfaces/evetr/helsinki-finland--evergreenpark-trees-havu-et-al-2024
@@ -177,8 +174,8 @@ assessment:
     record: records/surfaces/evetr/se-england--ward2016--lai
     role: component
     note: Fills leaf_area_index. The record declares target land_cover.evetr, place se-england and representativeness
-      regional, and is named "Evergreen Tree (SE England)"; it carries source jarvi2011 and declares
-      method literature.
+      regional, and is named "Evergreen Tree (SE England)"; it carries source jarvi2011 and declares method
+      literature.
   - id: component-surfaces-evetr-helsinki-havu-m2024-lai-power
     record: records/surfaces/evetr/helsinki--havu-m2024--lai-power
     role: component
@@ -187,8 +184,8 @@ assessment:
   - id: component-surfaces-evetr-london-havu-m2024-drainage
     record: records/surfaces/evetr/london--havu-m2024--drainage
     role: component
-    note: Fills drainage. The record is the generic, land-cover-scale EvergreenTree literature tuple
-      compiled by Järvi et al.; Havu's archive is retained as later Helsinki application evidence.
+    note: Fills drainage. The record is the generic, land-cover-scale EvergreenTree literature tuple compiled
+      by Järvi et al.; Havu's archive is retained as later Helsinki application evidence.
   - id: component-surfaces-evetr-helsinki-havu-m2024-max-conductance
     record: records/surfaces/evetr/helsinki--havu-m2024--max-conductance
     role: component
@@ -222,15 +219,18 @@ assessment:
       target ohm_coefficients and is named "Mixed Forest [20]  McCaughey (1985)"; its source field reads
       grimmond1991b, it declares method fitted, it carries no season_label and it declares no place or
       representativeness.
-  scientific_note: The assembly is sound and matches its sibling Helsinki composites slot for slot, with
+  scientific_note: 'The assembly is sound and matches its sibling Helsinki composites slot for slot, with
     the street biogenic CO2 record as the component that carries the typology. The two LAI components
     agree on lai_type 1, the slot set is complete, and the four OHM positions take one coefficient record
     that declares no season. One separate question still needs a maintainer. The label cites Havu et al.
-    2022 while the street-specific biogen_co2 and maximum-conductance components declare source havu-m2024
-    and db/sources.yml holds no source dated 2022, so either the label's year is wrong or a source was never
-    registered. Drainage is now explicitly generic land-cover literature evidence, with Havu's later Helsinki
-    application recorded in its own sidecar. Water storage is a Swindon site value used in this Helsinki
-    city typology, while snowpack_limit is a generic Järvi default; the site-to-city transfer requires curation.
-  evidence_revision: sha256:d8f06781a8492148767d54f9f6e1fa5c229086f050893655740528766fa20410
+    2022. db/sources.yml registers that paper as havu2022, but no component of this entry uses it as a
+    parameter source: the street-specific biogen_co2 and maximum-conductance components declare source
+    havu-m2024, and the street biogenic CO2 component''s own evidence assessment cites havu2022 only as
+    input data, for coefficients fitted to deciduous street trees. Whether the label should keep crediting
+    Havu et al. 2022 is left open. Drainage is now explicitly generic land-cover literature evidence,
+    with Havu''s later Helsinki application recorded in its own sidecar. Water storage is a Swindon site
+    value used in this Helsinki city typology, while snowpack_limit is a generic Järvi default; the site-to-city
+    transfer requires curation.'
+  evidence_revision: sha256:3d367fe394b68458a5d671ffddbe261bc7c7e54934caad936c4bb32e4f7541c3
 verification:
   attestations: []
