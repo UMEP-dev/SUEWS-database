@@ -21,11 +21,11 @@ dependency_revisions:
     records/surfaces/dectr/london--havu-m2024--drainage: sha256:72da5083a8f9eafce6ef846d43998c7b299b7e1bb513995db56c34ff74beccb7
     records/surfaces/dectr/london--jarvi2011--porosity: sha256:a8ff5d7348b751b745fb269a4d65e3a98a81439388f987802ce7f7fd99c3dd78
     records/surfaces/dectr/london--ward2016--emissivity: sha256:1e8a4522cc509cb1c7aeb1dd71e4daf105df2ab5147814f033b7270f11f29bb3
-    records/surfaces/dectr/se-england--ward2016--lai: sha256:4ec4ea9ebbc77be638fe8dca2a6291e1356a37f6a2870d33bd5a7252d3d82e2b
+    records/surfaces/dectr/se-england--ward2016--lai: sha256:eec9ce137d6fb9fb6e3eb88300a32f7b8a60366a43a4321d98e8f8fe74527138
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
 assessment:
   status: curation_required
-  assessed_at: '2026-08-24T15:19:59Z'
+  assessed_at: '2026-12-16T23:00:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -39,14 +39,13 @@ assessment:
       - component-surfaces-dectr-helsinki-havu-m2024-lai-power
       - component-surfaces-dectr-helsinki-havu-m2024-max-conductance-dec-tree
       note: Two things in the label do not match what the composite assembles. First, the label reads
-        "Deciduous Street trees, Havu et al. 2022", but db/sources.yml carries no Havu key other than
-        havu-m2024, registered as Havu M., Kulmala L., Lee H.S., Saranko O., Soininen J., Ahongshangbam
-        J. and Järvi L, 2024, "CO2 uptake of urban vegetation in a warming Nordic city", Urban Forestry
-        and Urban Greening, doi 10.1016/j.ufug.2024.128261, and all three Havu components here declare
-        that key. Whether a 2022 Havu publication exists and should be registered and cited, or whether
-        the label should read 2024, cannot be settled from the entries. Second, the biogen_co2 slot takes
-        records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-grass, named "Deciduous
-        trees + grass", while records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-street,
+        "Deciduous Street trees, Havu et al. 2022", and while db/sources.yml registers havu2022 (doi 10.5194/bg-19-2121-2022)
+        alongside havu-m2024 (doi 10.1016/j.ufug.2024.128261) and havu-m2024-data, all three Havu components
+        selected here declare source havu-m2024 (whereas the alternative street-tree biogenic record,
+        selected by the mixed-deciduous composite, attributes three leaves to havu2022). Whether the label
+        or the component selection should move cannot be settled from the entries alone. Second, the biogen_co2
+        slot takes records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-grass, named
+        "Deciduous trees + grass", while records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-street,
         named "Deciduous trees - street", exists under the same source and the same place and is selected
         instead by archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014. A street-tree
         typology not taking the street-tree record, while a mixed-deciduous typology does, reads as a
@@ -86,11 +85,9 @@ assessment:
       - component-surfaces-dectr-helsinki-vargo2013-albedo
       note: The composite claims place helsinki, and four of its twelve components carry that place. The
         degree-day thresholds are a Helsinki record, while snowpack limit is a generic Järvi land-cover
-        default. One component carries place swindon (water storage), one carries place se-england (leaf
-        area index), five are generic and the OHM record carries no place. The site-scoped Swindon water-storage
-        import needs an explicit composition rationale. The leaf_area_index import is forced, since db/records/surfaces/dectr
-        holds leaf-area-index records placed at beijing, se-england, shanghai and zurich and none placed
-        at helsinki.
+        default. One component carries place swindon (water storage), six are generic (including the leaf_area_index
+        literature default retained at its stable SE England path), and the OHM record carries no place.
+        The site-scoped Swindon water-storage import needs an explicit composition rationale.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -99,9 +96,9 @@ assessment:
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey-1985
       - component-surfaces-dectr-helsinki-vargo2013-albedo
       - component-surfaces-dectr-london-jarvi2011-porosity
-      note: The composite claims representativeness city. Four components are city, one is regional, five
-        are generic, the Swindon water-storage record is site-scoped and the OHM record declares no class.
-        The site result is narrower than the city archetype and needs composition-level adjudication.
+      note: The composite claims representativeness city. Four components are city, six are generic, the
+        Swindon water-storage record is site-scoped and the OHM record declares no class. The site result
+        is narrower than the city archetype and needs composition-level adjudication.
     method:
       conclusion: supported
       evidence_ids:
@@ -184,29 +181,32 @@ assessment:
   - id: component-surfaces-dectr-se-england-ward2016-lai
     record: records/surfaces/dectr/se-england--ward2016--lai
     role: component
-    note: Fills leaf_area_index. The record declares target land_cover.dectr, place se-england and representativeness
-      regional. It is named "Deciduous Tree (SE England)", carries source jarvi2011, declares method literature
-      and has lai.lai_type 1.
+    note: Fills leaf_area_index. The stable path and origin retain SE England migration lineage, while
+      the record declares target land_cover.dectr, name "Deciduous Tree", place generic, representativeness
+      generic, source jarvi2011 and method literature; parameter_provenance attributes lai.lai_type 1
+      to umep-dev2020a-docs.
   - id: component-surfaces-dectr-se-england-ward2016-water-storage
     record: records/surfaces/dectr/se-england--ward2016--water-storage
     role: component
-    note: Fills water_storage. The record declares target land_cover.dectr, place se-england and representativeness
-      regional. It carries source jarvi2011 and is the store_min and store_max entry of every deciduous-tree
-      composite.
+    note: Fills water_storage. The stable record path retains its SE England/Ward 2016 migration lineage,
+      but the record declares target land_cover.dectr, place swindon and representativeness site. It carries
+      source ward2018 and is the store_min and store_max entry of every deciduous-tree composite.
   scientific_note: 'The assembly itself is sound: a Helsinki phenology record and a generic Järvi snowpack
     default for the climate-conditioned slots, a consistent LAI equation across the two LAI slots, explicit
-    site-scoped Swindon water storage, regional and generic imports for the other hydrological and canopy-structure
-    slots, a generic Vargo albedo, and a generic mixed-forest storage-heat set in all four OHM positions.
-    The label is what does not hold up. It cites Havu et al. 2022, and no such key exists in db/sources.yml,
-    which carries havu-m2024 alone; all three Havu components here declare that 2024 key. Nothing in the
-    repository establishes that a 2022 Havu publication is the source of anything in this composite, and
-    this review will not supply a citation it has not read. Separately, the slot that should carry what
-    makes street trees different, the biogenic CO2 set, takes the record named for deciduous trees plus
-    grass, while the record named for street deciduous trees sits in the Järvi 2014 mixed-deciduous composite
-    instead. Both records share a source and a place, so this is a selection question rather than a value
-    question, and it is cheap for a maintainer to settle by reading the two typologies against the publication.
-    The components'' values remain subject to their own evidence assessments; this review does not revisit
-    them.'
-  evidence_revision: sha256:b1df12c578e83ca1cfbd884895ba3d4e15cada5fa622790c3c73b981fef7d5d6
+    site-scoped Swindon water storage, generic literature defaults for leaf area index, emissivity and
+    drainage, an unreferenced assumed porosity adapter, a generic Vargo albedo, and a generic mixed-forest
+    storage-heat set in all four OHM positions. Whole-record counts distinguish Helsinki envelopes from
+    leaf-level provenance: the selected Havu biogenic CO2 record combines site-scoped Helsinki Bellucco
+    et al. leaves, calculated Havu et al. (2024) leaves and a site-scoped Finnish Järvi et al. (2019)
+    respiration floor. The label also does not match the selected components: it cites Havu et al. 2022
+    (registered in db/sources.yml as havu2022), whereas all three Havu components selected here declare
+    havu-m2024 (while the alternative street-tree biogenic record attributes three leaves to havu2022).
+    Separately, the slot that should carry what makes street trees different, the biogenic CO2 set, takes
+    the record named for deciduous trees plus grass, while the record named for street deciduous trees
+    sits in the Järvi 2014 mixed-deciduous composite instead. Both records share a source and a place,
+    so this is a selection question rather than a value question, and it is cheap for a maintainer to
+    settle by reading the two typologies against the publication. The components'' values remain subject
+    to their own evidence assessments; this review does not revisit them.'
+  evidence_revision: sha256:26ef372b21ea428d2db414f5280b53b5c647498d32a2420f385c85035942613e
 verification:
   attestations: []

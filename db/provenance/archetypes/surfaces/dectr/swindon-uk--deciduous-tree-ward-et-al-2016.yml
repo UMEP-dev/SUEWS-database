@@ -16,7 +16,7 @@ dependency_revisions:
     records/surfaces/dectr/london--jarvi2011--porosity: sha256:a8ff5d7348b751b745fb269a4d65e3a98a81439388f987802ce7f7fd99c3dd78
     records/surfaces/dectr/se-england--ward2016--albedo: sha256:6081a2375d5404d1fb6e687e852feeb81a6ddae44e29ffabde5db5110b8df83a
     records/surfaces/dectr/se-england--ward2016--drainage: sha256:5b45ef55373ff342dcfb8a87e25a04bcab1d167a218166b2be7fe007e360348d
-    records/surfaces/dectr/se-england--ward2016--lai: sha256:4ec4ea9ebbc77be638fe8dca2a6291e1356a37f6a2870d33bd5a7252d3d82e2b
+    records/surfaces/dectr/se-england--ward2016--lai: sha256:eec9ce137d6fb9fb6e3eb88300a32f7b8a60366a43a4321d98e8f8fe74527138
     records/surfaces/dectr/se-england--ward2016--lai-power: sha256:9c094d75226be4a5ff0014f35db22b977b77c6231fc0f823b870127065c3900b
     records/surfaces/dectr/se-england--ward2016--max-conductance: sha256:c678c65ad2aea739352206f76103384fea3134b0966766d9796088e39cf40d01
     records/surfaces/dectr/se-england--ward2016--phenology: sha256:6e03c06ccebb5437ba7064249124e980afd4fd1d60238a7457fb29850640a16c
@@ -24,7 +24,7 @@ dependency_revisions:
     records/surfaces/dectr/swindon--ward2016--emissivity: sha256:ce9e14157c1915bb42687e731c8248ab4940dbebbe8f9d84704a9a5fe7051eed
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T22:26:00Z'
+  assessed_at: '2026-12-16T23:00:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -77,20 +77,21 @@ assessment:
       - component-surfaces-dectr-london-jarvi2011-porosity
       - component-surfaces-dectr-swindon-ward2016-emissivity
       - component-surfaces-common-se-england-ruimy1995-biogen-co2
-      note: The composite claims place swindon, registered in db/places.yml with Köppen class Cfb. Five
-        components belong to its local or containing geography; three carry place se-england, which db/places.yml
-        marks subnational and which contains Swindon, and drainage and water storage carry place swindon.
-        The emissivity, maximum conductance, porosity and snow_lim_patch records are generic and likewise
-        do not overreach. One component does not follow. The vegetation_growth slot takes records/surfaces/dectr/helsinki--jarvi2014--phenology
-        (base_temperature 5, base_temperature_senescence 10) although records/surfaces/dectr/se-england--ward2016--phenology
-        exists from the named Ward et al. (2016) study and region (base_temperature 6, base_temperature_senescence
-        11) and is referenced by no archetype in the database; schema/parameter_groups.yml classes those
-        thresholds as a tightly linked set whose base temperature was localised for SE England. The snow_lim_patch
-        slot takes the generic Järvi land-cover default and creates no Helsinki-to-Swindon transfer. A
-        maintainer should settle the phenology. The biogen_co2 slot also contains site-scoped respiration
-        coefficients from Morgan-Monroe State Forest and a site-scoped minimum-respiration floor from
-        Finland, although its Ruimy light-response pair is generic. A maintainer should settle these cross-site
-        selections.
+      note: The composite claims place swindon, registered in db/places.yml with Köppen class Cfb. Two
+        components carry place swindon (drainage and water storage) and two carry place se-england, which
+        db/places.yml marks subnational (lat 51.2, lon -0.8, Köppen Cfb), reflecting the shared UK application
+        lineage of Ward et al. (2016) without asserting administrative containment of Swindon (which lies
+        in South West England). The emissivity, leaf area index, maximum conductance, porosity and snow_lim_patch
+        records are generic and do not overreach. One component does not follow. The vegetation_growth
+        slot takes records/surfaces/dectr/helsinki--jarvi2014--phenology (base_temperature 5, base_temperature_senescence
+        10) although records/surfaces/dectr/se-england--ward2016--phenology exists from the named Ward
+        et al. (2016) study and region (base_temperature 6, base_temperature_senescence 11) and is referenced
+        by no archetype in the database; schema/parameter_groups.yml classes those thresholds as a tightly
+        linked set whose base temperature was localised for SE England. The snow_lim_patch slot takes
+        the generic Järvi land-cover default and creates no Helsinki-to-Swindon transfer. A maintainer
+        should settle the phenology. The biogen_co2 slot also contains site-scoped respiration coefficients
+        from Morgan-Monroe State Forest and a site-scoped minimum-respiration floor from Finland, although
+        its Ruimy light-response pair is generic. A maintainer should settle these cross-site selections.
       related_records:
       - records/surfaces/dectr/se-england--ward2016--phenology
     representativeness:
@@ -105,8 +106,8 @@ assessment:
       - component-surfaces-common-se-england-ruimy1995-biogen-co2
       - component-ohm-generic-ward2016-all-vegetation
       - component-ohm-generic-ward2016-all-vegetation-code-201-x-multiplier-for-winter-2012
-      note: The composite claims representativeness city. One component is classed regional (LAI), while
-        albedo, drainage, LAI-power and water storage are site-scoped; emissivity, maximum conductance,
+      note: The composite claims representativeness city. No component is classed regional; albedo, drainage,
+        LAI-power and water storage are site-scoped; emissivity, leaf area index, maximum conductance,
         porosity and snow limit are generic; the phenology record is city; and the two OHM records declare
         no class. The biogen_co2 component has mixed scope. Ruimy's alpha_bio_co2 and beta_bio_co2 are
         generic, but Schmid's resp_a and resp_b and Järvi's min_res_bioco2 are site-scoped. The site-scoped
@@ -193,9 +194,10 @@ assessment:
   - id: component-surfaces-dectr-se-england-ward2016-lai
     record: records/surfaces/dectr/se-england--ward2016--lai
     role: component
-    note: Fills leaf_area_index. The record declares target land_cover.dectr, place se-england and representativeness
-      regional. It is named "Deciduous Tree (SE England)", carries source jarvi2011, declares method literature
-      and has lai.lai_type 1.
+    note: Fills leaf_area_index. The stable path and origin retain SE England migration lineage, while
+      the record declares target land_cover.dectr, name "Deciduous Tree", place generic, representativeness
+      generic, source jarvi2011 and method literature; parameter_provenance attributes lai.lai_type 1
+      to umep-dev2020a-docs.
   - id: component-surfaces-dectr-se-england-ward2016-lai-power
     record: records/surfaces/dectr/se-england--ward2016--lai-power
     role: component
@@ -220,23 +222,23 @@ assessment:
     note: Fills emissivity. The record declares target land_cover.dectr, place generic and representativeness
       generic. It is named "Deciduous trees", carries source oke1987 and declares method literature; its
       stable path retains the Swindon migration lineage.
-  scientific_note: 'Three components carry place se-england for the region that contains Swindon, where
-    LAI is regional and albedo and LAI-power are site-scoped; drainage and water storage are site-scoped
-    Swindon records; maximum conductance is a generic Breuer literature value retained at its stable SE
-    England path. The emissivity component is the generic Oke literature value retained at its stable
-    Swindon path. The two LAI records agree on lai.lai_type 1, and the OHM mapping is correct, the summer
-    record filling both summer positions and the winter record both winter positions, each confirmed by
-    its own season_label. One whole-record slot and one mixed-scope tuple still do not follow the composite''s
-    place. The phenology is the Helsinki Järvi 2014 record even though an SE England Ward 2016 phenology
-    record exists with the localised base temperatures and is referenced by no archetype in the database.
-    Snowpack limit is the generic Järvi land-cover default. The biogen_co2 tuple combines Ruimy''s generic
-    fit with site-scoped Schmid respiration coefficients and a site-scoped Järvi minimum-respiration floor
-    without a published composition rationale. The larger problem is not in this file alone: the London
-    composite is identical to it in every component and in its name, so the database offers two entries
-    for two different UK sites that cannot be told apart by their content. A maintainer should settle
-    the phenology and mixed-scope biogenic tuple, and decide whether the two site typologies should differ
-    at all. The components'' values remain subject to their own evidence assessments; this review does
-    not revisit them.'
-  evidence_revision: sha256:8fe0b85d862ec53bcad2331a23a17088661578288c77766743987c3ff4363ce8
+  scientific_note: 'Two components carry place se-england (reflecting the shared Ward et al. 2016 UK application
+    lineage rather than administrative containment of Swindon), where albedo and LAI-power are site-scoped;
+    drainage and water storage are site-scoped Swindon records; leaf area index and maximum conductance
+    are generic literature values retained at their stable SE England paths. The emissivity component
+    is the generic Oke literature value retained at its stable Swindon path. The two LAI records agree
+    on lai.lai_type 1, and the OHM mapping is correct, the summer record filling both summer positions
+    and the winter record both winter positions, each confirmed by its own season_label. One whole-record
+    slot and one mixed-scope tuple still do not follow the composite''s place. The phenology is the Helsinki
+    Järvi 2014 record even though an SE England Ward 2016 phenology record exists with the localised base
+    temperatures and is referenced by no archetype in the database. Snowpack limit is the generic Järvi
+    land-cover default. The biogen_co2 tuple combines Ruimy''s generic fit with site-scoped Schmid respiration
+    coefficients and a site-scoped Järvi minimum-respiration floor without a published composition rationale.
+    The larger problem is not in this file alone: the London composite is identical to it in every component
+    and in its name, so the database offers two entries for two different UK sites that cannot be told
+    apart by their content. A maintainer should settle the phenology and mixed-scope biogenic tuple, and
+    decide whether the two site typologies should differ at all. The components'' values remain subject
+    to their own evidence assessments; this review does not revisit them.'
+  evidence_revision: sha256:616ed5a164d9895f9edec75695bce6370b48aa7a305e77114680db6335fc7569
 verification:
   attestations: []

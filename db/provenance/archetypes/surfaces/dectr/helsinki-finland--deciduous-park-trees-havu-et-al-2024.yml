@@ -19,12 +19,12 @@ dependency_revisions:
     records/surfaces/dectr/london--havu-m2024--drainage: sha256:72da5083a8f9eafce6ef846d43998c7b299b7e1bb513995db56c34ff74beccb7
     records/surfaces/dectr/london--jarvi2011--porosity: sha256:a8ff5d7348b751b745fb269a4d65e3a98a81439388f987802ce7f7fd99c3dd78
     records/surfaces/dectr/london--ward2016--emissivity: sha256:1e8a4522cc509cb1c7aeb1dd71e4daf105df2ab5147814f033b7270f11f29bb3
-    records/surfaces/dectr/se-england--ward2016--lai: sha256:4ec4ea9ebbc77be638fe8dca2a6291e1356a37f6a2870d33bd5a7252d3d82e2b
+    records/surfaces/dectr/se-england--ward2016--lai: sha256:eec9ce137d6fb9fb6e3eb88300a32f7b8a60366a43a4321d98e8f8fe74527138
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
     records/surfaces/dectr/zurich--jarvi2011--lai--deciduous-tree-sample-data-c: sha256:8f77086793cbc5ac6fd0ad512f392306d90ac4c51cc088a9667c93bdbde66f57
 assessment:
   status: curation_required
-  assessed_at: '2026-08-24T15:19:59Z'
+  assessed_at: '2026-12-16T23:00:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -40,7 +40,7 @@ assessment:
       note: 'The composite is named "Deciduous Park trees, Havu et al. 2024" and three of its components
         declare source havu-m2024: the leaf growth power, the maximum conductance and the biogenic CO2
         set. The biogenic component is named "Deciduous trees + grass", a mixed tree and grass canopy,
-        which is what a park cover is, so the label and that component agree. The same two havu-m2024
+        which is what a park cover is, so the label and that component agree. The same three havu-m2024
         components also fill those slots in the street-trees composite, so the park qualifier is not carried
         by them alone; it rests in addition on the leaf-area-index record this composite alone selects.'
     target:
@@ -77,10 +77,12 @@ assessment:
         the OHM record carries no place. Two imports need a decision—the leaf_area_index slot takes an
         archived Zurich sample with source unreferenced and method assumed. The database holds no Helsinki
         deciduous-tree leaf-area-index record, so that slot has to import from somewhere, but this import
-        is a third city's configuration without scientific provenance, while its two Havu 2024 siblings
-        import records/surfaces/dectr/se-england--ward2016--lai instead. Which import belongs in a Helsinki
-        park typology is a curation decision the entries do not settle; the water-storage slot takes site-scoped
-        evidence from Swindon and likewise lacks a recorded Helsinki composition rationale.
+        is a third city's configuration without scientific provenance, while the other three Helsinki
+        deciduous-tree composites (forest-trees Havu et al. 2024, street-trees Havu et al. 2022 and mixed-deciduous
+        Järvi et al. 2014) take the generic literature default at records/surfaces/dectr/se-england--ward2016--lai
+        instead. Which selection belongs in a Helsinki park typology is a curation decision the entries
+        do not settle; the water-storage slot takes site-scoped evidence from Swindon and likewise lacks
+        a recorded Helsinki composition rationale.
       related_records:
       - records/surfaces/dectr/se-england--ward2016--lai
     representativeness:
@@ -175,9 +177,9 @@ assessment:
   - id: component-surfaces-dectr-se-england-ward2016-water-storage
     record: records/surfaces/dectr/se-england--ward2016--water-storage
     role: component
-    note: Fills water_storage. The record declares target land_cover.dectr, place se-england and representativeness
-      regional. It carries source jarvi2011 and is the store_min and store_max entry of every deciduous-tree
-      composite.
+    note: Fills water_storage. The stable record path retains its SE England/Ward 2016 migration lineage,
+      but the record declares target land_cover.dectr, place swindon and representativeness site. It carries
+      source ward2018 and is the store_min and store_max entry of every deciduous-tree composite.
   - id: component-surfaces-dectr-zurich-jarvi2011-lai-deciduous-tree-sample-data-c
     record: records/surfaces/dectr/zurich--jarvi2011--lai--deciduous-tree-sample-data-c
     role: component
@@ -186,19 +188,22 @@ assessment:
       Ref 90240054 is retained only as source_legacy_ref. Its 1/4.8 range differs from Stagakis Supplement
       Table S3 Trees 0.66/4.8, and it declares lai.lai_type 1.
   scientific_note: The park typology is coherent in its vegetation slots. Its leaf growth power, maximum
-    conductance and biogenic CO2 set all come from havu-m2024 records placed at Helsinki, and the biogenic
+    conductance and biogenic CO2 set all come from havu-m2024 records whose record-level place is Helsinki
+    (though the biogenic record combines site-scoped Helsinki Bellucco et al. leaves, calculated Havu
+    et al. 2024 leaves and a site-scoped Finnish Järvi et al. 2019 respiration floor), and the biogenic
     record is named for deciduous trees plus grass, which is what a park canopy is. The degree-day thresholds
     are a Helsinki record and snowpack limit is a generic Järvi land-cover default, so neither imports
-    evidence from another named place. One Two slots do not fit that pattern. The leaf area index is taken
-    from an archived Zurich sample with source unreferenced and method assumed, where the two sibling
-    Havu 2024 composites take the SE England Ward 2016 record. Since the database holds no Helsinki leaf-area-index
-    record for deciduous trees, some import was necessary; what is not settled is why this one. It also
-    matters more here than it would elsewhere, because the leaf_area_index slot is the only thing distinguishing
-    this composite from the street-trees composite, which shares its other eleven components. A maintainer
-    should decide whether the archived Zurich sample is the intended park leaf area index and, if it is,
-    record why. The site-scoped Swindon water-storage import needs the same kind of explicit rationale.
-    The components' values remain subject to their own evidence assessments; this review does not revisit
-    them.
-  evidence_revision: sha256:e1155fe045d74e32783acecea4fe53e5510451f7841608757b7f226e338aa7c9
+    evidence from another named place. Two slots do not fit that pattern. The leaf area index is taken
+    from an archived Zurich sample with source unreferenced and method assumed, where the other three
+    Helsinki deciduous-tree composites (forest-trees Havu et al. 2024, street-trees Havu et al. 2022 and
+    mixed-deciduous Järvi et al. 2014) take the generic Järvi literature record retained at the SE England
+    path. Since the database holds no Helsinki leaf-area-index record for deciduous trees, some import
+    was necessary; what is not settled is why this one. It also matters more here than it would elsewhere,
+    because the leaf_area_index slot is the only thing distinguishing this composite from the street-trees
+    composite, which shares its other eleven components. A maintainer should decide whether the archived
+    Zurich sample is the intended park leaf area index and, if it is, record why. The site-scoped Swindon
+    water-storage import needs the same kind of explicit rationale. The components' values remain subject
+    to their own evidence assessments; this review does not revisit them.
+  evidence_revision: sha256:5c4e830f41721bae567d246ca900a92282c0fb8152d948795cfc4005332ab01c
 verification:
   attestations: []
