@@ -1,14 +1,13 @@
 provenance_record: archetypes/surfaces/bsoil/swindon-uk--suburban-residential-ward-et-al-2016
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:33a0ce434fa2443ddceb2008ef2a3e0efeb4ef9429299fcdab7f9511fb68bc74
+record_revision: sha256:618c10929dfa08f73d316c38fade39d9113019e19cbcc01ecbbeacc817aaf36b
 dependency_revisions:
   sources: {}
   places:
     swindon: sha256:745e0504eabf864b62d2a0b08d623fb5b53d55d533c1b03b4f6446a65a4a19b4
   records:
-    archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016: sha256:87c22ea834c9dbf28895706d6c362823f8ea7d47bda01b0dd320d0ddfae6ff5d
-    records/constructions/uk--lindberg-f2020--central-london-sample-run: sha256:0a538462b4cd4d132b0954b3b5caf1b744c33fa1aaa958d1e4b0c87ed7965cb1
+    archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016: sha256:6bdefa3d523a4201f0c44b3eb1b06fd14734a3af4e1bfbffa971021c5a62af48
     records/ohm/generic--ward2016--bare-soil: sha256:52071f05f8e52e73f651b4897f20aa3cbf7c36f02ca91b4556d456477dcc3d16
     records/ohm/generic--ward2016--bare-soil--code-55-x-mulitplier-for-winter-552: sha256:71d99f8b507c5f2a47663d322aa15ed1a2ca3d4ccbed4664a81b1239efa521dc
     records/surfaces/bsoil/helsinki--jarvi2014--snow-lim: sha256:c52155a8c0ddd10cf1f4a2c39c1c475bdd93fcd5c2f50623b169906c128f5fa3
@@ -18,7 +17,7 @@ dependency_revisions:
     records/surfaces/bsoil/se-england--ward2016--water-storage: sha256:d948272514f446cf0303f884cc258976a070d7c2804aae5ad84b122786536e85
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T17:06:48Z'
+  assessed_at: '2026-12-16T22:13:42Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -32,14 +31,14 @@ assessment:
       - component-surfaces-bsoil-se-england--ward2016--emissivity
       - component-surfaces-bsoil-se-england--ward2016--water-storage
       - component-surfaces-bsoil-se-england--ward2016--drainage
-      - component-constructions-uk--lindberg-f2020--central-london-sample-run
       - component-surfaces-bsoil-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--ward2016--bare-soil
       - component-ohm-generic--ward2016--bare-soil--code-55-x-mulitplier-for-winter-552
       note: The composite's name reads 'Suburban residential, Ward et al. (2016)', its place reads swindon
         and its origin reads 'Swindon, UK'. The label names both the typology and the study the selection
-        follows, and four of the eight components declare source ward2016, so the label identifies what
-        the entry assembles.
+        follows, and four of the seven distinct components declare source ward2016 (while water_storage
+        and drainage declare source ward2018 with place swindon), so the label identifies what the entry
+        assembles.
     target:
       conclusion: supported
       evidence_ids:
@@ -47,25 +46,23 @@ assessment:
       - component-surfaces-bsoil-se-england--ward2016--emissivity
       - component-surfaces-bsoil-se-england--ward2016--water-storage
       - component-surfaces-bsoil-se-england--ward2016--drainage
-      - component-constructions-uk--lindberg-f2020--central-london-sample-run
       - component-surfaces-bsoil-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--ward2016--bare-soil
       - component-ohm-generic--ward2016--bare-soil--code-55-x-mulitplier-for-winter-552
       note: 'The composite declares target land_cover.bsoil. The albedo, emissivity, water_storage, drainage
-        and snow_lim_patch slots each take a record declaring target land_cover.bsoil; the construction
-        slot takes a record declaring target construction and the four ohm positions take records declaring
-        target ohm_coefficients, which are the entry types those slots exist for. Surface records carry
-        no attaches_to field, since attaches_to appears in this database only on the profile records under
-        records/profiles/, so the slot check rests on the parameters each component carries: alb into
-        albedo, emis into emissivity, store_min and store_max into water_storage, drain_eq, drain_coef_1,
-        drain_coef_2 and wet_threshold into drainage, snowpack_limit into snow_lim_patch, and a1, a2 and
-        a3 into each ohm position. The water_storage and drainage components both write into storage_drain_params
-        and their keys do not overlap, so neither overrides the other. The two OHM components carry season_label:
-        records/ohm/generic--ward2016--bare-soil declares Summer and fills summer_wet and summer_dry,
-        and records/ohm/generic--ward2016--bare-soil--code-55-x-mulitplier-for-winter-552 declares Winter
-        and fills winter_wet and winter_dry, so the season mapping follows each record''s own label. Neither
-        carries a wetness label, so a season''s wet and dry positions taking the same record asserts nothing
-        the records deny.'
+        and snow_lim_patch slots each take a record declaring target land_cover.bsoil, and the four ohm
+        positions take records declaring target ohm_coefficients, which are the entry types those slots
+        exist for. Surface records carry no attaches_to field, since attaches_to appears in this database
+        only on the profile records under records/profiles/, so the slot check rests on the parameters
+        each component carries: alb into albedo, emis into emissivity, store_min and store_max into water_storage,
+        drain_eq, drain_coef_1, drain_coef_2 and wet_threshold into drainage, snowpack_limit into snow_lim_patch,
+        and a1, a2 and a3 into each ohm position. The water_storage and drainage components both write
+        into storage_drain_params and their keys do not overlap, so neither overrides the other. The two
+        OHM components carry season_label: records/ohm/generic--ward2016--bare-soil declares Summer and
+        fills summer_wet and summer_dry, and records/ohm/generic--ward2016--bare-soil--code-55-x-mulitplier-for-winter-552
+        declares Winter and fills winter_wet and winter_dry, so the season mapping follows each record''s
+        own label. Neither carries a wetness label, so a season''s wet and dry positions taking the same
+        record asserts nothing the records deny.'
     values:
       conclusion: not_applicable
       note: The composite declares no parameters of its own, so it overrides no component value; every
@@ -76,13 +73,12 @@ assessment:
         this selection. Each component's own source belongs to that component's evidence assessment, not
         to this review.
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-surfaces-bsoil-se-england--ward2016--albedo
       - component-surfaces-bsoil-se-england--ward2016--emissivity
       - component-surfaces-bsoil-se-england--ward2016--water-storage
       - component-surfaces-bsoil-se-england--ward2016--drainage
-      - component-constructions-uk--lindberg-f2020--central-london-sample-run
       - component-surfaces-bsoil-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--ward2016--bare-soil
       - component-ohm-generic--ward2016--bare-soil--code-55-x-mulitplier-for-winter-552
@@ -95,11 +91,10 @@ assessment:
         place includes this application without establishing city-wide reach. The snow_lim_patch slot
         takes records/surfaces/bsoil/helsinki--jarvi2014--snow-lim, now place generic and sourced to Järvi
         et al. (2017) Supplementary Table S4, which gives 190 mm for bare soil at all sites; it is the
-        only bare-soil snow_lim record there is. The construction slot takes records/constructions/uk--lindberg-f2020--central-london-sample-run,
-        whose corrected place is london and representativeness is city; neither supports the Swindon place
-        claim, although the slot contributes no exported value because scripts/export_record.py keeps
-        construction out of the surface fragment. Selecting another construction remains a separate curation
-        decision. The two OHM records declare no place.'
+        only bare-soil snow_lim record there is. The two OHM records declare no place. The legacy Central
+        London building-fabric construction slot (records/constructions/uk--lindberg-f2020--central-london-sample-run)
+        was removed per maintainer direction (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932),
+        so no remaining component conflicts with place swindon.'
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -107,17 +102,15 @@ assessment:
       - component-surfaces-bsoil-se-england--ward2016--emissivity
       - component-surfaces-bsoil-se-england--ward2016--water-storage
       - component-surfaces-bsoil-se-england--ward2016--drainage
-      - component-constructions-uk--lindberg-f2020--central-london-sample-run
       - component-surfaces-bsoil-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--ward2016--bare-soil
       - component-ohm-generic--ward2016--bare-soil--code-55-x-mulitplier-for-winter-552
-      note: 'The composite declares representativeness city. Four components declare site: the Ward et
-        al. (2016) albedo and emissivity records (place se-england) and the Ward et al. (2018) water_storage
-        and drainage records (place swindon, retaining SE England migration lineage in path and origin).
-        The construction declares city and records/surfaces/bsoil/helsinki--jarvi2014--snow-lim declares
-        generic; the two OHM records declare no representativeness. The four site-scoped components are
-        narrower than the composite''s city claim, so their use in this city typology needs maintainer
-        adjudication.'
+      note: 'The composite declares representativeness city. Four of the seven distinct components declare
+        site: the Ward et al. (2016) albedo and emissivity records (place se-england) and the Ward et
+        al. (2018) water_storage and drainage records (place swindon, retaining SE England migration lineage
+        in path and origin). records/surfaces/bsoil/helsinki--jarvi2014--snow-lim declares generic, and
+        the two OHM records declare no representativeness. The four site-scoped components are narrower
+        than the composite''s city claim, so their use in this city typology needs maintainer adjudication.'
     method:
       conclusion: supported
       evidence_ids:
@@ -125,12 +118,11 @@ assessment:
       - component-surfaces-bsoil-se-england--ward2016--emissivity
       - component-surfaces-bsoil-se-england--ward2016--water-storage
       - component-surfaces-bsoil-se-england--ward2016--drainage
-      - component-constructions-uk--lindberg-f2020--central-london-sample-run
       - component-surfaces-bsoil-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--ward2016--bare-soil
       - component-ohm-generic--ward2016--bare-soil--code-55-x-mulitplier-for-winter-552
-      note: An assembly of eight existing records into ten slot positions; the composite produces no value
-        of its own.
+      note: An assembly of seven distinct records across six top-level slots (nine individual reference
+        positions); the composite produces no value of its own.
     identity:
       conclusion: supported
       evidence_ids:
@@ -138,20 +130,23 @@ assessment:
       - component-surfaces-bsoil-se-england--ward2016--emissivity
       - component-surfaces-bsoil-se-england--ward2016--water-storage
       - component-surfaces-bsoil-se-england--ward2016--drainage
-      - component-constructions-uk--lindberg-f2020--central-london-sample-run
       - component-surfaces-bsoil-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--ward2016--bare-soil
       - component-ohm-generic--ward2016--bare-soil--code-55-x-mulitplier-for-winter-552
       related_records:
       - archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016
-      note: 'The composite fills all seven slots the land_cover.bsoil archetypes use, albedo, emissivity,
-        water_storage, drainage, construction, snow_lim_patch and ohm, so the assembly is complete, and
-        it is the only Swindon bare-soil typology in the database. Its uses block is byte-identical to
-        that of archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016: the same eight records
-        in the same ten positions, and neither entry declares parameters of its own, so the two export
-        the same fragment. They are not duplicates in the sense the other entry could be deleted, because
-        they declare different places, swindon and london. The construction now supports London but not
-        Swindon. All four shared surface-property components are site-scoped — the Ward et al. (2016)
+      note: 'The composite fills all six top-level slots the land_cover.bsoil archetypes use — albedo,
+        emissivity, water_storage, drainage, snow_lim_patch and ohm (nine individual reference positions,
+        seven distinct component records) — after removing the legacy building-fabric construction slot
+        per maintainer direction (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932),
+        because a building roof and wall construction does not belong on bare soil (bare soil can carry
+        soil thermal layers, which are distinct from a building-fabric construction). The assembly is
+        complete, and it is the only Swindon bare-soil typology in the database. Its uses block is byte-identical
+        to that of archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016: the same seven
+        distinct records across the same six top-level slots and nine reference positions, and neither
+        entry declares parameters of its own, so the two export the same fragment. They are not duplicates
+        in the sense the other entry could be deleted, because they declare different places, swindon
+        and london. All four shared surface-property components are site-scoped — the Ward et al. (2016)
         albedo and emissivity (place se-england) and the Ward et al. (2018) water_storage and drainage
         (place swindon, keeping SE England migration lineage in path and origin) — and therefore do not
         automatically support either city claim; that question is recorded under representativeness (and
@@ -182,15 +177,6 @@ assessment:
     note: Fills the drainage slot. The stable path and origin 'SE England' retain migration lineage, while
       the record declares target land_cover.bsoil, name 'Bare Soil', place swindon, representativeness
       site and source ward2018, and carries drain_eq, drain_coef_1, drain_coef_2 and wet_threshold.
-  - id: component-constructions-uk--lindberg-f2020--central-london-sample-run
-    record: records/constructions/uk--lindberg-f2020--central-london-sample-run
-    role: component
-    note: Fills the construction slot. The record declares target construction, name 'Central London [sample
-      run]', place london, representativeness city, source unreferenced and method assumed, and carries
-      three-layer roof and wall lists with roof_insulation_layer 2 and wall_insulation_layer 2. Roof layer
-      three has only its proven thickness because no material record matches its historical properties.
-      scripts/export_record.py keeps the construction slot out of the surface fragment, so this reference
-      contributes no exported value.
   - id: component-surfaces-bsoil-helsinki--jarvi2014--snow-lim
     record: records/surfaces/bsoil/helsinki--jarvi2014--snow-lim
     role: component
@@ -215,19 +201,20 @@ assessment:
     et al. (2018) records declaring place swindon and representativeness site (retaining SE England migration
     lineage in their stable paths and origin ''SE England''), while its albedo and emissivity come from
     site-scoped Ward et al. (2016) se-england rows. All four surface-property components are site-scoped,
-    so their use in a city typology remains a composition-level curation question. The season mapping
-    follows the components'' own season_label fields, and every slot takes a record declaring the target
-    that slot fills. Two things are worth a reader''s attention. The snow_lim_patch slot takes records/surfaces/bsoil/helsinki--jarvi2014--snow-lim,
-    the only bare-soil snowpack-limit record in the database; it is now a generic land-cover default sourced
+    so their use in a city typology remains a composition-level curation question under representativeness.
+    The season mapping follows the components'' own season_label fields, and every slot takes a record
+    declaring the target that slot fills. The snow_lim_patch slot takes records/surfaces/bsoil/helsinki--jarvi2014--snow-lim,
+    the only bare-soil snowpack-limit record in the database; it is a generic land-cover default sourced
     to Järvi et al. (2017) Supplementary Table S4 rather than a Helsinki city value, although its path
-    keeps the Helsinki and jarvi2014 lineage. And the construction slot points at a record named ''Central
-    London [sample run]'', whose corrected London place does not cover Swindon, though the slot contributes
-    no exported value because scripts/export_record.py keeps construction out of the surface fragment.
-    The entry shares every component with archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016
+    keeps the Helsinki and jarvi2014 lineage. The legacy building-fabric construction slot (records/constructions/uk--lindberg-f2020--central-london-sample-run,
+    retained as archived evidence) was removed per maintainer direction (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932)
+    because a building roof/wall construction does not belong on bare soil (distinct from soil thermal
+    layers) and Ward et al. (2016) used OHM only; removing it leaves exported fragments unchanged because
+    scripts/export_record.py excludes construction from surface exports, and resolves the prior place
+    mismatch for Swindon. The entry shares every component with archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016
     and exports the same fragment: the shared site-scoped albedo, emissivity, water storage and drainage
-    have to be adjudicated for each city claim (and for London''s use of Swindon hydrological records),
-    while the London construction mismatch is non-exporting but remains a composition-provenance defect.
+    have to be adjudicated for each city claim (and for London''s use of Swindon hydrological records).
     A correction to any one component reaches both.'
-  evidence_revision: sha256:1efafc69d2b78a83790184f796350c5c3ae25a6fd03844650244354462097207
+  evidence_revision: sha256:566782822495c1abba60d6f6e9a98590a5e46598930589110c0efd19eac5776b
 verification:
   attestations: []
