@@ -1,17 +1,18 @@
 provenance_record: records/profiles/snow-removal/helsinki--jarvi2014--diurnal-snow-removal
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:306e8ebc8aec37aa0f9cfa45c477d8a41e45475630f175e040bb56000a9ceab5
+record_revision: sha256:c534fd0956a24428e7dff75c20ab157039b24105bf7744327bab9fb5c3b18122
 dependency_revisions:
   sources:
     jarvi2014: sha256:745a5f003c8127da65fc8fc3c76a3d1d0367e2223bb5c57abf770aa7b11f24ed
+    umep-dev2025-database: sha256:fb2d28803bba5fab5e9c100a315425844f659feff607aa6393c14593f236831b
   places: {}
   records:
-    records/profiles/snow-removal/generic--jarvi2014--no-snow-removeal: sha256:c6eab3b6ba1a05dcbcb370b5f01ecadafb75c4c99dd83bae1b38ebd204fbeb7f
+    records/profiles/snow-removal/generic--jarvi2014--no-snow-removeal: sha256:24710b4e93f440cff81a9023ae41aaeb5a8050016d0779a4be5901d8f581b8e1
     records/profiles/snow-removal/helsinki--jarvi2014--snow-removed-daytime: sha256:838e785647eae5a443863f1dd00b2e8561cc3d02275d189c0b5c31e4a598a78f
 assessment:
-  status: curation_required
-  assessed_at: '2026-08-24T12:45:00Z'
+  status: agent_assessed
+  assessed_at: '2026-12-16T11:30:45Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -20,8 +21,13 @@ assessment:
   findings:
     name:
       conclusion: supported
-      note: The fixed SUEWS 2017b profile row labels the all-one switch as Arbitrary (constant all day),
-        which is the supported display identity for this preserved configuration.
+      note: Archived all-one snow-removal profile identifies the retained all-one switching profile. Row
+        60240015 of the original database names it 'Diurnal snow removal' with city Helsinki, and the
+        fixed SUEWS 2017b profile row labels it 'Arbitrary (constant all day)', the name this record carried
+        until 16 December 2026. The name carries no place because, as the place finding records, the profile
+        is not tied to Helsinki; its path and origin keep the lineage.
+      evidence_ids:
+      - legacy-profile-row
     target:
       conclusion: supported
       note: A 24-hour snow-removal switching profile belongs under profile.snow-removal.
@@ -29,6 +35,8 @@ assessment:
       conclusion: supported
       note: Twenty-four ones exactly reproduce the fixed SUEWS 2017b arbitrary constant profile; they
         are represented as a configuration assumption rather than a measured diurnal schedule.
+      evidence_ids:
+      - legacy-profile-row
     source:
       conclusion: not_applicable
       issue_urls:
@@ -46,16 +54,32 @@ assessment:
       conclusion: supported
       note: Assumed is appropriate for an arbitrary constant model switch with no parameter publication.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/423
-      note: Whether this arbitrary all-one fixture remains a citable record is a repository curation decision.
-        The related daytime record is now retained separately as an archived Helsinki configuration on
-        the evidence of its exact workbook rows.
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      note: 'Whether this arbitrary all-one fixture should stay a citable record was a repository curation
+        decision. The related daytime record is now retained separately as an archived Helsinki configuration
+        on the evidence of its exact workbook rows. Maintainer decision (16 December 2026, the plan posted
+        by the maintainer on issue 990, https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594):
+        the record is kept as a labelled archived configuration. docs/FORMAT.md defines that label: an
+        archived configuration is not a recommended default.'
       related_records:
       - records/profiles/snow-removal/generic--jarvi2014--no-snow-removeal
       - records/profiles/snow-removal/helsinki--jarvi2014--snow-removed-daytime
-  evidence: []
+      evidence_ids:
+      - legacy-profile-row
+  evidence:
+  - id: legacy-profile-row
+    source: umep-dev2025-database
+    role: compilation
+    locators:
+    - kind: dataset
+      label: Original database.xlsx Profiles row 60240015
+      url: https://github.com/UMEP-dev/SUEWS-database/blob/053c004ef46c14194fdc39bbb8932908db294abd/db/profiles.yml#L28963-L28993
+      note: The pre-migration transcript stores row 60240015, profile type Snow removal, day Weekday,
+        name 'Diurnal snow removal', city Helsinki, country Finland, hours 0 to 23 all 1, and Ref 90240015.
+        The record carries the same 24 ones.
   attempted_sources:
   - source: jarvi2014
     attempted_at: '2026-08-24T12:45:00Z'
@@ -72,7 +96,8 @@ assessment:
     hourly schedule. The fixed SUEWS 2017b release preserves this exact vector as row 90000, Arbitrary
     (constant all day). The values remain unchanged as an explicit assumption; unsupported Helsinki/city
     evidence scope and the paper attribution are removed while the stable path and origin preserve migration
-    lineage.
-  evidence_revision: sha256:b3ea1fc2ff7906dc14f476403cfc00432810887bea1acbe2edc37dcd0d6aa96c
+    lineage. Under the maintainer's plan on issue 990 (16 December 2026) it is kept as a labelled archived
+    configuration, and the original database row it reproduces is cited.
+  evidence_revision: sha256:bb49a10390d1ec679ffd3eba0bde761dbbe55c512c8e3f2cc946b70aae106ee0
 verification:
   attestations: []

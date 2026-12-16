@@ -1,17 +1,18 @@
 provenance_record: records/profiles/snow-removal/generic--jarvi2014--no-snow-removeal
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:c6eab3b6ba1a05dcbcb370b5f01ecadafb75c4c99dd83bae1b38ebd204fbeb7f
+record_revision: sha256:24710b4e93f440cff81a9023ae41aaeb5a8050016d0779a4be5901d8f581b8e1
 dependency_revisions:
   sources:
     jarvi2014: sha256:745a5f003c8127da65fc8fc3c76a3d1d0367e2223bb5c57abf770aa7b11f24ed
+    umep-dev2025-database: sha256:fb2d28803bba5fab5e9c100a315425844f659feff607aa6393c14593f236831b
   places: {}
   records:
-    records/profiles/snow-removal/helsinki--jarvi2014--diurnal-snow-removal: sha256:306e8ebc8aec37aa0f9cfa45c477d8a41e45475630f175e040bb56000a9ceab5
+    records/profiles/snow-removal/helsinki--jarvi2014--diurnal-snow-removal: sha256:c534fd0956a24428e7dff75c20ab157039b24105bf7744327bab9fb5c3b18122
     records/profiles/snow-removal/helsinki--jarvi2014--snow-removed-daytime: sha256:838e785647eae5a443863f1dd00b2e8561cc3d02275d189c0b5c31e4a598a78f
 assessment:
-  status: curation_required
-  assessed_at: '2026-08-24T10:20:00Z'
+  status: agent_assessed
+  assessed_at: '2026-12-16T11:30:45Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -20,8 +21,12 @@ assessment:
   findings:
     name:
       conclusion: supported
-      note: No snow removal accurately describes the all-zero switching profile. The stable record path
-        retains the historical misspelling because paths are identity in this database.
+      note: Archived all-zero snow-removal profile identifies the retained all-zero switching profile,
+        row 60240009 of the original database, whose own name is 'No snow removeal'. The record was named
+        'No snow removal' until 16 December 2026. The stable record path retains the historical misspelling
+        because paths are identity in this database.
+      evidence_ids:
+      - legacy-profile-row
     target:
       conclusion: supported
       note: A 24-hour snow-removal profile is a profile.snow-removal record.
@@ -29,6 +34,8 @@ assessment:
       conclusion: supported
       note: Twenty-four zeroes consistently express the record's explicit no-removal assumption; they
         are not presented as a measured or published diurnal profile.
+      evidence_ids:
+      - legacy-profile-row
     source:
       conclusion: not_applicable
       issue_urls:
@@ -45,14 +52,31 @@ assessment:
       conclusion: supported
       note: Assumed is appropriate for a model switching profile with no parameter publication.
     identity:
-      conclusion: curation_required
-      note: This all-zero assumption remains a separate curation decision. The related daytime record
-        is now retained as an archived Helsinki configuration on the evidence of its exact workbook rows;
-        that recovery does not establish the identity of this all-zero record.
+      conclusion: supported
+      note: 'Whether this all-zero assumption should stay a citable record was a separate curation decision.
+        The related daytime record is now retained as an archived Helsinki configuration on the evidence
+        of its exact workbook rows; that recovery does not establish the identity of this all-zero record.
+        Maintainer decision (16 December 2026, the plan posted by the maintainer on issue 990, https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594):
+        the record is kept as a labelled archived configuration. docs/FORMAT.md defines that label: an
+        archived configuration is not a recommended default.'
       related_records:
       - records/profiles/snow-removal/helsinki--jarvi2014--diurnal-snow-removal
       - records/profiles/snow-removal/helsinki--jarvi2014--snow-removed-daytime
-  evidence: []
+      evidence_ids:
+      - legacy-profile-row
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+  evidence:
+  - id: legacy-profile-row
+    source: umep-dev2025-database
+    role: compilation
+    locators:
+    - kind: dataset
+      label: Original database.xlsx Profiles row 60240009
+      url: https://github.com/UMEP-dev/SUEWS-database/blob/053c004ef46c14194fdc39bbb8932908db294abd/db/profiles.yml#L195-L225
+      note: The pre-migration transcript stores row 60240009, profile type Snow removal, day Weekend,
+        name 'No snow removeal', no city, country Unspecified, hours 0 to 23 all 0, and Ref 90240015.
+        The record carries the same 24 zeroes.
   attempted_sources:
   - source: jarvi2014
     attempted_at: '2026-08-24T10:20:00Z'
@@ -68,8 +92,11 @@ assessment:
     time, not an hourly schedule. Its Table 4 gives 40 mm for buildings and 100 mm for pavement, and the
     paper contains no all-zero removal profile. The accessible V2016a profile table likewise contains
     only a Helsinki daytime snow-removal row. This unchanged all-zero record is therefore an explicit
-    model configuration assumption: source unreferenced and method assumed. Its display name is corrected
-    to No snow removal; the stable path retains the historical misspelling because it is record identity.'
-  evidence_revision: sha256:c042052035ee80876428d226544788caec70016777474c0df34d818cd00065da
+    model configuration assumption: source unreferenced and method assumed. Its display name was corrected
+    to No snow removal and, since 16 December 2026, reads Archived all-zero snow-removal profile; the
+    stable path retains the historical misspelling because it is record identity. Under the maintainer''s
+    plan on issue 990 (16 December 2026) it is kept as a labelled archived configuration, and the original
+    database row it reproduces is cited.'
+  evidence_revision: sha256:dc52ca1a2506d4939b5bf5e4420220e40417c7b6b20db573c78a6346580ce846
 verification:
   attestations: []

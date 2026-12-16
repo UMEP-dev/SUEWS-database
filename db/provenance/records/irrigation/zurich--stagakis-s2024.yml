@@ -1,15 +1,16 @@
 provenance_record: records/irrigation/zurich--stagakis-s2024
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:565e0da9f6f902b107cdccfc7e5cea23203d8d31340e0a083ecd4fb176376968
+record_revision: sha256:28845f532a912ded86afb25e2f9c0b481c247bae1c81b8fa74aa9a805145a34e
 dependency_revisions:
   sources:
     stagakis-s2024: sha256:184d3eaffbf3877b3d5ca00f289ceffe7380cfd11b749de4eebf22aee5433f25
+    umep-dev2025-database: sha256:fb2d28803bba5fab5e9c100a315425844f659feff607aa6393c14593f236831b
   places: {}
   records: {}
 assessment:
-  status: curation_required
-  assessed_at: '2026-08-24T12:56:00Z'
+  status: agent_assessed
+  assessed_at: '2026-12-16T11:30:45Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -18,8 +19,12 @@ assessment:
   findings:
     name:
       conclusion: supported
-      note: No Irrigation accurately describes the all-zero switching configuration without attributing
-        it to a publication or city.
+      note: 'Archived no-irrigation configuration identifies the retained all-zero switching row of the
+        original database, row 61240051, whose name, ''No Irrigation'', the record carried until 16 December
+        2026. It does not attribute the configuration to a publication. The name carries no place: the
+        record declares none, and origin Zurich keeps the row''s lineage.'
+      evidence_ids:
+      - legacy-irrigation-row
     target:
       conclusion: supported
       evidence_ids:
@@ -29,6 +34,8 @@ assessment:
       conclusion: supported
       note: The full-year window, zero automatic fraction, and all-zero daily switches consistently encode
         the explicit no-irrigation assumption; they are not presented as measured or published settings.
+      evidence_ids:
+      - legacy-irrigation-row
     source:
       conclusion: not_applicable
       issue_urls:
@@ -46,11 +53,17 @@ assessment:
       conclusion: supported
       note: Assumed is appropriate for a model switch with no parameter publication.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/423
-      note: Whether a switched-off irrigation configuration should be a citable database record at all,
-        rather than a model default or fixture, remains a repository curation decision.
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      note: 'Whether a switched-off irrigation configuration should be a citable database record at all,
+        rather than a model default or fixture, was a repository curation decision. Maintainer decision
+        (16 December 2026, the plan posted by the maintainer on issue 990, https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594):
+        the record is kept as a labelled archived configuration. docs/FORMAT.md defines that label: an
+        archived configuration is not a recommended default.'
+      evidence_ids:
+      - legacy-irrigation-row
   evidence:
   - id: stagakis-suews-section
     source: stagakis-s2024
@@ -86,11 +99,22 @@ assessment:
       url: https://doi.org/10.5194/bg-22-2133-2025
       note: The study covers four urban parks in the city of Zurich and evaluates the models against in
         situ measurements made in those parks; it is park-scale, not a city-wide determination.
+  - id: legacy-irrigation-row
+    source: umep-dev2025-database
+    role: compilation
+    locators:
+    - kind: dataset
+      label: Original database.xlsx Irrigation row 61240051
+      url: https://github.com/UMEP-dev/SUEWS-database/blob/053c004ef46c14194fdc39bbb8932908db294abd/db/irrigation.yml#L96-L124
+      note: 'The pre-migration transcript stores row 61240051, No Irrigation, origin Zurich: Ie_start
+        1, Ie_end 366, InternalWaterUse 0, Faut 0, H_maintain -999, the six Ie coefficients 0, all seven
+        DayWat and DayWatPer switches 0, and Ref 90240068. The record carries the same values.'
   scientific_note: 'This record encodes a decision rather than a measurement: irrigation off, every day,
     all year. Stagakis et al. list irrigation only as a SUEWS submodel and publish no schedule in the
     article, supplement or parameter table. The values remain unchanged as an explicit assumption; the
     paper attribution and unsupported Zurich/city evidence scope are removed while origin preserves migration
-    lineage.'
-  evidence_revision: sha256:d5eeedc4e1422ef5bd19513dfec94c855512bad7e7fda26a5dd694230e8b9f5b
+    lineage. Under the maintainer''s plan on issue 990 (16 December 2026) it is kept as a labelled archived
+    configuration, and the original database row it reproduces is cited.'
+  evidence_revision: sha256:644e0d44c3970332652550e7f1e93f9ba07564866d1aaf3d7d758755ece8b791
 verification:
   attestations: []
