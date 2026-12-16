@@ -19,7 +19,7 @@ dependency_revisions:
     archetypes/regions/western-south-america: sha256:71a5cce62d25afd3084e8741825217799ced9d63c96ab59306f872616222aab2
     archetypes/snow/helsinki--snow: sha256:0359e6b231a5ede34f3794564fe631be9ed9e4255fecce0214bdfde8ba1bdb29
     archetypes/surfaces/bldgs/london-uk--central-london-ward-et-al-2016: sha256:64b267270f8833ad255e7f62f7931a80042575d1d8d8abae58660a9297b691ef
-    archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016: sha256:87c22ea834c9dbf28895706d6c362823f8ea7d47bda01b0dd320d0ddfae6ff5d
+    archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016: sha256:6bdefa3d523a4201f0c44b3eb1b06fd14734a3af4e1bfbffa971021c5a62af48
     archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016: sha256:ee9703069152b5adb93085f1e95de0f01bdbfe625312ebbc79cdfcf28202b64f
     archetypes/surfaces/evetr/london-uk--evergreen-tree-ward-et-al-2016: sha256:f04b5425805171a69da995d2bc92b0ed04eaf7d91fed6abb980bb86f144fde7f
     archetypes/surfaces/grass/london-uk--grass-ward-et-al-2016: sha256:2fe08c2f7bee632efb9f15894c3721abf7affedf12109bad05e82bbb26920102
@@ -34,7 +34,7 @@ dependency_revisions:
     records/surfaces/common/se-england--ward2016--soil: sha256:42602b5fd153d3f5c9a27104534ef10d57d467184995626518c392a22ed9b3e8
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T01:20:00Z'
+  assessed_at: '2026-12-16T22:13:42Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -76,15 +76,18 @@ assessment:
         whose target land_cover.common is the surface-agnostic target docs/FORMAT.md names for soils,
         and the profiles.snow_clearing slot takes records/profiles/snow-removal/helsinki--jarvi2014--snow-removed-daytime,
         which declares attaches_to snow.snow_profile_24hr. The remaining two do not. The profiles.water_use_manual
-        slot fills irrigation.wuprofm_24hr, but its holiday position takes records/profiles/water-use-automatic/los-angeles--lindberg2013--old-code-12,
-        which declares attaches_to irrigation.wuprofa_24hr; the profiles.water_use_automatic slot fills
-        irrigation.wuprofa_24hr, but its working_day position takes records/profiles/water-use-manual/los-angeles--loridan2011--old-code-11,
-        which declares attaches_to irrigation.wuprofm_24hr. Each of the two irrigation profiles is therefore
-        half composed of the other kind. No correctly declared record can close either gap: every record
-        under records/profiles/water-use-manual carries a working_day block only, and the single record
-        under records/profiles/water-use-automatic carries a holiday block only, which is why the same
-        crossing appears in all twenty-two region defaults and should be settled once rather than region
-        by region.'
+        slot corresponds to irrigation.wuprofm_24hr, but its holiday position references records/profiles/water-use-automatic/los-angeles--lindberg2013--old-code-12
+        (the Arcadia automatic record, declaring attaches_to irrigation.wuprofa_24hr); the profiles.water_use_automatic
+        slot corresponds to irrigation.wuprofa_24hr, but its working_day position references records/profiles/water-use-manual/los-angeles--loridan2011--old-code-11
+        (the San Gabriel manual record, declaring attaches_to irrigation.wuprofm_24hr). Because scripts/export_record.py
+        merges each selected day into the referenced record''s own attaches_to field rather than the slot
+        name, the exported fragment merges the manual working_day series into irrigation.wuprofm_24hr
+        twice and the automatic holiday series into irrigation.wuprofa_24hr twice, leaving manual holiday
+        and automatic working_day absent. No correctly declared record can close either gap: the two usable
+        records under records/profiles/water-use-manual supply working_day only (the third, records/profiles/water-use-manual/generic--ward2016--when-not-used,
+        is an inactive legacy placeholder with empty parameters and -999 sentinels), and the single record
+        under records/profiles/water-use-automatic supplies holiday only, which is why the same crossing
+        appears in all twenty-two region defaults and should be settled once rather than region by region.'
     values:
       conclusion: curation_required
       note: 'The composite declares parameters of its own: anthropogenic_emissions.heat.baset_heating
@@ -128,15 +131,16 @@ assessment:
       note: 'db/places.yml resolves each component''s place, and a place chains to a region through its
         country''s region_ref in db/archetypes/countries. On that chain none of the fifteen components
         belongs to Central Africa: london, swindon, se-england and helsinki chain to archetypes/regions/northern-europe;
-        vancouver and los-angeles chain to archetypes/regions/north-america; and generic carries no country
-        field at all. Nine of the fifteen components resolve to the single country united-kingdom, and
-        the koppen classes db/places.yml records are Cfb for london, swindon, se-england and vancouver,
-        Dfb for helsinki and Csa for los-angeles. Nor is there an alternative to reach for: no entry in
-        the database whose place chains to Central Africa carries a land-cover, anthropogenic, irrigation,
-        conductance, snow or soil value, the only entries on that chain being nine profile.human-activity
-        and nine profile.traffic records, which the country layer uses and this composite does not. Whether
-        rows from these places may stand as the Central Africa default is a decision a maintainer has
-        to take and record.'
+        vancouver, arcadia and san-gabriel (the two water-use profiles, retaining los-angeles in their
+        stable paths) chain to archetypes/regions/north-america; and generic carries no country field
+        at all. Nine of the fifteen components resolve to the single country united-kingdom, and the koppen
+        classes db/places.yml records are Cfb for london, swindon, se-england and vancouver, and Dfb for
+        helsinki, while db/places.yml records no koppen class for arcadia or san-gabriel. Nor is there
+        an alternative to reach for: no entry in the database whose place chains to Central Africa carries
+        a land-cover, anthropogenic, irrigation, conductance, snow or soil value, the only entries on
+        that chain being nine profile.human-activity and nine profile.traffic records, which the country
+        layer uses and this composite does not. Whether rows from these places may stand as the Central
+        Africa default is a decision a maintainer has to take and record.'
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -155,16 +159,18 @@ assessment:
       - component-records-profiles-water-use-automatic-los-angeles--lindberg2013--old-code-12
       - component-records-profiles-water-use-manual-los-angeles--loridan2011--old-code-11
       - component-records-surfaces-common-se-england--ward2016--soil
-      note: The composite is the default for a whole region, but thirteen of its fifteen components are
-        classed city and none is classed regional except records/surfaces/common/se-england--ward2016--soil,
-        which reads regional. The remaining one, records/conductance/generic--ward2016, reads generic
-        with place generic and the name Ward et al. (2016) generic surface conductance parameterisation (gsModel=2). docs/FORMAT.md
-        defines representativeness as how far a value travels, site through city, regional and generic,
-        precisely so that a rooftop measurement and a value offered as typical of a region are no longer
-        indistinguishable. A city row placed in a region default travels further than its own declaration
-        allows, and it does so here for every land-cover surface, for the anthropogenic, irrigation and
-        snow slots and for all three profile positions. Whether that is acceptable as a stated fallback,
-        or whether these entries should be reclassified or replaced, is a maintainer decision.
+      note: The composite is the default for a whole region, but ten of its fifteen distinct components
+        are classed city and three are classed site (the London anthropogenic record and the Arcadia and
+        San Gabriel water-use profiles, occupying five of the seventeen slot positions), while only records/surfaces/common/se-england--ward2016--soil
+        is classed regional. The remaining one, records/conductance/generic--ward2016, reads generic with
+        place generic and the name Ward et al. (2016) generic surface conductance parameterisation (gsModel=2).
+        docs/FORMAT.md defines representativeness as how far a value travels, site through city, regional
+        and generic, precisely so that a rooftop measurement and a value offered as typical of a region
+        are no longer indistinguishable. A site or city row placed in a region default travels further
+        than its own declaration allows, and that mismatch applies here to every land-cover surface, to
+        the anthropogenic, irrigation and snow slots and to all three profile groups (five profile positions).
+        Whether that is acceptable as a stated fallback, or whether these entries should be reclassified
+        or replaced, is a maintainer decision.
     method:
       conclusion: supported
       evidence_ids:
@@ -206,15 +212,17 @@ assessment:
       - component-records-profiles-water-use-manual-los-angeles--loridan2011--old-code-11
       - component-records-surfaces-common-se-england--ward2016--soil
       note: 'The composite fills all seven land_cover surfaces together with the anthropogenic_emissions,
-        irrigation, soil, snow and conductance slots and three profile positions. The traffic, energy_use,
-        human_activity and population profile slots are filled at the country layer, where nine country
-        archetypes carry region_ref: archetypes/regions/central-africa; nothing outside db/archetypes/countries
-        references this entry. On that split the assembly is complete. It is not unique. Its uses, parameters
-        and legacy blocks are identical to those of eleven other region defaults, so the twenty-two-entry
-        region vocabulary carries only seven distinct compositions. scripts/check_db.py reports duplicate
-        value sets only for paths beginning records/, so this duplication is invisible to make check.
-        A maintainer has to decide whether these entries should be differentiated or documented as deliberately
-        identical.'
+        irrigation, soil, snow and conductance slots and three profile groups across five reference positions
+        (snow_clearing plus four water-use day-type cells). The remaining profile slots belong to the
+        country layer, where nine country archetypes carry region_ref: archetypes/regions/central-africa
+        (across all 229 country archetypes, every country supplies traffic and human_activity, Finland
+        additionally supplies energy_use and population, and Iceland additionally supplies holiday energy_use);
+        nothing outside db/archetypes/countries references this entry. Within the regional layer the assembly
+        fills all seventeen regional reference positions. It is not unique. Its uses, parameters and legacy
+        blocks are identical to those of eleven other region defaults, so the twenty-two-entry region
+        vocabulary carries only seven distinct compositions. scripts/check_db.py reports duplicate value
+        sets only for paths beginning records/, so this duplication is invisible to make check. A maintainer
+        has to decide whether these entries should be differentiated or documented as deliberately identical.'
       related_records:
       - archetypes/regions/central-america
       - archetypes/regions/central-south-america
@@ -271,7 +279,7 @@ assessment:
     record: records/anthropogenic/london--ward2016
     role: component
     note: Fills anthropogenic_emissions. The entry declares target anthropogenic_emissions, place london
-      and representativeness city.
+      and representativeness site.
   - id: component-records-conductance-generic--ward2016
     record: records/conductance/generic--ward2016
     role: component
@@ -293,14 +301,14 @@ assessment:
     record: records/profiles/water-use-automatic/los-angeles--lindberg2013--old-code-12
     role: component
     note: Fills profiles.water_use_manual.holiday and profiles.water_use_automatic.holiday. The entry
-      declares target profile.water-use-automatic, attaches_to irrigation.wuprofa_24hr, place los-angeles
-      and representativeness city.
+      declares target profile.water-use-automatic, attaches_to irrigation.wuprofa_24hr, place arcadia
+      and representativeness site (retaining los-angeles in its stable path).
   - id: component-records-profiles-water-use-manual-los-angeles--loridan2011--old-code-11
     record: records/profiles/water-use-manual/los-angeles--loridan2011--old-code-11
     role: component
     note: Fills profiles.water_use_manual.working_day and profiles.water_use_automatic.working_day. The
-      entry declares target profile.water-use-manual, attaches_to irrigation.wuprofm_24hr, place los-angeles
-      and representativeness city.
+      entry declares target profile.water-use-manual, attaches_to irrigation.wuprofm_24hr, place san-gabriel
+      and representativeness site (retaining los-angeles in its stable path).
   - id: component-records-surfaces-common-se-england--ward2016--soil
     record: records/surfaces/common/se-england--ward2016--soil
     role: component
@@ -310,23 +318,27 @@ assessment:
     Six of the seven land-cover surfaces come from London, the seventh from Swindon, the soil from SE
     England and the anthropogenic set from London again, which puts nine of the fifteen components in
     one country, united-kingdom; the snow set and its clearing profile come from Helsinki, the irrigation
-    set from Vancouver and both water-use profiles from Los Angeles. Following each component''s place
+    set from Vancouver and the two water-use profiles from Arcadia and San Gabriel (retaining los-angeles
+    in their stable paths), alongside the generic conductance component. Following each component''s place
     through its country''s region_ref, not one chains to Central Africa, and the database holds no land-cover,
     anthropogenic, irrigation, conductance, snow or soil entry that does; the only Central Africa-chaining
     entries are nine traffic and nine human-activity profiles the country layer uses. The entry is a fallback,
-    not a regional characterisation, and thirteen of its fifteen components declare representativeness
-    city, so each travels further here than its own declaration allows. Two defects need no judgement
-    about the region. The profiles.water_use_manual slot takes its holiday half from a record declared
-    attaches_to irrigation.wuprofa_24hr and the profiles.water_use_automatic slot takes its working_day
-    half from a record declared attaches_to irrigation.wuprofm_24hr, and no record in the database can
-    close either gap. The composite also asserts baset_heating and baset_cooling of 7 with no source,
-    identical in all twenty-two region defaults. And the entry is one of twelve region defaults whose
-    uses, parameters and legacy blocks are identical, a duplication make check cannot see because scripts/check_db.py
-    compares value sets only under records/. One selection deserves a maintainer''s eye beyond this entry:
-    all twenty-two region defaults take archetypes/snow/helsinki--snow, whose place helsinki carries koppen
-    Dfb, while archetypes/snow/suews--no-snow exists with target snow and is referenced by none of them,
-    though it carries no melt parameters at all and its legacy block holds -999 throughout. The components''
-    own values remain subject to their evidence assessments; this review does not revisit them.'
-  evidence_revision: sha256:50b308759ad9d4e279b997cd8dea61ba7b9a681a4bc3bd115d2b3089372345ec
+    not a regional characterisation, and ten of its fifteen distinct components declare representativeness
+    city and three declare site, so each travels further here than its own declaration allows. Two defects
+    need no judgement about the region. The profiles.water_use_manual.holiday slot references the Arcadia
+    automatic record (declaring attaches_to irrigation.wuprofa_24hr) and profiles.water_use_automatic.working_day
+    references the San Gabriel manual record (declaring attaches_to irrigation.wuprofm_24hr); because
+    scripts/export_record.py merges each day into the record''s own attaches_to field, exports repeat
+    manual working_day and automatic holiday while leaving manual holiday and automatic working_day absent,
+    and no record in the database can close either gap. The composite also asserts baset_heating and baset_cooling
+    of 7 with no source, identical in all twenty-two region defaults. And the entry is one of twelve region
+    defaults whose uses, parameters and legacy blocks are identical, a duplication make check cannot see
+    because scripts/check_db.py compares value sets only under records/. One selection deserves a maintainer''s
+    eye beyond this entry: all twenty-two region defaults take archetypes/snow/helsinki--snow, whose place
+    helsinki carries koppen Dfb, while archetypes/snow/suews--no-snow exists with target snow and is referenced
+    by none of them, though it carries no melt parameters at all and its legacy block holds -999 for its
+    melt, density and albedo-decay fields. The components'' own values remain subject to their evidence
+    assessments; this review does not revisit them.'
+  evidence_revision: sha256:5656704adfc38e48c2fa9afbb38a12d4d3dd78430c97e251eca02ef1a05f046f
 verification:
   attestations: []
