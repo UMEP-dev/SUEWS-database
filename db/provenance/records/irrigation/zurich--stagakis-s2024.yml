@@ -1,7 +1,7 @@
 provenance_record: records/irrigation/zurich--stagakis-s2024
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:4cdba3698658f03af18f4021ac90514f88183994bc9bcac3008c5416039bf524
+record_revision: sha256:28845f532a912ded86afb25e2f9c0b481c247bae1c81b8fa74aa9a805145a34e
 dependency_revisions:
   sources:
     stagakis-s2024: sha256:184d3eaffbf3877b3d5ca00f289ceffe7380cfd11b749de4eebf22aee5433f25
@@ -10,7 +10,7 @@ dependency_revisions:
   records: {}
 assessment:
   status: agent_assessed
-  assessed_at: '2026-12-16T13:00:00Z'
+  assessed_at: '2026-12-16T11:30:45Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -19,10 +19,10 @@ assessment:
   findings:
     name:
       conclusion: supported
-      note: Archived Zurich no-irrigation configuration identifies the retained all-zero switching row
-        of the original database, row 61240051, whose name, 'No Irrigation', the record carried until
-        16 December 2026. It does not attribute the configuration to a publication. Zurich is the row's
-        origin, the place where the configuration was used, not an evidence place.
+      note: 'Archived no-irrigation configuration identifies the retained all-zero switching row of the
+        original database, row 61240051, whose name, ''No Irrigation'', the record carried until 16 December
+        2026. It does not attribute the configuration to a publication. The name carries no place: the
+        record declares none, and origin Zurich keeps the row''s lineage.'
       evidence_ids:
       - legacy-irrigation-row
     target:
@@ -59,8 +59,9 @@ assessment:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
       note: 'Whether a switched-off irrigation configuration should be a citable database record at all,
         rather than a model default or fixture, was a repository curation decision. Maintainer decision
-        (16 December 2026, issue 990): the record is kept as a labelled archived configuration, in the
-        sense docs/FORMAT.md gives a name beginning ''Archived'', and not as a recommended default.'
+        (16 December 2026, the plan posted by the maintainer on issue 990, https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594):
+        the record is kept as a labelled archived configuration. docs/FORMAT.md defines that label: an
+        archived configuration is not a recommended default.'
       evidence_ids:
       - legacy-irrigation-row
   evidence:
@@ -104,7 +105,7 @@ assessment:
     locators:
     - kind: dataset
       label: Original database.xlsx Irrigation row 61240051
-      url: https://github.com/UMEP-dev/SUEWS-database/blob/053c004ef46c14194fdc39bbb8932908db294abd/db/irrigation.yml#L96-L125
+      url: https://github.com/UMEP-dev/SUEWS-database/blob/053c004ef46c14194fdc39bbb8932908db294abd/db/irrigation.yml#L96-L124
       note: 'The pre-migration transcript stores row 61240051, No Irrigation, origin Zurich: Ie_start
         1, Ie_end 366, InternalWaterUse 0, Faut 0, H_maintain -999, the six Ie coefficients 0, all seven
         DayWat and DayWatPer switches 0, and Ref 90240068. The record carries the same values.'
@@ -112,8 +113,8 @@ assessment:
     all year. Stagakis et al. list irrigation only as a SUEWS submodel and publish no schedule in the
     article, supplement or parameter table. The values remain unchanged as an explicit assumption; the
     paper attribution and unsupported Zurich/city evidence scope are removed while origin preserves migration
-    lineage. Under the maintainer''s ruling on issue 990 (16 December 2026) it is kept as a labelled archived
+    lineage. Under the maintainer''s plan on issue 990 (16 December 2026) it is kept as a labelled archived
     configuration, and the original database row it reproduces is cited.'
-  evidence_revision: sha256:978dfae334f4c36e7ebda78d0be5e748ab6190d0d2e0998170dce66358e07127
+  evidence_revision: sha256:644e0d44c3970332652550e7f1e93f9ba07564866d1aaf3d7d758755ece8b791
 verification:
   attestations: []
