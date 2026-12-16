@@ -34,7 +34,7 @@ dependency_revisions:
     records/surfaces/common/se-england--ward2016--soil: sha256:42602b5fd153d3f5c9a27104534ef10d57d467184995626518c392a22ed9b3e8
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T22:13:42Z'
+  assessed_at: '2026-12-16T22:26:05Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -136,11 +136,10 @@ assessment:
         carries place arcadia (both retaining los-angeles in their stable paths), both with country united-states-of-america
         and the same region_ref. Every land-cover slot, however, reaches outside the region: london, swindon
         and se-england chain to archetypes/regions/northern-europe, helsinki likewise, and generic carries
-        no country field. In-region entries exist for the land_cover.grass slot and the separate anthropogenic_emissions
-        slot and were not taken: archetypes/surfaces/grass/vancouver--irrigated-sample-run carries target
-        land_cover.grass and place vancouver, though its name reads Irrigated [sample run], and records/anthropogenic/new-york--unreferenced
-        is an archived New York application configuration. Its source is unreferenced and method assumed,
-        so it does not provide an evidence-backed in-region alternative to the London row now in the slot.'
+        no country field. No in-region land-cover archetype exists in the database; for the separate anthropogenic_emissions
+        slot, records/anthropogenic/new-york--unreferenced is an archived New York application configuration
+        that was not taken. Its source is unreferenced and method assumed, so it does not provide an evidence-backed
+        in-region alternative to the London row now in the slot.'
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -319,19 +318,18 @@ assessment:
     chains through canada to archetypes/regions/north-america, and the two water-use profiles carry place
     san-gabriel and place arcadia (retaining los-angeles in their stable paths), which chain there too,
     so three of the fifteen components sit inside the region they serve. Every land-cover slot, by contrast,
-    reaches to London or Swindon, and the anthropogenic set to London, even though the database holds
-    in-region entries for the land_cover.grass slot and the separate anthropogenic_emissions slot: archetypes/surfaces/grass/vancouver--irrigated-sample-run
-    carries target land_cover.grass and place vancouver, though its name reads Irrigated [sample run].
-    records/anthropogenic/new-york--unreferenced is an archived New York application configuration, but
-    its source is unreferenced and method assumed, so it is not an evidence-backed in-region alternative
-    to the London row now in the slot. Ten of its fifteen distinct components declare representativeness
-    city and three declare site, so even the local ones travel further here than their own declaration
-    allows. Two defects need no judgement about the region: the profiles.water_use_manual.holiday slot
-    references the Arcadia automatic record (declaring attaches_to irrigation.wuprofa_24hr) and profiles.water_use_automatic.working_day
-    references the San Gabriel manual record (declaring attaches_to irrigation.wuprofm_24hr); because
-    scripts/export_record.py merges each day into the record''s own attaches_to field, exports repeat
-    manual working_day and automatic holiday while leaving manual holiday and automatic working_day absent,
-    and no record in the database can close either gap, though it is worth noting that records/profiles/water-use-manual/vancouver--unreferenced--old-code-10
+    reaches to London or Swindon, with no in-region land-cover archetype in the database, and the anthropogenic
+    set reaches to London. For the separate anthropogenic_emissions slot, records/anthropogenic/new-york--unreferenced
+    is an archived New York application configuration, but its source is unreferenced and method assumed,
+    so it is not an evidence-backed in-region alternative to the London row now in the slot. Ten of its
+    fifteen distinct components declare representativeness city and three declare site, so even the local
+    ones travel further here than their own declaration allows. Two defects need no judgement about the
+    region: the profiles.water_use_manual.holiday slot references the Arcadia automatic record (declaring
+    attaches_to irrigation.wuprofa_24hr) and profiles.water_use_automatic.working_day references the San
+    Gabriel manual record (declaring attaches_to irrigation.wuprofm_24hr); because scripts/export_record.py
+    merges each day into the record''s own attaches_to field, exports repeat manual working_day and automatic
+    holiday while leaving manual holiday and automatic working_day absent, and no record in the database
+    can close either gap, though it is worth noting that records/profiles/water-use-manual/vancouver--unreferenced--old-code-10
     also exists in region and also carries a working_day block only. The composite asserts baset_heating
     and baset_cooling of 7 with no source, identical in all twenty-two region defaults, and it is one
     of twelve region defaults whose uses, parameters and legacy blocks are identical, so a region with
@@ -340,6 +338,6 @@ assessment:
     target snow and is referenced by none of them, though it carries no melt parameters and its legacy
     block holds -999 for its melt, density and albedo-decay fields. The components'' own values remain
     subject to their evidence assessments; this review does not revisit them.'
-  evidence_revision: sha256:21d39fb7adb5be30d314c26eb7350fa053026a5a8ef4f7d9634f7cc9f1d73227
+  evidence_revision: sha256:81be36d40c2c560639b7b3d9ca8d34bc37c000c72132bd2abebb1dca8a382ddc
 verification:
   attestations: []
