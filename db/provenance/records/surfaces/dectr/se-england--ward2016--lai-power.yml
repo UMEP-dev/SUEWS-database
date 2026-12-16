@@ -13,7 +13,7 @@ dependency_revisions:
   records: {}
 assessment:
   status: agent_assessed
-  assessed_at: '2026-09-02T13:14:00Z'
+  assessed_at: '2026-12-16T23:40:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -31,17 +31,19 @@ assessment:
       conclusion: supported
       evidence_ids:
       - jarvi-appendix-a
-      - suews2016a-uk-rows
+      - suews2016a-uk-codes
       note: The Järvi formulation is published for vegetated SUEWS surfaces, and the v2016a application
-        table assigns this exact tuple to the London and Swindon deciduous-tree rows.
+        table assigns this exact tuple to the Swindon (code 552, row 8) and London (code 662, row 11)
+        deciduous-tree entries.
     values:
       conclusion: supported
       evidence_ids:
       - jarvi-appendix-a
       - suews2020a-laieq
-      - suews2016a-uk-rows
+      - suews2016a-uk-codes
       note: Appendix A publishes all four power coefficients, the official documentation identifies
-        selector 1, and the v2016a rows preserve the complete five-field tuple for both UK sites.
+        selector 1, and the v2016a vegetation codes 552 (row 8) and 662 (row 11) preserve the complete
+        five-field tuple for both UK sites.
     source:
       conclusion: supported
       evidence_ids:
@@ -52,7 +54,7 @@ assessment:
     place:
       conclusion: supported
       evidence_ids:
-      - suews2016a-uk-rows
+      - suews2016a-uk-codes
       - ward2016-uk-application
       note: The SE England envelope records the exact London and Swindon application preserved by v2016a
         and evaluated by Ward et al.; it does not claim the coefficients were derived regionally.
@@ -79,7 +81,7 @@ assessment:
       conclusion: supported
       evidence_ids:
       - jarvi-appendix-a
-      - suews2016a-uk-rows
+      - suews2016a-uk-codes
       note: The stable path and legacy ID retain the UK deciduous-tree application identity while the
         split selector provenance preserves the source-coherent scientific tuple.
   evidence:
@@ -110,15 +112,16 @@ assessment:
       page: 88
       note: Defines LAIEq 1 as the Järvi et al. 2014 formulation and lists its characteristic power
         coefficients, distinguishing it from LAIEq 0.
-  - id: suews2016a-uk-rows
+  - id: suews2016a-uk-codes
     source: umep-dev2016a
     role: compilation
     locators:
     - kind: dataset
-      label: SUEWS v2016a release workbook, SUEWS_Veg sheet, rows 552 and 662
+      label: SUEWS v2016a release workbook, SUEWS_Veg sheet, vegetation codes 552 (row 8) and 662 (row
+        11)
       url: https://github.com/UMEP-dev/SUEWS/blob/a234969dc859b6728767135322b9d9fb4b11bba2/SUEWS_SiteInfo18_Lo.xlsm
-      note: Stores the exact selector and four coefficients for the Swindon and London deciduous-tree
-        applications.
+      note: Stores the exact selector and four coefficients for the Swindon (code 552, row 8) and London
+        (code 662, row 11) deciduous-tree applications.
   - id: ward2016-uk-application
     source: ward2016
     role: validation
@@ -134,6 +137,6 @@ assessment:
     London and Swindon application. The record retains SE England as the shared application geography
     but narrows evidence reach to site and records land-cover applicability. No value, stable path, name,
     target, origin or legacy ID changes.
-  evidence_revision: sha256:fc3b957a6c9a7f34a296b8bf7bd98378c137e616b0fafdb0b6d763cc6a26f1f3
+  evidence_revision: sha256:d176446300f8d9f30da82e86e77979bbaf0f55cdfb04166f71cee275c3c33b59
 verification:
   attestations: []
