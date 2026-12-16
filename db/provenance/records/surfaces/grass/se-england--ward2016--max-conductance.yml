@@ -1,19 +1,20 @@
 provenance_record: records/surfaces/grass/se-england--ward2016--max-conductance
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:3788ddb2685a492f5e0bd94ffae79f012da2bbff15c3c57cc3e151fd62772fd9
+record_revision: sha256:a321e4a34608a9feeb9cb706dea5ddf183d784cd6d8761be5cc04fcf3754315e
 dependency_revisions:
   sources:
     breuer2003: sha256:bc93e69b047884d6ad6dbab7429e60aa4af9b6dcf2cc6ac39a8d6bfacff224ef
     jarvi2011: sha256:c40522e721c027767eae1b9cd73748f954472b84ca83c411715958a70101f97f
+    umep-dev2016a: sha256:6a0251f5934f643f4bba1dc2c6d042900cef839fa13f49b6a109d664a5f02451
     ward2016: sha256:97c6129cb1bb06cc999b0e872c8a65bcd030705ca488daa18abc881580ae1da9
   places:
-    se-england: sha256:9b3e4357b7b191d1bec5e46ff80080a36b4658bf9c587e12915116d1a9619961
+    generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
   records:
     records/surfaces/grass/vancouver--jarvi2011--max-conductance--unirrigated-grass: sha256:52df218984bdbac8ebf80f20543dd973e9ce379af614e7560761eeecaeb35eb2
 assessment:
   status: curation_required
-  assessed_at: '2026-08-24T07:23:30Z'
+  assessed_at: '2026-12-16T22:26:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -21,54 +22,82 @@ assessment:
   method: literature
   findings:
     name:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - breuer-table-7
       - jarvi-table-2
-      - ward-context
-      note: Grass follows Järvi's mapping of the Breuer herbs, forbs and grasses category, but the SE
-        England qualifier is application context rather than the scope of the published statistic.
+      - suews2016a-uk-codes
+      - ward2016-one-grass-surface
+      note: Järvi et al. (2011) Table 2(a) assigns 33.1 mm s-1 specifically to unirrigated grass (versus
+        40 mm s-1 for irrigated grass) from Breuer et al.'s herbs, forbs and grasses category. Ward et
+        al. (2016) Sect. 2 (p. 4) documents SUEWS v2016a's consolidation of irrigated and non-irrigated
+        grass into one grass surface, and the SUEWS v2016a release workbook (SUEWS_Veg codes 553 and 663)
+        carries 33.1 under that consolidated grass class, so plain Grass matches the active SUEWS surface
+        label. The legacy SE England qualifier has been dropped from name because the value is a general
+        temperate literature maximum rather than an SE England determination; origin and the stable path
+        retain the UK application lineage.
     target:
       conclusion: supported
       evidence_ids:
       - breuer-table-7
       - jarvi-table-2
-      note: Järvi maps the grass maximum conductance to the SUEWS grass surface category.
+      - ward2016-one-grass-surface
+      note: Järvi et al. (2011) map the 33.1 mm s-1 conductance to SUEWS unirrigated grass, and Ward et
+        al. (2016) Sect. 2 consolidate irrigated and unirrigated grass into the single land_cover.grass
+        surface category.
     values:
       conclusion: supported
       evidence_ids:
       - breuer-table-7
-      note: Breuer et al. (2003) Table 7 publishes maximum stomatal conductance of 33.1 mm s-1 for herbs,
-        forbs and grasses, exactly matching the stored value.
+      note: Breuer et al. (2003) Table 7 (p. 286) publishes a maximum stomatal conductance of 33.1 mm
+        s-1 for herbs, forbs and grasses (mean 6.2, min 0.8, median 5.2, SD 6.0, N = 82), matching the
+        stored value exactly. Table 4 (p. 269) traces this maximum to greenhouse-grown (GRH) Datura stramonium
+        (a forb) under low pH2O (Bunce 1985), explicitly flagged as an outlier on p. 285.
     source:
       conclusion: supported
       evidence_ids:
       - breuer-table-7
       - jarvi-table-2
-      - ward-context
+      - suews2016a-uk-codes
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/150
-      note: Breuer et al. directly publish the exact maximum. Järvi et al. later compile 33.1 into the
-        SUEWS vegetation table, while Ward et al. apply the configuration without republishing the parameter.
+      note: Breuer et al. (2003) directly publish the exact 33.1 mm s-1 maximum for herbs, forbs and grasses.
+        Järvi et al. (2011) Table 2(a) (footnote c) and the SUEWS v2016a release workbook (SUEWS_Veg codes
+        553 and 663) later compile 33.1 into SUEWS grass inputs, whereas Ward et al. (2016) Sect. 2 and
+        3.2 (pp. 4, 6) consolidate grass into one surface and apply the UK configuration without printing
+        the conductance (hence ward2016 is not recorded as a source or compilation evidence item).
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - breuer-table-7
-      - ward-context
-      note: Breuer reports a global temperate vegetation statistic, not an SE England determination.
-        The stable place retains later application context and still needs curation.
+      - jarvi-table-2
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      note: 'Breuer et al. (2003) Table 7 reports a global temperate herbs, forbs and grasses summary
+        statistic whose maximum comes from a greenhouse (GRH) Datura stramonium forb measurement (Table
+        4, p. 269), adopted by Järvi et al. (2011) as the general SUEWS unirrigated-grass default rather
+        than an SE England measurement. Under the #990 A5 plan ("place and source will say where a value
+        was determined, with the application kept as context"), generic is the supported place while origin
+        retains SE England.'
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - breuer-table-7
-      - ward-context
-      note: The parameter is a literature maximum compiled across temperate herbs, forbs and grasses.
-        Calling the migrated application record regional SE England evidence is not established by the source.
+      - jarvi-table-2
+      - suews2016a-uk-codes
+      note: Breuer et al. (2003) Table 7 (p. 286) presents 33.1 mm s-1 as the upper extreme across N =
+        82 compiled temperate herbs, forbs and grasses entries (anchored by a flagged greenhouse forb
+        outlier in Table 4, p. 269 and p. 285). Järvi et al. (2011) Table 2(a) adopt 33.1 as a general
+        SUEWS unirrigated-grass default (distinct from 40 mm s-1 for irrigated grass), and SUEWS v2016a
+        (SUEWS_Veg codes 553 and 663) carries it forward under the consolidated grass surface rather than
+        as a site, city or regional SE England survey. Generic therefore reflects the evidence reach of
+        this published literature parameter without implying regional SE England representativeness or
+        typical turfgrass conductance.
     method:
       conclusion: supported
       evidence_ids:
       - breuer-table-7
-      note: The record transcribes a summary statistic published in earlier literature.
+      note: The record adopts a summary maximum published in earlier literature.
     identity:
       conclusion: curation_required
       evidence_ids:
@@ -76,9 +105,10 @@ assessment:
       - jarvi-table-2
       related_records:
       - records/surfaces/grass/vancouver--jarvi2011--max-conductance--unirrigated-grass
-      note: The related generic record carries the same value and source. Whether this stable SE England
-        application path should remain as a separate quoted-default record is a curation decision; this
-        source correction neither deletes nor merges it.
+      note: The related generic record records/surfaces/grass/vancouver--jarvi2011--max-conductance--unirrigated-grass
+        carries the same value (33.1 mm s-1) and source (breuer2003). Whether this stable SE England application
+        path should remain as a separate retained-lineage record or be merged is a curation decision;
+        this change neither deletes nor merges it.
   evidence:
   - id: breuer-table-7
     source: breuer2003
@@ -88,31 +118,59 @@ assessment:
       label: Table 7, parameter values for land covers in global temperate ecosystems
       page: 286
       url: https://doi.org/10.1016/S0304-3800(03)00274-6
-      note: Publishes maximum stomatal conductance gs of 33.1 mm s-1 for herbs, forbs and grasses.
+      note: Publishes maximum stomatal conductance gs of 33.1 mm s-1 for herbs, forbs and grasses (mean
+        6.2, min 0.8, median 5.2, SD 6.0, N = 82).
+    - kind: table
+      label: Table 4, stomatal conductance entries
+      page: 269
+      url: https://doi.org/10.1016/S0304-3800(03)00274-6
+      note: Records the underlying 33.1 mm s-1 entry for Datura stramonium (a forb) under low pH2O in
+        a greenhouse (GRH; Bunce 1985).
+    - kind: text
+      label: Outlier discussion for herbs, forbs and grasses stomatal conductance
+      page: 285
+      url: https://doi.org/10.1016/S0304-3800(03)00274-6
+      note: Explicitly flags the 33.1 mm s-1 herbs, forbs and grasses maximum as an outlier.
   - id: jarvi-table-2
     source: jarvi2011
     role: compilation
     locators:
     - kind: table
-      label: Table 2, model parameter values by surface type
+      label: Table 2(a), model parameter values by surface type
       page: 223
       url: https://doi.org/10.1016/j.jhydrol.2011.10.001
-      note: Republishes gi,max 33.1 mm s-1 for unirrigated grass and attributes the vegetation parameter
-        lineage to Breuer et al. (2003).
-  - id: ward-context
-    source: ward2016
+      note: Republishes gi,max 33.1 mm s-1 for unirrigated grass with footnote c attributing the value
+        to Breuer et al. (2003).
+  - id: suews2016a-uk-codes
+    source: umep-dev2016a
     role: compilation
     locators:
+    - kind: dataset
+      label: SUEWS v2016a release workbook, SUEWS_Veg sheet, vegetation codes 553 and 663
+      url: https://github.com/UMEP-dev/SUEWS/blob/a234969dc859b6728767135322b9d9fb4b11bba2/SUEWS_SiteInfo18_Lo.xlsm
+      note: Stores max conductance 33.1 mm s-1 for the Swindon (553) and London (663) consolidated grass
+        model configurations.
+  - id: ward2016-one-grass-surface
+    source: ward2016
+    role: validation
+    locators:
     - kind: section
-      label: Sect. 3.2, model setup and parameters
-      page: 6
+      label: Section 2, Model developments
+      page: 4
       url: https://doi.org/10.1016/j.uclim.2016.05.001
-      note: Establishes the later two-site UK application context but does not publish the 33.1 conductance.
-  scientific_note: 'The citation defect is settled without changing the value: Breuer et al. (2003)
-    publishes the exact 33.1 mm s-1 maximum for herbs, forbs and grasses, and Järvi et al. later compile
-    it for unirrigated grass in SUEWS; Ward et al. do not publish it. The stable SE England path, name,
-    place and regional class are retained as migration/application identity rather than being treated
-    as Breuer evidence. Human curation is still required because an equivalent generic Breuer record exists.'
-  evidence_revision: sha256:e3d7d7298b8ec4fda29de653deef901d79bfb0a3a95599f17250875185bd7f2f
+      note: Documents that SUEWS v2016a combines the former irrigated and non-irrigated grass types into
+        one grass surface, with irrigation represented separately; does not print the 33.1 mm s-1 conductance.
+  scientific_note: Breuer et al. (2003) Table 7 (p. 286) publishes 33.1 mm s-1 as the herbs, forbs and
+    grasses maximum across N = 82 compiled temperate entries, traced in Table 4 (p. 269) to greenhouse-grown
+    (GRH) Datura stramonium (a forb, low pH2O; Bunce 1985) and explicitly flagged as an outlier on p.
+    285. Järvi et al. (2011) Table 2(a) (footnote c) compiles 33.1 as the SUEWS unirrigated-grass default
+    (versus 40 mm s-1 for irrigated grass), and the SUEWS v2016a release workbook (SUEWS_Veg codes 553
+    and 663) carries it forward under SUEWS's consolidated grass class, while Ward et al. (2016) Sect.
+    2 and 3.2 (pp. 4, 6) consolidate grass into one class and apply the UK configuration without printing
+    the parameter. Active place and representativeness are generic, matching the published literature
+    scope, and the legacy SE England qualifier has been dropped from name while preserving the stable
+    path, origin and legacy_id. Human curation remains required under identity because an equivalent generic
+    Breuer record already exists at records/surfaces/grass/vancouver--jarvi2011--max-conductance--unirrigated-grass.
+  evidence_revision: sha256:7a448535139db24212f85f6cd8b3c07b864f96112196e4a148e0067fdbcfbb99
 verification:
   attestations: []
