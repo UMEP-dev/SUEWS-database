@@ -1,21 +1,23 @@
 provenance_record: records/surfaces/dectr/se-england--ward2016--lai
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:4ec4ea9ebbc77be638fe8dca2a6291e1356a37f6a2870d33bd5a7252d3d82e2b
+record_revision: sha256:eec9ce137d6fb9fb6e3eb88300a32f7b8a60366a43a4321d98e8f8fe74527138
 dependency_revisions:
   sources:
     breuer2003: sha256:bc93e69b047884d6ad6dbab7429e60aa4af9b6dcf2cc6ac39a8d6bfacff224ef
     jarvi2011: sha256:c40522e721c027767eae1b9cd73748f954472b84ca83c411715958a70101f97f
     jarvi2014: sha256:745a5f003c8127da65fc8fc3c76a3d1d0367e2223bb5c57abf770aa7b11f24ed
+    umep-dev2016a: sha256:6a0251f5934f643f4bba1dc2c6d042900cef839fa13f49b6a109d664a5f02451
+    umep-dev2020a-docs: sha256:f1644d69483c7f8dd4878a8662885d01f4d3ff6293c9c4512a0cd36792b7437d
     ward2016: sha256:97c6129cb1bb06cc999b0e872c8a65bcd030705ca488daa18abc881580ae1da9
   places:
-    se-england: sha256:9b3e4357b7b191d1bec5e46ff80080a36b4658bf9c587e12915116d1a9619961
+    generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
   records:
     records/surfaces/dectr/beijing--ward2013--lai: sha256:0e594f9120547c56dbd483b638c381bd1063fe40ad827f0562c3f5d535755f5e
     records/surfaces/dectr/shanghai--ao2018--lai: sha256:8f2534c7adeb6c3f1778056045814823c42a87bd423b8e903b70a26bad33b587
 assessment:
-  status: curation_required
-  assessed_at: '2026-08-24T07:53:20Z'
+  status: agent_assessed
+  assessed_at: '2026-12-16T23:00:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -23,77 +25,101 @@ assessment:
   method: literature
   findings:
     name:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - jarvi-table-2
-      - ward-phenology
-      note: Deciduous Tree follows Järvi's SUEWS category, but the SE England qualifier is later application
-        context rather than the scope of the published bounds.
+      - suews2016a-uk-codes
+      note: Deciduous Tree matches Järvi et al.'s SUEWS deciduous-tree surface category. The legacy SE
+        England qualifier has been dropped from name because the stored bounds and equation selector are
+        general SUEWS literature defaults rather than an SE England determination; origin, the stable
+        path and legacy_id 31240045 retain the UK application lineage.
     target:
       conclusion: supported
       evidence_ids:
       - jarvi-table-2
-      note: Järvi et al. publish the two bounds for the deciduous-tree SUEWS vegetation category represented
-        by land_cover.dectr.
+      - suews2016a-uk-codes
+      note: Järvi et al. (2011) publish the LAI bounds and the SUEWS v2016a workbook stores the bounds
+        and LAIEq selector for the deciduous-tree SUEWS vegetation category represented by land_cover.dectr.
     values:
       conclusion: supported
       evidence_ids:
       - jarvi-table-2
-      - jarvi2014-table-4
       - breuer-table-7
-      note: Järvi et al. (2011) Table 2 publishes LAImin 1 and LAImax 5.5 for deciduous trees. Järvi et
-        al. (2014) Table 4 repeats the pair. Breuer Table 7 supplies the 5.5 deciduous-forest median but
-        not the lower bound 1.
+      - jarvi2014-table-4
+      - suews2020a-laieq
+      - suews2016a-uk-codes
+      note: Järvi et al. (2011) Table 2(b) (p. 223) publishes LAImin,dec 1 and LAImax,dec 5.5 (with footnote
+        c tracing 5.5 to Breuer et al. 2003 Table 7 deciduous-forest median LAI, p. 286), and Järvi et
+        al. (2014) Table 4(b) (p. 1701) repeats 1.0 and 5.5. The day-length leaf-off formulation (LAIEq
+        1) was introduced in Järvi et al. (2014) Appendix A Eq. (A1) (p. 1707), mapped to selector 1 in
+        the official SUEWS v2020a documentation (p. 88), and stored alongside 1 and 5.5 in the SUEWS v2016a
+        workbook (SUEWS_Veg codes 552 and 662).
     source:
       conclusion: supported
       evidence_ids:
       - jarvi-table-2
-      - jarvi2014-table-4
       - breuer-table-7
-      - ward-phenology
+      - suews2020a-laieq
+      - jarvi2014-table-4
+      - suews2016a-uk-codes
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/146
-      note: Järvi et al. (2011) are the earliest located direct publisher of the complete 1/5.5 record.
-        Järvi et al. (2014) explicitly reuse the earlier source set, while Ward et al. evaluate seasonal
-        timing without publishing these bounds as a new SE England fit.
+      note: Järvi et al. (2011) Table 2(b) is the earliest checked publication of the complete 1 and 5.5
+        bounds (with Breuer et al. 2003 Table 7 supplying the 5.5 maximum as input_data). Because Järvi
+        et al. (2011) defines thermal-only senescence (LAIEq 0), parameter_provenance attributes parameters.lai.lai_type
+        (1) to umep-dev2020a-docs, which maps selector 1 to the Järvi et al. (2014) Appendix A Eq. (A1)
+        formulation.
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - jarvi-table-2
+      - suews2020a-laieq
       - ward-phenology
-      note: Järvi Table 2 publishes general SUEWS model parameters, not an SE England determination.
-        Ward establishes the UK application context but does not establish the bounds as regional evidence.
+      note: Generic matches the published SUEWS literature scope of the 1 and 5.5 bounds and the LAIEq
+        1 selector. Ward et al. (2016) Sect. 4.1 applies and evaluates the Järvi (2014) phenology at London
+        and Swindon without deriving SE England bounds; origin and the stable path retain the UK application
+        lineage.
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - jarvi-table-2
+      - suews2020a-laieq
       - ward-phenology
-      note: The values are literature/default bounds reused in later applications. Calling the stable
-        migration record regional SE England evidence is not established by the sources.
+      note: Independently of place, generic reflects the evidence reach of reusable SUEWS literature defaults
+        (compiled temperate deciduous bounds paired with the documented LAIEq 1 formulation) reused across
+        cities rather than a regional SE England survey.
     method:
       conclusion: supported
       evidence_ids:
       - jarvi-table-2
-      note: The record transcribes a published SUEWS parameter pair.
+      - suews2020a-laieq
+      note: Both the published bounds and the documented equation selector are adopted directly from published
+        literature and model documentation without fitting or recalculation, so literature is the supported
+        method across all leaves.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - jarvi-table-2
+      - suews2020a-laieq
+      - suews2016a-uk-codes
       related_records:
       - records/surfaces/dectr/beijing--ward2013--lai
       - records/surfaces/dectr/shanghai--ao2018--lai
-      note: The Shanghai Xujiahui record and stable Beijing-path record now carry the same thermal-only
-        selector and 1/5.5 bounds under different application identities, while this SE England record
-        retains the day-length selector 1 with the same bounds. Whether the stable SE England path is a
-        quoted default or distinct regional evidence requires curation; this correction neither merges nor
-        deletes any record.
+      note: The stable SE England path, origin and legacy_id 31240045 preserve migration lineage while
+        the active name, generic scope and per-leaf selector provenance reflect the literature evidence.
+        Unlike records/surfaces/dectr/beijing--ward2013--lai and records/surfaces/dectr/shanghai--ao2018--lai
+        (both lai_type 0), this is the only deciduous-tree record carrying the 1/5.5 bounds paired with
+        the day-length selector lai_type 1.
   evidence:
   - id: jarvi-table-2
     source: jarvi2011
     role: parameter_source
+    parameter_paths:
+    - parameters.lai.lai_min
+    - parameters.lai.lai_max
     locators:
     - kind: table
-      label: Table 2, model parameter values by surface type and general run options
+      label: Table 2(b), model parameter values by surface type and general run options
       page: 223
       url: https://doi.org/10.1016/j.jhydrol.2011.10.001
       note: Publishes LAImax,dec 5.5 and LAImin,dec 1; footnote c traces the maximum to Breuer et al.
@@ -101,22 +127,55 @@ assessment:
   - id: breuer-table-7
     source: breuer2003
     role: input_data
+    parameter_paths:
+    - parameters.lai.lai_max
     locators:
     - kind: table
       label: Table 7, parameter values for land covers in global temperate ecosystems
       page: 286
       url: https://doi.org/10.1016/S0304-3800(03)00274-6
-      note: Publishes median LAI 5.5 for deciduous forest; it does not publish the lower bound 1.
+      note: Publishes median LAI 5.5 for deciduous forest (mean 5.4, min 2.0, max 10.0, SD 1.7, N = 68);
+        it does not publish the lower bound 1.
+  - id: suews2020a-laieq
+    source: umep-dev2020a-docs
+    role: parameter_source
+    parameter_paths:
+    - parameters.lai.lai_type
+    locators:
+    - kind: section
+      label: LAIEq and Leaf Growth/Off Power entries
+      page: 88
+      url: https://suews.readthedocs.io/_/downloads/en/2020a/pdf/
+      note: Defines LAIEq 1 as the Järvi et al. (2014) formulation, distinguishing it from LAIEq 0 (Järvi
+        et al. 2011).
   - id: jarvi2014-table-4
     source: jarvi2014
     role: compilation
+    parameter_paths:
+    - parameters.lai.lai_min
+    - parameters.lai.lai_max
     locators:
     - kind: table
-      label: Table 4, parameters used in SUEWS by surface
+      label: Table 4(b), parameters used in SUEWS by surface
       page: 1701
       url: https://doi.org/10.5194/gmd-7-1691-2014
-      note: Repeats LAImax,dec 5.5 and LAImin,dec 1.0 and states that values use Järvi et al. (2011)
-        sources unless otherwise indicated.
+      note: Repeats LAImax,dec 5.5 and LAImin,dec 1.0 and states that values use Järvi et al. (2011) sources
+        unless otherwise indicated.
+    - kind: equation
+      label: Appendix A, Leaf area index, Equation A1
+      page: 1707
+      url: https://doi.org/10.5194/gmd-7-1691-2014
+      note: Introduces the day-length leaf-off LAI formulation (formulation context only; the numerical
+        selector LAIEq 1 is defined in umep-dev2020a-docs rather than printed in Järvi et al. 2014).
+  - id: suews2016a-uk-codes
+    source: umep-dev2016a
+    role: compilation
+    locators:
+    - kind: dataset
+      label: SUEWS v2016a release workbook, SUEWS_Veg sheet, vegetation codes 552 and 662
+      url: https://github.com/UMEP-dev/SUEWS/blob/a234969dc859b6728767135322b9d9fb4b11bba2/SUEWS_SiteInfo18_Lo.xlsm
+      note: Stores LAIEq 1, LAIMin 1 and LAIMax 5.5 for the Swindon (552) and London (662) deciduous-tree
+        configurations.
   - id: ward-phenology
     source: ward2016
     role: validation
@@ -125,13 +184,18 @@ assessment:
       label: Sect. 4.1, seasonal cycle of vegetation phenology
       page: 7
       url: https://doi.org/10.1016/j.uclim.2016.05.001
-      note: Evaluates the timing of the modelled seasonal LAI cycle from site photographs and adjusts
-        degree-day temperatures, but does not publish 1/5.5 as newly fitted SE England bounds.
-  scientific_note: 'The complete LAI pair is sourced to Järvi et al. (2011), not to Breuer alone: Breuer
-    supports the maximum 5.5 but not the minimum 1. Järvi et al. (2014) repeat both values, and Ward et
-    al. evaluate phenological timing without republishing the bounds. The stable path, name, place and
-    regional class are retained as migration/application identity and remain curation-required because
-    overlapping migrated records exist.'
-  evidence_revision: sha256:7805251ea08a4b3090ad5df4d5ac980aaf09231c864bb31e763ece910292997a
+      note: Evaluates the timing of the modelled seasonal LAI cycle from site photographs at London and
+        Swindon and adjusts degree-day temperatures, without publishing 1/5.5 as newly fitted SE England
+        bounds.
+  scientific_note: Järvi et al. (2011) Table 2(b) (p. 223) publishes the deciduous-tree LAI bounds 1 and
+    5.5 (with footnote c tracing 5.5 to Breuer et al. 2003 Table 7 deciduous-forest median, p. 286), and
+    Järvi et al. (2014) Table 4(b) (p. 1701) repeats them. Because Järvi et al. (2011) Eq. (4) defines
+    thermal-only senescence (LAIEq 0) while day-length leaf-off (LAIEq 1) was introduced in Järvi et al.
+    (2014) Appendix A Eq. (A1) (p. 1707), parameter_provenance attributes parameters.lai.lai_type to umep-dev2020a-docs
+    (p. 88). The SUEWS v2016a release workbook (SUEWS_Veg codes 552 and 662) compiles the combined tuple
+    and Ward et al. (2016) Sect. 4.1 evaluates its seasonal timing in the UK without re-deriving the bounds.
+    Active place and representativeness are generic and the legacy SE England qualifier has been dropped
+    from name while preserving the stable path, origin and legacy_id.
+  evidence_revision: sha256:ef7b8565ca1c521f40285a6d77f2b8739023b7ae215e57e63fbcec4446466878
 verification:
   attestations: []
