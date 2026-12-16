@@ -29,7 +29,8 @@ MIXED = (
     "mixed-forest-20-mccaughey-1985"
 )
 KYOTO = "records/ohm/tokyo--unreferenced--buildings"
-CURATION = "records/surfaces/bsoil/helsinki--jarvi2014--snow-lim"
+CURATION = "records/surfaces/paved/london--ward2016--emissivity"
+BSOIL_SNOW_LIM = "records/surfaces/bsoil/helsinki--jarvi2014--snow-lim"
 COMPOSITE = "archetypes/surfaces/evetr/tropics--broad-leaf"
 REGION = "archetypes/regions/central-africa"
 UNIQUE_REGION = "archetypes/regions/eastern-europe"
@@ -103,6 +104,35 @@ class SiteProvenanceTests(unittest.TestCase):
         self.assertIn("Curation required", curation)
         self.assertNotIn("Possible duplicate", curation)
         self.assertNotIn("class=\"signoff\"", curation)
+
+    def test_bsoil_snow_limit_jarvi2017_transition(self):
+        rec = self.records[BSOIL_SNOW_LIM]
+        self.assertEqual(rec["source"], "jarvi2017")
+        self.assertEqual(rec["place"], "generic")
+        self.assertEqual(rec["representativeness"], "generic")
+        self.assertEqual(rec["applicable_scale"], "land_cover")
+        self.assertEqual(rec["method"], "literature")
+        self.assertEqual(rec["parameters"]["snowpack_limit"], 190)
+
+        sidecar = self.sidecars[BSOIL_SNOW_LIM]
+        self.assertEqual(sidecar["assessment"]["status"], "agent_assessed")
+        self.assertEqual(
+            provenance_state(sidecar, self.policy), "awaiting_signoff"
+        )
+        parameter_sources = [
+            item["source"]
+            for item in sidecar["assessment"]["evidence"]
+            if item.get("role") == "parameter_source"
+        ]
+        self.assertEqual(parameter_sources, ["jarvi2017"])
+
+        page = self.render(BSOIL_SNOW_LIM)
+        self.assertIn("Awaiting sign-off", page)
+        self.assertNotIn("Curation required", page)
+        self.assertIn("source/jarvi2017.html", page)
+        self.assertIn("Supplementary Table S4", page)
+        self.assertIn("Sign off evidence on GitHub", page)
+        self.assertIn("class=\"signoff\"", page)
 
     def test_field_scoped_evidence_is_visible(self):
         sidecar = deepcopy(self.sidecars[MIXED])

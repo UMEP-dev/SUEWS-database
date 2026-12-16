@@ -1,12 +1,13 @@
 provenance_record: records/surfaces/bsoil/helsinki--jarvi2014--snow-lim
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:de37cde3db6d7975c33f28dfbdefb3a7ef3b404c0a598d95a0a4efead1ff06d1
+record_revision: sha256:c52155a8c0ddd10cf1f4a2c39c1c475bdd93fcd5c2f50623b169906c128f5fa3
 dependency_revisions:
   sources:
     jarvi2014: sha256:745a5f003c8127da65fc8fc3c76a3d1d0367e2223bb5c57abf770aa7b11f24ed
+    jarvi2017: sha256:0411608374cf880b5e590190bdb02f91d8e20ad9cdaacb845958e7d4b88ca1b3
   places:
-    helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
+    generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
   records:
     records/surfaces/bldgs/helsinki--jarvi2014--snow-lim: sha256:10b16a93fcc643f7aec6b41713d228b613570e462695eff1fc1362a799534f8b
     records/surfaces/dectr/helsinki--jarvi2014--snow-lim: sha256:eba4a453e2edafec40bfd2ef9d0cef661aeeb9b399b09fb2a448067fd1b47ec5
@@ -14,65 +15,85 @@ dependency_revisions:
     records/surfaces/grass/helsinki--jarvi2014--snow-lim: sha256:a231ae2f6b10bcaa9796cd2c0c39dfb7d43f4565fcc79ddbde25358997bc19c5
     records/surfaces/paved/helsinki--jarvi2014--snow-lim: sha256:94211843325434e3c1873c41626d75d6a21eb7760a3f2c988db044e01968beda
 assessment:
-  status: curation_required
-  assessed_at: '2026-08-23T02:15:00Z'
+  status: agent_assessed
+  assessed_at: '2026-12-16T13:04:32Z'
   assessor:
     kind: agent
     name: provenance-audit
     version: '1.0'
+  method: literature
   findings:
     name:
       conclusion: supported
       evidence_ids:
-      - jarvi-table-4a
-      note: Bare Soil matches the surface column the value is read from.
+      - jarvi2017-table-s4
+      note: Bare Soil matches the Bare soil column of Järvi et al. (2017) Supplementary Table S4, from
+        which the value is read.
     target:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
-      - jarvi-table-4a
-      note: Table 4a has no bare soil column. The 190 mm limit is uniform across the six surfaces it does
-        list, so extending it to bare soil is reasonable, but it is an extension rather than something
-        the table states.
+      - jarvi2017-table-s4
+      note: Supplementary Table S4 publishes SWE_i^max as a per-surface model parameter with its own Bare
+        soil column, and Supplementary Table S6 defines it as the SWE when surface type i is fully covered
+        with snow, matching snowpack_limit under land_cover.bsoil. This settles the earlier curation question,
+        which arose because Järvi et al. (2014) Table 4(a) has no bare-soil column and the value had been
+        carried across from the other surfaces.
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     values:
       conclusion: supported
       evidence_ids:
-      - jarvi-table-4a
-      note: Table 4a gives SWE,i max as 190 mm in every surface column, so the stored 190 is the published
-        value. Bare soil has no column of its own in Table 4a; the value is the same 190 the table gives
-        for every surface, so nothing turns on the gap, but the record's surface is not one the table
-        names.
+      - jarvi2017-table-s4
+      note: Supplementary Table S4 gives SWE_i^max as 190 mm for site All in the Bare soil column, exactly
+        matching the stored value. The bare-soil cell is now read from a table that has that column rather
+        than inferred from a uniform row.
     source:
-      conclusion: correction_required
+      conclusion: supported
       evidence_ids:
-      - jarvi-table-caption
-      note: The Table 4 caption states that sources of the values are as in Järvi et al. (2011) unless
-        a footnote says otherwise, and this cell carries no footnote. Järvi et al. (2014) compiles the
-        value rather than deriving it.
+      - jarvi2017-table-s4
+      - jarvi-table-4a
+      note: Järvi et al. (2017) state the exact bare-soil value in Supplementary Table S4, so jarvi2017
+        is the parameter source. Järvi et al. (2014) Table 4(a), the source of the five sibling records,
+        gives the same 190 mm row but has no bare-soil column, so the 2017 table does not merely repeat
+        a bare-soil value already published in 2014; it is the first publication found in this review
+        that states the bare-soil cell. The jarvi2014 in the record path is stable lineage, not the current
+        source.
     place:
-      conclusion: correction_required
+      conclusion: supported
       evidence_ids:
-      - jarvi-sites
-      note: Helsinki is where the study ran, but this cell is an inherited value rather than a Helsinki
-        determination.
+      - jarvi2017-table-s4
+      note: Supplementary Table S4 lists the 190 mm for site All, and the Methods describe SUEWS V2016a
+        runs at 11 modelled areas in Helsinki, Minneapolis-Saint Paul, Montreal and Basel. Generic records
+        the absence of a source-specific place claim; it does not assert universal empirical validity.
+        The origin 'Helsinki, Finland' remains the verbatim legacy string.
     representativeness:
-      conclusion: correction_required
+      conclusion: supported
       evidence_ids:
-      - jarvi-sites
-      note: The record claims city representativeness. Table 1 characterises the Helsinki eddy covariance
-        footprints as 1 km radius circles and the two catchments as 23.8 and 44.8 ha; the study determines
-        neighbourhood-scale values, not city-wide ones.
+      - jarvi2017-table-s4
+      note: The publication lists the threshold as a model parameter for all sites rather than a fitted
+        Helsinki or other site result, so generic is the supported evidence class.
+    applicable_scale:
+      conclusion: supported
+      evidence_ids:
+      - jarvi2017-table-s4
+      note: SWE_i^max is tabulated separately by SUEWS land-cover surface in Supplementary Table S4, with
+        a Bare soil column; the value therefore applies at land-cover scale.
     method:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
-      - jarvi-table-caption
-      note: A value carried forward from an earlier publication, so the production method belongs to that
-        publication rather than to this one.
+      - jarvi2017-table-s4
+      note: Literature records direct adoption of the published Supplementary Table S4 model input without
+        a new calculation or fit in this database.
     identity:
       conclusion: supported
       evidence_ids:
+      - jarvi2017-table-s4
       - jarvi-table-4a
-      note: Six records carry the same 190 mm under this citation, one per surface. That is what Table
-        4a prescribes, since the row is uniform, rather than an accidental duplication.
+      note: Six records carry 190 mm, one per SUEWS land cover. The five siblings are sourced to Järvi
+        et al. (2014) Table 4(a); this bare-soil record is sourced to Järvi et al. (2017) Supplementary
+        Table S4, which also gives 190 mm in its Bldg, Pav, Everg, Decid and Grass columns. The records
+        are deliberate per-land-cover entries rather than accidental duplicates. The stable path keeps
+        helsinki and jarvi2014 as lineage, because record paths are identity and are not renamed.
       related_records:
       - records/surfaces/bldgs/helsinki--jarvi2014--snow-lim
       - records/surfaces/dectr/helsinki--jarvi2014--snow-lim
@@ -80,9 +101,33 @@ assessment:
       - records/surfaces/grass/helsinki--jarvi2014--snow-lim
       - records/surfaces/paved/helsinki--jarvi2014--snow-lim
   evidence:
+  - id: jarvi2017-table-s4
+    source: jarvi2017
+    role: parameter_source
+    locators:
+    - kind: table
+      label: Supplementary Table S4, model parameters used in the SUEWS model runs
+      page: 6
+      url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-017-05733-y/MediaObjects/41598_2017_5733_MOESM1_ESM.pdf
+      note: 'Columns Site, Units, Bldg, Pav, Everg, Decid, Grass, Bare soil, Water. Row SWE,i max: Site
+        All, Units mm, then 190, 190, 190, 190, 190, 190 and a dash for Water. The next row, SWE,lim,
+        gives 40 and 100 mm for Bldg and Pav only.'
+    - kind: table
+      label: Supplementary Table S6, notation in alphabetical order
+      page: 10
+      url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-017-05733-y/MediaObjects/41598_2017_5733_MOESM1_ESM.pdf
+      note: Defines SWE,i max as 'SWE when surface type i is fully covered with snow (mm)' and SWE,Lim
+        as 'SWE limit for snow removal from the area (mm)'.
+    - kind: section
+      label: Methods, Study areas and SUEWS model
+      page: 5-6
+      url: https://doi.org/10.1038/s41598-017-05733-y
+      note: 'Study areas: 11 modelled areas, five in Helsinki, two each in Minneapolis-Saint Paul, Montreal
+        and Basel. SUEWS model: the simulations use SUEWS version V2016a, and the model parameters are
+        provided in Supplementary Tables S1, S4 and S5.'
   - id: jarvi-table-4a
     source: jarvi2014
-    role: compilation
+    role: validation
     locators:
     - kind: table
       label: Table 4a, parameters used in SUEWS by surface
@@ -94,35 +139,22 @@ assessment:
         0.93, 0.93, 0.95; gi,max -, -, 7.4, 11.7, 40, 33.1; SWE,i max 190 for each of the six land surfaces
         and a dash for Water. Footnote a marks a value optimised using data from Helsinki, footnote b
         marks Vargo et al. (2013).'
-  - id: jarvi-table-caption
-    source: jarvi2014
-    role: compilation
-    locators:
-    - kind: text
-      label: Table 4 caption
-      page: 1701
-      url: https://doi.org/10.5194/gmd-7-1691-2014
-      note: States that sources of the values are as in Järvi et al. (2011) unless indicated otherwise
-        below, so an unfootnoted cell in this table is an inherited value rather than one this study determined.
-  - id: jarvi-sites
-    source: jarvi2014
-    role: compilation
-    locators:
-    - kind: table
-      label: Table 1, characteristics of the observational sites
-      page: 1696
-      url: https://doi.org/10.5194/gmd-7-1691-2014
-      note: 'Five sites: Kumpula, Pasila and Pihlajamäki in Helsinki, and an urban and a suburban site
-        in Montreal. Each Helsinki eddy covariance footprint is a 1 km radius circle and the catchments
-        are 23.8 and 44.8 ha. London is not a study site; the word appears in the article only in a code-availability
-        address and in a publisher''s address in the reference list.'
-  scientific_note: 'The number is right and the table is unambiguous: SWE,i max is 190 mm in every surface
-    column, which is why six records share it. Two things sit behind it. The table caption makes this
-    an inherited value rather than a determination of this study, and the article''s own text says the
-    snow transport limits were estimated from maximum mass allowances at one Helsinki catchment with the
-    same values used at all sites because no further information was available. City representativeness
-    for Helsinki does not follow from that. This record also asks the table for a surface it does not
-    have: there is no bare soil column, and the value is carried across from the uniform row.'
-  evidence_revision: sha256:23aeb55f54f2cf0768313056dcbc32f9ae66c789e7373e145734e9d3876c9430
+    note: Context only. Järvi et al. (2014) publish the same 190 mm SWE_i,max row for six land surfaces
+      and a dash for Water, but the table has no bare-soil column, so it is not the parameter source for
+      this record. It is the parameter source of the five sibling records and the origin of the jarvi2014
+      lineage in this record's stable path. The validation role is used, as in the sibling sidecars for
+      context evidence, because no role describes an earlier publication of a neighbouring cell; it does
+      not claim that Järvi et al. (2014) evaluated the bare-soil value.
+  scientific_note: Järvi et al. (2017) Supplementary Table S4 directly publishes bare-soil SWE_i^max as
+    190 mm for all sites, in a column that Järvi et al. (2014) Table 4(a) does not have. That removes
+    the earlier objection that the record asked Table 4(a) for a surface it lacks, and the record's source,
+    place, representativeness, applicable_scale and method now follow the 2017 table. The Methods also
+    state that eddy-covariance data from Helsinki and from the less urbanised Montreal site, and runoff
+    data from the Pa catchment in Helsinki, were used to develop the model parameterisations; the article
+    does not tie SWE_i^max to that development, and Table S4 lists it for all sites. The value is distinct
+    from the 40/100 mm SWE,lim snow-removal thresholds in the next row. Whether an earlier SUEWS configuration
+    artefact already carried 190 mm for bare soil was not checked in this review. No value, stable path,
+    name, target, origin or legacy ID changes.
+  evidence_revision: sha256:9aae78d84ca12e6c3e0b072adb8bcc3ccd2a49f6cc1f636ba2e89a13b0793c35
 verification:
   attestations: []
