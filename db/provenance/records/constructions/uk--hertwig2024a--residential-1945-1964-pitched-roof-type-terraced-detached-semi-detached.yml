@@ -1,98 +1,174 @@
 provenance_record: records/constructions/uk--hertwig2024a--residential-1945-1964-pitched-roof-type-terraced-detached-semi-detached
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:e06f2118aaef691e43df698754fd6ae82038223c7ca773dea03c513d846d8027
+record_revision: sha256:4151e9f2badfbcd20f055af1865b8d10f05c98f94723cd3802433b9b41aadfa9
 dependency_revisions:
   sources:
     hertwig2024a: sha256:99f44929ba81e41129be69245ae7072a50901db55ce1ed8e3a2e794ace132971
+    umep-dev2025-database: sha256:fb2d28803bba5fab5e9c100a315425844f659feff607aa6393c14593f236831b
   places:
     uk: sha256:cf1d940381097ce83ea1b68dba9e06d6fa92a1f97c778bf52f62fda3acb81681
   records: {}
 assessment:
-  status: source_inaccessible
-  assessed_at: '2026-08-26T20:30:00Z'
+  status: curation_required
+  assessed_at: '2026-12-16T16:15:00Z'
   assessor:
     kind: agent
     name: provenance-audit
     version: '1.0'
-    run_url: https://github.com/UMEP-dev/SUEWS-database/issues/26
+    run_url: https://github.com/UMEP-dev/SUEWS-database/issues/1172
   findings:
     name:
-      conclusion: source_inaccessible
+      conclusion: supported
       evidence_ids:
-      - mapsecc-zenodo
-      note: The exact Materials source table and compilation mapping are unavailable, so this claim cannot
-        be checked.
-      issue_urls:
-      - https://github.com/UMEP-dev/SUEWS-database/issues/213
+      - mapsecc-structure-composition
+      - legacy-surface-row
+      note: MAPSECC structure_composition.csv row 2 (age_band 1945-1964, build_type TE/HD/SD, comment pitched
+        roof) matches the stored display name.
     target:
       conclusion: supported
       evidence_ids:
-      - mapsecc-zenodo
-      note: The source uses the parameter for the same SUEWS target represented by the record.
+      - mapsecc-tabula-gbr1
+      - mapsecc-tabula-gbwx2
+      note: MAPSECC roof (TabulaGBr1) and external-wall (TabulaGBwx2) layer stacks describe building-envelope
+        construction layers, matching the construction target.
     values:
-      conclusion: source_inaccessible
+      conclusion: curation_required
       evidence_ids:
-      - mapsecc-zenodo
-      note: The exact Materials source table and compilation mapping are unavailable, so this claim cannot
-        be checked.
+      - mapsecc-tabula-gbr1-tile-thickness
+      - mapsecc-tabula-gbr1
+      - mapsecc-tabula-gbwx2
+      - legacy-surface-row
+      note: 'The legacy zero-thickness error on roof[0] (#1172) is corrected from 0 to 0.012 m per TabulaGBr1
+        layer 1 (roof tile), matching all six sibling pitched-roof records. Residual differences from TabulaGBr1
+        and TabulaGBwx2 remain for curation before sign-off: TabulaGBr1 layer 2 (air, unspecified thickness
+        and properties) is omitted (3 to 2 roof layers); roof[0] links generic--unreferenced--clay-tile (albedo
+        0.2) instead of generic--hertwig2024a--roof-tile (albedo 0.185, matching MAPSECC reflectivity); roof[1]
+        links generic--unreferenced--gypsum-plasterboard (density 950 kg m-3, albedo 0.3, emissivity 0.92)
+        instead of MAPSECC gypsum plasterboard (density 800 kg m-3, reflectivity 0.6, emissivity 0.91) and
+        rounds thickness 0.019279503154285706 to 0.02 m (+3.74%); wall[0] and wall[2] round brick thickness
+        0.06985964912280702 to 0.07 m (+0.20%), and wall[1] (air, 0.05 m) supplies thermal properties via generic--bellucco2017--air
+        that are blank in TabulaGBwx2; and roof_insulation_layer (6) and wall_insulation_layer (2) are SUEWS/SPARTACUS
+        selectors not tabulated in the MAPSECC CSVs.'
       issue_urls:
-      - https://github.com/UMEP-dev/SUEWS-database/issues/213
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1172
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     source:
-      conclusion: source_inaccessible
+      conclusion: curation_required
       evidence_ids:
-      - mapsecc-zenodo
-      note: The exact Materials source table and compilation mapping are unavailable, so this claim cannot
-        be checked.
+      - mapsecc-structure-composition
+      - mapsecc-tabula-gbr1-tile-thickness
+      - mapsecc-tabula-gbr1
+      - mapsecc-tabula-gbwx2
+      - legacy-surface-row
+      note: The MAPSECC layer tables (hertwig2024a) have now been inspected, so the source is no longer inaccessible,
+        and TabulaGBr1 directly states roof[0].thickness = 0.012 m. Because the rest of the stored record adapts
+        the MAPSECC stack (omitting the roof air layer, rounding three thicknesses, linking legacy non-MAPSECC
+        material records, and adding SUEWS insulation selectors), maintainer curation is needed to decide whether
+        to align the record to the MAPSECC tables or keep the adapted SUEWS assembly with adapted provenance.
       issue_urls:
-      - https://github.com/UMEP-dev/SUEWS-database/issues/213
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     place:
-      conclusion: source_inaccessible
+      conclusion: supported
       evidence_ids:
-      - mapsecc-zenodo
-      note: The exact Materials source table and compilation mapping are unavailable, so this claim cannot
-        be checked.
-      issue_urls:
-      - https://github.com/UMEP-dev/SUEWS-database/issues/213
+      - mapsecc-structure-composition
+      note: The TabulaGB* layer tables and structure_composition.csv represent Great Britain/UK residential
+        building typologies compiled in MAPSECC for London, UK.
     representativeness:
-      conclusion: source_inaccessible
+      conclusion: supported
       evidence_ids:
-      - mapsecc-zenodo
-      note: The exact Materials source table and compilation mapping are unavailable, so this claim cannot
-        be checked.
-      issue_urls:
-      - https://github.com/UMEP-dev/SUEWS-database/issues/213
+      - mapsecc-structure-composition
+      note: Regional matches a national/regional TABULA GB age-band building typology rather than a single
+        measured structure.
     method:
-      conclusion: source_inaccessible
+      conclusion: curation_required
       evidence_ids:
-      - mapsecc-zenodo
-      note: The exact Materials source table and compilation mapping are unavailable, so this claim cannot
-        be checked.
-      issue_urls:
-      - https://github.com/UMEP-dev/SUEWS-database/issues/213
+      - mapsecc-structure-composition
+      - mapsecc-tabula-gbr1
+      - mapsecc-tabula-gbwx2
+      - legacy-surface-row
+      note: MAPSECC processes TABULA GB construction layer tables from uBEMM_v2_04-10-2024.xlsx (Table 4.7),
+        while the stored SUEWS record reflects additional adaptation (omitting the thickness-less roof air
+        layer, rounding thicknesses, linking legacy material records, and assigning SUEWS insulation selectors).
+        Final method classification awaits curation of whether those adaptations are kept or aligned.
     identity:
       conclusion: supported
       evidence_ids:
-      - mapsecc-zenodo
-      note: Stable path, target, source and values identify one retained database record.
+      - mapsecc-structure-composition
+      - legacy-surface-row
+      note: Stable record path and legacy ID 37240897 map 1-to-1 to MAPSECC structure_composition.csv row 2
+        (1945-1964, TE/HD/SD, pitched roof).
   evidence:
-  - id: mapsecc-zenodo
+  - id: mapsecc-structure-composition
     source: hertwig2024a
+    role: input_data
+    locators:
+    - kind: dataset
+      label: MAPSECC structure_composition.csv, row 2 (1945-1964, TE/HD/SD, pitched roof)
+      url: https://doi.org/10.5281/zenodo.12190341
+      note: Maps age_band 1945-1964, build_type TE,HD,SD (pitched roof) to exwall_type TabulaGBwx2 and roof_type
+        TabulaGBr1.
+    - kind: supplementary
+      label: 'Author-supplied MAPSECC_roof_exwall_layers.zip and Table 4.7 extract on issue #990'
+      url: https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7776085584
+      note: 'Archive SHA-256 89b1f85074394ae78f0963093fbf9093a16646ba63a4f205c2b83a210d5c0ad2; Table 4.7 screenshot
+        (SHA-256 6651ea21d7d682ba0a0240eedd9306cbe443e5a6ccb4bccbe9e0b3339fdc57ae) identifies Materials_layer_processed.zip
+        processed from uBEMM_v2_04-10-2024.xlsx and defines column units: thickness (m), conductivity (W m-1
+        K-1), density (kg m-3), heat_capacity (J kg-1 K-1), emissivity, transmissivity, absorptivity, reflectivity
+        (or albedo).'
+  - id: mapsecc-tabula-gbr1-tile-thickness
+    source: hertwig2024a
+    role: parameter_source
+    parameter_paths:
+    - parameters.roof.0.thickness
+    locators:
+    - kind: dataset
+      label: MAPSECC TabulaGBr1_layer_props.csv, layer 1 (roof tile thickness)
+      url: https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7776085584
+      note: 'From MAPSECC_roof_exwall_layers.zip (doi:10.5281/zenodo.12190341, SHA-256 89b1f85074394ae78f0963093fbf9093a16646ba63a4f205c2b83a210d5c0ad2):
+        layer_num 1, roof tile, thickness 0.012 m.'
+  - id: mapsecc-tabula-gbr1
+    source: hertwig2024a
+    role: input_data
+    parameter_paths:
+    - parameters.roof
+    locators:
+    - kind: dataset
+      label: MAPSECC TabulaGBr1_layer_props.csv (3 layers)
+      url: https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7776085584
+      note: 'From MAPSECC_roof_exwall_layers.zip (doi:10.5281/zenodo.12190341): Layer 1 roof tile, 0.012 m,
+        k 0.84, rho 1900, cp 800, em 0.9, refl 0.185; Layer 2 air (thickness and properties blank); Layer 3
+        gypsum plasterboard, 0.019279503154285706 m, k 0.16, rho 800, cp 840, em 0.91, refl 0.6.'
+  - id: mapsecc-tabula-gbwx2
+    source: hertwig2024a
+    role: input_data
+    parameter_paths:
+    - parameters.wall
+    locators:
+    - kind: dataset
+      label: MAPSECC TabulaGBwx2_layer_props.csv (4 layers)
+      url: https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7776085584
+      note: 'From MAPSECC_roof_exwall_layers.zip (doi:10.5281/zenodo.12190341): Layer 1 exposed brick, 0.06985964912280702
+        m, k 0.77, rho 1750, cp 1000, em 0.9, refl 0.43; Layer 2 air, 0.05 m (properties blank); Layer 3 protected
+        brick, 0.06985964912280702 m, k 0.56, rho 1750, cp 1000; Layer 4 standard plasterboard, 0.0125 m, k
+        0.21, rho 700, cp 1000, em 0.91, refl 0.6.'
+  - id: legacy-surface-row
+    source: umep-dev2025-database
     role: compilation
     locators:
     - kind: dataset
-      label: MAPSECC Zenodo dataset record
-      url: https://doi.org/10.5281/zenodo.12190341
-      note: The public record identifies the MAPSECC dataset, but the Materials source tables needed to
-        verify the construction stacks are not available for inspection.
-  scientific_note: The dataset identity and UK typology labels are known, but the exact layer stacks require
-    embargoed/unavailable MAPSECC Materials files or an author locator. No stack value is altered.
-  attempted_sources:
-  - source: hertwig2024a
-    attempted_at: '2026-08-26T20:30:00Z'
-    outcome: inaccessible
-    note: 'The Zenodo record was checked; the exact Materials files needed by issue #213 were not accessible.'
-    url: https://doi.org/10.5281/zenodo.12190341
-  evidence_revision: sha256:059eaab885a7ce7a665056d01a6ef1ff80d85eea1bf96fb07fa3b2fffa75a105
+      label: Pre-migration Spartacus Surface row 37240897
+      url: https://github.com/UMEP-dev/SUEWS-database/blob/053c004ef46c14194fdc39bbb8932908db294abd/db/spartacus_surface.yml#L279-L305
+      note: Stored r1Thickness 0 alongside r1Material 36248178 (Clay Tile), r2Material 36248158 (Gypsum Plasterboard,
+        0.02 m), rInsulation 6, w1-w4 (0.07/0.05/0.07/0.0125 m), wInsulation 2, and Ref 90240069; confirms
+        the zero roof-tile thickness predated YAML migration.
+  scientific_note: 'Author-supplied MAPSECC tables settle #1172: TabulaGBr1 layer 1 explicitly gives 0.012
+    m for roof tile, matching the six sibling pitched-roof records, so roof[0].thickness is corrected from
+    0 to 0.012 m. The record leaves source_inaccessible and moves to curation_required because residual differences
+    from TabulaGBr1 and TabulaGBwx2 remain (omitted thickness-less roof air layer, clay-tile and gypsum-plasterboard
+    material mismatches, rounded brick and plasterboard thicknesses, external air thermal properties in wall[1],
+    and SUEWS insulation-layer selectors) that require maintainer and author curation rather than claiming
+    verbatim equality with hertwig2024a.'
+  evidence_revision: sha256:7fa02da5a8bb8ecfbd720e2d706e629acfb1378c34e2dbc47f14961bd7207bd5
 verification:
   attestations: []
