@@ -7,7 +7,7 @@ dependency_revisions:
   places:
     swindon: sha256:745e0504eabf864b62d2a0b08d623fb5b53d55d533c1b03b4f6446a65a4a19b4
   records:
-    archetypes/surfaces/bldgs/london-uk--central-london-ward-et-al-2016: sha256:64b267270f8833ad255e7f62f7931a80042575d1d8d8abae58660a9297b691ef
+    archetypes/surfaces/bldgs/london-uk--central-london-ward-et-al-2016: sha256:1278e35b26be895dccfa67d6f3c154ab6f7ee50b09969434281da98ada03f769
     records/ohm/generic--ward2016--buildings: sha256:ac97725cf462e6cae47a1939e8c0f6ede4086fe8d1c1faa7f4ec002a9a589df2
     records/ohm/generic--ward2016--buildings--code-798-x-multiplier-for-winter-7982: sha256:af6ecd3076ac0934babda997a6a65bb6f57feeeed365e8a47932c0a37ef4d864
     records/surfaces/bldgs/helsinki--jarvi2014--snow-lim: sha256:10b16a93fcc643f7aec6b41713d228b613570e462695eff1fc1362a799534f8b
@@ -17,7 +17,7 @@ dependency_revisions:
     records/surfaces/bldgs/swindon--ward2016--emissivity: sha256:e5154665c3a9444d4ea00b23fe9d0c59b5d0d0eb3f51e94963f4938055cbf33e
 assessment:
   status: curation_required
-  assessed_at: '2026-12-17T07:46:09Z'
+  assessed_at: '2026-12-17T08:05:27Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -125,14 +125,12 @@ assessment:
       - component-surfaces-bldgs-swindon-ward2016-emissivity
       note: 'Six top-level slots (nine reference positions, filled by seven distinct component records)
         are populated and the composite is unique; no uses.construction slot is carried, consistent
-        with an OHM-only Ward et al. (2016) building archetype. It currently differs from
-        archetypes/surfaces/bldgs/london-uk--central-london-ward-et-al-2016 in three top-level
+        with an OHM-only Ward et al. (2016) building archetype. It differs from
+        archetypes/surfaces/bldgs/london-uk--central-london-ward-et-al-2016 in two top-level
         slots: albedo and emissivity take the Swindon ward2016 rows here rather than the London
-        ward2016 rows there, and this Swindon archetype omits uses.construction while London still
-        retains records/constructions/uk--lindberg-f2020--central-london-sample-run pending
-        follow-up removal under #1198. The remaining four top-level slots (water_storage, drainage,
-        snow_lim_patch and all four ohm positions) are identical in both. No second Swindon
-        buildings composite exists.'
+        ward2016 rows there. The remaining four top-level slots (water_storage, drainage,
+        snow_lim_patch and all four ohm positions) are identical in both, and neither carries
+        uses.construction (both removed per #1198). No second Swindon buildings composite exists.'
       related_records:
       - archetypes/surfaces/bldgs/london-uk--central-london-ward-et-al-2016
   evidence:
@@ -196,6 +194,6 @@ assessment:
     composite, alongside two OHM records without declared representativeness, remains an explicit curation
     question recorded under representativeness. Nothing here requires a component value to change, and the
     components'' own values remain subject to their evidence assessments.'
-  evidence_revision: sha256:42da0e2af390d55e1a7f99a6eb46425ba8caa5446cc1fd72689bb81bf4b9d7ab
+  evidence_revision: sha256:ad7a0e257493e2d89909ff5c03978f32b696af0ae4824da3619a0318a93edd5b
 verification:
   attestations: []
