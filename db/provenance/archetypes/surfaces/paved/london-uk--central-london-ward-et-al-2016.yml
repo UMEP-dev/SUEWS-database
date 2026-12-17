@@ -1,14 +1,13 @@
 provenance_record: archetypes/surfaces/paved/london-uk--central-london-ward-et-al-2016
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:2905e4be32d1d41c9e3d3a2fa1f889007609acda6243ca5914e5db11fa66b06b
+record_revision: sha256:bc6023596bfc794edb429edb68fa67fa5195cb8600ba04a3e3a2fd67ba825b9e
 dependency_revisions:
   sources: {}
   places:
     london: sha256:c217ea5e78aa2e76f07a4fc57b5a7aae0aaa98d23225b93078d7d3e488b8a4f4
   records:
-    archetypes/surfaces/paved/swindon-uk--suburban-residential-ward-et-al-2016: sha256:66e4bfd8c26d222b3dbddea8505e91872e65174da784d5d1de91fef53ec7d41a
-    records/constructions/generic--lindberg-f2020--placeholder: sha256:89ff1e6a525a332cd66bcd51c720b6e598ccbb469aa5529b3855994f4c6dc36f
+    archetypes/surfaces/paved/swindon-uk--suburban-residential-ward-et-al-2016: sha256:6d9c80894a66802a6973d402aaea9f764194c2edbdba15c79941b286c6cd3a82
     records/ohm/generic--ward2016--paved: sha256:a3e1fa4752cc453683e17cd682aa5e570e6d0bcff6cf20a3abb800585d6203d5
     records/ohm/generic--ward2016--paved--code-851-x-multiplier-for-winter-8512: sha256:b26f5b924d1416aa7cc7c1c1a83ee464a8a01c195819a655e56abbf03a19fc62
     records/surfaces/paved/helsinki--jarvi2014--snow-lim: sha256:94211843325434e3c1873c41626d75d6a21eb7760a3f2c988db044e01968beda
@@ -18,7 +17,7 @@ dependency_revisions:
     records/surfaces/paved/se-england--ward2016--water-storage: sha256:f4d75b1e60f3100c35ac30c8a4dd0e019bd40a9f258484ea85587fda38bb3936
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T00:43:17Z'
+  assessed_at: '2026-12-17T08:27:23Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -32,13 +31,12 @@ assessment:
       - component-surfaces-paved-london--ward2016--emissivity
       - component-surfaces-paved-se-england--ward2016--water-storage
       - component-surfaces-paved-se-england--ward2016--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--ward2016--paved
       - component-ohm-generic--ward2016--paved--code-851-x-multiplier-for-winter-8512
       note: The composite's name reads 'Central London, Ward et al. (2016)', its place reads london and
         its origin reads 'London, UK'. The label names both the typology and the study the selection follows,
-        and four of the eight components declare source ward2016, so the label identifies what the entry
+        and four of the seven distinct components declare source ward2016, so the label identifies what the entry
         actually assembles.
     target:
       conclusion: supported
@@ -47,14 +45,13 @@ assessment:
       - component-surfaces-paved-london--ward2016--emissivity
       - component-surfaces-paved-se-england--ward2016--water-storage
       - component-surfaces-paved-se-england--ward2016--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--ward2016--paved
       - component-ohm-generic--ward2016--paved--code-851-x-multiplier-for-winter-8512
       note: 'The composite declares target land_cover.paved. The albedo, emissivity, water_storage, drainage
-        and snow_lim_patch slots each take a record declaring target land_cover.paved; the construction
-        slot takes a record declaring target construction and the four ohm positions take records declaring
-        target ohm_coefficients, which are the entry types those slots exist for. Surface records carry
+        and snow_lim_patch slots each take a record declaring target land_cover.paved, and the four ohm
+        positions take records declaring target ohm_coefficients, which are the entry types those slots
+        exist for. Surface records carry
         no attaches_to field, since attaches_to appears in this database only on the profile records under
         records/profiles/, so the slot check rests on the parameters each component carries: alb into
         albedo, emis into emissivity, store_min and store_max into water_storage, drain_eq, drain_coef_1,
@@ -76,23 +73,26 @@ assessment:
         this selection. Each component's own source belongs to that component's evidence assessment, not
         to this review.
     place:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids:
       - component-surfaces-paved-se-england--ward2016--albedo
       - component-surfaces-paved-london--ward2016--emissivity
       - component-surfaces-paved-se-england--ward2016--water-storage
       - component-surfaces-paved-se-england--ward2016--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--ward2016--paved
       - component-ohm-generic--ward2016--paved--code-851-x-multiplier-for-winter-8512
       note: 'The composite declares place london. The emissivity slot takes records/surfaces/paved/london--ward2016--emissivity,
-        place london. The albedo, water_storage and drainage slots take records with place se-england,
-        which db/places.yml records as ''SE England'', subnational: true, country united-kingdom, so they
-        are the region containing the city and applying them to London is a downscaling rather than a
-        substitution. The snow_lim_patch slot takes the generic Järvi paved-surface default, which is
-        the only paved snow_lim record in the database. The construction record declares place generic
-        and the two OHM records declare no place.'
+        place london. The albedo slot takes records/surfaces/paved/se-england--ward2016--albedo, place
+        se-england (which db/places.yml records as ''SE England'', subnational: true, country united-kingdom,
+        the region containing London, so applying it to London is a downscaling rather than a substitution).
+        The water_storage and drainage slots (records/surfaces/paved/se-england--ward2016--water-storage
+        and records/surfaces/paved/se-england--ward2016--drainage) retain SE England migration lineage in
+        their stable paths and origin, while their canonical YAML declares place swindon (representativeness
+        site, source ward2018), introducing a Swindon-to-London geographical transfer that requires curation;
+        the database holds no paved water-storage or drainage record with place london (records/surfaces/paved/london--jarvi2011--drainage
+        declares place generic and source jarvi2011). The snow_lim_patch slot takes the generic Järvi paved-surface
+        default, which is the only paved snow_lim record in the database. The two OHM records declare no place.'
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -100,14 +100,14 @@ assessment:
       - component-surfaces-paved-london--ward2016--emissivity
       - component-surfaces-paved-se-england--ward2016--water-storage
       - component-surfaces-paved-se-england--ward2016--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--ward2016--paved
       - component-ohm-generic--ward2016--paved--code-851-x-multiplier-for-winter-8512
-      note: The composite declares representativeness city. Water storage and drainage are regional, emissivity
-        is city-scoped, snow limit and construction are generic, and the OHM records declare no representativeness.
-        The albedo is fitted site evidence from the Ward et al. study locations; extending that narrower
-        evidence to a city claim requires human curation.
+      note: The composite declares representativeness city. Of the seven distinct components (nine reference
+        positions across six top-level slots), emissivity is city-scoped; albedo (fitted), water_storage
+        and drainage are site-scoped; snow_lim_patch is generic; and the two seasonal OHM records declare
+        no representativeness. Extending the three site-scoped components to a city claim requires human
+        curation.
     method:
       conclusion: supported
       evidence_ids:
@@ -115,12 +115,11 @@ assessment:
       - component-surfaces-paved-london--ward2016--emissivity
       - component-surfaces-paved-se-england--ward2016--water-storage
       - component-surfaces-paved-se-england--ward2016--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--ward2016--paved
       - component-ohm-generic--ward2016--paved--code-851-x-multiplier-for-winter-8512
-      note: An assembly of eight existing records into eleven slot positions; the composite produces no
-        value of its own.
+      note: An assembly of seven distinct existing records across six top-level slots (nine reference positions);
+        the composite produces no value of its own.
     identity:
       conclusion: supported
       evidence_ids:
@@ -128,15 +127,15 @@ assessment:
       - component-surfaces-paved-london--ward2016--emissivity
       - component-surfaces-paved-se-england--ward2016--water-storage
       - component-surfaces-paved-se-england--ward2016--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--ward2016--paved
       - component-ohm-generic--ward2016--paved--code-851-x-multiplier-for-winter-8512
       related_records:
       - archetypes/surfaces/paved/swindon-uk--suburban-residential-ward-et-al-2016
-      note: The composite fills all seven slots the land_cover.paved archetypes use, so the assembly is
-        complete, and it is the only Central London paved typology in the database. It shares seven of
-        its eight components with archetypes/surfaces/paved/swindon-uk--suburban-residential-ward-et-al-2016
+      note: The composite fills all six top-level slots the land_cover.paved archetypes use (nine reference
+        positions across seven distinct components), so the assembly is
+        complete, and it is the only Central London paved typology in the database. It shares six of
+        its seven distinct components with archetypes/surfaces/paved/swindon-uk--suburban-residential-ward-et-al-2016
         and differs in the emissivity slot, which takes records/surfaces/paved/london--ward2016--emissivity
         here and records/surfaces/paved/swindon--ward2016--emissivity there, so the two are distinct entries
         rather than duplicates. records/surfaces/paved/se-england--ward2016--water-state carries state_limit
@@ -157,23 +156,15 @@ assessment:
   - id: component-surfaces-paved-se-england--ward2016--water-storage
     record: records/surfaces/paved/se-england--ward2016--water-storage
     role: component
-    note: Fills the water_storage slot. The record declares target land_cover.paved, name Paved, place
-      se-england, representativeness regional and source jarvi2011, and carries store_min and store_max
-      under storage_drain_params.
+    note: Fills the water_storage slot. The stable SE England-path record declares target land_cover.paved,
+      name Paved, place swindon, representativeness site, source ward2018 and method literature (retaining
+      origin 'SE England' as migration lineage), and carries store_min and store_max under storage_drain_params.
   - id: component-surfaces-paved-se-england--ward2016--drainage
     record: records/surfaces/paved/se-england--ward2016--drainage
     role: component
-    note: Fills the drainage slot. The record declares target land_cover.paved, name Paved, place se-england,
-      representativeness regional and source ward2018, and carries drain_eq, drain_coef_1, drain_coef_2
-      and wet_threshold.
-  - id: component-constructions-generic--lindberg-f2020--placeholder
-    record: records/constructions/generic--lindberg-f2020--placeholder
-    role: component
-    note: Fills the construction slot. The record declares target construction, name Archived internal
-      construction fixture, place generic, representativeness generic, source unreferenced and method
-      assumed, and carries roof and wall layer lists with roof_insulation_layer and wall_insulation_layer.
-      scripts/export_record.py keeps the construction slot out of the surface fragment, so this reference
-      contributes no exported value.
+    note: Fills the drainage slot. The stable SE England-path record declares target land_cover.paved, name
+      Paved, place swindon, representativeness site and source ward2018 (retaining origin 'SE England' as
+      migration lineage), and carries drain_eq, drain_coef_1, drain_coef_2 and wet_threshold.
   - id: component-surfaces-paved-helsinki--jarvi2014--snow-lim
     record: records/surfaces/paved/helsinki--jarvi2014--snow-lim
     role: component
@@ -193,23 +184,23 @@ assessment:
       name 'Code 851 x Multiplier for winter [8512]', season_label Winter and source ward2016, carries
       a1, a2 and a3, and declares no place and no representativeness.
   scientific_note: 'This entry does what a study-named composite should. archetypes/surfaces/paved/london-uk--central-london-ward-et-al-2016
-    declares place london and representativeness city, and four of its eight components declare source
-    ward2016, the study its name cites. Its water-storage component is published by Järvi et al. (2011),
-    and its drainage component is the Ward et al. (2018) publication of the SE England tuple. Where the
-    named study reports a London value the composite takes it in the emissivity slot. Water storage and
-    drainage use regional rows, while albedo uses the fitted site-scoped SE England row. That albedo-to-city
-    extrapolation remains a human curation question even though the selected value belongs to the named
-    study. The season mapping is right: the OHM record labelled Summer fills the two summer positions
+    declares place london and representativeness city, and four of its seven distinct components declare source
+    ward2016, the study its name cites (albedo, emissivity and both seasonal OHM records). Its water-storage
+    and drainage components are the Ward et al. (2018) records declaring place swindon and representativeness
+    site (retaining SE England migration lineage in their stable paths and origin), introducing a Swindon-to-London
+    geographical transfer as well as site-to-city scaling. Where the named study reports a London value the
+    composite takes it in the emissivity slot; albedo uses the fitted site-scoped SE England row. Those
+    site-to-city extrapolations and the Swindon-to-London hydrological transfer remain human curation questions.
+    The season mapping is right: the OHM record labelled Summer fills the two summer positions
     and the one labelled Winter fills the two winter positions, and since neither record carries a wetness
     label the wet and dry positions within a season taking the same coefficients contradicts nothing.
-    Two slots leave the ward2016 set. snow_lim_patch takes the generic Järvi paved-surface default because
-    it is the only paved snowpack-limit record in the database, and construction takes an archived internal
-    construction fixture, which changes no exported number because scripts/export_record.py keeps the
-    construction slot out of the surface fragment. Neither is a selection error. Together with the water-storage
-    and drainage source corrections, four component slots therefore do not declare ward2016. The fixture
-    identity is explicit rather than a physical construction claim; the other components'' own values
-    and any ''sample run'' labels remain subject to their own evidence assessments, which this review
-    does not revisit.'
-  evidence_revision: sha256:ef45e1cbac4478c61caeac660470e76d416906963bf1afb7f558b3fbc2bcea54
+    Three distinct components do not declare ward2016: water_storage and drainage (ward2018) and snow_lim_patch,
+    which takes the generic Järvi et al. (2014) paved-surface default because it is the only paved snowpack-limit
+    record in the database. The legacy uses.construction slot (records/constructions/generic--lindberg-f2020--placeholder,
+    legacy ID 37240000, retained untouched as archived evidence) was removed under issue 1201 because paved ground
+    surfaces do not carry building roof/wall constructions; removing it leaves exported values unchanged
+    because scripts/export_record.py excludes construction from surface fragments. The components'' own values
+    remain subject to their own evidence assessments, which this review does not revisit.'
+  evidence_revision: sha256:1e4844b2bb4122c32a328f4632c2aaba7a67eeafb97c3c84c241589bb072ded3
 verification:
   attestations: []
