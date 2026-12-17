@@ -434,6 +434,18 @@ Composition sidecars at format version `'1.1'` record an explicit
   (the same rule applies to `'1.0'` sidecars that declare or imply a geographic
   claim).
 
+A country archetype (`archetypes/countries/`) inherits defaults from the region
+named by its `region_ref` field during export assembly, but its composition
+sidecar covers only its own direct country-level selections and overrides
+(`uses:` and `parameters:`, plus its own `record_revision`). Changes to the
+referenced region or to components selected only by that region are not
+transitively fingerprinted into the 229 country sidecars. Instead, the
+inherited region retains its own independent composition review and
+verification state; the browse site displays that inherited regional state and
+link alongside the country's own provenance badge (and records it in
+`data/index.json` and `data/provenance.json`), while the JSON release bundle
+preserves each country's raw `region_ref` and each region's sidecar verbatim.
+
 ### GitHub-backed verifier attestations
 
 Verifier eligibility, review scopes and thresholds are maintained in the
@@ -844,6 +856,13 @@ preserves that fact without treating the copies as independent regional
 evidence. Their stable paths remain distinct because country archetypes point
 to them. The website exposes shared assemblies and the composition review
 rather than collapsing those routing identities into fewer entries.
+
+Country archetypes point to their fallback region with `region_ref` and carry
+only country-level selections or overrides (such as `uses:` profiles). During
+export, `region_ref` is merged recursively; for provenance review, the country
+sidecar assesses only the country's own selections and overrides while the
+inherited region's review is independent (see
+[Assessment and verification states](#assessment-and-verification-states)).
 
 ### Typology photographs
 

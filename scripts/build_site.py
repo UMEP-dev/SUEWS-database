@@ -390,6 +390,46 @@ def _state_label(state, composition_role=None):
     return PROVENANCE_STATE_LABEL.get(state, state.replace("_", " ").title())
 
 
+def _inherited_region(rec, records, sidecars, policy):
+    """Return inherited region metadata and verification state, or None."""
+    if not isinstance(rec, dict) or not records:
+        return None
+    ref = rec.get("region_ref")
+    if not isinstance(ref, str) or ref not in records:
+        return None
+    region_rec = records[ref]
+    region_sidecar = (sidecars or {}).get(ref)
+    role = _composition_role(region_sidecar)
+    state = provenance_state(region_sidecar, policy, region_rec)
+    return {
+        "ref": ref,
+        "name": str(region_rec.get("name") or ref.rsplit("/", 1)[-1]),
+        "state": state,
+        "role": role,
+        "label": _state_label(state, role),
+    }
+
+
+def _inherited_region_fields(inherited, *, always_label=False):
+    if inherited is None:
+        return {}
+    fields = {
+        "inherited_region_ref": inherited["ref"],
+        "inherited_region_state": inherited["state"],
+    }
+    if inherited["role"] is not None:
+        fields["inherited_region_role"] = inherited["role"]
+    is_verified_fallback = (
+        inherited["state"] == "verified"
+        and inherited["role"] == "legacy_fallback"
+    )
+    if always_label or is_verified_fallback:
+        fields["inherited_region_state_label"] = inherited["label"]
+    if is_verified_fallback:
+        fields["inherited_region_state_note"] = LEGACY_FALLBACK_VERIFIED_NOTE
+    return fields
+
+
 def provenance_state(sidecar, policy, record=None):
     """Derive the review state displayed by the already-CI-validated site."""
     if not sidecar:
@@ -1790,6 +1830,25 @@ def _state_badge(state, composition_role=None):
     return f"<span class=\"{classes}\">{esc(label)}</span>"
 
 
+def _inherited_region_html(
+    inherited, rel, *, css_class="provmeta", scope_note=False
+):
+    if inherited is None:
+        return ""
+    link = (
+        f'<a href="{rel}{esc(inherited["ref"])}.html">'
+        f'{esc(inherited["name"])}</a>'
+    )
+    badge = _state_badge(inherited["state"], inherited["role"])
+    suffix = (
+        " — verification is independent; review here covers only this entry's "
+        "own selections and overrides."
+        if scope_note
+        else ""
+    )
+    return f'<p class="{css_class}">Inherited region: {link} {badge}{suffix}</p>'
+
+
 def signoff_issue_url(path, sidecar, policy):
     """Prefill the authenticated GitHub issue used as a verifier decision."""
     title = f"[provenance sign-off] {path.rsplit('/', 1)[-1]}"
@@ -1827,11 +1886,17 @@ def review_guide_url(path, review_type, state, rel):
     )
 
 
-def provenance_blocks(path, sidecar, policy, rel, sources, records):
+def provenance_blocks(
+    path, sidecar, policy, rel, sources, records, inherited=None
+):
     """Return the main evidence section and compact review rail card."""
     state = provenance_state(sidecar, policy, records.get(path))
     composition_role = _composition_role(sidecar)
     is_legacy_fallback = composition_role == "legacy_fallback"
+    inherited_note = _inherited_region_html(inherited, rel, scope_note=True)
+    inherited_rail = _inherited_region_html(
+        inherited, rel, css_class="signoff-help"
+    )
     review_type = (
         sidecar.get("review_type", "evidence")
         if sidecar
@@ -1852,10 +1917,12 @@ def provenance_blocks(path, sidecar, policy, rel, sources, records):
                "visible above.</p>" if is_composition else
                "prepared for this record yet. Its model-ready source field "
                "remains visible above.</p>")
+            + inherited_note
         )
         rail = (
             f"<div class=\"side\"><h4>{review_label}</h4>"
             + _state_badge(state)
+            + inherited_rail
             + f"<p class=\"signoff-help\">This {'composite' if is_composition else 'record'} has not entered the "
             "provenance review queue.</p>"
             f"<a class=\"reviewguide\" href=\"{esc(guide_url)}\">"
@@ -1885,6 +1952,8 @@ def provenance_blocks(path, sidecar, policy, rel, sources, records):
         f"{'composition review preparation' if is_composition else 'evidence preparation'}, "
         "not human verification.</p>",
     ]
+    if inherited_note:
+        main.append(inherited_note)
     if state == "verified" and is_legacy_fallback:
         main.append(
             f"<p class=\"provmeta\"><strong>{esc(LEGACY_FALLBACK_VERIFIED_LABEL)}</strong> — "
@@ -2015,6 +2084,8 @@ def provenance_blocks(path, sidecar, policy, rel, sources, records):
         f"<div class=\"side\"><h4>{review_label}</h4>",
         _state_badge(state, composition_role),
     ]
+    if inherited_rail:
+        rail.append(inherited_rail)
     if state == "verified" and is_legacy_fallback:
         rail.append(
             f"<p class=\"signoff-help\">{esc(LEGACY_FALLBACK_VERIFIED_NOTE)}.</p>"
@@ -2317,11 +2388,24 @@ def record_page(
     schema_bits = esc(rec.get("schema_version"))
     if rec.get("legacy_id"):
         schema_bits += f" · legacy row {esc(rec['legacy_id'])}"
+    inherited = _inherited_region(rec, records, sidecars, policy)
+    if inherited is not None:
+        row(
+            "Inherited region",
+            f'<a href="{rel}{esc(inherited["ref"])}.html">'
+            f'{esc(inherited["name"])}</a>',
+        )
     row("Schema", schema_bits)
     rail = []
     provenance_main = ""
     provenance_main, review_rail = provenance_blocks(
-        path, (sidecars or {}).get(path), policy, rel, sources, records
+        path,
+        (sidecars or {}).get(path),
+        policy,
+        rel,
+        sources,
+        records,
+        inherited=inherited,
     )
     rail.append(review_rail)
     metadata_label = "Record metadata" if kind == "record" else "Composite metadata"
@@ -2654,11 +2738,10 @@ def build_provenance_index(sidecars, policy, records=None):
                 "evidence_revision": item.get("evidence_revision"),
                 "policy_revision": item.get("verifier_policy_revision"),
             })
+        rec = (records or {}).get(record_path)
         review_type = sidecar.get("review_type", "evidence")
         composition_role = _composition_role(sidecar)
-        state = provenance_state(
-            sidecar, policy, (records or {}).get(record_path)
-        )
+        state = provenance_state(sidecar, policy, rec)
         entry = {
             "review_type": review_type,
             "state": state,
@@ -2670,6 +2753,11 @@ def build_provenance_index(sidecars, policy, records=None):
         if state == "verified" and composition_role == "legacy_fallback":
             entry["state_label"] = LEGACY_FALLBACK_VERIFIED_LABEL
             entry["state_note"] = LEGACY_FALLBACK_VERIFIED_NOTE
+        entry.update(
+            _inherited_region_fields(
+                _inherited_region(rec, records, sidecars, policy)
+            )
+        )
         index[record_path] = entry
     return index
 
@@ -2981,10 +3069,14 @@ function render() {
         const acc = ACC[e.surface] || 'acc-none';
         const src = e.source === 'unreferenced'
           ? '<span class="badge-unref">unreferenced</span>' : e.source;
+        const inherited = e.inherited_region_state
+          ? `inherited region: ${e.inherited_region_state_label || STATE_LABEL[e.inherited_region_state]}`
+          : '';
         const meta = [e.family, TYP_LABEL[e.typology],
                       e.city || e.country, e.rep, SCALE_LABEL[e.scale],
                       SETTING_LABEL[e.setting],
                       e.verification_label || STATE_LABEL[e.verification],
+                      inherited,
                       METHOD_LABEL[e.method], src]
           .filter(Boolean).join(' · ');
         const vnote = e.verification_note
@@ -3506,6 +3598,12 @@ def build_search_index(records, sources, places, sidecars=None, policy=None):
         }
         if verification_note is not None:
             entry["verification_note"] = verification_note
+        entry.update(
+            _inherited_region_fields(
+                _inherited_region(rec, records, sidecars, policy),
+                always_label=True,
+            )
+        )
         entries.append(entry)
     # evidence records with values lead; bare pointer typologies trail, so a
     # filtered screen shows data first; alphabetical within each group so
