@@ -24,6 +24,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from check_db import load_all
 from provenance import (
     PROVENANCE_FORMAT_VERSION,
+    PROVENANCE_FORMAT_VERSION_COMPOSITION_ROLE,
     _dependency_keys,
     canonical_revision,
     check_provenance,
@@ -431,10 +432,15 @@ def _candidate_from_response(
     )
     if unresolved:
         raise RunnerError("unresolved dependencies: " + ", ".join(sorted(unresolved)))
+    format_version = (
+        PROVENANCE_FORMAT_VERSION_COMPOSITION_ROLE
+        if "composition_role" in assessment
+        else PROVENANCE_FORMAT_VERSION
+    )
     candidate = {
         "provenance_record": response["provenance_record"],
         "review_type": review_type,
-        "provenance_format_version": PROVENANCE_FORMAT_VERSION,
+        "provenance_format_version": format_version,
         "record_revision": canonical_revision(record),
         "dependency_revisions": {
             "sources": {

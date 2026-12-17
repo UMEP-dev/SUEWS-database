@@ -21,6 +21,7 @@ from build_site import (  # noqa: E402
     source_page,
 )
 from check_db import load_all  # noqa: E402
+from provenance import canonical_revision, evidence_revision  # noqa: E402
 from verifier_policy import load_verifier_policy  # noqa: E402
 
 
@@ -123,7 +124,7 @@ class SiteProvenanceTests(unittest.TestCase):
         sidecar = self.sidecars[BSOIL_SNOW_LIM]
         self.assertEqual(sidecar["assessment"]["status"], "agent_assessed")
         self.assertEqual(
-            provenance_state(sidecar, self.policy), "awaiting_signoff"
+            provenance_state(sidecar, self.policy, rec), "awaiting_signoff"
         )
         parameter_sources = [
             item["source"]
@@ -236,28 +237,50 @@ class SiteProvenanceTests(unittest.TestCase):
 
         for method in ("measured", "calculated"):
             with self.subTest(method=method):
+                record = deepcopy(self.records[MIXED])
+                record["method"] = method
                 candidate = deepcopy(self.sidecars[MIXED])
                 candidate["assessment"]["method"] = method
                 if method == "calculated":
+                    record["source"] = "unreferenced"
+                    candidate["assessment"]["evidence"] = [
+                        item
+                        for item in candidate["assessment"]["evidence"]
+                        if item.get("role") != "parameter_source"
+                    ]
                     candidate["assessment"]["findings"]["source"] = {
                         "conclusion": "not_applicable"
                     }
+                candidate["record_revision"] = canonical_revision(record)
+                candidate["assessment"]["evidence_revision"] = (
+                    evidence_revision(candidate)
+                )
                 self.assertEqual(
-                    provenance_state(candidate, self.policy), "awaiting_signoff"
+                    provenance_state(candidate, self.policy, record),
+                    "awaiting_signoff",
                 )
 
+        record = deepcopy(self.records[MIXED])
+        record["urban_setting"] = "city_centre"
         candidate = deepcopy(self.sidecars[MIXED])
+        candidate["record_revision"] = canonical_revision(record)
         candidate["assessment"]["findings"]["urban_setting"] = {
             "conclusion": "not_applicable"
         }
+        candidate["assessment"]["evidence_revision"] = evidence_revision(
+            candidate
+        )
         self.assertEqual(
-            provenance_state(candidate, self.policy), "agent_assessed"
+            provenance_state(candidate, self.policy, record), "agent_assessed"
         )
         candidate["assessment"]["findings"]["urban_setting"] = {
             "conclusion": "supported"
         }
+        candidate["assessment"]["evidence_revision"] = evidence_revision(
+            candidate
+        )
         self.assertEqual(
-            provenance_state(candidate, self.policy), "awaiting_signoff"
+            provenance_state(candidate, self.policy, record), "awaiting_signoff"
         )
 
     def test_clean_composition_without_own_values_awaits_signoff(self):
@@ -280,15 +303,22 @@ class SiteProvenanceTests(unittest.TestCase):
             "supported",
         )
         self.assertEqual(
-            provenance_state(sidecar, self.policy), "awaiting_signoff"
+            provenance_state(
+                sidecar, self.policy, self.records[sidecar["provenance_record"]]
+            ),
+            "awaiting_signoff",
         )
 
         evidence = deepcopy(self.sidecars[MIXED])
         evidence["assessment"]["findings"]["values"] = {
             "conclusion": "not_applicable"
         }
+        evidence["assessment"]["evidence_revision"] = evidence_revision(
+            evidence
+        )
         self.assertEqual(
-            provenance_state(evidence, self.policy), "agent_assessed"
+            provenance_state(evidence, self.policy, self.records[MIXED]),
+            "agent_assessed",
         )
 
     def test_unaudited_entry_links_to_gated_review_procedure(self):
@@ -331,7 +361,10 @@ class SiteProvenanceTests(unittest.TestCase):
         sidecar["verification"]["attestations"] = [decision]
         candidate = dict(self.sidecars)
         candidate[MIXED] = sidecar
-        self.assertEqual(provenance_state(sidecar, self.policy), "verified")
+        self.assertEqual(
+            provenance_state(sidecar, self.policy, self.records[MIXED]),
+            "verified",
+        )
         page = self.render(MIXED, candidate)
         self.assertIn("Verified", page)
         self.assertIn("href=\"https://github.com/sunt05\">@sunt05", page)
@@ -341,7 +374,8 @@ class SiteProvenanceTests(unittest.TestCase):
 
         decision["evidence_revision"] = "sha256:" + "9" * 64
         self.assertEqual(
-            provenance_state(sidecar, self.policy), "awaiting_signoff"
+            provenance_state(sidecar, self.policy, self.records[MIXED]),
+            "awaiting_signoff",
         )
         stale_page = self.render(MIXED, candidate)
         self.assertIn("stale", stale_page)
@@ -369,7 +403,9 @@ class SiteProvenanceTests(unittest.TestCase):
                 "scope": "record",
             }
         ]
-        index = build_provenance_index({MIXED: sidecar}, self.policy)[MIXED]
+        index = build_provenance_index(
+            {MIXED: sidecar}, self.policy, self.records
+        )[MIXED]
         self.assertEqual(
             [item["issue"] for item in index["audit_issues"]], [11, 13, 46]
         )
@@ -486,7 +522,17 @@ class SiteProvenanceTests(unittest.TestCase):
         sidecar = deepcopy(self.sidecars[MIXED])
         sidecar["provenance_record"] = COMPOSITE
         sidecar["review_type"] = "composition"
+        sidecar["record_revision"] = canonical_revision(self.records[COMPOSITE])
         sidecar["assessment"]["method"] = "assembled"
+        sidecar["assessment"]["findings"]["place"] = {
+            "conclusion": "supported",
+            "note": "Beijing scope.",
+        }
+        sidecar["assessment"]["findings"]["representativeness"] = {
+            "conclusion": "supported",
+            "note": "City scope.",
+        }
+        sidecar["assessment"]["evidence_revision"] = evidence_revision(sidecar)
         candidate = dict(self.sidecars)
         candidate[COMPOSITE] = sidecar
         reviewed = self.render(COMPOSITE, candidate)

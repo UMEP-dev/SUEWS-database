@@ -1176,8 +1176,9 @@ def main():
     errors += family_errors
 
     # Keep the provenance dependencies out of this module's import path:
-    # build_site.py, export_record.py and migration checks reuse load_all()
-    # in PyYAML-only environments.
+    # export_record.py and migration checks reuse load_all() in PyYAML-only
+    # environments. build_site.py imports signoff_eligible lazily and therefore
+    # requires jsonschema and rfc8785, matching .github/workflows/site.yml.
     from provenance import check_provenance, load_provenance_sidecars
 
     sidecars, provenance_errors = load_provenance_sidecars()
