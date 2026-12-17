@@ -1,6 +1,6 @@
 provenance_record: archetypes/regions/eastern-europe
 review_type: composition
-provenance_format_version: '1.0'
+provenance_format_version: '1.1'
 record_revision: sha256:5d9c4a31e9798101001f8560994d768a78d20e370147c46090a28cd628b9e489
 dependency_revisions:
   sources: {}
@@ -18,10 +18,13 @@ dependency_revisions:
     records/conductance/generic--ward2016: sha256:be9d6ebb9be42658cc9d407d4210b35d96d25164c99a01b6ae9c9dc44260b262
     records/irrigation/vancouver--unreferenced: sha256:77e762761c9f8735a8e6ec545dbdb321567564814b5efb1f96ad0673560e06cf
     records/profiles/snow-removal/helsinki--jarvi2014--snow-removed-daytime: sha256:838e785647eae5a443863f1dd00b2e8561cc3d02275d189c0b5c31e4a598a78f
+    records/surfaces/bldgs/lodz--offerle2005--thermal-layers: sha256:9ddb92f7db5d3154a6eede9eaccc214c0b5a8547fbbd0e2f224aa4fa985ae91d
+    records/surfaces/bsoil/lodz--offerle2005--thermal-layers: sha256:3a1f38c158031de11fe3e0f3fb33bde5e361437f0014f512c2e4af32e22df8f6
     records/surfaces/common/se-england--ward2016--soil: sha256:42602b5fd153d3f5c9a27104534ef10d57d467184995626518c392a22ed9b3e8
 assessment:
   status: curation_required
-  assessed_at: '2026-12-17T09:29:00Z'
+  composition_role: legacy_fallback
+  assessed_at: '2026-12-17T10:05:34Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -47,7 +50,7 @@ assessment:
       note: The composite's name field reads Eastern Europe, its region field reads Eastern Europe, and
         both agree with the entry path archetypes/regions/eastern-europe. The label names the region the
         default is offered for rather than the provenance of the rows it assembles; where those rows come
-        from is assessed under place.
+        from is documented under place.
     target:
       conclusion: supported
       evidence_ids:
@@ -90,15 +93,32 @@ assessment:
         parameter_provenance). The file''s legacy block retains BaseT_HC: 18.2 unchanged for historical
         traceability.'
     source:
-      conclusion: not_applicable
-      note: The composite declares no source field and the repository records no published rationale for
-        this regional default. schema/regional_axis.yml describes the region axis as a way of viewing
+      conclusion: curation_required
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      note: 'The composite declares no source field and the repository records no published rationale
+        for this regional default. schema/regional_axis.yml describes the region axis as a way of viewing
         the database and leaves open whether the grouping is climatic, cultural or merely geographic;
         that is a design note about the axis, not a rationale for this selection, and nothing in the repository
-        explains why these particular rows were chosen. The components' own sources belong to their evidence
-        assessments, not to this review.
+        explains why these particular rows were chosen. The components'' own sources belong to their evidence
+        assessments, not to this review. An open selection question moved here from place remains: apart
+        from country-layer profile.human-activity and profile.traffic records, only two entries in the
+        database chain to Eastern Europe, records/surfaces/bldgs/lodz--offerle2005--thermal-layers (target
+        land_cover.bldgs, place lodz, representativeness site) and records/surfaces/bsoil/lodz--offerle2005--thermal-layers
+        (name Road and soil (mixed), retargeted to the repository-local target mixed_thermal_layers, retained
+        for direct reference export but excluded from model-ready land_cover assembly, place lodz, representativeness
+        site). The building record carries thermal_layers alone rather than a complete surface archetype,
+        so using it would require building an archetype around it; the road-and-soil record cannot directly
+        fill or export into a land_cover.bsoil slot under mixed_thermal_layers. The 16 December 2026 maintainer
+        ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594) retains
+        the existing legacy fallback routing without swapping components; a maintainer must still decide
+        whether to assemble an in-region surface archetype around the Łódź building thermal layers or
+        retain the current selection.'
+      related_records:
+      - records/surfaces/bldgs/lodz--offerle2005--thermal-layers
+      - records/surfaces/bsoil/lodz--offerle2005--thermal-layers
     place:
-      conclusion: curation_required
+      conclusion: not_applicable
       evidence_ids:
       - component-archetypes-snow-helsinki--snow
       - component-archetypes-surfaces-bldgs-zurich--city-centre
@@ -113,22 +133,29 @@ assessment:
       - component-records-irrigation-vancouver--unreferenced
       - component-records-profiles-snow-removal-helsinki--jarvi2014--snow-removed-daytime
       - component-records-surfaces-common-se-england--ward2016--soil
-      note: db/places.yml resolves each component's place, and a place chains to a region through its
-        country's region_ref in db/archetypes/countries. On that chain none of the thirteen components
-        belongs to Eastern Europe. The four Zurich surface archetypes that distinguish this composite
-        carry place zurich, whose country switzerland carries region_ref archetypes/regions/western-europe;
-        london, swindon, se-england and helsinki chain to archetypes/regions/northern-europe; vancouver
-        chains to archetypes/regions/north-america; and generic carries no country field at all. The koppen
-        classes db/places.yml records are Cfb for zurich, london, swindon, se-england and vancouver, and
-        Dfb for helsinki. Apart from country-layer profile.human-activity and profile.traffic records,
-        only two entries in the database chain to Eastern Europe, records/surfaces/bldgs/lodz--offerle2005--thermal-layers
-        and records/surfaces/bsoil/lodz--offerle2005--thermal-layers, and each carries a thermal_layers
-        block alone rather than the complete surface description a land_cover slot is given, so neither
-        could replace a component here without an archetype being built around it. A maintainer has to
-        decide whether the Zurich reach is the intended one and whether the Lodz records should be assembled
-        into surface archetypes for this region.
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      note: 'Classified as a retained legacy routing fallback (composition_role: legacy_fallback) under
+        the 16 December 2026 maintainer ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594):
+        this composition makes no claim of geographical applicability or regional representativeness,
+        so place is not applicable at the composition level. Each component keeps its own declared place.
+        db/places.yml resolves each component''s place, and a place chains to a region through its country''s
+        region_ref in db/archetypes/countries. On that chain none of the thirteen components belongs to
+        Eastern Europe. The four Zurich surface archetypes that distinguish this composite carry place
+        zurich, whose country switzerland carries region_ref archetypes/regions/western-europe; london,
+        swindon, se-england and helsinki chain to archetypes/regions/northern-europe; vancouver chains
+        to archetypes/regions/north-america; and generic carries no country field at all. The koppen classes
+        db/places.yml records are Cfb for zurich, london, swindon, se-england and vancouver, and Dfb for
+        helsinki. Apart from country-layer profile.human-activity and profile.traffic records, only two
+        entries in the database chain to Eastern Europe: records/surfaces/bldgs/lodz--offerle2005--thermal-layers
+        (target land_cover.bldgs, carrying thermal_layers alone rather than a complete surface archetype)
+        and records/surfaces/bsoil/lodz--offerle2005--thermal-layers (name Road and soil (mixed), retargeted
+        to the repository-local target mixed_thermal_layers, retained for direct reference export but
+        excluded from model-ready land_cover assembly, so it cannot directly fill or export into a land_cover.bsoil
+        slot). The open selection question on the Łódź records is tracked under the source finding rather
+        than here.'
     representativeness:
-      conclusion: curation_required
+      conclusion: not_applicable
       evidence_ids:
       - component-archetypes-snow-helsinki--snow
       - component-archetypes-surfaces-bldgs-zurich--city-centre
@@ -143,7 +170,13 @@ assessment:
       - component-records-irrigation-vancouver--unreferenced
       - component-records-profiles-snow-removal-helsinki--jarvi2014--snow-removed-daytime
       - component-records-surfaces-common-se-england--ward2016--soil
-      note: The composite is the default for a whole region, but nine of its thirteen distinct components
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      note: 'Classified as a retained legacy routing fallback (composition_role: legacy_fallback) under
+        the 16 December 2026 maintainer ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594):
+        no regional representativeness is asserted or established for this assembly, so representativeness
+        is not applicable at the composition level. Each component keeps its own declared representativeness.
+        The composite is the default for a whole region, but nine of its thirteen distinct components
         are classed city, two are classed site (the Zurich grass archetype and the London anthropogenic
         record, occupying two of the thirteen slot positions), and only records/surfaces/common/se-england--ward2016--soil
         is classed regional. The remaining one, records/conductance/generic--ward2016, reads generic with
@@ -153,8 +186,8 @@ assessment:
         are no longer indistinguishable. A site or city row placed in a region default travels further
         than its own declaration allows, and that mismatch applies here to every land-cover surface, to
         the anthropogenic, irrigation and snow slots and to the single remaining profile slot (snow_clearing).
-        Whether that is acceptable as a stated fallback, or whether these entries should be reclassified
-        or replaced, is a maintainer decision.
+        Under the legacy_fallback classification, those narrower component scales are disclosed rather
+        than claimed to represent the region.'
     method:
       conclusion: supported
       evidence_ids:
@@ -189,6 +222,8 @@ assessment:
       - component-records-irrigation-vancouver--unreferenced
       - component-records-profiles-snow-removal-helsinki--jarvi2014--snow-removed-daytime
       - component-records-surfaces-common-se-england--ward2016--soil
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
       note: 'The composite fills all seven land_cover surfaces together with the anthropogenic_emissions,
         irrigation, soil, snow and conductance slots and the single remaining profile slot (snow_clearing);
         the formerly crossed water_use_manual and water_use_automatic profile slots have been removed.
@@ -198,7 +233,13 @@ assessment:
         supplies holiday energy_use); nothing outside db/archetypes/countries references this entry. Within
         the regional layer the assembly fills thirteen reference positions (omitting the two removed water-use
         profile slots). It is also unique: no other region default shares its uses and legacy blocks,
-        which sets it apart from the twelve mutually identical entries elsewhere in the region vocabulary.'
+        which sets it apart from the twelve mutually identical entries elsewhere in the region vocabulary.
+        Within the seven distinct assemblies across the region vocabulary (group sizes 12/4/2/1/1/1/1
+        across the 22 region defaults (229 country archetypes in total)), this entry is one of the four
+        singleton routes (eastern-europe, northern-europe, southern-europe and western-europe). Under
+        the 16 December 2026 maintainer ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594)
+        and composition_role: legacy_fallback, its routing identity and completeness are supported without
+        claiming regional representativeness.'
   evidence:
   - id: component-archetypes-snow-helsinki--snow
     record: archetypes/snow/helsinki--snow
@@ -266,7 +307,7 @@ assessment:
     role: component
     note: Fills soil. The entry declares target land_cover.common, place se-england and representativeness
       regional.
-  scientific_note: The Eastern Europe default is one of four region defaults (all four European regions)
+  scientific_note: 'The Eastern Europe default is one of four region defaults (all four European regions)
     with a composition of its own. Four land-cover slots, bldgs, grass, evetr and dectr, take Zurich archetypes,
     three of them from Stagakis et al. 2024, and no other region default shares its uses and legacy blocks.
     That distinctiveness is not the same as regional fit. Zurich chains through switzerland to archetypes/regions/western-europe,
@@ -274,18 +315,24 @@ assessment:
     the anthropogenic set and the soil come from London and SE England, water from Swindon, the snow set
     and its clearing profile from Helsinki and irrigation from Vancouver, none of which chains to Eastern
     Europe either. Apart from country-layer traffic and human-activity profiles, only two entries in the
-    database chain to the region, records/surfaces/bldgs/lodz--offerle2005--thermal-layers and records/surfaces/bsoil/lodz--offerle2005--thermal-layers,
-    and each carries a thermal_layers block alone rather than the complete surface description a land_cover
-    slot receives, so using them would mean building archetypes around them first. Nine of its thirteen
-    distinct components declare representativeness city and two declare site (Zurich grass and London
-    anthropogenic). The formerly crossed profiles.water_use_manual and profiles.water_use_automatic slots
-    have been removed (all four existing water-use profile records remain preserved); with uses.irrigation
-    still pointing to records/irrigation/vancouver--unreferenced, omitting wuprofm_24hr and wuprofa_24hr
-    defaults to a uniform 1/24 hourly profile in SuPy, whereas direct Rust YAML ingestion may leave them
-    zero-initialised. Beyond this entry, all twenty-two take archetypes/snow/helsinki--snow while archetypes/snow/suews--no-snow
-    exists with target snow and is referenced by none of them, though it carries no melt parameters and
-    its legacy block holds -999 for its melt, density and albedo-decay fields. The components' own values
-    remain subject to their evidence assessments; this review does not revisit them.
-  evidence_revision: sha256:6aa6c3e098c3e177f5f64750eadd2a4e239811f4156a210ba4e9876f8b5974d5
+    database chain to the region: records/surfaces/bldgs/lodz--offerle2005--thermal-layers (target land_cover.bldgs,
+    carrying thermal_layers alone, so using it would require building a surface archetype around it) and
+    records/surfaces/bsoil/lodz--offerle2005--thermal-layers (retargeted to the repository-local target
+    mixed_thermal_layers, retained for direct reference export but excluded from model-ready land_cover
+    assembly, so it cannot directly fill or export into a land_cover.bsoil slot). That open Łódź selection
+    question is retained under the source finding. Nine of its thirteen distinct components declare representativeness
+    city and two declare site (Zurich grass and London anthropogenic). The formerly crossed profiles.water_use_manual
+    and profiles.water_use_automatic slots have been removed (all four existing water-use profile records
+    remain preserved); with uses.irrigation still pointing to records/irrigation/vancouver--unreferenced,
+    omitting wuprofm_24hr and wuprofa_24hr defaults to a uniform 1/24 hourly profile in SuPy, whereas
+    direct Rust YAML ingestion may leave them zero-initialised. Beyond this entry, all twenty-two take
+    archetypes/snow/helsinki--snow while archetypes/snow/suews--no-snow exists with target snow and is
+    referenced by none of them, though it carries no melt parameters and its legacy block holds -999 for
+    its melt, density and albedo-decay fields. The components'' own values remain subject to their evidence
+    assessments; this review does not revisit them. Following the 16 December 2026 maintainer ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
+    this sidecar records composition_role: legacy_fallback (format version 1.1) with place and representativeness
+    not_applicable and identity supported for routing completeness; overall status remains curation_required
+    while the source selection question stays open.'
+  evidence_revision: sha256:bc739c8bdff989b29782c97b9340f7846dcbc2bf1bb54a377a54cd08e3406e05
 verification:
   attestations: []

@@ -168,8 +168,20 @@ class WardBaseTemperatureExportTests(unittest.TestCase):
                     )
 
                 sidecar = self.sidecars[path]
-                self.assertEqual(sidecar["provenance_format_version"], "1.0")
-                self.assertEqual(sidecar["assessment"]["status"], "curation_required")
+                self.assertEqual(sidecar["provenance_format_version"], "1.1")
+                self.assertEqual(
+                    sidecar["assessment"]["composition_role"], "legacy_fallback"
+                )
+                expected_status = (
+                    "curation_required"
+                    if path
+                    in (
+                        "archetypes/regions/eastern-asia",
+                        "archetypes/regions/eastern-europe",
+                    )
+                    else "agent_assessed"
+                )
+                self.assertEqual(sidecar["assessment"]["status"], expected_status)
                 self.assertEqual(
                     sidecar["assessment"]["findings"]["values"]["conclusion"],
                     "not_applicable",
