@@ -1499,6 +1499,18 @@ def load_classification_display():
             part(load_record_scale, "records", "record_scale.yml"))
 
 
+def _iter_override_items(rec):
+    """Yield validated ``(path, override_dict)`` pairs from ``parameter_provenance``."""
+    overrides = (rec or {}).get("parameter_provenance")
+    if not isinstance(overrides, dict):
+        return []
+    return [
+        (path, override)
+        for path, override in overrides.items()
+        if isinstance(path, str) and isinstance(override, dict)
+    ]
+
+
 def params_table(params, target, muted=False, linked=True, rec=None,
                  sources=None, rel="", classification=None, record_path=None):
     """Render a parameter block as a table: linked name, value, docs link.
@@ -1529,28 +1541,39 @@ def params_table(params, target, muted=False, linked=True, rec=None,
         row_path = f"parameters.{dotted}"
         matching_overrides = [
             (path, override)
-            for path, override in (rec or {}).get(
-                "parameter_provenance", {}
-            ).items()
-            if path == row_path or path.startswith(row_path + ".")
+            for path, override in _iter_override_items(rec)
+            if (
+                path == row_path
+                or path.startswith(row_path + ".")
+                or row_path.startswith(path + ".")
+            )
         ]
         grouped_overrides = defaultdict(list)
         for path, override in matching_overrides:
             bounds = override.get("source_bounds")
-            bounds_key = (
-                bounds.get("minimum"),
-                bounds.get("maximum"),
-                bounds.get("active_role"),
-            ) if isinstance(bounds, dict) else None
+            if isinstance(bounds, dict):
+                b_min = bounds.get("minimum")
+                b_max = bounds.get("maximum")
+                b_role = bounds.get("active_role")
+                bounds_key = (
+                    b_min if isinstance(b_min, (int, float)) else None,
+                    b_max if isinstance(b_max, (int, float)) else None,
+                    b_role if isinstance(b_role, str) else None,
+                )
+            else:
+                bounds_key = None
             effective = tuple(
-                override.get(key, rec.get(key))
-                for key in (
-                    "source",
-                    "method",
-                    "place",
-                    "representativeness",
-                    "urban_setting",
-                    "applicable_scale",
+                val if isinstance(val, str) else None
+                for val in (
+                    override.get(key, rec.get(key))
+                    for key in (
+                        "source",
+                        "method",
+                        "place",
+                        "representativeness",
+                        "urban_setting",
+                        "applicable_scale",
+                    )
                 )
             ) + (bounds_key,)
             grouped_overrides[effective].append(path)
@@ -2152,7 +2175,7 @@ def review_guide_page(policy):
 def record_page(
     path, rec, records, sources, used_by, cluster, image=None,
     sidecars=None, policy=None, blocked=None, invite=False,
-    classification=None, record_scale=None,
+    classification=None, record_scale=None, places=None,
 ):
     depth = path.count("/")
     if not SHOW_CLASSIFICATION or not path.startswith("records/"):
@@ -2423,7 +2446,7 @@ def record_page(
                         "<p class=\"crumbs\">Names follow the SUEWS YAML "
                         "specification; click one for its definition in the "
                         "configuration reference.</p>")
-            if rec.get("parameter_provenance"):
+            if _iter_override_items(rec):
                 main.append(
                     "<p class=\"provmeta\">Labelled fields override the record-level "
                     "citation or scope; unlabelled fields use the record metadata.</p>"
@@ -2469,7 +2492,7 @@ def record_page(
         main.append(params_table(rec["legacy"], None, muted=True, linked=False))
 
     try:
-        frag = assemble(path, records, sources)
+        frag = assemble(path, records, sources, places=places)
         if frag:
             if rec.get("target") == "construction":
                 main.append(
@@ -3110,8 +3133,10 @@ def build_index_page(records, sources, places, by_place):
     cited.update(
         override.get("source")
         for record in records.values()
-        for override in record.get("parameter_provenance", {}).values()
-        if override.get("source") and override.get("source") != "unreferenced"
+        for _, override in _iter_override_items(record)
+        if isinstance(override.get("source"), str)
+        and override.get("source")
+        and override.get("source") != "unreferenced"
     )
     n_unref = sum(1 for p, r in records.items()
                   if p.startswith("records/") and r.get("source") == "unreferenced")
@@ -3385,8 +3410,8 @@ def build_search_index(records, sources, places, sidecars=None, policy=None):
         src = sources.get(rec.get("source"), {})
         override_source_keys = sorted({
             override.get("source")
-            for override in rec.get("parameter_provenance", {}).values()
-            if override.get("source")
+            for _, override in _iter_override_items(rec)
+            if isinstance(override.get("source"), str) and override.get("source")
         })
         override_sources = [sources.get(key, {}) for key in override_source_keys]
         sidecar = sidecars.get(path)
@@ -3476,6 +3501,7 @@ def main():
                 image=images.get(path) if path in staged else None,
                 sidecars=sidecars, policy=policy,
                 blocked=unresolved.get(path),
+                places=places,
                 # a typology the manifest publishes but this build could not
                 # stage (an --offline run) shows nothing rather than claiming
                 # it has no photograph
@@ -3493,9 +3519,10 @@ def main():
             by_place[rec["place"]].append(path)
         if rec.get("source"):
             by_source[rec["source"]].add(path)
-        for override in rec.get("parameter_provenance", {}).values():
-            if override.get("source"):
-                by_source[override["source"]].add(path)
+        for _, override in _iter_override_items(rec):
+            override_source = override.get("source")
+            if isinstance(override_source, str) and override_source:
+                by_source[override_source].add(path)
 
     (out / "place").mkdir(parents=True, exist_ok=True)
     for slug, paths in by_place.items():

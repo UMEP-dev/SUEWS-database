@@ -98,13 +98,17 @@ Envelope fields:
 - `method` (optional) — measured | fitted | literature | calculated | assumed.
   Not recoverable for migrated records; fill it in for new ones.
 - `parameter_provenance` (optional, evidence records only) — controlled
-  provenance metadata for exact numeric parameter leaves when a stable model
-  tuple is not source-coherent or when a scalar model input represents one
-  member of a source-published range. Keys are
-  dotted paths rooted at `parameters`, and values may override `source`,
+  provenance metadata for exact citation-bearing parameter paths when a stable
+  model tuple is not source-coherent or when a scalar model input represents one
+  member of a source-published range. Keys are dotted paths rooted at
+  `parameters` and may target numeric scalars, numeric lists wrapped as a single
+  `RefValue`, or scalar `DayProfile` mappings (`{working_day, holiday}`) that
+  carry a sibling profile-level `ref` while keeping their `working_day` and
+  `holiday` numbers bare (hourly-profile dictionaries and weekly profiles such
+  as `daywat`/`daywatper` are excluded). Values may override `source`,
   `method`, `place`, `representativeness`, `urban_setting`, or
-  `applicable_scale`, or declare `source_bounds`. The record envelope remains
-  the fallback for every unlisted leaf. For example:
+  `applicable_scale`, or declare `source_bounds` (numeric scalar leaves only).
+  The record envelope remains the fallback for every unlisted path. For example:
 
   ```yaml
   source: ward2016
@@ -133,8 +137,9 @@ Envelope fields:
   source without silently inventing a midpoint or changing model behaviour.
 
   Overrides are canonical data: they change record and evidence revisions and
-  travel into the model-ready fragment. `make check` accepts only exact leaves
-  that can carry a SUEWS `RefValue`, registered sources and places, and the
+  travel into the model-ready fragment. `make check` accepts only exact paths
+  that carry an exported citation `ref` (a SUEWS `RefValue` leaf or a scalar
+  `DayProfile` mapping), registered sources and places, and the
   controlled method and scope vocabularies. Do not use an override to make an
   uncertain citation look precise. Source roles, evidence locators, and the
   review conclusion still belong in the provenance sidecar, whose
@@ -276,9 +281,14 @@ it, or records a scientific note when no supporting evidence can exist, as for
 an unresolved question or explicit assumption. This allows the website to
 explain what settled each claim and what remains open. For a definitive
 `source`, `values`, or `method` finding on a measured, fitted or literature
-record, the checker requires evidence IDs. The checker also verifies that IDs
-are unique within an assessment, all cited IDs exist, and source and record
-keys resolve.
+record, the checker requires evidence IDs. On a record carrying a scalar
+`DayProfile` or bare parameter container whose assessment is `unresolved` or
+`source_inaccessible` with no `parameter_source` items (and both `source` and
+`values` `unresolved` or `source_inaccessible`), a supported `method` finding
+must cite covering `compilation`, `input`, or `input_data` evidence rather than
+`possible_duplicate`, `related`, `validation`, `application`, `component`, or
+`composition_source` roles. The checker also verifies that IDs are unique within
+an assessment, all cited IDs exist, and source and record keys resolve.
 
 An evidence item may carry `parameter_paths`, such as
 `parameters.thermal_conductivity`, when its role applies to only part of a
@@ -291,11 +301,18 @@ entry, and the site shows the scope beside the evidence locator.
 Field scope records what a source actually supports; it never changes the
 canonical record or authorises a value edit by itself. A mixed tuple can
 therefore document partial evidence before a separate record PR adds matching
-`parameter_provenance`. For sign-off, every exported leaf must be covered by a
-`parameter_source` whose source matches that leaf's effective canonical source.
-An unscoped evidence item covers the complete tuple; once any leaf has a
-different source, the evidence items must be scoped so they do not overclaim
-other leaves.
+`parameter_provenance`. For sign-off, every exported citation unit must be
+covered by a `parameter_source` whose source matches its effective canonical
+source. For a scalar `DayProfile`, coverage may be declared at the profile path
+(or an ancestor) or via complete, non-conflicting `working_day`/`holiday` leaf
+scopes that agree on one source; missing day coverage or conflicting day-level
+sources fail alignment. For backwards compatibility, the two pre-`DayProfile` mixed-source compilation
+records (`records/anthropogenic/london--unreferenced` and
+`records/anthropogenic/swindon--ward2013`) have pinned, revision-bound legacy
+exceptions for their reviewed day-level evidence; any canonical edit expires
+the exception automatically so strict alignment applies. An unscoped evidence
+item covers the complete tuple; once any exported path has a different source,
+the evidence items must be scoped so they do not overclaim other paths.
 
 For a value with an external source, the matching `parameter_source` may be a
 publication or pinned configuration artifact that states or derives the exact
@@ -304,7 +321,14 @@ source finding remains `correction_required` until a separate record-fix PR
 aligns the canonical metadata. A genuinely internal `calculated` or `assumed`
 leaf may instead use `source: unreferenced` and have no covering
 `parameter_source`; its sidecar documents the calculation or assumption rather
-than inventing a publication.
+than inventing a publication. For an internal (`calculated` or `assumed`)
+`parameter_provenance` override on a scalar `DayProfile` whose effective source
+is `unreferenced` (declared on the override or inherited from the record), the
+checker requires both a non-empty `assessment.scientific_note` and a non-empty
+`note` on every supported `source`, `values`, and `method` finding (including
+during pending `source` correction and unresolved compilation review), while
+still rejecting any covering `parameter_source` item whenever `source` is not
+`correction_required`.
 
 An assessment reports a conclusion for each of eight core review scopes:
 `name`, `target`, `values`, `source`, `place`, `representativeness`, `method`,
@@ -901,7 +925,8 @@ individual. Anyone visible should be incidental to the view.
 python scripts/export_record.py archetypes/surfaces/bldgs/helsinki--kumpula
 ```
 
-renders a model-ready fragment: every value becomes supy's RefValue form
+renders a model-ready fragment: numeric scalars and lists become supy's
+`RefValue` form
 
 ```yaml
 alb:
@@ -909,18 +934,36 @@ alb:
   ref: {ID: ward2016, DOI: 10.1016/j.uclim.2016.05.001, desc: london, city}
 ```
 
-which pastes directly into a SUEWS YAML configuration under the path named
-by `target` (`sites[].properties.land_cover.bldgs` here). The citation
-travels with the value into the user's config. Where declared, the controlled
-urban setting is included between place and representativeness in `ref.desc`.
-Where a record declares `parameter_provenance`, the affected value instead
-carries its effective field-level source and scope; all other values retain the
-record-level citation. The record page labels those fields explicitly and the
-source page lists records that cite a publication through either route.
-This is verified end to end:
-`make validate` checks every fragment against the supy data model
-(`PavedProperties`, `SnowParams`, `HourlyProfile`, ...), and fragments
-merged into supy's sample configuration load through
+while complete scalar `DayProfile` mappings (`{working_day, holiday}`) keep
+their day numbers bare with a sibling profile-level `ref` (standard
+`working_day`/`holiday` hourly-profile sides and weekly profiles such as
+`daywat`/`daywatper` stay bare). During canonical record and archetype assembly, every scalar `DayProfile`
+field must provide both finite `working_day` and `holiday` values: incomplete
+profiles, non-finite values, malformed overrides, and embedded canonical `ref`
+keys are rejected before export so missing days cannot silently acquire SuPy's
+asymmetric defaults (`1.0`/`0.0`) or bypass canonical provenance. At the
+low-level `deep_merge` helper, a complete `DayProfile` override replaces
+atomically, a partial override preserves untouched day values only when both
+mappings carry identical citation status and `ref`, and partial overrides
+across incompatible citations, citation-only replacements, or standalone
+incomplete scalar `DayProfile` mappings are rejected. The fragment pastes
+directly into a SUEWS YAML configuration under the path named by `target`
+(`sites[].properties.land_cover.bldgs` here). The citation travels with the
+value into the user's config. Where declared, the controlled urban setting is
+included between place and representativeness in `ref.desc`. Where a record
+declares `parameter_provenance`, the affected leaf or `DayProfile` instead
+carries its effective field-level source and scope; all other citation-bearing
+fields retain the record-level citation. The record page labels those fields
+explicitly and the source page lists records that cite a publication through
+either route.
+Individual model compatibility is verified by `make validate`, which checks
+every record carrying active `parameters` against its supy data model
+(`PavedProperties`, `SnowParams`, `HourlyProfile`, `AnthropogenicEmissions`,
+...; `site`, `typology`, `material`, and `construction` targets and
+`uses:`-only archetypes are skipped by `make validate`) and confirms that
+supy retains every scalar `DayProfile` citation. Separately,
+`scripts/e2e_sample_config.py` merges representative building and grass
+fragments into supy's sample configuration and loads them through
 `SUEWSConfig.from_yaml`.
 
 ## Adding a value

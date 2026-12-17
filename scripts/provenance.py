@@ -16,7 +16,13 @@ import rfc8785
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 
-from check_db import export_ref_leaf_paths
+from check_db import (
+    bare_parameter_paths,
+    export_ref_leaf_paths,
+    parameter_provenance_shape_errors,
+    parameter_structure_errors,
+    scalar_day_profile_paths,
+)
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,6 +43,7 @@ REVIEWED_ASSESSMENT_FIELDS = (
 SIGNOFF_FINDINGS = {"supported", "not_applicable"}
 EXTERNAL_METHODS = {"measured", "fitted", "literature"}
 INTERNAL_METHODS = {"calculated", "assumed"}
+UNRESOLVED_METHOD_EVIDENCE_ROLES = frozenset({"compilation", "input", "input_data"})
 
 EVENT_URLS = {
     "issue": re.compile(
@@ -167,8 +174,27 @@ def _parameter_path_exists(record, path):
     for part in parts:
         if isinstance(node, dict):
             key = part
-            if key not in node and part.isdigit() and int(part) in node:
-                key = int(part)
+            if key not in node and part.isascii() and part.isdigit():
+                norm_int = int(part)
+                norm_str = str(norm_int)
+                if norm_int in node:
+                    key = norm_int
+                elif norm_str in node:
+                    key = norm_str
+                else:
+                    matched = next(
+                        (
+                            candidate
+                            for candidate in node
+                            if isinstance(candidate, str)
+                            and candidate.isascii()
+                            and candidate.isdigit()
+                            and int(candidate) == norm_int
+                        ),
+                        None,
+                    )
+                    if matched is not None:
+                        key = matched
             if key not in node:
                 return False
             node = node[key]
@@ -205,17 +231,43 @@ def _event_fact_matches(attestation, fact, provenance_record):
     )
 
 
+def _normalise_parameter_path(path):
+    """Normalise numeric path segments (for example ``01`` -> ``1``)."""
+    if not isinstance(path, str):
+        return ""
+    return ".".join(
+        str(int(part)) if (part.isascii() and part.isdigit()) else part
+        for part in path.split(".")
+    )
+
+
 def _evidence_covers_path(item, path):
     scopes = item.get("parameter_paths")
     if not scopes:
         return True
-    return any(path == scope or path.startswith(scope + ".") for scope in scopes)
+    norm_path = _normalise_parameter_path(path)
+    return any(
+        norm_path == norm_scope or norm_path.startswith(norm_scope + ".")
+        for norm_scope in (_normalise_parameter_path(scope) for scope in scopes)
+    )
+
+
+def _safe_overrides(record):
+    """Return valid mapping entries from ``record['parameter_provenance']``."""
+    overrides = record.get("parameter_provenance")
+    if not isinstance(overrides, dict):
+        return {}
+    return {
+        path: override
+        for path, override in overrides.items()
+        if isinstance(override, dict)
+    }
 
 
 def _effective_leaf_metadata(record, assessment):
     """Yield each exported path with its effective canonical source and method."""
-    overrides = record.get("parameter_provenance", {})
-    for path in export_ref_leaf_paths(record):
+    overrides = _safe_overrides(record)
+    for path in export_ref_leaf_paths(record, include_list_leaves=True):
         override = overrides.get(path, {})
         source = override.get("source", record.get("source"))
         method = override.get(
@@ -224,46 +276,952 @@ def _effective_leaf_metadata(record, assessment):
         yield path, source, method
 
 
+def _evidence_overlaps_path(item, path):
+    """Whether ``item`` covers ``path`` or claims any descendant beneath ``path``."""
+    if _evidence_covers_path(item, path):
+        return True
+    prefix = f"{_normalise_parameter_path(path)}."
+    return any(
+        isinstance(declared, str)
+        and _normalise_parameter_path(declared).startswith(prefix)
+        for declared in (item.get("parameter_paths") or ())
+    )
+
+
+def _day_profile_coverage(parameter_sources, path, day_keys):
+    """Return ``(fully_covered, any_covered, covering_sources)`` for a DayProfile.
+
+    A scalar DayProfile exports one profile-level ``ref`` covering its active
+    ``working_day``/``holiday`` scalars. An evidence item may scope the
+    profile itself (or an ancestor, or the whole record) or the day leaves
+    beneath it. Coverage is complete only when every active day key is
+    covered, and consistent only when every covering ``parameter_source``
+    (including any child scope under ``path``) agrees on a single source.
+    """
+    per_day = {
+        day_key: [
+            item
+            for item in parameter_sources
+            if _evidence_covers_path(item, f"{path}.{day_key}")
+        ]
+        for day_key in day_keys
+    }
+    norm_path = _normalise_parameter_path(path)
+    descendant_items = [
+        item
+        for item in parameter_sources
+        if any(
+            norm_scope == norm_path or norm_scope.startswith(norm_path + ".")
+            for norm_scope in (
+                _normalise_parameter_path(scope)
+                for scope in (item.get("parameter_paths") or ())
+            )
+        )
+    ]
+    all_covering = [item for items in per_day.values() for item in items]
+    all_covering.extend(descendant_items)
+    any_covered = bool(all_covering)
+    fully_covered = bool(day_keys) and all(bool(items) for items in per_day.values())
+    covering_sources = {item.get("source") for item in all_covering}
+    return fully_covered, any_covered, covering_sources
+
+
+def _bare_container_coverage(parameter_sources, path, leaf_paths):
+    """Return ``(fully_covered, any_covered, covering_sources)`` for a bare container.
+
+    Coverage may be declared at ``path`` (or an ancestor, or unscoped) or via
+    complete, consistent leaf-level scopes covering every active leaf under
+    ``path`` (for example every hour or weekday). Descendant scopes are also
+    included in ``covering_sources`` so conflicting sub-leaf claims cannot
+    hide beneath a matching container-level item.
+    """
+    if leaf_paths:
+        per_leaf = {
+            leaf: [
+                item for item in parameter_sources if _evidence_covers_path(item, leaf)
+            ]
+            for leaf in leaf_paths
+        }
+        covered_items = [item for items in per_leaf.values() for item in items]
+        fully_covered = all(bool(items) for items in per_leaf.values())
+    else:
+        covered_items = [
+            item for item in parameter_sources if _evidence_covers_path(item, path)
+        ]
+        fully_covered = bool(covered_items)
+    norm_path = _normalise_parameter_path(path)
+    descendants = [
+        item
+        for item in parameter_sources
+        if any(
+            norm_scope == norm_path or norm_scope.startswith(norm_path + ".")
+            for norm_scope in (
+                _normalise_parameter_path(scope)
+                for scope in (item.get("parameter_paths") or ())
+            )
+        )
+    ]
+    all_covering = covered_items + descendants
+    return (
+        fully_covered,
+        bool(all_covering),
+        {item.get("source") for item in all_covering},
+    )
+
+
+# Pre-DayProfile mixed-source compilation records whose DayProfile parameters
+# predate profile-level `parameter_provenance`. Each entry pins the exact
+# canonical record path and revision, the exact reviewed compilation evidence
+# item (by id and canonical RFC 8785 revision, binding its source and locators),
+# and the reviewed DayProfile exceptions (a source key pins the reviewed
+# day-level `parameter_source`, while None marks a compilation-only profile
+# with no dedicated `parameter_source`). Any canonical edit changes
+# `record_revision` and expires the exception automatically so strict
+# alignment takes over.
+LEGACY_DAY_PROFILE_EXCEPTIONS = {
+    (
+        "records/anthropogenic/london--unreferenced",
+        "sha256:c707c9fe9232d593b8bf6105fb0eb8746f8ef1fe17fc340a6d6d783405d8ebe0",
+    ): {
+        "compilation_id": "release-code-11",
+        "compilation_revision": (
+            "sha256:98db9303570904c5110bad6b5547910d9df326806e1465bff9aca06a0947b0ff"
+        ),
+        "profiles": {
+            "parameters.heat.qf_a": {
+                "source": "jarvi2011",
+                "evidence_id": "jarvi-vancouver-heat",
+                "evidence_revision": (
+                    "sha256:5f41c9077282219f1f1d5f78c1abd3731118e501bad42c3d46a7869aca457204"
+                ),
+            },
+            "parameters.heat.qf_b": {
+                "source": "jarvi2011",
+                "evidence_id": "jarvi-vancouver-heat",
+                "evidence_revision": (
+                    "sha256:5f41c9077282219f1f1d5f78c1abd3731118e501bad42c3d46a7869aca457204"
+                ),
+            },
+            "parameters.heat.qf_c": {
+                "source": "jarvi2011",
+                "evidence_id": "jarvi-vancouver-heat",
+                "evidence_revision": (
+                    "sha256:5f41c9077282219f1f1d5f78c1abd3731118e501bad42c3d46a7869aca457204"
+                ),
+            },
+            "parameters.co2.fcef_v_kgkm": None,
+        },
+    },
+    (
+        "records/anthropogenic/swindon--ward2013",
+        "sha256:16c214ebf623e75831ee62e35a3a9822a2f10c752486b5600902ac7cf7d269e6",
+    ): {
+        "compilation_id": "release-code-551",
+        "compilation_revision": (
+            "sha256:ab089c113ba3529f21d6bc72b3f28c1e50ba1832609b8564f4f1df895cdefe05"
+        ),
+        "values_evidence": (
+            {
+                "evidence_id": "release-code-551-precision",
+                "evidence_revision": (
+                    "sha256:d488ce40dc5d0167786f72bcdb689df67296bd2e044550572b180d46984bc04d"
+                ),
+                "role": "compilation",
+                "source": "umep-dev2016a",
+            },
+        ),
+        "profiles": {
+            "parameters.heat.qf_a": {
+                "source": "ward2016",
+                "evidence_id": "ward-qf-fit",
+                "evidence_revision": (
+                    "sha256:3f5ac989d7b23d936fbc593a1c3e1933582e9278c9a6345f6996de90d7fbecc3"
+                ),
+            },
+            "parameters.heat.qf_b": {
+                "source": "ward2016",
+                "evidence_id": "ward-qf-fit",
+                "evidence_revision": (
+                    "sha256:3f5ac989d7b23d936fbc593a1c3e1933582e9278c9a6345f6996de90d7fbecc3"
+                ),
+            },
+            "parameters.heat.qf_c": {
+                "source": "ward2016",
+                "evidence_id": "ward-qf-fit",
+                "evidence_revision": (
+                    "sha256:3f5ac989d7b23d936fbc593a1c3e1933582e9278c9a6345f6996de90d7fbecc3"
+                ),
+            },
+            "parameters.co2.fcef_v_kgkm": {
+                "source": "ward2013",
+                "evidence_id": "ward-vehicles",
+                "evidence_revision": (
+                    "sha256:acad64c4d8a88f72fcf7336e46eb412559a52942e743b4ad2ef7eb68002eb816"
+                ),
+            },
+        },
+    },
+}
+_LEGACY_DAY_PROFILE_RECORD_PATHS = frozenset(
+    record_path for record_path, _ in LEGACY_DAY_PROFILE_EXCEPTIONS
+)
+
+
+def _legacy_day_profile_exception(record):
+    """Return pinned legacy DayProfile spec by canonical identity and revision."""
+    record_path = record.get("record")
+    if not isinstance(record_path, str) or record_path not in _LEGACY_DAY_PROFILE_RECORD_PATHS:
+        return None
+    try:
+        revision = canonical_revision(record)
+    except (TypeError, ValueError, rfc8785.FloatDomainError):
+        return None
+    return LEGACY_DAY_PROFILE_EXCEPTIONS.get((record_path, revision))
+
+
+def _has_pinned_evidence_item(items, *, evidence_id, evidence_rev, role, source, unscoped=False):
+    """Whether ``items`` contains the exact reviewed evidence object by id and digest."""
+    for item in items:
+        if (
+            item.get("id") != evidence_id
+            or item.get("role") != role
+            or item.get("source") != source
+        ):
+            continue
+        if unscoped and item.get("parameter_paths"):
+            continue
+        try:
+            if canonical_revision(item) == evidence_rev:
+                return True
+        except (TypeError, ValueError, rfc8785.FloatDomainError):
+            continue
+    return False
+
+
+def _has_pinned_legacy_compilation(items, record, legacy_spec):
+    """Whether ``items`` includes the exact reviewed unscoped compilation item."""
+    source = record.get("source")
+    if source in (None, "unreferenced"):
+        return False
+    return _has_pinned_evidence_item(
+        items,
+        evidence_id=legacy_spec["compilation_id"],
+        evidence_rev=legacy_spec["compilation_revision"],
+        role="compilation",
+        source=source,
+        unscoped=True,
+    )
+
+
+def _has_pinned_legacy_values_evidence(items, legacy_spec):
+    """Whether ``items`` includes every pinned legacy values-only evidence item."""
+    return all(
+        _has_pinned_evidence_item(
+            items,
+            evidence_id=spec["evidence_id"],
+            evidence_rev=spec["evidence_revision"],
+            role=spec["role"],
+            source=spec["source"],
+        )
+        for spec in legacy_spec.get("values_evidence", ())
+    )
+
+
+def _day_profile_conflict_errors(label, record, assessment):
+    """Detect contradictory DayProfile parameter_source claims and stray claims.
+
+    Runs independently of ``assessment.method`` and finding conclusions so
+    contradictory DayProfile evidence or stray claims on unreferenced profiles
+    cannot pass offline validation on unresolved or source-inaccessible
+    assessments, while legitimate assessments without ``parameter_source``
+    evidence remain valid.
+    """
+    day_profiles = scalar_day_profile_paths(record)
+    bare_containers = bare_parameter_paths(record)
+    if not day_profiles and not bare_containers:
+        return []
+    record_source = record.get("source")
+    overrides = _safe_overrides(record)
+    all_evidence = assessment.get("evidence", [])
+    all_ps = [
+        item
+        for item in all_evidence
+        if item.get("role") == "parameter_source"
+    ]
+    source_conclusion = (
+        assessment.get("findings", {}).get("source", {}).get("conclusion")
+    )
+    legacy_spec = _legacy_day_profile_exception(record)
+    legacy_profiles = legacy_spec["profiles"] if legacy_spec is not None else None
+    used_legacy_exception = False
+    present_ids = {
+        item.get("id") for item in all_evidence if item.get("id") is not None
+    }
+    if legacy_spec is not None:
+        legacy_ps_ids = {
+            expected["evidence_id"]
+            for expected in legacy_profiles.values()
+            if expected is not None
+        }
+        if present_ids & legacy_ps_ids:
+            used_legacy_exception = True
+
+    errors = []
+    for path, day_keys in day_profiles.items():
+        override = overrides.get(path, {})
+        effective_source = override.get("source", record_source)
+        effective_method = override.get(
+            "method", record.get("method", assessment.get("method"))
+        )
+        if (
+            effective_source in (None, "unreferenced")
+            and isinstance(effective_method, str)
+            and effective_method in EXTERNAL_METHODS
+            and source_conclusion != "correction_required"
+        ):
+            errors.append(
+                f"{label}: unreferenced DayProfile {path!r} cannot use external "
+                f"method {effective_method!r} without source correction_required"
+            )
+        fully_covered, any_all, all_sources = _day_profile_coverage(
+            all_ps, path, day_keys
+        )
+        if not any_all:
+            if (
+                all_ps
+                and source_conclusion != "correction_required"
+                and effective_source not in (None, "unreferenced")
+                and not (
+                    legacy_profiles is not None
+                    and path in legacy_profiles
+                    and legacy_profiles[path] is None
+                )
+            ):
+                errors.append(
+                    f"{label}: incomplete parameter_source coverage for "
+                    f"DayProfile {path!r}"
+                )
+            continue
+        if len(all_sources) > 1:
+            errors.append(
+                f"{label}: contradictory parameter_source evidence for "
+                f"DayProfile {path!r}: {sorted(all_sources)}"
+            )
+            continue
+        if legacy_profiles is not None and path in legacy_profiles:
+            used_legacy_exception = True
+            expected_legacy = legacy_profiles[path]
+            if expected_legacy is None:
+                errors.append(
+                    f"{label}: stray parameter_source evidence for "
+                    f"compilation-only DayProfile {path!r}: {sorted(all_sources)}"
+                )
+            elif all_sources != {expected_legacy["source"]} or not _has_pinned_evidence_item(
+                all_ps,
+                evidence_id=expected_legacy["evidence_id"],
+                evidence_rev=expected_legacy["evidence_revision"],
+                role="parameter_source",
+                source=expected_legacy["source"],
+            ):
+                errors.append(
+                    f"{label}: DayProfile {path!r} parameter_source "
+                    f"{sorted(all_sources)} does not match pinned legacy "
+                    f"evidence {expected_legacy['evidence_id']!r}"
+                )
+            continue
+        if source_conclusion == "correction_required":
+            continue
+        if effective_source in (None, "unreferenced"):
+            errors.append(
+                f"{label}: stray parameter_source evidence for unreferenced "
+                f"DayProfile {path!r}: {sorted(all_sources)}"
+            )
+            continue
+        if not isinstance(effective_source, str):
+            continue
+        if all_sources != {effective_source}:
+            errors.append(
+                f"{label}: DayProfile {path!r} parameter_source "
+                f"{sorted(all_sources)} conflicts with canonical source "
+                f"{effective_source!r}"
+            )
+            continue
+        if not fully_covered:
+            errors.append(
+                f"{label}: incomplete parameter_source coverage for "
+                f"DayProfile {path!r}"
+            )
+    for bare_path, leaf_paths in sorted(bare_containers.items()):
+        fully_covered, any_all, all_sources = _bare_container_coverage(
+            all_ps, bare_path, leaf_paths
+        )
+        if not any_all:
+            if (
+                all_ps
+                and source_conclusion != "correction_required"
+                and record_source not in (None, "unreferenced")
+            ):
+                errors.append(
+                    f"{label}: incomplete parameter_source coverage for "
+                    f"{bare_path!r}"
+                )
+            continue
+        if len(all_sources) > 1:
+            errors.append(
+                f"{label}: contradictory parameter_source evidence for "
+                f"{bare_path!r}: {sorted(all_sources)}"
+            )
+            continue
+        if source_conclusion == "correction_required":
+            continue
+        if record_source in (None, "unreferenced"):
+            errors.append(
+                f"{label}: stray parameter_source evidence for unreferenced "
+                f"{bare_path!r}: {sorted(all_sources)}"
+            )
+            continue
+        if isinstance(record_source, str) and all_sources != {record_source}:
+            errors.append(
+                f"{label}: {bare_path!r} parameter_source "
+                f"{sorted(all_sources)} conflicts with canonical source "
+                f"{record_source!r}"
+            )
+            continue
+        if not fully_covered:
+            errors.append(
+                f"{label}: incomplete parameter_source coverage for "
+                f"{bare_path!r}"
+            )
+    if legacy_spec is not None:
+        if (
+            used_legacy_exception
+            or legacy_spec["compilation_id"] in present_ids
+        ) and not _has_pinned_legacy_compilation(all_evidence, record, legacy_spec):
+            errors.append(
+                f"{label}: legacy DayProfile exception requires pinned "
+                f"compilation evidence {legacy_spec['compilation_id']!r}"
+            )
+        values_ids = {
+            spec["evidence_id"] for spec in legacy_spec.get("values_evidence", ())
+        }
+        if (used_legacy_exception or (present_ids & values_ids)) and (
+            not _has_pinned_legacy_values_evidence(all_evidence, legacy_spec)
+        ):
+            errors.append(
+                f"{label}: legacy DayProfile exception requires pinned "
+                "values compilation evidence"
+            )
+        if used_legacy_exception:
+            checked_legacy_ps = set()
+            for expected_legacy in legacy_profiles.values():
+                if expected_legacy is None:
+                    continue
+                key = (
+                    expected_legacy["evidence_id"],
+                    expected_legacy["evidence_revision"],
+                    expected_legacy["source"],
+                )
+                if key in checked_legacy_ps:
+                    continue
+                checked_legacy_ps.add(key)
+                if not _has_pinned_evidence_item(
+                    all_ps,
+                    evidence_id=expected_legacy["evidence_id"],
+                    evidence_rev=expected_legacy["evidence_revision"],
+                    role="parameter_source",
+                    source=expected_legacy["source"],
+                ):
+                    errors.append(
+                        f"{label}: legacy DayProfile exception requires pinned "
+                        f"parameter_source evidence {expected_legacy['evidence_id']!r}"
+                    )
+    return errors
+
+
 def _parameter_source_aligned(record, assessment):
-    """Whether every exported leaf has one honest parameter-source claim."""
+    """Whether every exported citation unit has one honest parameter-source claim."""
+    entry_label = record.get("record", "<record>")
+    if parameter_provenance_shape_errors(entry_label, record):
+        return False
     parameter_sources = [
         item
         for item in assessment.get("evidence", [])
         if item.get("role") == "parameter_source"
     ]
-    if not record.get("parameter_provenance"):
+    day_profiles = scalar_day_profile_paths(record)
+    bare_containers = bare_parameter_paths(record)
+    overrides = _safe_overrides(record)
+    if not overrides:
         source = record.get("source")
         method = record.get("method", assessment.get("method"))
         if source == "unreferenced":
             return method in INTERNAL_METHODS and not parameter_sources
-        return method in EXTERNAL_METHODS | INTERNAL_METHODS and any(
+        if method not in EXTERNAL_METHODS | INTERNAL_METHODS:
+            return False
+        if day_profiles:
+            for path in export_ref_leaf_paths(record, include_list_leaves=True):
+                if path in day_profiles:
+                    fully_covered, _, covering_sources = _day_profile_coverage(
+                        parameter_sources, path, day_profiles[path]
+                    )
+                    if not fully_covered or covering_sources != {source}:
+                        return False
+                else:
+                    covering = [
+                        item
+                        for item in parameter_sources
+                        if _evidence_covers_path(item, path)
+                    ]
+                    overlapping = [
+                        item
+                        for item in parameter_sources
+                        if _evidence_overlaps_path(item, path)
+                    ]
+                    if (
+                        not covering
+                        or {item.get("source") for item in overlapping} != {source}
+                    ):
+                        return False
+            for bare_path, leaf_paths in bare_containers.items():
+                covered, _, covering_sources = _bare_container_coverage(
+                    parameter_sources, bare_path, leaf_paths
+                )
+                if not covered or covering_sources != {source}:
+                    return False
+            return True
+        return any(
             item.get("source") == source and not item.get("parameter_paths")
             for item in parameter_sources
         )
+
+    legacy_spec = _legacy_day_profile_exception(record)
+    if legacy_spec is not None and (
+        not _has_pinned_legacy_compilation(
+            assessment.get("evidence", []), record, legacy_spec
+        )
+        or not _has_pinned_legacy_values_evidence(
+            assessment.get("evidence", []), legacy_spec
+        )
+    ):
+        return False
+    legacy_profiles = legacy_spec["profiles"] if legacy_spec is not None else None
+
     for path, source, method in _effective_leaf_metadata(record, assessment):
+        if method not in EXTERNAL_METHODS | INTERNAL_METHODS:
+            return False
+        if path in day_profiles:
+            fully_covered, any_covered, covering_sources = _day_profile_coverage(
+                parameter_sources, path, day_profiles[path]
+            )
+            if source == "unreferenced":
+                if method not in INTERNAL_METHODS or any_covered:
+                    return False
+                continue
+            if legacy_profiles is not None and path in legacy_profiles:
+                expected_legacy = legacy_profiles[path]
+                if expected_legacy is None:
+                    if any_covered:
+                        return False
+                else:
+                    if (
+                        not fully_covered
+                        or covering_sources != {expected_legacy["source"]}
+                        or not _has_pinned_evidence_item(
+                            parameter_sources,
+                            evidence_id=expected_legacy["evidence_id"],
+                            evidence_rev=expected_legacy["evidence_revision"],
+                            role="parameter_source",
+                            source=expected_legacy["source"],
+                        )
+                    ):
+                        return False
+                continue
+            if not fully_covered or covering_sources != {source}:
+                return False
+            continue
         covering = [
             item for item in parameter_sources if _evidence_covers_path(item, path)
         ]
-        if method not in EXTERNAL_METHODS | INTERNAL_METHODS:
-            return False
+        overlapping = [
+            item for item in parameter_sources if _evidence_overlaps_path(item, path)
+        ]
         if source == "unreferenced":
-            if method not in INTERNAL_METHODS or covering:
+            if method not in INTERNAL_METHODS or overlapping:
                 return False
-        elif not covering or any(item.get("source") != source for item in covering):
+        elif not covering or any(item.get("source") != source for item in overlapping):
+            return False
+    rec_source = record.get("source")
+    rec_method = record.get("method", assessment.get("method"))
+    for bare_path, leaf_paths in bare_containers.items():
+        covered, any_covered, covering_sources = _bare_container_coverage(
+            parameter_sources, bare_path, leaf_paths
+        )
+        if rec_source == "unreferenced":
+            if rec_method not in INTERNAL_METHODS or any_covered:
+                return False
+        elif not covered or covering_sources != {rec_source}:
+            return False
+    return True
+
+
+def _has_non_empty_note(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _internal_profile_override_documented(assessment, finding):
+    """Whether the sidecar explicitly documents an internal DayProfile override."""
+    return (
+        isinstance(assessment, dict)
+        and isinstance(finding, dict)
+        and _has_non_empty_note(assessment.get("scientific_note"))
+        and _has_non_empty_note(finding.get("note"))
+    )
+
+
+def _finding_covers_day_profiles(
+    record, assessment, finding, scope=None, *, require_explicit_evidence=False
+):
+    """Whether a supported finding cites covering evidence and has no DayProfile conflicts."""
+    day_profiles = scalar_day_profile_paths(record)
+    bare_containers = bare_parameter_paths(record)
+    if not day_profiles and not bare_containers:
+        return True
+    record_source = record.get("source")
+    overrides = _safe_overrides(record)
+    all_evidence = assessment.get("evidence", [])
+    evidence_by_id = {
+        item.get("id"): item
+        for item in all_evidence
+        if item.get("id") is not None
+    }
+    cited_items = [
+        evidence_by_id[eid]
+        for eid in finding.get("evidence_ids", [])
+        if eid in evidence_by_id
+    ]
+    cited_ps = [
+        item for item in cited_items if item.get("role") == "parameter_source"
+    ]
+    all_ps = [
+        item for item in all_evidence if item.get("role") == "parameter_source"
+    ]
+    findings = assessment.get("findings", {})
+    source_conclusion = findings.get("source", {}).get("conclusion")
+    values_conclusion = findings.get("values", {}).get("conclusion")
+    for path in day_profiles:
+        if path not in overrides:
+            continue
+        override = overrides[path]
+        ovr_source = override.get("source", record_source)
+        ovr_method = override.get(
+            "method", record.get("method", assessment.get("method"))
+        )
+        if (
+            ovr_source in (None, "unreferenced")
+            and isinstance(ovr_method, str)
+            and ovr_method in INTERNAL_METHODS
+            and not _internal_profile_override_documented(assessment, finding)
+        ):
+            return False
+    legacy_spec = _legacy_day_profile_exception(record)
+    if (
+        scope == "method"
+        and assessment.get("status") in {"unresolved", "source_inaccessible"}
+        and source_conclusion in {"unresolved", "source_inaccessible"}
+        and values_conclusion in {"unresolved", "source_inaccessible"}
+        and not all_ps
+    ):
+        method_items = [
+            item
+            for item in cited_items
+            if item.get("role") in UNRESOLVED_METHOD_EVIDENCE_ROLES
+        ]
+        if not method_items:
+            return False
+        if legacy_spec is not None and not _has_pinned_legacy_compilation(
+            method_items, record, legacy_spec
+        ):
+            return False
+        if not all(
+            _day_profile_coverage(method_items, dp_path, day_keys)[0]
+            for dp_path, day_keys in day_profiles.items()
+        ):
+            return False
+        if not all(
+            _bare_container_coverage(method_items, bare_path, leaf_paths)[0]
+            for bare_path, leaf_paths in bare_containers.items()
+        ):
+            return False
+        return all(
+            any(_evidence_covers_path(item, p) for item in method_items)
+            for p, ovr in overrides.items()
+            if "method" in ovr and p not in day_profiles
+        )
+    source_correction_pending = (
+        source_conclusion == "correction_required" and scope != "source"
+    )
+    if legacy_spec is not None:
+        if not _has_pinned_legacy_compilation(cited_items, record, legacy_spec):
+            return False
+        if not _has_pinned_legacy_values_evidence(all_evidence, legacy_spec):
+            return False
+        if scope == "values" and not _has_pinned_legacy_values_evidence(
+            cited_items, legacy_spec
+        ):
+            return False
+    legacy_profiles = legacy_spec["profiles"] if legacy_spec is not None else None
+    for path, day_keys in day_profiles.items():
+        override = overrides.get(path, {})
+        source = override.get("source", record_source)
+        effective_method = override.get(
+            "method", record.get("method", assessment.get("method"))
+        )
+        # Check assessment-wide DayProfile conflicts independently of
+        # assessment.method, including internally sourced (unreferenced)
+        # profiles which require an internal method and zero covering
+        # parameter_source items unless source correction is pending.
+        if (source is not None and not isinstance(source, str)) or (
+            effective_method is not None and not isinstance(effective_method, str)
+        ):
+            return False
+        _, any_all, all_sources = _day_profile_coverage(all_ps, path, day_keys)
+        if len(all_sources) > 1:
+            return False
+        if legacy_profiles is not None and path in legacy_profiles:
+            expected_legacy = legacy_profiles[path]
+            if expected_legacy is None:
+                if any_all:
+                    return False
+                continue
+            expected_source = expected_legacy["source"]
+            if any_all and all_sources != {expected_source}:
+                return False
+            fully_covered, _, covering_sources = _day_profile_coverage(
+                cited_ps, path, day_keys
+            )
+            if (
+                not fully_covered
+                or covering_sources != {expected_source}
+                or not _has_pinned_evidence_item(
+                    cited_ps,
+                    evidence_id=expected_legacy["evidence_id"],
+                    evidence_rev=expected_legacy["evidence_revision"],
+                    role="parameter_source",
+                    source=expected_source,
+                )
+            ):
+                return False
+            continue
+        if source_correction_pending:
+            if any_all:
+                fully_covered, _, covering_sources = _day_profile_coverage(
+                    cited_ps, path, day_keys
+                )
+                if not fully_covered or covering_sources != all_sources:
+                    return False
+                continue
+            if source in (None, "unreferenced"):
+                if require_explicit_evidence or effective_method not in INTERNAL_METHODS:
+                    return False
+                continue
+            return False
+        if source in (None, "unreferenced"):
+            if (
+                require_explicit_evidence
+                or any_all
+                or effective_method not in INTERNAL_METHODS
+            ):
+                return False
+            continue
+        if any_all and all_sources != {source}:
+            return False
+        fully_covered, _, covering_sources = _day_profile_coverage(
+            cited_ps, path, day_keys
+        )
+        if not fully_covered or covering_sources != {source}:
+            return False
+    rec_method = record.get("method", assessment.get("method"))
+    if scope in ("source", "values") or scope is None:
+        for bare_path, leaf_paths in bare_containers.items():
+            if (record_source is not None and not isinstance(record_source, str)) or (
+                rec_method is not None and not isinstance(rec_method, str)
+            ):
+                return False
+            _, any_all, all_sources = _bare_container_coverage(
+                all_ps, bare_path, leaf_paths
+            )
+            if len(all_sources) > 1:
+                return False
+            if source_correction_pending:
+                if any_all:
+                    covered, _, covering_sources = _bare_container_coverage(
+                        cited_ps, bare_path, leaf_paths
+                    )
+                    if not covered or covering_sources != all_sources:
+                        return False
+                    continue
+                if record_source in (None, "unreferenced"):
+                    if require_explicit_evidence or rec_method not in INTERNAL_METHODS:
+                        return False
+                    continue
+                return False
+            if record_source in (None, "unreferenced"):
+                if (
+                    require_explicit_evidence
+                    or any_all
+                    or rec_method not in INTERNAL_METHODS
+                ):
+                    return False
+                continue
+            if any_all and all_sources != {record_source}:
+                return False
+            covered, _, covering_sources = _bare_container_coverage(
+                cited_ps, bare_path, leaf_paths
+            )
+            if not covered or covering_sources != {record_source}:
+                return False
+    if day_profiles and (scope in ("source", "values") or scope is None):
+        for leaf_path, leaf_source, leaf_method in _effective_leaf_metadata(
+            record, assessment
+        ):
+            if leaf_path in day_profiles:
+                continue
+            if (leaf_source is not None and not isinstance(leaf_source, str)) or (
+                leaf_method is not None and not isinstance(leaf_method, str)
+            ):
+                return False
+            overlapping = [
+                item for item in all_ps if _evidence_overlaps_path(item, leaf_path)
+            ]
+            all_sources = {item.get("source") for item in overlapping}
+            if len(all_sources) > 1:
+                return False
+            cited_covering = [
+                item for item in cited_ps if _evidence_covers_path(item, leaf_path)
+            ]
+            cited_sources = {item.get("source") for item in cited_covering}
+            if source_correction_pending:
+                if overlapping:
+                    if not cited_covering or cited_sources != all_sources:
+                        return False
+                    continue
+                if leaf_source in (None, "unreferenced"):
+                    if require_explicit_evidence or leaf_method not in INTERNAL_METHODS:
+                        return False
+                    continue
+                return False
+            if leaf_source in (None, "unreferenced"):
+                if (
+                    require_explicit_evidence
+                    or overlapping
+                    or leaf_method not in INTERNAL_METHODS
+                ):
+                    return False
+                continue
+            if overlapping and all_sources != {leaf_source}:
+                return False
+            if not cited_covering or cited_sources != {leaf_source}:
+                return False
+    if scope == "method":
+        for ovr_path, ovr in overrides.items():
+            if "method" not in ovr or ovr_path in day_profiles:
+                continue
+            ovr_method = ovr["method"]
+            ovr_source = ovr.get("source", record_source)
+            if not isinstance(ovr_method, str) or (
+                ovr_source is not None and not isinstance(ovr_source, str)
+            ):
+                return False
+            if ovr_source in (None, "unreferenced") and ovr_method in INTERNAL_METHODS:
+                continue
+            if source_correction_pending:
+                if not any(_evidence_covers_path(item, ovr_path) for item in cited_ps):
+                    return False
+                continue
+            if not any(
+                item.get("source") == ovr_source
+                and _evidence_covers_path(item, ovr_path)
+                for item in cited_ps
+            ):
+                return False
+    return True
+
+
+def _supported_findings_cover_day_profiles(record, assessment):
+    findings = assessment.get("findings", {})
+    for scope in ("source", "values", "method"):
+        finding = findings.get(scope, {})
+        if finding.get("conclusion") == "supported" and not _finding_covers_day_profiles(
+            record, assessment, finding, scope=scope
+        ):
             return False
     return True
 
 
 def _record_has_published_parameter_source(record, assessment):
-    return any(
+    if any(
         source not in (None, "unreferenced")
         for _, source, _ in _effective_leaf_metadata(record, assessment)
+    ):
+        return True
+    return bool(bare_parameter_paths(record)) and record.get("source") not in (
+        None,
+        "unreferenced",
     )
 
 
 def _review_type(sidecar):
     """Return the explicit review layer; old sidecars are evidence reviews."""
     return sidecar.get("review_type", "evidence")
+
+
+def _has_active_parameters(record):
+    """Whether ``record`` declares any parameter keys outside top-level ``context``."""
+    params = record.get("parameters")
+    if not isinstance(params, dict):
+        return bool(params)
+    return any(key != "context" for key in params)
+
+
+def _record_declares_scope(record, scope):
+    """Whether an entry declares an optional scope on its envelope or a parameter override."""
+    if record.get(scope) is not None:
+        return True
+    return any(
+        override.get(scope) is not None
+        for override in _safe_overrides(record).values()
+    )
+
+
+def _scope_finding_covers_overrides(record, assessment, finding, scope):
+    """Whether a supported scope finding cites covering evidence for every override declaring it."""
+    overridden_paths = [
+        path
+        for path, ovr in _safe_overrides(record).items()
+        if ovr.get(scope) is not None
+    ]
+    if not overridden_paths:
+        return True
+    if not isinstance(finding, dict):
+        return False
+    evidence_by_id = {
+        item.get("id"): item
+        for item in assessment.get("evidence", [])
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
+    cited = [
+        evidence_by_id[eid]
+        for eid in (finding.get("evidence_ids") or ())
+        if isinstance(eid, str) and eid in evidence_by_id
+    ]
+    day_profiles = scalar_day_profile_paths(record)
+    for path in overridden_paths:
+        if path in day_profiles:
+            if not _day_profile_coverage(cited, path, day_profiles[path])[0]:
+                return False
+        elif not any(_evidence_covers_path(item, path) for item in cited):
+            return False
+    return True
 
 
 def signoff_eligible(sidecar, record):
@@ -280,12 +1238,19 @@ def signoff_eligible(sidecar, record):
     ):
         return False
     for scope in ("urban_setting", "applicable_scale"):
-        if (
-            record.get(scope) is not None
-            and findings.get(scope, {}).get("conclusion") != "supported"
+        if _record_declares_scope(record, scope) and (
+            findings.get(scope, {}).get("conclusion") != "supported"
+            or not _scope_finding_covers_overrides(
+                record, assessment, findings[scope], scope
+            )
         ):
             return False
     review_type = _review_type(sidecar)
+    entry_label = record.get("record") or record.get("archetype") or "<entry>"
+    if parameter_structure_errors(entry_label, record) or parameter_provenance_shape_errors(
+        entry_label, record
+    ):
+        return False
     if findings.get("method", {}).get("conclusion") != "supported":
         return False
     if review_type == "evidence":
@@ -313,8 +1278,25 @@ def signoff_eligible(sidecar, record):
     if not revisions_are_current:
         return False
     if review_type == "composition":
+        if _has_active_parameters(record) and (
+            findings.get("values", {}).get("conclusion") != "supported"
+        ):
+            return False
+        if scalar_day_profile_paths(record) or bare_parameter_paths(record):
+            if _day_profile_conflict_errors(entry_label, record, assessment):
+                return False
+            if not _finding_covers_day_profiles(
+                record,
+                assessment,
+                findings.get("values", {}),
+                scope="values",
+                require_explicit_evidence=True,
+            ):
+                return False
         return assessment.get("method") == "assembled"
-    return _parameter_source_aligned(record, assessment)
+    return _parameter_source_aligned(
+        record, assessment
+    ) and _supported_findings_cover_day_profiles(record, assessment)
 
 
 def derive_verification_state(
@@ -495,11 +1477,13 @@ def _dependency_keys(record, assessment, review_type="evidence"):
     if record.get("source") not in (None, "unreferenced"):
         source_keys.add(record["source"])
     place_keys = {record["place"]} if record.get("place") else set()
-    for override in record.get("parameter_provenance", {}).values():
-        if override.get("source") not in (None, "unreferenced"):
-            source_keys.add(override["source"])
-        if override.get("place"):
-            place_keys.add(override["place"])
+    for override in _safe_overrides(record).values():
+        override_source = override.get("source")
+        if isinstance(override_source, str) and override_source != "unreferenced":
+            source_keys.add(override_source)
+        override_place = override.get("place")
+        if isinstance(override_place, str) and override_place:
+            place_keys.add(override_place)
     record_paths = set()
     for item in assessment.get("evidence", []):
         if "source" in item:
@@ -788,7 +1772,7 @@ def check_provenance(records, sources, places, sidecars, schema=None):
         findings = assessment.get("findings", {})
         for optional_scope in ("urban_setting", "applicable_scale"):
             if (
-                record.get(optional_scope) is not None
+                _record_declares_scope(record, optional_scope)
                 and optional_scope not in findings
             ):
                 errors.append(
@@ -796,11 +1780,22 @@ def check_provenance(records, sources, places, sidecars, schema=None):
                     f"has no {optional_scope} finding"
                 )
             elif (
-                record.get(optional_scope) is not None
+                _record_declares_scope(record, optional_scope)
                 and findings[optional_scope].get("conclusion") == "not_applicable"
             ):
                 errors.append(
                     f"{label}: declared {optional_scope} cannot be not_applicable"
+                )
+            elif (
+                _record_declares_scope(record, optional_scope)
+                and findings[optional_scope].get("conclusion") == "supported"
+                and not _scope_finding_covers_overrides(
+                    record, assessment, findings[optional_scope], optional_scope
+                )
+            ):
+                errors.append(
+                    f"{label}: supported {optional_scope} finding does not cite "
+                    "covering evidence for overridden parameters"
                 )
         for scope, finding in findings.items():
             for evidence_id in finding.get("evidence_ids", []):
@@ -845,6 +1840,70 @@ def check_provenance(records, sources, places, sidecars, schema=None):
             )
         if derivation_kind == "regression" and method != "fitted":
             errors.append(f"{label}: regression derivation requires method 'fitted'")
+        errors.extend(
+            f"{label}: {message}"
+            for message in parameter_structure_errors(declared, record)
+        )
+        errors.extend(
+            f"{label}: {message}"
+            for message in parameter_provenance_shape_errors(
+                declared, record, sources=sources, places=places
+            )
+        )
+        if (
+            review_type == "composition"
+            and _has_active_parameters(record)
+            and findings.get("values", {}).get("conclusion") == "not_applicable"
+        ):
+            errors.append(
+                f"{label}: composition with own parameters cannot mark values "
+                "'not_applicable'"
+            )
+        if review_type == "composition" and (
+            scalar_day_profile_paths(record) or bare_parameter_paths(record)
+        ):
+            values_finding = findings.get("values", {})
+            if values_finding.get("conclusion") == "supported" and (
+                _day_profile_conflict_errors(label, record, assessment)
+                or not _finding_covers_day_profiles(
+                    record,
+                    assessment,
+                    values_finding,
+                    scope="values",
+                    require_explicit_evidence=True,
+                )
+            ):
+                errors.append(
+                    f"{label}: composition supported values finding does not cite "
+                    "covering evidence for own scalar DayProfiles"
+                )
+        if review_type == "evidence":
+            if (
+                _record_has_published_parameter_source(record, assessment)
+                and findings.get("source", {}).get("conclusion") == "not_applicable"
+            ):
+                errors.append(
+                    f"{label}: entry has a published parameter source and cannot "
+                    "mark source 'not_applicable'"
+                )
+            if scalar_day_profile_paths(record) or bare_parameter_paths(record):
+                errors.extend(
+                    _day_profile_conflict_errors(label, record, assessment)
+                )
+                for scope in ("source", "values", "method"):
+                    finding = findings.get(scope, {})
+                    if (
+                        finding.get("conclusion") == "supported"
+                        and not _finding_covers_day_profiles(
+                            record, assessment, finding, scope=scope
+                        )
+                    ):
+                        errors.append(
+                            f"{label}: supported {scope} finding does not cite "
+                            "covering evidence, omits internal override "
+                            "justification, or conflicts with DayProfile "
+                            "parameter_source evidence"
+                        )
         if review_type == "evidence" and method in EXTERNAL_METHODS | INTERNAL_METHODS:
             if _record_has_published_parameter_source(record, assessment):
                 for scope in ("source", "values", "method"):
@@ -858,10 +1917,23 @@ def check_provenance(records, sources, places, sidecars, schema=None):
                             f"{label}: definitive {scope} finding requires "
                             "evidence_ids"
                         )
-            if not _parameter_source_aligned(record, assessment):
-                if findings.get("source", {}).get("conclusion") != (
-                    "correction_required"
-                ):
+            has_parameter_source = any(
+                item.get("role") == "parameter_source"
+                for item in assessment.get("evidence", [])
+            )
+            source_conclusion = findings.get("source", {}).get("conclusion")
+            values_conclusion = findings.get("values", {}).get("conclusion")
+            unresolved_without_ps = (
+                bool(scalar_day_profile_paths(record))
+                and assessment.get("status") in {"unresolved", "source_inaccessible"}
+                and source_conclusion in {"unresolved", "source_inaccessible"}
+                and values_conclusion in {"unresolved", "source_inaccessible"}
+                and not has_parameter_source
+            )
+            if not unresolved_without_ps and not _parameter_source_aligned(
+                record, assessment
+            ):
+                if source_conclusion != "correction_required":
                     errors.append(
                         f"{label}: parameter_source does not match effective "
                         "parameter sources; source finding must be "

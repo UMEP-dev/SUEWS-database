@@ -39,6 +39,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
 import math
 import sys
 from pathlib import Path
@@ -64,7 +65,164 @@ PARAMETER_PROVENANCE_FIELDS = {
     "applicable_scale",
     "source_bounds",
 }
+DAY_PROFILE_KEYS = frozenset({"working_day", "holiday"})
+# Complete set of scalar DayProfile fields in the pinned SuPy 2026.6.5 schema
+# (AnthropogenicHeat + CO2Params).
+SCALAR_DAY_PROFILE_FIELDS = frozenset({
+    "qf0_beu",
+    "qf_a",
+    "qf_b",
+    "qf_c",
+    "baset_cooling",
+    "baset_heating",
+    "ah_min",
+    "ah_slope_cooling",
+    "ah_slope_heating",
+    "popdensdaytime",
+    "fcef_v_kgkm",
+    "trafficrate",
+})
+HOURLY_PROFILE_FIELDS = frozenset({
+    # SuPy 2026.6.5 HourlyProfile fields (7)
+    "ahprof_24hr",
+    "humactivity_24hr",
+    "popprof_24hr",
+    "snow_profile_24hr",
+    "traffprof_24hr",
+    "wuprofa_24hr",
+    "wuprofm_24hr",
+    # SuPy 2026.6.5 TenMinuteProfile / setpoint profile fields (5)
+    "profile_appliance",
+    "profile_flow_hot_water",
+    "profile_metabolism",
+    "profile_setpoint_temperature_cooling_air",
+    "profile_setpoint_temperature_heating_air",
+})
+HOURLY_SCHEDULE_KEYS = frozenset({"working_day", "holiday", "public_holiday"})
+WEEKLY_PROFILE_FIELDS = frozenset({"daywat", "daywatper"})
+WEEKDAY_KEYS = frozenset({
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+})
 BARE_PARAMETER_CONTAINERS = {"daywat", "daywatper", "working_day", "holiday"}
+
+
+def is_finite_number(value):
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
+def is_scalar_day_profile(node):
+    """Whether ``node`` is a complete scalar DayProfile mapping (working_day and holiday).
+
+    Requires both ``working_day`` and ``holiday`` to be present finite numeric
+    scalars so incomplete or non-finite profiles cannot receive a profile-level
+    citation while silently acquiring SuPy's asymmetric placeholder defaults.
+    Excludes HourlyProfile mappings (hour dictionaries), WeeklyProfile mappings
+    (weekday keys), booleans, nulls, NaN/Inf and extra keys.
+    """
+    if not isinstance(node, dict) or set(node) != DAY_PROFILE_KEYS:
+        return False
+    return all(is_finite_number(value) for value in node.values())
+
+
+def _is_indexed_profile_dict(value):
+    """Whether ``value`` is a non-empty non-negative integer-keyed profile mapping."""
+    if not isinstance(value, dict) or not value:
+        return False
+    return all(
+        (isinstance(hk, int) and not isinstance(hk, bool) and hk >= 0)
+        or (isinstance(hk, str) and hk.isascii() and hk.isdigit())
+        for hk in value
+    )
+
+
+def is_indexed_day_schedule(node):
+    """Whether ``node`` carries an indexed hourly/sub-hourly day schedule."""
+    if not isinstance(node, dict) or not node:
+        return False
+    return any(
+        day_key in node and _is_indexed_profile_dict(node[day_key])
+        for day_key in DAY_PROFILE_KEYS
+    )
+
+
+def has_non_indexed_day_side(node):
+    """Whether ``node`` has a working_day/holiday side that is not an indexed schedule."""
+    if not isinstance(node, dict):
+        return False
+    return any(
+        day_key in node and not _is_indexed_profile_dict(node[day_key])
+        for day_key in DAY_PROFILE_KEYS
+    )
+
+
+def _contains_scalar_day_profile(node):
+    """Whether ``node`` or any descendant contains a scalar DayProfile candidate."""
+    if isinstance(node, dict):
+        if is_scalar_day_profile_candidate(node):
+            return True
+        return any(
+            k != "ref" and _contains_scalar_day_profile(v)
+            for k, v in node.items()
+        )
+    if isinstance(node, list):
+        return any(_contains_scalar_day_profile(item) for item in node)
+    return False
+
+
+def is_valid_hourly_profile_mapping(node, *, allow_partial=False):
+    """Whether ``node`` is a valid indexed hourly/sub-hourly schedule mapping."""
+    if not isinstance(node, dict) or not node or set(node) == {"value", "ref"}:
+        return False
+    body = {k: v for k, v in node.items() if k != "ref"}
+    if not body or not set(body).issubset(HOURLY_SCHEDULE_KEYS):
+        return False
+    if not all(_is_indexed_profile_dict(val) for val in body.values()):
+        return False
+    if not allow_partial and not any(dk in body for dk in DAY_PROFILE_KEYS):
+        return False
+    return not _contains_scalar_day_profile(node)
+
+
+def is_valid_weekly_profile_mapping(node):
+    """Whether ``node`` is a valid weekday-keyed numeric (or nullable) mapping."""
+    if not isinstance(node, dict):
+        return False
+    body = {k: v for k, v in node.items() if k != "ref"}
+    if not body or not set(body).issubset(WEEKDAY_KEYS):
+        return False
+    return all(v is None or is_finite_number(v) for v in body.values())
+
+
+def is_scalar_day_profile_candidate(node):
+    """Whether ``node`` is a working_day/holiday dict that is not a time-indexed profile.
+
+    Recognises complete, partial, and malformed scalar DayProfile mappings
+    (for example ``{"working_day": float("nan"), "holiday": 18.2}``,
+    ``{"working_day": "7", "holiday": 18.2}``, or
+    ``{"working_day": {"value": 18.2}, "holiday": {"value": 18.2}}``) while
+    excluding genuine HourlyProfile and sub-hourly profile dicts (such as
+    24-hour or 144-step 10-minute schedules) whose day values are non-empty
+    non-negative integer-keyed mappings.
+    """
+    if not isinstance(node, dict):
+        return False
+    body = {k: v for k, v in node.items() if k != "ref"}
+    if not body or not set(body).issubset(DAY_PROFILE_KEYS):
+        return False
+    if all(_is_indexed_profile_dict(v) for v in body.values()):
+        return False
+    return True
 
 
 def load_urban_settings():
@@ -161,6 +319,172 @@ def family_registry_check(records, sources, registry=None):
     return errors
 
 
+def _numeric_key_norm(key):
+    """Return the shared integer identity for Python-equal or digit-string keys."""
+    if isinstance(key, bool):
+        return int(key)
+    if isinstance(key, int):
+        return key
+    if isinstance(key, float) and math.isfinite(key) and key.is_integer():
+        return int(key)
+    if isinstance(key, str) and key.isascii() and key.isdigit():
+        return int(key)
+    return None
+
+
+def colliding_numeric_keys(mapping):
+    """Return the first ``(existing, colliding)`` key pair sharing one int value, or None."""
+    seen = {}
+    for key in mapping:
+        norm = _numeric_key_norm(key)
+        if norm is None:
+            continue
+        if norm in seen:
+            return seen[norm], key
+        seen[norm] = key
+    return None
+
+
+class _UniqueKeyLoader(yaml.SafeLoader):
+    """SafeLoader that refuses duplicate and unhashable mapping keys.
+
+    Plain safe_load keeps the last of two identical keys silently, which
+    would let a record or registry carry two entries for one key unnoticed
+    (for example unquoted ``1`` and ``01``).
+    """
+
+
+def _validate_mapping_node(loader, node, deep=False):
+    """Validate explicit keys and merged mapping nodes for duplicates/numeric collisions.
+
+    Memoises each validated ``MappingNode`` on ``loader`` before PyYAML's
+    in-place ``flatten_mapping`` runs so reused merged anchors (``&e``) are
+    not re-scanned after flattening. Cross-checks explicit and merged numeric
+    keys in both orderings so aliases (``1`` vs ``01`` or ``"01"``) are
+    refused while exact same-key overrides remain allowed.
+    """
+    cache = getattr(loader, "_validated_mapping_nodes", None)
+    if cache is None:
+        cache = {}
+        loader._validated_mapping_nodes = cache
+    in_progress = getattr(loader, "_validating_mapping_nodes", None)
+    if in_progress is None:
+        in_progress = set()
+        loader._validating_mapping_nodes = in_progress
+    node_id = id(node)
+    if node_id in cache:
+        return cache[node_id]
+    if node_id in in_progress:
+        raise yaml.constructor.ConstructorError(
+            None,
+            None,
+            "recursive YAML merge cycle",
+            node.start_mark,
+        )
+
+    in_progress.add(node_id)
+    try:
+        seen = set()
+        seen_merge = False
+        seen_numeric = {}
+        merged_numeric = {}
+        for key_node, value_node in node.value:
+            if key_node.tag == "tag:yaml.org,2002:merge":
+                if seen_merge:
+                    raise yaml.constructor.ConstructorError(
+                        None,
+                        None,
+                        "duplicate merge key '<<'",
+                        key_node.start_mark,
+                    )
+                seen_merge = True
+                merge_nodes = (
+                    [value_node]
+                    if isinstance(value_node, yaml.MappingNode)
+                    else list(value_node.value)
+                    if isinstance(value_node, yaml.SequenceNode)
+                    else []
+                )
+                for subnode in merge_nodes:
+                    if isinstance(subnode, yaml.MappingNode):
+                        sub_numeric = _validate_mapping_node(loader, subnode, deep=deep)
+                        for norm, token in sub_numeric.items():
+                            if norm in merged_numeric and merged_numeric[norm] != token:
+                                raise yaml.constructor.ConstructorError(
+                                    None,
+                                    None,
+                                    f"colliding numeric keys {merged_numeric[norm][1]!r} "
+                                    f"and {token[1]!r}",
+                                    subnode.start_mark,
+                                )
+                            merged_numeric[norm] = token
+                continue
+            key = loader.construct_object(key_node, deep=deep)
+            try:
+                duplicate = key in seen
+            except TypeError:
+                raise yaml.constructor.ConstructorError(
+                    None, None, f"unhashable key of type {type(key).__name__}",
+                    key_node.start_mark) from None
+            if duplicate:
+                raise yaml.constructor.ConstructorError(
+                    None, None, f"duplicate key {key!r}", key_node.start_mark)
+            seen.add(key)
+            norm = _numeric_key_norm(key)
+            if norm is not None:
+                raw_token = (
+                    type(key),
+                    key_node.value if isinstance(key_node, yaml.ScalarNode) else repr(key),
+                )
+                if norm in seen_numeric:
+                    raise yaml.constructor.ConstructorError(
+                        None,
+                        None,
+                        f"colliding numeric keys {seen_numeric[norm][1]!r} and {raw_token[1]!r}",
+                        key_node.start_mark,
+                    )
+                seen_numeric[norm] = raw_token
+        for norm, explicit_token in seen_numeric.items():
+            if norm in merged_numeric and merged_numeric[norm] != explicit_token:
+                raise yaml.constructor.ConstructorError(
+                    None,
+                    None,
+                    f"colliding numeric keys {merged_numeric[norm][1]!r} "
+                    f"and {explicit_token[1]!r}",
+                    node.start_mark,
+                )
+        combined = dict(merged_numeric)
+        combined.update(seen_numeric)
+        cache[node_id] = combined
+        return combined
+    finally:
+        in_progress.discard(node_id)
+
+
+def _construct_unique_mapping(loader, node, deep=False):
+    _validate_mapping_node(loader, node, deep=deep)
+    mapping = yaml.SafeLoader.construct_mapping(loader, node, deep=deep)
+    collision = colliding_numeric_keys(mapping)
+    if collision is not None:
+        raise yaml.constructor.ConstructorError(
+            None,
+            None,
+            f"colliding numeric keys {collision[0]!r} and {collision[1]!r}",
+            node.start_mark,
+        )
+    return mapping
+
+
+_UniqueKeyLoader.add_constructor(
+    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _construct_unique_mapping)
+
+
+def _load_yaml_file(fp):
+    """Parse a YAML file with ``_UniqueKeyLoader``, retaining its filename on errors."""
+    with fp.open(encoding="utf-8") as fh:
+        return yaml.load(fh, Loader=_UniqueKeyLoader)
+
+
 def load_all():
     records = {}
     for sub in ("records", "archetypes"):
@@ -169,9 +493,9 @@ def load_all():
             continue
         for fp in sorted(base.rglob("*.yml")):
             rel = fp.relative_to(DB).with_suffix("")
-            records[str(rel)] = yaml.safe_load(fp.read_text())
-    sources = yaml.safe_load((DB / "sources.yml").read_text())["sources"]
-    places = yaml.safe_load((DB / "places.yml").read_text())["places"]
+            records[str(rel)] = _load_yaml_file(fp)
+    sources = _load_yaml_file(DB / "sources.yml")["sources"]
+    places = _load_yaml_file(DB / "places.yml")["places"]
     return records, sources, places
 
 
@@ -184,25 +508,106 @@ def iter_uses(uses):
             yield v
 
 
-def export_ref_leaf_paths(rec):
-    """Return exact parameter paths that the exporter wraps as RefValues."""
+def scalar_day_profile_paths(rec):
+    """Return dotted paths of exportable scalar DayProfiles mapped to active day keys."""
+    profiles = {}
+
+    def visit(node, path="", bare=False):
+        if isinstance(node, dict):
+            if not bare and path and is_scalar_day_profile(node):
+                profiles[f"parameters.{path}"] = tuple(
+                    key for key, value in node.items() if is_finite_number(value)
+                )
+                return
+            for key, value in node.items():
+                child = f"{path}.{key}" if path else str(key)
+                is_top_context = not path and key == "context"
+                visit(
+                    value,
+                    child,
+                    bare or key in BARE_PARAMETER_CONTAINERS or is_top_context,
+                )
+
+    visit(rec.get("parameters", {}))
+    return profiles
+
+
+def bare_parameter_paths(rec):
+    """Return bare container paths mapped to their active leaf paths outside context."""
+    containers = {}
+
+    def leaf_paths(node, prefix):
+        if isinstance(node, dict):
+            result = []
+            for key, value in node.items():
+                result.extend(leaf_paths(value, f"{prefix}.{key}"))
+            return tuple(result)
+        if isinstance(node, list):
+            result = []
+            for idx, item in enumerate(node):
+                result.extend(leaf_paths(item, f"{prefix}.{idx}"))
+            return tuple(result)
+        return (prefix,)
+
+    def visit(node, path="", in_top_context=False):
+        if isinstance(node, dict):
+            if not in_top_context and path and is_scalar_day_profile(node):
+                return
+            for key, value in node.items():
+                child = f"{path}.{key}" if path else str(key)
+                child_top_context = in_top_context or (not path and key == "context")
+                if child_top_context:
+                    continue
+                if key in BARE_PARAMETER_CONTAINERS:
+                    full = f"parameters.{child}"
+                    containers[full] = leaf_paths(value, full)
+                    continue
+                visit(value, child, child_top_context)
+        elif isinstance(node, list) and not in_top_context:
+            for idx, item in enumerate(node):
+                visit(item, f"{path}.{idx}" if path else str(idx), in_top_context)
+
+    visit(rec.get("parameters", {}))
+    return containers
+
+
+def export_ref_leaf_paths(rec, *, include_list_leaves=False):
+    """Return exact parameter paths that carry an exported citation ref.
+
+    Includes numeric scalars and numeric lists (wrapped as RefValue dicts) as
+    well as scalar DayProfile mappings (which export a sibling profile-level
+    ``ref`` while keeping their ``working_day``/``holiday`` numbers bare).
+    Pass ``include_list_leaves=True`` for full coverage auditing (matching
+    ``wrap_ref`` inside lists of mappings such as ``layers: [{thickness: 0.1}]``)
+    without opening list-indexed ``parameter_provenance`` override paths that
+    are outside the ``source_bounds`` and construction-table display contract.
+    """
     paths = set()
 
     def visit(node, path="", bare=False):
         if isinstance(node, dict):
+            if not bare and path and is_scalar_day_profile(node):
+                paths.add(f"parameters.{path}")
+                return
             for key, value in node.items():
                 child = f"{path}.{key}" if path else str(key)
+                is_top_context = not path and key == "context"
                 visit(
                     value,
                     child,
-                    bare or key in BARE_PARAMETER_CONTAINERS or key == "context",
+                    bare or key in BARE_PARAMETER_CONTAINERS or is_top_context,
                 )
             return
         if isinstance(node, list):
-            if not bare and all(
+            if all(
                 value is None or isinstance(value, (int, float)) for value in node
             ):
-                paths.add(f"parameters.{path}")
+                if not bare:
+                    paths.add(f"parameters.{path}")
+                return
+            if include_list_leaves:
+                for idx, value in enumerate(node):
+                    visit(value, f"{path}.{idx}" if path else str(idx), bare)
             return
         if not bare and node is not None and not isinstance(node, (str, bool)):
             paths.add(f"parameters.{path}")
@@ -211,17 +616,279 @@ def export_ref_leaf_paths(rec):
     return paths
 
 
-def parameter_provenance_errors(path, rec, sources, places, urban_settings,
-                                applicable_scales):
-    """Validate canonical per-leaf provenance overrides."""
-    overrides = rec.get("parameter_provenance")
-    if overrides is None:
+def _all_scalar_day_profile_paths(rec):
+    """Find all scalar DayProfile paths (including inside bare containers) under parameters."""
+    found = []
+
+    def visit(node, prefix="", in_top_context=False):
+        if isinstance(node, dict):
+            if (
+                prefix
+                and not in_top_context
+                and is_scalar_day_profile_candidate(node)
+            ):
+                found.append(f"parameters.{prefix}")
+                return
+            for key, value in node.items():
+                if key == "ref":
+                    continue
+                child = f"{prefix}.{key}" if prefix else str(key)
+                child_top_context = in_top_context or (not prefix and key == "context")
+                if not child_top_context and key in SCALAR_DAY_PROFILE_FIELDS:
+                    found.append(f"parameters.{child}")
+                    continue
+                visit(value, child, child_top_context)
+        elif isinstance(node, list):
+            for idx, item in enumerate(node):
+                visit(item, f"{prefix}.{idx}" if prefix else str(idx), in_top_context)
+
+    visit(rec.get("parameters", {}))
+    return found
+
+
+def parameter_structure_errors(path, rec):
+    """Validate canonical parameter shapes for embedded citations and scalar DayProfiles."""
+    errors = []
+    raw_params = rec.get("parameters", {})
+    if not isinstance(raw_params, dict):
+        errors.append(
+            f"{path}: parameters must be a mapping, got {type(raw_params).__name__}"
+        )
+        return errors
+    non_context = {k: v for k, v in raw_params.items() if k != "context"}
+    if is_scalar_day_profile_candidate(non_context):
+        errors.append(
+            f"{path}: parameters cannot place a scalar DayProfile "
+            "directly at root"
+        )
+    target = rec.get("target")
+    if isinstance(target, str) and target.startswith("profile."):
+        if has_non_indexed_day_side(non_context):
+            errors.append(
+                f"{path}: hourly profile target {target!r} cannot carry "
+                "non-indexed day values"
+            )
+        dp_paths = _all_scalar_day_profile_paths(rec)
+        if dp_paths:
+            errors.append(
+                f"{path}: hourly profile target {target!r} cannot carry "
+                f"scalar DayProfile fields: {sorted(dp_paths)}"
+            )
+        if non_context and not dp_paths and not has_non_indexed_day_side(non_context):
+            if not is_valid_hourly_profile_mapping(non_context):
+                errors.append(
+                    f"{path}: hourly profile target {target!r} must be a valid "
+                    "indexed day schedule mapping"
+                )
+    elif is_indexed_day_schedule(non_context) and not is_valid_hourly_profile_mapping(
+        non_context
+    ):
+        errors.append(
+            f"{path}: parameters is an hourly profile and must be a valid "
+            "indexed day schedule mapping"
+        )
+
+    def visit(
+        node,
+        prefix="",
+        in_top_context=False,
+        in_list=False,
+        reported_day_profile=False,
+    ):
+        if isinstance(node, dict):
+            collision = colliding_numeric_keys(node)
+            if collision is not None:
+                where = f"parameters.{prefix}" if prefix else "parameters"
+                errors.append(
+                    f"{path}: {where} has colliding numeric keys "
+                    f"{collision[0]!r} and {collision[1]!r}"
+                )
+            if "ref" in node:
+                where = f"parameters.{prefix}" if prefix else "parameters"
+                errors.append(
+                    f"{path}: {where} cannot embed citation metadata ('ref')"
+                )
+            if (
+                prefix
+                and not in_top_context
+                and not reported_day_profile
+                and is_scalar_day_profile_candidate(node)
+            ):
+                where = f"parameters.{prefix}"
+                if in_list:
+                    errors.append(
+                        f"{path}: {where} cannot place a scalar DayProfile inside a list"
+                    )
+                elif not is_scalar_day_profile(node):
+                    errors.append(
+                        f"{path}: {where} must be a complete "
+                        "scalar DayProfile ({working_day, holiday})"
+                    )
+            elif (
+                prefix
+                and not in_top_context
+                and not reported_day_profile
+                and is_indexed_day_schedule(node)
+                and not is_valid_hourly_profile_mapping(node)
+            ):
+                errors.append(
+                    f"{path}: parameters.{prefix} is an hourly profile and "
+                    "must be a valid indexed day schedule mapping"
+                )
+            for key, value in node.items():
+                if key == "ref":
+                    continue
+                child = f"{prefix}.{key}" if prefix else str(key)
+                child_top_context = in_top_context or (not prefix and key == "context")
+                if not in_top_context and isinstance(key, str) and (
+                    not key or "." in key
+                ):
+                    errors.append(
+                        f"{path}: parameters.{child} contains an empty or '.' "
+                        "parameter key"
+                    )
+                    continue
+                if not in_top_context and key == "legacy":
+                    errors.append(
+                        f"{path}: parameters.{child} cannot carry 'legacy' "
+                        "(place legacy values under top-level 'legacy:' instead)"
+                    )
+                    continue
+                if (
+                    not child_top_context
+                    and key in HOURLY_PROFILE_FIELDS
+                    and not is_valid_hourly_profile_mapping(value)
+                ):
+                    errors.append(
+                        f"{path}: parameters.{child} is an hourly profile field "
+                        "and must be an indexed day schedule mapping"
+                    )
+                    if isinstance(value, (dict, list)):
+                        visit(
+                            value,
+                            child,
+                            child_top_context,
+                            in_list=in_list,
+                            reported_day_profile=True,
+                        )
+                    continue
+                if (
+                    not child_top_context
+                    and key in WEEKLY_PROFILE_FIELDS
+                    and not is_valid_weekly_profile_mapping(value)
+                ):
+                    errors.append(
+                        f"{path}: parameters.{child} is a weekly profile field "
+                        "and must be a weekday-keyed mapping"
+                    )
+                    if isinstance(value, (dict, list)):
+                        visit(
+                            value,
+                            child,
+                            child_top_context,
+                            in_list=in_list,
+                            reported_day_profile=True,
+                        )
+                    continue
+                if not child_top_context and key in SCALAR_DAY_PROFILE_FIELDS:
+                    if in_list:
+                        errors.append(
+                            f"{path}: parameters.{child} cannot place a scalar "
+                            "DayProfile inside a list"
+                        )
+                        if isinstance(value, (dict, list)):
+                            visit(
+                                value,
+                                child,
+                                child_top_context,
+                                in_list=True,
+                                reported_day_profile=True,
+                            )
+                        continue
+                    if not is_scalar_day_profile(value):
+                        errors.append(
+                            f"{path}: parameters.{child} must be a complete "
+                            "scalar DayProfile ({working_day, holiday})"
+                        )
+                        if isinstance(value, (dict, list)):
+                            visit(
+                                value,
+                                child,
+                                child_top_context,
+                                in_list=in_list,
+                                reported_day_profile=True,
+                            )
+                        continue
+                visit(value, child, child_top_context, in_list=in_list)
+        elif isinstance(node, list):
+            for idx, item in enumerate(node):
+                visit(
+                    item,
+                    f"{prefix}.{idx}" if prefix else str(idx),
+                    in_top_context,
+                    in_list=True,
+                )
+
+    visit(rec.get("parameters", {}))
+    return errors
+
+
+@lru_cache(maxsize=1)
+def _cached_urban_settings():
+    return load_urban_settings()
+
+
+@lru_cache(maxsize=1)
+def _cached_applicable_scales():
+    return load_applicable_scales()
+
+
+def parameter_provenance_shape_errors(
+    path,
+    rec,
+    sources=None,
+    places=None,
+    urban_settings=None,
+    applicable_scales=None,
+):
+    """Validate canonical per-leaf override targets, fields, vocabularies, and source_bounds.
+
+    Shared by structural checking, direct fragment export, and provenance
+    alignment/sign-off checks so archetype overrides, day-leaf overrides,
+    invalid controlled-vocabulary values, unregistered override sources/places
+    (when registries are supplied), and profile-level ``source_bounds`` are
+    rejected consistently everywhere.
+    """
+    is_archetype = "archetype" in rec or (
+        isinstance(path, str) and path.startswith("archetypes/")
+    )
+    if is_archetype:
+        if "parameter_provenance" in rec:
+            return [
+                f"{path}: parameter_provenance is allowed only on evidence records"
+            ]
         return []
+    if "parameter_provenance" not in rec:
+        return []
+    overrides = rec["parameter_provenance"]
     if not isinstance(overrides, dict) or not overrides:
         return [f"{path}: parameter_provenance must be a non-empty mapping"]
 
+    if urban_settings is None:
+        urban_settings = _cached_urban_settings()
+    if applicable_scales is None:
+        applicable_scales = _cached_applicable_scales()
+
     errors = []
     exportable_paths = export_ref_leaf_paths(rec)
+    string_fields = (
+        "source",
+        "method",
+        "place",
+        "representativeness",
+        "urban_setting",
+        "applicable_scale",
+    )
     for parameter_path, override in overrides.items():
         prefix = f"{path}: parameter_provenance {parameter_path!r}"
         if parameter_path not in exportable_paths:
@@ -230,24 +897,32 @@ def parameter_provenance_errors(path, rec, sources, places, urban_settings,
         if not isinstance(override, dict) or not override:
             errors.append(f"{prefix} must be a non-empty mapping")
             continue
-        unknown = sorted(set(override) - PARAMETER_PROVENANCE_FIELDS)
+        unknown = sorted(set(override) - PARAMETER_PROVENANCE_FIELDS, key=str)
         if unknown:
             errors.append(f"{prefix} has unknown fields {unknown}")
-        null_fields = sorted(key for key, value in override.items() if value is None)
+        null_fields = sorted(
+            (key for key, value in override.items() if value is None), key=str
+        )
         if null_fields:
             errors.append(f"{prefix} has null fields {null_fields}")
-        source = override.get("source")
-        if source is not None and source not in sources:
-            errors.append(f"{prefix} source {source!r} not in sources.yml")
+        for field in string_fields:
+            val = override.get(field)
+            if val is not None and not isinstance(val, str):
+                errors.append(f"{prefix} {field} must be a string")
+        if sources is not None:
+            source = override.get("source")
+            if isinstance(source, str) and source not in sources:
+                errors.append(f"{prefix} source {source!r} not in sources.yml")
         method = override.get("method")
-        if method is not None and method not in PARAMETER_METHODS:
+        if isinstance(method, str) and method not in PARAMETER_METHODS:
             errors.append(f"{prefix} has invalid method {method!r}")
-        place = override.get("place")
-        if place is not None and place not in places:
-            errors.append(f"{prefix} place {place!r} not in places.yml")
+        if places is not None:
+            place = override.get("place")
+            if isinstance(place, str) and place not in places:
+                errors.append(f"{prefix} place {place!r} not in places.yml")
         representativeness = override.get("representativeness")
         if (
-            representativeness is not None
+            isinstance(representativeness, str)
             and representativeness not in REPRESENTATIVENESS
         ):
             errors.append(
@@ -255,11 +930,11 @@ def parameter_provenance_errors(path, rec, sources, places, urban_settings,
                 f"{representativeness!r}"
             )
         urban_setting = override.get("urban_setting")
-        if urban_setting is not None and urban_setting not in urban_settings:
+        if isinstance(urban_setting, str) and urban_setting not in urban_settings:
             errors.append(f"{prefix} has invalid urban_setting {urban_setting!r}")
         applicable_scale = override.get("applicable_scale")
         if (
-            applicable_scale is not None
+            isinstance(applicable_scale, str)
             and applicable_scale not in applicable_scales
         ):
             errors.append(
@@ -280,13 +955,7 @@ def parameter_provenance_errors(path, rec, sources, places, urban_settings,
             minimum = bounds["minimum"]
             maximum = bounds["maximum"]
             active_role = bounds["active_role"]
-            def numeric(value):
-                return (
-                    isinstance(value, (int, float))
-                    and not isinstance(value, bool)
-                    and math.isfinite(value)
-                )
-            if not numeric(minimum) or not numeric(maximum):
+            if not is_finite_number(minimum) or not is_finite_number(maximum):
                 errors.append(
                     f"{prefix} source_bounds minimum and maximum must be finite numbers"
                 )
@@ -294,7 +963,11 @@ def parameter_provenance_errors(path, rec, sources, places, urban_settings,
             if minimum > maximum:
                 errors.append(f"{prefix} source_bounds minimum exceeds maximum")
                 continue
-            if active_role not in {"minimum", "maximum", "within"}:
+            if not isinstance(active_role, str) or active_role not in {
+                "minimum",
+                "maximum",
+                "within",
+            }:
                 errors.append(
                     f"{prefix} source_bounds active_role must be minimum, maximum or within"
                 )
@@ -302,7 +975,7 @@ def parameter_provenance_errors(path, rec, sources, places, urban_settings,
             node = rec.get("parameters", {})
             for part in parameter_path.removeprefix("parameters.").split("."):
                 node = node.get(part) if isinstance(node, dict) else None
-            if not numeric(node):
+            if not is_finite_number(node):
                 errors.append(f"{prefix} source_bounds require a numeric scalar leaf")
             elif not minimum <= node <= maximum:
                 errors.append(f"{prefix} active value lies outside source_bounds")
@@ -319,6 +992,19 @@ def parameter_provenance_errors(path, rec, sources, places, urban_settings,
                     f"{prefix} active value is not within source_bounds"
                 )
     return errors
+
+
+def parameter_provenance_errors(path, rec, sources, places, urban_settings,
+                                applicable_scales):
+    """Validate canonical per-leaf provenance overrides."""
+    return parameter_provenance_shape_errors(
+        path,
+        rec,
+        sources=sources,
+        places=places,
+        urban_settings=urban_settings,
+        applicable_scales=applicable_scales,
+    )
 
 
 def structural_check(records, sources, places):
@@ -362,6 +1048,7 @@ def structural_check(records, sources, places):
                 f"{path}: applicable_scale {applicable_scale!r} not in "
                 "schema/applicable_scales.yml"
             )
+        errors += parameter_structure_errors(path, rec)
         if kind == "record":
             errors += parameter_provenance_errors(
                 path,
@@ -379,11 +1066,28 @@ def structural_check(records, sources, places):
             if ref not in records:
                 errors.append(f"{path}: uses unresolved reference {ref!r}")
         if rec.get("target") == "construction":
-            for side in ("roof", "wall"):
-                for layer in rec.get("parameters", {}).get(side, []):
-                    mat = layer.get("material")
-                    if isinstance(mat, str) and mat not in records:
-                        errors.append(f"{path}: material ref {mat!r} unresolved")
+            params_map = rec.get("parameters", {})
+            if isinstance(params_map, dict):
+                for side in ("roof", "wall"):
+                    if side not in params_map:
+                        continue
+                    layers = params_map[side]
+                    if not isinstance(layers, list):
+                        errors.append(
+                            f"{path}: parameters.{side} must be a list of layers, "
+                            f"got {type(layers).__name__}"
+                        )
+                        continue
+                    for idx, layer in enumerate(layers):
+                        if not isinstance(layer, dict):
+                            errors.append(
+                                f"{path}: parameters.{side}[{idx}] must be a mapping, "
+                                f"got {type(layer).__name__}"
+                            )
+                            continue
+                        mat = layer.get("material")
+                        if isinstance(mat, str) and mat not in records:
+                            errors.append(f"{path}: material ref {mat!r} unresolved")
         region_ref = rec.get("region_ref")
         if isinstance(region_ref, str) and region_ref.startswith("archetypes/"):
             if region_ref not in records:
@@ -463,34 +1167,145 @@ def image_check(records):
 
 
 def wrap_ref(params, ref_info, ref_overrides=None):
-    """Wrap each leaf value as a RefValue dict, mirroring the exporter.
+    """Attach export citation refs to each citation-bearing parameter.
 
-    Three shapes stay bare because their supy fields are not FlexibleRefValue:
-    WeeklyProfile day fields (daywat/daywatper), the hour dictionaries inside
-    profile sides, and any string/bool. A list of scalars wraps as ONE
-    RefValue holding the whole list (thermal_layers.dz etc.).
+    Numeric scalars and numeric lists wrap as ``{value, ref}`` RefValue dicts
+    (a list of scalars wraps as one RefValue holding the whole list, such as
+    ``thermal_layers.dz``). Scalar DayProfile mappings (``{working_day,
+    holiday}``) keep their day numbers bare and receive a sibling
+    profile-level ``ref``. WeeklyProfile day fields (``daywat``/``daywatper``),
+    standard ``working_day``/``holiday`` HourlyProfile hour dictionaries, and
+    strings/booleans stay bare (extra profile keys outside those containers,
+    such as ``public_holiday``, follow standard leaf wrapping).
     """
     ref_overrides = ref_overrides or {}
 
-    def wrap(node, path="", bare=False):
+    def copy_ref(ref):
+        return dict(ref) if isinstance(ref, dict) else ref
+
+    def wrap(node, path="", bare=False, in_list=False, in_top_context=False):
         if isinstance(node, dict):
-            return {
-                k: wrap(
-                    v,
-                    f"{path}.{k}" if path else str(k),
-                    bare or k in BARE_PARAMETER_CONTAINERS,
+            collision = colliding_numeric_keys(node)
+            if collision is not None:
+                where = f"parameters.{path}" if path else "parameters"
+                raise ValueError(
+                    f"{where} has colliding numeric keys "
+                    f"{collision[0]!r} and {collision[1]!r}"
                 )
-                for k, v in node.items()
-            }
+            if "ref" in node:
+                where = f"parameters.{path}" if path else "parameters"
+                raise ValueError(
+                    f"embedded citation metadata 'ref' is not allowed at {where!r}"
+                )
+            if (
+                not bare
+                and not in_top_context
+                and is_indexed_day_schedule(node)
+                and not is_valid_hourly_profile_mapping(node)
+            ):
+                where = f"parameters.{path}" if path else "parameters"
+                raise ValueError(
+                    f"hourly profile at {where!r} must be a valid indexed "
+                    "day schedule mapping"
+                )
+            if not bare and is_scalar_day_profile_candidate(node):
+                where = f"parameters.{path}" if path else "parameters"
+                if in_list:
+                    raise ValueError(
+                        f"scalar DayProfile is not supported inside a list at {where!r}"
+                    )
+                if not is_scalar_day_profile(node):
+                    raise ValueError(
+                        f"invalid scalar DayProfile at {where!r}: "
+                        "expected finite numeric working_day and holiday"
+                    )
+                if not path:
+                    raise ValueError(
+                        "invalid scalar DayProfile at 'parameters': "
+                        "scalar DayProfile must live under a named parameter field"
+                    )
+                effective_ref = ref_overrides.get(f"parameters.{path}", ref_info)
+                wrapped = dict(node)
+                wrapped["ref"] = copy_ref(effective_ref)
+                return wrapped
+            result = {}
+            for k, v in node.items():
+                child = f"{path}.{k}" if path else str(k)
+                child_top_context = in_top_context or (not path and k == "context")
+                child_bare = bare or k in BARE_PARAMETER_CONTAINERS or child_top_context
+                if not in_top_context and isinstance(k, str) and (
+                    not k or "." in k
+                ):
+                    raise ValueError(
+                        f"parameter key {k!r} at {'parameters.' + child!r} "
+                        "cannot be empty or contain '.'"
+                    )
+                if not in_top_context and k == "legacy":
+                    raise ValueError(
+                        f"parameters.{child} cannot carry 'legacy' "
+                        "(place legacy values under top-level 'legacy:' instead)"
+                    )
+                if isinstance(v, dict) and "ref" in v:
+                    raise ValueError(
+                        "embedded citation metadata 'ref' is not allowed at "
+                        f"{'parameters.' + child!r}"
+                    )
+                if not bare and not child_top_context and k in HOURLY_PROFILE_FIELDS:
+                    if not is_valid_hourly_profile_mapping(v):
+                        raise ValueError(
+                            f"hourly profile field {'parameters.' + child!r} "
+                            "must be an indexed day schedule mapping"
+                        )
+                if not bare and not child_top_context and k in WEEKLY_PROFILE_FIELDS:
+                    if not is_valid_weekly_profile_mapping(v):
+                        raise ValueError(
+                            f"weekly profile field {'parameters.' + child!r} "
+                            "must be a weekday-keyed mapping"
+                        )
+                if not bare and not child_top_context and k in SCALAR_DAY_PROFILE_FIELDS:
+                    if in_list:
+                        raise ValueError(
+                            "scalar DayProfile is not supported inside a list at "
+                            f"{'parameters.' + child!r}"
+                        )
+                    if not is_scalar_day_profile(v):
+                        raise ValueError(
+                            f"invalid scalar DayProfile at {'parameters.' + child!r}: "
+                            "expected finite numeric working_day and holiday"
+                        )
+                result[k] = wrap(
+                    v,
+                    child,
+                    child_bare,
+                    in_list=in_list,
+                    in_top_context=child_top_context,
+                )
+            return result
         if isinstance(node, list):
             if all(v is None or isinstance(v, (int, float)) for v in node):
-                effective_ref = ref_overrides.get(f"parameters.{path}", ref_info)
-                return node if bare else {"value": node, "ref": effective_ref}
-            return [wrap(v, path, bare) for v in node]
+                effective_ref = (
+                    ref_info
+                    if in_list
+                    else ref_overrides.get(f"parameters.{path}", ref_info)
+                )
+                copied = list(node)
+                return copied if bare else {"value": copied, "ref": copy_ref(effective_ref)}
+            return [
+                wrap(
+                    v,
+                    f"{path}.{i}" if path else str(i),
+                    bare,
+                    in_list=True,
+                    in_top_context=in_top_context,
+                )
+                for i, v in enumerate(node)
+            ]
         if bare or node is None or isinstance(node, (str, bool)):
             return node
-        effective_ref = ref_overrides.get(f"parameters.{path}", ref_info)
-        return {"value": node, "ref": effective_ref}
+        effective_ref = (
+            ref_info if in_list else ref_overrides.get(f"parameters.{path}", ref_info)
+        )
+        return {"value": node, "ref": copy_ref(effective_ref)}
 
     return wrap(params)
 
@@ -532,18 +1347,39 @@ def reference_info(rec, sources, override=None):
     }
 
 
-def suews_configuration_fragment(rec, sources):
+def suews_configuration_fragment(rec, sources, places=None):
     """Build the SUEWS configuration fragment emitted for a record."""
+    entry_label = rec.get("record") or rec.get("archetype") or "<entry>"
+    struct_errors = parameter_structure_errors(entry_label, rec)
+    rec_source = rec.get("source")
+    if rec_source is not None and (
+        not isinstance(rec_source, str) or rec_source not in sources
+    ):
+        struct_errors.append(f"{entry_label}: source {rec_source!r} not in sources.yml")
+    if places is not None:
+        rec_place = rec.get("place")
+        if rec_place is not None and (
+            not isinstance(rec_place, str) or rec_place not in places
+        ):
+            struct_errors.append(f"{entry_label}: place {rec_place!r} not in places.yml")
+    struct_errors.extend(
+        parameter_provenance_shape_errors(
+            entry_label, rec, sources=sources, places=places
+        )
+    )
+    if struct_errors:
+        raise ValueError("; ".join(struct_errors))
     ref_info = reference_info(rec, sources)
     ref_overrides = {
         path: reference_info(rec, sources, override)
-        for path, override in rec.get("parameter_provenance", {}).items()
+        for path, override in (rec.get("parameter_provenance") or {}).items()
     }
-    params = {k: v for k, v in rec.get("parameters", {}).items() if k != "context"}
+    raw_params = rec.get("parameters", {})
+    params = {k: v for k, v in raw_params.items() if k != "context"}
     return wrap_ref(params, ref_info, ref_overrides)
 
 
-def supy_check(records, sources):
+def supy_check(records, sources, places=None):
     from supy.data_model.core import human_activity, hydro, ohm, profile, site, surface
 
     class_for = {
@@ -568,33 +1404,89 @@ def supy_check(records, sources):
         if target in ("site", "typology", "material", "construction"):
             continue
         params = rec.get("parameters", {})
-        if not params:
-            continue
-        if target.startswith("profile."):
-            cls = profile.HourlyProfile
-            frag = {
-                k: v for k, v in params.items() if k in ("working_day", "holiday")
-            }
-            if not frag:
-                continue  # placeholder rows live entirely under legacy
-            if len(frag) == 1:
-                # one-sided source data; mirror the present side purely to
-                # exercise the format check (the record itself stays one-sided)
-                only = next(iter(frag.values()))
-                frag = {"working_day": only, "holiday": only}
-        elif target == "ohm_coefficients":
-            cls = class_for[target]
-            frag = suews_configuration_fragment(rec, sources)
-        elif target in class_for:
-            cls = class_for[target]
-            frag = suews_configuration_fragment(rec, sources)
-            # site-level observation config is exported separately
-            frag.pop("soil_observation", None)
-        else:
-            errors.append(f"{path}: unknown target {target!r}")
+        has_record_legacy = isinstance(rec.get("legacy"), dict) and bool(rec["legacy"])
+        if (
+            isinstance(params, dict)
+            and not params
+            and not (isinstance(target, str) and target.startswith("profile."))
+        ):
             continue
         try:
-            cls.model_validate(frag)
+            if not isinstance(params, dict):
+                raise ValueError(
+                    f"parameters must be a mapping, got {type(params).__name__}"
+                )
+            if target.startswith("profile."):
+                cls = profile.HourlyProfile
+                if not params:
+                    if has_record_legacy:
+                        continue  # placeholder rows live entirely under record-level legacy
+                    raise ValueError(
+                        "hourly profile target has empty parameters without legacy data"
+                    )
+                dp_paths = _all_scalar_day_profile_paths(rec)
+                if dp_paths:
+                    raise ValueError(
+                        "hourly profile target cannot carry scalar DayProfile "
+                        f"fields: {sorted(dp_paths)}"
+                    )
+                full_frag = suews_configuration_fragment(rec, sources, places=places)
+                frag = {
+                    k: v for k, v in full_frag.items() if k in ("working_day", "holiday")
+                }
+                if not frag:
+                    if not full_frag and has_record_legacy:
+                        continue  # placeholder rows live entirely under record-level legacy
+                    raise ValueError(
+                        "hourly profile target has no working_day or holiday "
+                        f"profile (found keys {sorted(full_frag)})"
+                    )
+                if len(frag) == 1:
+                    # one-sided source data; mirror the present side purely to
+                    # exercise the format check (the record itself stays one-sided)
+                    only = next(iter(frag.values()))
+                    frag = {"working_day": only, "holiday": only}
+            elif target == "ohm_coefficients":
+                cls = class_for[target]
+                frag = suews_configuration_fragment(rec, sources, places=places)
+            elif target in class_for:
+                cls = class_for[target]
+                frag = suews_configuration_fragment(rec, sources, places=places)
+                # site-level observation config is exported separately
+                frag.pop("soil_observation", None)
+            else:
+                errors.append(f"{path}: unknown target {target!r}")
+                continue
+            expected_dp_refs = []
+            for dp_path in scalar_day_profile_paths(rec):
+                parts = dp_path.removeprefix("parameters.").split(".")
+                frag_node = frag
+                for part in parts:
+                    frag_node = frag_node[part]
+                expected_ref = frag_node["ref"]
+                expected_dp_refs.append(
+                    (
+                        dp_path,
+                        parts,
+                        {
+                            field: expected_ref.get(field)
+                            for field in ("ID", "DOI", "desc")
+                        },
+                    )
+                )
+            validated = cls.model_validate(frag)
+            for dp_path, parts, expected_ref in expected_dp_refs:
+                model_node = validated
+                for part in parts:
+                    model_node = getattr(model_node, part)
+                actual_ref = getattr(model_node, "ref", None)
+                for field, expected_val in expected_ref.items():
+                    actual_val = getattr(actual_ref, field, None)
+                    if actual_val != expected_val:
+                        raise ValueError(
+                            f"{dp_path}: supy did not retain DayProfile ref.{field} "
+                            f"(expected {expected_val!r}, got {actual_val!r})"
+                        )
             n_checked += 1
         except Exception as e:  # noqa: BLE001 - report every failure
             msg = str(e).split("\n")[0:4]
@@ -674,8 +1566,12 @@ def linkage_check(records):
         lai_ref = uses.get("leaf_area_index")
         lgp_ref = uses.get("leaf_growth_power")
         if lai_ref and lgp_ref and lai_ref in records and lgp_ref in records:
-            a = records[lai_ref].get("parameters", {}).get("lai", {}).get("lai_type")
-            b = records[lgp_ref].get("parameters", {}).get("lai", {}).get("lai_type")
+            lai_params = records[lai_ref].get("parameters", {})
+            lgp_params = records[lgp_ref].get("parameters", {})
+            lai_node = lai_params.get("lai", {}) if isinstance(lai_params, dict) else {}
+            lgp_node = lgp_params.get("lai", {}) if isinstance(lgp_params, dict) else {}
+            a = lai_node.get("lai_type") if isinstance(lai_node, dict) else None
+            b = lgp_node.get("lai_type") if isinstance(lgp_node, dict) else None
             if a is not None and b is not None and a != b:
                 warnings.append(
                     f"{path}: mixes LAI records fitted for different equations "
@@ -766,35 +1662,6 @@ def record_parameter_paths(rec):
     if not isinstance(params, dict) or not target:
         return set()
     return set(generalised_paths(params, str(target)))
-
-
-class _UniqueKeyLoader(yaml.SafeLoader):
-    """SafeLoader that refuses duplicate and unhashable mapping keys.
-
-    Plain safe_load keeps the last of two identical keys silently, which
-    would let a registry carry two entries for one path unnoticed.
-    """
-
-
-def _construct_unique_mapping(loader, node, deep=False):
-    seen = set()
-    for key_node, _ in node.value:
-        key = loader.construct_object(key_node, deep=deep)
-        try:
-            duplicate = key in seen
-        except TypeError:
-            raise yaml.constructor.ConstructorError(
-                None, None, f"unhashable key of type {type(key).__name__}",
-                key_node.start_mark) from None
-        if duplicate:
-            raise yaml.constructor.ConstructorError(
-                None, None, f"duplicate key {key!r}", key_node.start_mark)
-        seen.add(key)
-    return yaml.SafeLoader.construct_mapping(loader, node, deep=deep)
-
-
-_UniqueKeyLoader.add_constructor(
-    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _construct_unique_mapping)
 
 
 def load_registry_text(text):
@@ -1105,7 +1972,11 @@ def main():
                     help="treat linkage warnings as errors")
     args = ap.parse_args()
 
-    records, sources, places = load_all()
+    try:
+        records, sources, places = load_all()
+    except yaml.YAMLError as exc:
+        print(f"structural: YAML load error: {exc}", file=sys.stderr)
+        return 1
     errors = structural_check(records, sources, places)
     print(f"structural: {len(records)} files checked, {len(errors)} errors")
     for e in errors[:30]:
@@ -1160,7 +2031,7 @@ def main():
         print(f"  ~ ... and {len(quality) - 40} more")
 
     if args.supy:
-        supy_errors, n = supy_check(records, sources)
+        supy_errors, n = supy_check(records, sources, places=places)
         print(
             "SUEWS configuration validation: "
             f"{n} configuration fragments validated, {len(supy_errors)} errors"
