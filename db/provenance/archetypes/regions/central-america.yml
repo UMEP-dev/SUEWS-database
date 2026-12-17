@@ -1,6 +1,6 @@
 provenance_record: archetypes/regions/central-america
 review_type: composition
-provenance_format_version: '1.0'
+provenance_format_version: '1.1'
 record_revision: sha256:1dcc723e243bd56a78048db7f830e69fed615ce847321b2da06fbeddb45ac71a
 dependency_revisions:
   sources: {}
@@ -31,8 +31,9 @@ dependency_revisions:
     records/profiles/snow-removal/helsinki--jarvi2014--snow-removed-daytime: sha256:838e785647eae5a443863f1dd00b2e8561cc3d02275d189c0b5c31e4a598a78f
     records/surfaces/common/se-england--ward2016--soil: sha256:42602b5fd153d3f5c9a27104534ef10d57d467184995626518c392a22ed9b3e8
 assessment:
-  status: curation_required
-  assessed_at: '2026-12-17T09:29:00Z'
+  status: agent_assessed
+  composition_role: legacy_fallback
+  assessed_at: '2026-12-17T09:55:18Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -58,7 +59,7 @@ assessment:
       note: The composite's name field reads Central America, its region field reads Central America,
         and both agree with the entry path archetypes/regions/central-america. The label names the region
         the default is offered for rather than the provenance of the rows it assembles; where those rows
-        come from is assessed under place.
+        come from is documented under place.
     target:
       conclusion: supported
       evidence_ids:
@@ -109,7 +110,7 @@ assessment:
         explains why these particular rows were chosen. The components' own sources belong to their evidence
         assessments, not to this review.
     place:
-      conclusion: curation_required
+      conclusion: not_applicable
       evidence_ids:
       - component-archetypes-snow-helsinki--snow
       - component-archetypes-surfaces-bldgs-london-uk--central-london-ward-et-al-2016
@@ -124,19 +125,26 @@ assessment:
       - component-records-irrigation-vancouver--unreferenced
       - component-records-profiles-snow-removal-helsinki--jarvi2014--snow-removed-daytime
       - component-records-surfaces-common-se-england--ward2016--soil
-      note: 'db/places.yml resolves each component''s place, and a place chains to a region through its
-        country''s region_ref in db/archetypes/countries. On that chain none of the thirteen components
-        belongs to Central America: london, swindon, se-england and helsinki chain to archetypes/regions/northern-europe;
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      note: 'Classified as a retained legacy routing fallback (composition_role: legacy_fallback) under
+        the 16 December 2026 maintainer ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594):
+        this composition makes no claim of geographical applicability or regional representativeness,
+        so place is not applicable at the composition level. Each component keeps its own declared place.
+        db/places.yml resolves each component''s place, and a place chains to a region through its country''s
+        region_ref in db/archetypes/countries. On that chain none of the thirteen components belongs to
+        Central America: london, swindon, se-england and helsinki chain to archetypes/regions/northern-europe;
         vancouver chains to archetypes/regions/north-america; and generic carries no country field at
         all. Nine of the thirteen components resolve to the single country united-kingdom, and the koppen
         classes db/places.yml records are Cfb for london, swindon, se-england and vancouver, and Dfb for
         helsinki. Nor is there an alternative to reach for: no entry in the database whose place chains
         to Central America carries a land-cover, anthropogenic, irrigation, conductance, snow or soil
         value, the only entries on that chain being seven profile.human-activity and seven profile.traffic
-        records, which the country layer uses and this composite does not. Whether rows from these places
-        may stand as the Central America default is a decision a maintainer has to take and record.'
+        records, which the country layer uses and this composite does not. Under the legacy_fallback classification,
+        these cross-region components are retained for routing continuity only, and any future replacement
+        would be a separate curation decision.'
     representativeness:
-      conclusion: curation_required
+      conclusion: not_applicable
       evidence_ids:
       - component-archetypes-snow-helsinki--snow
       - component-archetypes-surfaces-bldgs-london-uk--central-london-ward-et-al-2016
@@ -151,18 +159,24 @@ assessment:
       - component-records-irrigation-vancouver--unreferenced
       - component-records-profiles-snow-removal-helsinki--jarvi2014--snow-removed-daytime
       - component-records-surfaces-common-se-england--ward2016--soil
-      note: The composite is the default for a whole region, but ten of its thirteen distinct components
-        are classed city and one is classed site (the London anthropogenic record, occupying one of the
-        thirteen slot positions), while only records/surfaces/common/se-england--ward2016--soil is classed
-        regional. The remaining one, records/conductance/generic--ward2016, reads generic with place generic
-        and the name Ward et al. (2016) generic surface conductance parameterisation (gsModel=2). docs/FORMAT.md
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      note: 'Classified as a retained legacy routing fallback (composition_role: legacy_fallback) under
+        the 16 December 2026 maintainer ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594):
+        no regional representativeness is asserted or established for this assembly, so representativeness
+        is not applicable at the composition level. Each component keeps its own declared representativeness.
+        The composite is the default for a whole region, but ten of its thirteen distinct components are
+        classed city and one is classed site (the London anthropogenic record, occupying one of the thirteen
+        slot positions), while only records/surfaces/common/se-england--ward2016--soil is classed regional.
+        The remaining one, records/conductance/generic--ward2016, reads generic with place generic and
+        the name Ward et al. (2016) generic surface conductance parameterisation (gsModel=2). docs/FORMAT.md
         defines representativeness as how far a value travels, site through city, regional and generic,
         precisely so that a rooftop measurement and a value offered as typical of a region are no longer
         indistinguishable. A site or city row placed in a region default travels further than its own
         declaration allows, and that mismatch applies here to every land-cover surface, to the anthropogenic,
-        irrigation and snow slots and to the single remaining profile slot (snow_clearing). Whether that
-        is acceptable as a stated fallback, or whether these entries should be reclassified or replaced,
-        is a maintainer decision.
+        irrigation and snow slots and to the single remaining profile slot (snow_clearing). Under the
+        legacy_fallback classification, those narrower component scales are disclosed rather than claimed
+        to represent the region.'
     method:
       conclusion: supported
       evidence_ids:
@@ -182,7 +196,7 @@ assessment:
       note: The composite selects existing entries and maps them into slots; it computes nothing and derives
         no value from its components, and it declares no parameters block of its own.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-archetypes-snow-helsinki--snow
       - component-archetypes-surfaces-bldgs-london-uk--central-london-ward-et-al-2016
@@ -197,6 +211,8 @@ assessment:
       - component-records-irrigation-vancouver--unreferenced
       - component-records-profiles-snow-removal-helsinki--jarvi2014--snow-removed-daytime
       - component-records-surfaces-common-se-england--ward2016--soil
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
       note: 'The composite fills all seven land_cover surfaces together with the anthropogenic_emissions,
         irrigation, soil, snow and conductance slots and the single remaining profile slot (snow_clearing);
         the formerly crossed water_use_manual and water_use_automatic profile slots have been removed.
@@ -207,9 +223,14 @@ assessment:
         references this entry. Within the regional layer the assembly fills thirteen reference positions
         (omitting the two removed water-use profile slots). It is not unique. Its uses and legacy blocks
         are identical to those of eleven other region defaults, so the twenty-two-entry region vocabulary
-        carries only seven distinct compositions. scripts/check_db.py reports duplicate value sets only
-        for paths beginning records/, so this duplication is invisible to make check. A maintainer has
-        to decide whether these entries should be differentiated or documented as deliberately identical.'
+        carries only seven distinct compositions (group sizes 12/4/2/1/1/1/1 across the 22 region defaults
+        (229 country archetypes in total)). scripts/check_db.py reports duplicate value sets only for
+        paths beginning records/, so this duplication is invisible to make check. Under the 16 December
+        2026 maintainer ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594)
+        and composition_role: legacy_fallback, this entry''s routing identity and completeness are supported:
+        it shares its assembled uses and legacy blocks with the eleven siblings listed in related_records
+        (the 12-region group), and that shared assembly is explicitly disclosed rather than treated as
+        distinct regional data.'
       related_records:
       - archetypes/regions/central-africa
       - archetypes/regions/central-south-america
@@ -289,11 +310,11 @@ assessment:
     role: component
     note: Fills soil. The entry declares target land_cover.common, place se-england and representativeness
       regional.
-  scientific_note: The Central America default draws six of its seven land-cover surfaces from London,
+  scientific_note: 'The Central America default draws six of its seven land-cover surfaces from London,
     the seventh from Swindon, its soil from SE England and its anthropogenic set from London, putting
     nine of the thirteen components in one country, united-kingdom; the snow set and its clearing profile
-    come from Helsinki and the irrigation set from Vancouver. Following each component's place through
-    its country's region_ref, not one chains to Central America, and the database holds no land-cover,
+    come from Helsinki and the irrigation set from Vancouver. Following each component''s place through
+    its country''s region_ref, not one chains to Central America, and the database holds no land-cover,
     anthropogenic, irrigation, conductance, snow or soil entry that does; the only Central America-chaining
     entries are seven traffic and seven human-activity profiles the country layer uses. Worth noting that
     the Vancouver irrigation set sits one region away, in North America, rather than in the region itself.
@@ -307,8 +328,11 @@ assessment:
     compares value sets only under records/. Beyond this entry, all twenty-two region defaults take archetypes/snow/helsinki--snow
     while archetypes/snow/suews--no-snow exists with target snow and is referenced by none of them, though
     it carries no melt parameters and its legacy block holds -999 for its melt, density and albedo-decay
-    fields. The components' own values remain subject to their evidence assessments; this review does
-    not revisit them.
-  evidence_revision: sha256:6c8d8d1648b1f7aaf7b3748446fe9ee4eacefbc5ff8f0dfa36dc2bb604975161
+    fields. The components'' own values remain subject to their evidence assessments; this review does
+    not revisit them. Following the 16 December 2026 maintainer ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
+    this sidecar records composition_role: legacy_fallback (format version 1.1) with place and representativeness
+    not_applicable and identity supported for routing completeness; any future component replacement would
+    be a separate curation decision.'
+  evidence_revision: sha256:f0ae386ea7aa09b4b1e39cca941d3c8fcdc25d170fe0cddf4ff10297919e92cf
 verification:
   attestations: []

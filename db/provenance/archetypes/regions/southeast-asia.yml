@@ -1,6 +1,6 @@
 provenance_record: archetypes/regions/southeast-asia
 review_type: composition
-provenance_format_version: '1.0'
+provenance_format_version: '1.1'
 record_revision: sha256:34d9e5fc1351a4eb00e238abac962635c4398e04ca42a1e42e01dbf35f35e7a1
 dependency_revisions:
   sources: {}
@@ -23,8 +23,9 @@ dependency_revisions:
     records/profiles/snow-removal/helsinki--jarvi2014--snow-removed-daytime: sha256:838e785647eae5a443863f1dd00b2e8561cc3d02275d189c0b5c31e4a598a78f
     records/surfaces/common/se-england--ward2016--soil: sha256:42602b5fd153d3f5c9a27104534ef10d57d467184995626518c392a22ed9b3e8
 assessment:
-  status: curation_required
-  assessed_at: '2026-12-17T09:29:00Z'
+  status: agent_assessed
+  composition_role: legacy_fallback
+  assessed_at: '2026-12-17T09:55:18Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -50,7 +51,7 @@ assessment:
       note: The name field reads 'Southeast Asia' and the region field reads 'Southeast Asia', both agreeing
         with the entry path archetypes/regions/southeast-asia. The entry assembles the regional default
         configuration inherited by the 12 country archetypes whose region_ref names it, so a region label
-        identifies what it actually assembles.
+        identifies the fallback route it serves rather than the provenance of its components.
     target:
       conclusion: supported
       evidence_ids:
@@ -99,7 +100,7 @@ assessment:
         for a region-scale default; the uses block is the only statement of what a region inherits. The
         components' own sources belong to their evidence assessments, not to this review.
     place:
-      conclusion: curation_required
+      conclusion: not_applicable
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -114,7 +115,13 @@ assessment:
       - component-archetypes-surfaces-dectr-beijing-china-mixed-deciduous-trees
       - component-archetypes-surfaces-water-swindon-uk-water
       - component-records-profiles-snow-removal-helsinki-jarvi2014-snow-removed-daytime
-      note: 'No component carries a place that the country archetypes assign to archetypes/regions/southeast-asia,
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      note: 'Classified as a retained legacy routing fallback (composition_role: legacy_fallback) under
+        the 16 December 2026 maintainer ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594):
+        this composition makes no claim of geographical applicability or regional representativeness,
+        so place is not applicable at the composition level. Each component keeps its own declared place.
+        No component carries a place that the country archetypes assign to archetypes/regions/southeast-asia,
         the composite that twelve countries from Myanmar and Thailand to Indonesia and the Philippines
         defer to. Five of the seven land_cover slots take Beijing archetypes: paved, bldgs, grass, evetr
         and dectr all carry place beijing, which places.yml gives country china and region_ref assigns
@@ -127,10 +134,11 @@ assessment:
         carries place generic, a row that names no country at all. The snow slot takes archetypes/snow/helsinki--snow,
         place helsinki; the database also holds archetypes/snow/se-england--not-used, classed regional,
         and archetypes/snow/suews--no-snow, classed generic, so a Helsinki snow parameterisation is one
-        choice of three rather than the only one available. A maintainer must decide whether Beijing surfaces
-        are an accepted stand-in for Southeast Asia or a gap to be filled.'
+        choice of three rather than the only one available. Under the legacy_fallback classification,
+        the Beijing surfaces are retained for routing continuity only; any future replacement would be
+        a separate curation decision.'
     representativeness:
-      conclusion: curation_required
+      conclusion: not_applicable
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -145,19 +153,27 @@ assessment:
       - component-archetypes-surfaces-dectr-beijing-china-mixed-deciduous-trees
       - component-archetypes-surfaces-water-swindon-uk-water
       - component-records-profiles-snow-removal-helsinki-jarvi2014-snow-removed-daytime
-      note: 'The composite declares no representativeness of its own and stands as the default for the
-        12 countries whose country archetypes carry region_ref archetypes/regions/southeast-asia, so it
-        operates at regional scale. Of its 13 distinct components, 10 are classed city, 1 is classed site
-        (the London anthropogenic record, occupying one of the thirteen slot positions), records/surfaces/common/se-england--ward2016--soil
-        is classed regional and records/conductance/generic--ward2016 is classed generic. Every land_cover
-        slot and the snow slot is therefore filled by a single-city archetype presented, with nothing
-        in the entry saying so, as the value a whole region inherits. The choice is not forced: the database
-        holds surface archetypes classed regional for land_cover.bldgs (seven of them) and land_cover.paved
-        (one), and a regional snow archetype in archetypes/snow/se-england--not-used, although for land_cover.bsoil,
-        land_cover.dectr, land_cover.evetr, land_cover.grass and land_cover.water no archetype in the
-        database is classed regional (all bsoil, dectr, evetr and water archetypes are classed city, and
-        the grass archetypes are classed city or site). A maintainer must decide whether site and city
-        rows may carry a regional default or whether the generalisation should be recorded.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      note: 'Classified as a retained legacy routing fallback (composition_role: legacy_fallback) under
+        the 16 December 2026 maintainer ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594):
+        no regional representativeness is asserted or established for this assembly, so representativeness
+        is not applicable at the composition level. Each component keeps its own declared representativeness.
+        The composite declares no representativeness of its own and serves as the fallback route for the
+        12 countries whose country archetypes carry region_ref archetypes/regions/southeast-asia, without
+        claiming regional-scale representativeness. Of its 13 distinct components, 10 are classed city,
+        1 is classed site (the London anthropogenic record, occupying one of the thirteen slot positions),
+        records/surfaces/common/se-england--ward2016--soil is classed regional and records/conductance/generic--ward2016
+        is classed generic. Every land_cover slot and the snow slot is therefore filled by a single-city
+        archetype inherited as a regional fallback (this provenance sidecar records composition_role:
+        legacy_fallback; the canonical YAML carries no representativeness field). The choice is not forced:
+        the database holds surface archetypes classed regional for land_cover.bldgs (seven of them) and
+        land_cover.paved (one), and a regional snow archetype in archetypes/snow/se-england--not-used,
+        although for land_cover.bsoil, land_cover.dectr, land_cover.evetr, land_cover.grass and land_cover.water
+        no archetype in the database is classed regional (all bsoil, dectr, evetr and water archetypes
+        are classed city, and the grass archetypes are classed city or site). Under the legacy_fallback
+        classification, those narrower component scales are disclosed rather than claimed to represent
+        the region.'
     method:
       conclusion: supported
       evidence_ids:
@@ -177,7 +193,7 @@ assessment:
       note: The entry maps existing records and archetypes into slots, computes nothing and declares no
         parameter overrides of its own, so assembled is the right method.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-records-anthropogenic-london-ward2016
       - component-records-irrigation-vancouver-unreferenced
@@ -192,6 +208,8 @@ assessment:
       - component-archetypes-surfaces-dectr-beijing-china-mixed-deciduous-trees
       - component-archetypes-surfaces-water-swindon-uk-water
       - component-records-profiles-snow-removal-helsinki-jarvi2014-snow-removed-daytime
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
       note: 'The composite fills thirteen reference positions in the regional layer: anthropogenic_emissions,
         irrigation, soil, snow and conductance, all seven land_cover slots and the snow-clearing profile
         (the formerly crossed water_use_manual and water_use_automatic profile slots have been removed).
@@ -205,8 +223,12 @@ assessment:
         archetypes/regions/eastern-asia and archetypes/regions/south-central-asia. Four Asian region defaults
         hand their countries the same components, so at this layer the database draws no distinction between
         them, and the Beijing surfaces that are in-region for eastern-asia are inherited unchanged by
-        the other three. A maintainer must decide whether that is intended or whether the four should
-        diverge.'
+        the other three. Across all 22 region defaults, this belongs to the 4-region shared assembly within
+        the seven distinct compositions (group sizes 12/4/2/1/1/1/1 across the 22 region defaults (229
+        country archetypes in total)). Under the 16 December 2026 maintainer ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594)
+        and composition_role: legacy_fallback, this entry''s routing identity and completeness are supported
+        with its three identical siblings listed in related_records rather than presented as distinct
+        regional data.'
       related_records:
       - archetypes/regions/central-asia
       - archetypes/regions/eastern-asia
@@ -278,7 +300,7 @@ assessment:
     note: Fills profiles.snow_clearing. The entry declares target profile.snow-removal, attaches_to snow.snow_profile_24hr,
       place helsinki, representativeness city, source unreferenced and method assumed; its evidence review
       identifies an archived Helsinki application schedule.
-  scientific_note: The Southeast Asia default is the same file as central-asia, eastern-asia and south-central-asia
+  scientific_note: 'The Southeast Asia default is the same file as central-asia, eastern-asia and south-central-asia
     once archetype, name, region and legacy_id are set aside, so Indonesia, Malaysia, the Philippines,
     Singapore, Thailand, Viet Nam and six more inherit exactly what China and Mongolia inherit. Its land
     cover is five Beijing archetypes plus London bare soil and Swindon water; its soil, snow, snow-clearing
@@ -288,9 +310,13 @@ assessment:
     and profiles.water_use_automatic slots have been removed (all four existing water-use profile records
     remain preserved); with uses.irrigation still pointing to records/irrigation/vancouver--unreferenced,
     omitting wuprofm_24hr and wuprofa_24hr defaults to a uniform 1/24 hourly profile in SuPy, whereas
-    direct Rust YAML ingestion may leave them zero-initialised. The city-scale and site-scale representativeness
-    of eleven of the thirteen distinct components (ten city, one site) rounds out a file that needs curation
-    of its selection rather than correction of any value.
-  evidence_revision: sha256:523a671625a18175a7e1f14294e6fd615fc2f4a93b9bd9e80fd70e0fd254fb94
+    direct Rust YAML ingestion may leave them zero-initialised. Eleven of the thirteen distinct components
+    declare city-scale (ten) or site-scale (one) representativeness; this review records the entry as
+    a retained legacy fallback without revisiting the components'' own values. Following the 16 December
+    2026 maintainer ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
+    this sidecar records composition_role: legacy_fallback (format version 1.1) with place and representativeness
+    not_applicable and identity supported for routing completeness; any future component replacement would
+    be a separate curation decision.'
+  evidence_revision: sha256:3e96cd4982bd286b0f87aa1b92b907246c11095ec17d3210adf1a310614d9081
 verification:
   attestations: []
