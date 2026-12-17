@@ -64,8 +64,37 @@ class ExportCompatibilityTests(unittest.TestCase):
             {"paved", "bldgs", "bsoil", "grass", "evetr", "dectr", "water"},
         )
         self.assertIn("snow_profile_24hr", fragment["snow"])
-        self.assertIn("working_day", fragment["irrigation"]["wuprofm_24hr"])
-        self.assertIn("holiday", fragment["irrigation"]["wuprofa_24hr"])
+        self.assertIn("irrigation", fragment)
+        self.assertNotIn("wuprofm_24hr", fragment["irrigation"])
+        self.assertNotIn("wuprofa_24hr", fragment["irrigation"])
+
+    def test_all_region_exports_omit_dropped_water_use_profiles(self):
+        records, sources, _ = load_all()
+        regions = sorted(
+            path for path in records if path.startswith("archetypes/regions/")
+        )
+        self.assertEqual(len(regions), 22)
+        for path in regions:
+            with self.subTest(region=path):
+                uses = records[path]["uses"]
+                self.assertEqual(
+                    uses["irrigation"], "records/irrigation/vancouver--unreferenced"
+                )
+                self.assertIn("snow_clearing", uses["profiles"])
+                self.assertNotIn("water_use_manual", uses["profiles"])
+                self.assertNotIn("water_use_automatic", uses["profiles"])
+                fragment = assemble(path, records, sources)
+                self.assertIn("irrigation", fragment)
+                self.assertNotIn("wuprofm_24hr", fragment["irrigation"])
+                self.assertNotIn("wuprofa_24hr", fragment["irrigation"])
+
+        for preserved in (
+            "records/profiles/water-use-manual/los-angeles--loridan2011--old-code-11",
+            "records/profiles/water-use-manual/vancouver--unreferenced--old-code-10",
+            "records/profiles/water-use-manual/generic--ward2016--when-not-used",
+            "records/profiles/water-use-automatic/los-angeles--lindberg2013--old-code-12",
+        ):
+            self.assertIn(preserved, records)
 
     def test_construction_designations_are_preserved_in_direct_exports(self):
         records, sources, _ = load_all()
