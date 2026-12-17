@@ -1532,7 +1532,11 @@ def params_table(params, target, muted=False, linked=True, rec=None,
             for path, override in (rec or {}).get(
                 "parameter_provenance", {}
             ).items()
-            if path == row_path or path.startswith(row_path + ".")
+            if (
+                path == row_path
+                or path.startswith(row_path + ".")
+                or row_path.startswith(path + ".")
+            )
         ]
         grouped_overrides = defaultdict(list)
         for path, override in matching_overrides:

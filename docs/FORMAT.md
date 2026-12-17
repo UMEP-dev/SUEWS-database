@@ -134,10 +134,14 @@ Envelope fields:
 
   Overrides are canonical data: they change record and evidence revisions and
   travel into the model-ready fragment. `make check` accepts only exact leaves
-  that can carry a SUEWS `RefValue`, registered sources and places, and the
-  controlled method and scope vocabularies. Do not use an override to make an
-  uncertain citation look precise. Source roles, evidence locators, and the
-  review conclusion still belong in the provenance sidecar, whose
+  that can carry a SUEWS `RefValue`, scalar `DayProfile` mappings
+  (`working_day` and `holiday` with numeric or `null` values, excluding hourly
+  and weekly profiles), registered sources and places, and the controlled
+  method and scope vocabularies. A scalar `DayProfile` keeps its `working_day`
+  and `holiday` values bare and exports a sibling profile-level `ref`;
+  `source_bounds` still require a numeric scalar leaf. Do not use an override
+  to make an uncertain citation look precise. Source roles, evidence locators,
+  and the review conclusion still belong in the provenance sidecar, whose
   `parameter_paths` explain why each canonical override is justified. The
   assessment's `method` remains the record-level default; its method finding
   must explicitly review any per-leaf method overrides and cite the evidence
@@ -295,7 +299,13 @@ therefore document partial evidence before a separate record PR adds matching
 `parameter_source` whose source matches that leaf's effective canonical source.
 An unscoped evidence item covers the complete tuple; once any leaf has a
 different source, the evidence items must be scoped so they do not overclaim
-other leaves.
+other leaves. Once a record declares `parameter_provenance` on any scalar
+`DayProfile`, every scalar `DayProfile` on that record must have matching
+`parameter_source` coverage on each present day side (`working_day` and
+`holiday`), via either a profile-level path, an ancestor path, or matching
+day-level paths; records whose `parameter_provenance` covers only non-profile
+scalar leaves keep their existing non-profile coverage rule until they adopt a
+profile-level override.
 
 For a value with an external source, the matching `parameter_source` may be a
 publication or pinned configuration artifact that states or derives the exact
@@ -913,9 +923,9 @@ which pastes directly into a SUEWS YAML configuration under the path named
 by `target` (`sites[].properties.land_cover.bldgs` here). The citation
 travels with the value into the user's config. Where declared, the controlled
 urban setting is included between place and representativeness in `ref.desc`.
-Where a record declares `parameter_provenance`, the affected value instead
-carries its effective field-level source and scope; all other values retain the
-record-level citation. The record page labels those fields explicitly and the
+Where a record declares `parameter_provenance`, the affected value (or scalar
+`DayProfile`, via its sibling `ref`) instead carries its effective field-level
+source and scope; all other values retain the record-level citation. The record page labels those fields explicitly and the
 source page lists records that cite a publication through either route.
 This is verified end to end:
 `make validate` checks every fragment against the supy data model

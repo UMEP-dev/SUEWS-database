@@ -16,7 +16,7 @@ import rfc8785
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 
-from check_db import export_ref_leaf_paths
+from check_db import export_day_profile_paths, export_ref_leaf_paths
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -240,17 +240,30 @@ def _parameter_source_aligned(record, assessment):
             item.get("source") == source and not item.get("parameter_paths")
             for item in parameter_sources
         )
+    overrides = record.get("parameter_provenance", {})
+    day_profiles = export_day_profile_paths(record)
+    enforce_day_profiles = any(path in day_profiles for path in overrides)
     for path, source, method in _effective_leaf_metadata(record, assessment):
-        covering = [
-            item for item in parameter_sources if _evidence_covers_path(item, path)
-        ]
+        if path in day_profiles and not enforce_day_profiles:
+            continue
         if method not in EXTERNAL_METHODS | INTERNAL_METHODS:
             return False
-        if source == "unreferenced":
-            if method not in INTERNAL_METHODS or covering:
+        targets = (
+            [f"{path}.{day}" for day in day_profiles[path]]
+            if path in day_profiles
+            else [path]
+        )
+        for target in targets:
+            covering = [
+                item
+                for item in parameter_sources
+                if _evidence_covers_path(item, target)
+            ]
+            if source == "unreferenced":
+                if method not in INTERNAL_METHODS or covering:
+                    return False
+            elif not covering or any(item.get("source") != source for item in covering):
                 return False
-        elif not covering or any(item.get("source") != source for item in covering):
-            return False
     return True
 
 
