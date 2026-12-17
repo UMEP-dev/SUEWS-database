@@ -22,6 +22,7 @@ from pathlib import Path
 import yaml
 
 from check_db import (  # noqa: F401
+    is_scalar_day_profile,
     load_all,
     suews_configuration_fragment,
     wrap_ref,
@@ -38,10 +39,25 @@ class PlainDumper(yaml.SafeDumper):
         return True
 
 
+def _is_exported_day_profile(value):
+    """Whether value is an exported scalar DayProfile carrying a sibling ref."""
+    return (
+        isinstance(value, dict)
+        and "ref" in value
+        and is_scalar_day_profile({k: v for k, v in value.items() if k != "ref"})
+    )
+
+
 def deep_merge(base, extra):
     """Merge extra into base, extra winning on conflicts."""
     for k, v in extra.items():
-        if isinstance(v, dict) and isinstance(base.get(k), dict):
+        if (
+            k != "ref"
+            and isinstance(v, dict)
+            and isinstance(base.get(k), dict)
+            and not _is_exported_day_profile(v)
+            and not _is_exported_day_profile(base[k])
+        ):
             deep_merge(base[k], v)
         else:
             base[k] = v

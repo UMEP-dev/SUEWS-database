@@ -65,6 +65,7 @@ PARAMETER_PROVENANCE_FIELDS = {
     "source_bounds",
 }
 BARE_PARAMETER_CONTAINERS = {"daywat", "daywatper", "working_day", "holiday"}
+DAY_PROFILE_KEYS = ("working_day", "holiday")
 
 
 def load_urban_settings():
@@ -184,12 +185,53 @@ def iter_uses(uses):
             yield v
 
 
+def is_scalar_day_profile(node):
+    """Whether node is a scalar DayProfile mapping (working_day/holiday)."""
+    return (
+        isinstance(node, dict)
+        and bool(node)
+        and set(node).issubset(DAY_PROFILE_KEYS)
+        and all(
+            value is None
+            or (isinstance(value, (int, float)) and not isinstance(value, bool))
+            for value in node.values()
+        )
+    )
+
+
+def export_day_profile_paths(rec):
+    """Return scalar DayProfile paths mapped to their present day keys."""
+    profiles = {}
+
+    def visit(node, path="", bare=False):
+        if not isinstance(node, dict):
+            return
+        if path and not bare and is_scalar_day_profile(node):
+            profiles[f"parameters.{path}"] = tuple(
+                key for key in DAY_PROFILE_KEYS if key in node
+            )
+            return
+        for key, value in node.items():
+            child = f"{path}.{key}" if path else str(key)
+            visit(
+                value,
+                child,
+                bare or key in BARE_PARAMETER_CONTAINERS or key == "context",
+            )
+
+    visit(rec.get("parameters", {}))
+    return profiles
+
+
 def export_ref_leaf_paths(rec):
-    """Return exact parameter paths that the exporter wraps as RefValues."""
+    """Return exact parameter paths that carry an export citation."""
     paths = set()
 
     def visit(node, path="", bare=False):
         if isinstance(node, dict):
+            if path and not bare and is_scalar_day_profile(node):
+                paths.add(f"parameters.{path}")
+                return
             for key, value in node.items():
                 child = f"{path}.{key}" if path else str(key)
                 visit(
@@ -467,13 +509,23 @@ def wrap_ref(params, ref_info, ref_overrides=None):
 
     Three shapes stay bare because their supy fields are not FlexibleRefValue:
     WeeklyProfile day fields (daywat/daywatper), the hour dictionaries inside
-    profile sides, and any string/bool. A list of scalars wraps as ONE
-    RefValue holding the whole list (thermal_layers.dz etc.).
+    profile sides, and any string/bool. Scalar DayProfile mappings
+    (working_day/holiday with numeric or None values) keep their day values
+    bare and receive a sibling profile-level ``ref``. A list of scalars wraps
+    as ONE RefValue holding the whole list (thermal_layers.dz etc.).
     """
     ref_overrides = ref_overrides or {}
 
     def wrap(node, path="", bare=False):
         if isinstance(node, dict):
+            if path and not bare and is_scalar_day_profile(node):
+                effective_ref = ref_overrides.get(f"parameters.{path}", ref_info)
+                copied_ref = (
+                    dict(effective_ref)
+                    if isinstance(effective_ref, dict)
+                    else effective_ref
+                )
+                return {**node, "ref": copied_ref}
             return {
                 k: wrap(
                     v,
