@@ -69,7 +69,7 @@ Envelope fields:
   water, or `common` for surface-agnostic sets such as soils), `snow`,
   `conductance`, `irrigation`, `anthropogenic_emissions`,
   `profile.<kind>`, or the repo-local types `ohm_coefficients`, `material`,
-  `construction`.
+  `construction`, `mixed_thermal_layers`.
 - `place` + `representativeness` — where the values are from and how far
   they travel. A rooftop measurement (`site`) and a value offered as typical
   of a region (`regional`) are no longer indistinguishable.
@@ -748,6 +748,22 @@ Implementation evidence:
 - [UMEP horizontal aggregation](https://github.com/UMEP-dev/UMEP/blob/0a4b7f97391ac1b9188ee49aa76f078bb3d389de/suews_prepare_database/Utilities/db_functions.py#L401-L612)
   and its [roof/wall thermal-input caller](https://github.com/UMEP-dev/UMEP/blob/0a4b7f97391ac1b9188ee49aa76f078bb3d389de/suews_prepare_database/Utilities/ssParms.py#L568-L589).
 - [SUEWS material-layer conventions and method-specific use](https://github.com/UMEP-dev/SUEWS/blob/ac1e4964b450de738ff38f894d61b7e146ab1ce1/docs/source/inputs/yaml/layer-conventions.rst).
+
+### Mixed thermal layers
+
+The repo-local target `mixed_thermal_layers` holds a layered thermal profile
+(`thermal_layers.dz`, `k`, `rho_cp`) whose published source averages or
+combines more than one SUEWS land-cover class (for example, a combined road and
+vegetated-soil ground element). Because SUEWS has no `mixed` or `common` key
+under `land_cover`, these records stay outside direct `land_cover.<surface>`
+export and are skipped during `make validate` (`--supy`), analogous to
+`construction`. When a migrated record is retargeted to `mixed_thermal_layers`
+to preserve its stable file path under `records/surfaces/<surface>/`, the site
+derives the land-cover facet from `target` before the directory name so it does
+not appear under that single surface. Exporting a record directly retains its
+local fields with citation wrappers as reference evidence rather than a
+paste-ready SUEWS configuration fragment, and archetype assembly skips any
+`uses:` entry pointing to `mixed_thermal_layers`.
 
 ## Parameter classification
 

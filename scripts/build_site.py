@@ -52,6 +52,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_db import (  # noqa: E402
+    LOCAL_TARGETS,
     effective_classification,
     family_of,
     generalise_segment,
@@ -486,7 +487,13 @@ def provenance_state(sidecar, policy, record=None):
 
 def doc_url(target, dotted):
     """Docs page + anchor for one parameter path, or None for repo-local."""
-    if not target or target in ("material", "construction", "typology", "site"):
+    if not target or target in (
+        "material",
+        "construction",
+        "mixed_thermal_layers",
+        "typology",
+        "site",
+    ):
         return None
     if target.startswith("profile."):
         # a profile's own leaves are working_day.<hour> / holiday.<hour>
@@ -1247,12 +1254,14 @@ def geo_of(rec, places):
 
 
 def surface_of(path, rec):
-    parts = path.split("/")
-    if len(parts) > 2 and parts[2] in SURFACES:
-        return parts[2]
     target = str(rec.get("target") or "")
     if target.startswith("land_cover."):
         return target.split(".")[1]
+    if target in LOCAL_TARGETS:
+        return None
+    parts = path.split("/")
+    if len(parts) > 2 and parts[2] in SURFACES:
+        return parts[2]
     return None
 
 
@@ -2540,6 +2549,14 @@ def record_page(
                     "#construction-insulation-layer-selectors\">"
                     "Indexing, export behaviour and limitations</a>.</p>"
                 )
+            elif rec.get("target") == "mixed_thermal_layers":
+                main.append(
+                    "<p class=\"crumbs\">Repository-local mixed thermal-layer "
+                    "record combining multiple surface classes; not a direct "
+                    "<code>land_cover.&lt;surface&gt;</code> SUEWS parameter "
+                    f"set. <a href=\"{REPO_URL}/blob/{BUILD_REF}/docs/FORMAT.md"
+                    "#mixed-thermal-layers\">Format and export notes</a>.</p>"
+                )
             else:
                 main.append(
                         "<p class=\"crumbs\">Names follow the SUEWS YAML "
@@ -2599,6 +2616,14 @@ def record_page(
                     "<p class=\"crumbs\">Local fields with citation wrappers. "
                     "This is not a model-ready fragment: the exporter does not "
                     "compile constructions into SUEWS thermal layers.</p>"
+                )
+            elif rec.get("target") == "mixed_thermal_layers":
+                main.append(
+                    "<h3>Mixed thermal-layers record export</h3>"
+                    "<p class=\"crumbs\">Local fields with citation wrappers. "
+                    "This is not a model-ready fragment: SUEWS has no mixed "
+                    "land-cover key, so do not paste this directly under a "
+                    "single <code>land_cover.&lt;surface&gt;</code> path.</p>"
                 )
             else:
                 main.append("<h3>Model-ready fragment</h3>"

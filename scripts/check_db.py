@@ -52,7 +52,13 @@ APPLICABLE_SCALES_FILE = ROOT / "schema" / "applicable_scales.yml"
 FAMILIES_FILE = ROOT / "schema" / "families.yml"
 
 # Repo-local record targets that have no supy class
-LOCAL_TARGETS = {"material", "construction", "typology", "ohm_coefficients"}
+LOCAL_TARGETS = {
+    "material",
+    "construction",
+    "mixed_thermal_layers",
+    "typology",
+    "ohm_coefficients",
+}
 PARAMETER_METHODS = {"measured", "fitted", "literature", "calculated", "assumed"}
 REPRESENTATIVENESS = {"site", "city", "regional", "generic"}
 PARAMETER_PROVENANCE_FIELDS = {
@@ -617,7 +623,13 @@ def supy_check(records, sources):
     n_checked = 0
     for path, rec in records.items():
         target = rec.get("target")
-        if target in ("site", "typology", "material", "construction"):
+        if target in (
+            "site",
+            "typology",
+            "material",
+            "construction",
+            "mixed_thermal_layers",
+        ):
             continue
         params = rec.get("parameters", {})
         if not params:

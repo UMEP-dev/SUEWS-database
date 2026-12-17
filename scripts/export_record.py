@@ -137,6 +137,13 @@ def assemble(path, records, sources, depth=0):
             # parameter; it stays a reference (visible under uses:) rather
             # than entering the fragment
             continue
+        elif slot == "mixed_thermal_layers" or (
+            isinstance(ref, str)
+            and records.get(ref, {}).get("target") == "mixed_thermal_layers"
+        ):
+            # combined multi-surface thermal layers have no flat SUEWS
+            # land_cover key; keep them as references rather than merging
+            continue
         elif isinstance(ref, str) and ref in records:
             deep_merge(
                 fragment, {slot: assemble(ref, records, sources, depth + 1)}
@@ -168,9 +175,14 @@ def main():
         return 1
     rec = records[path]
     fragment = assemble(path, records, sources)
+    target = rec.get("target")
+    if target == "mixed_thermal_layers":
+        target_note = "repo-local; not a direct SUEWS YAML paste path"
+    else:
+        target_note = "paste under this path in a SUEWS YAML config"
     header = (
         f"# {path}\n"
-        f"# target: {rec.get('target')}  (paste under this path in a SUEWS YAML config)\n"
+        f"# target: {target}  ({target_note})\n"
         f"# schema_version: {rec.get('schema_version')}\n"
     )
     print(header + yaml.dump(fragment, Dumper=PlainDumper, sort_keys=False,
