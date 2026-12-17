@@ -88,7 +88,7 @@ class ExportCompatibilityTests(unittest.TestCase):
 
     def test_archetype_export_does_not_compile_construction_designations(self):
         records, sources, _ = load_all()
-        path = "archetypes/surfaces/bldgs/helsinki--kumpula"
+        path = "archetypes/surfaces/bldgs/sweden--concrete-million-program"
         construction = records[path]["uses"]["construction"]
         before = assemble(path, records, sources)
         changed = deepcopy(records)
