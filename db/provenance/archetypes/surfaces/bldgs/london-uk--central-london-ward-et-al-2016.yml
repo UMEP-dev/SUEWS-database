@@ -1,14 +1,13 @@
 provenance_record: archetypes/surfaces/bldgs/london-uk--central-london-ward-et-al-2016
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:64b267270f8833ad255e7f62f7931a80042575d1d8d8abae58660a9297b691ef
+record_revision: sha256:1278e35b26be895dccfa67d6f3c154ab6f7ee50b09969434281da98ada03f769
 dependency_revisions:
   sources: {}
   places:
     london: sha256:c217ea5e78aa2e76f07a4fc57b5a7aae0aaa98d23225b93078d7d3e488b8a4f4
   records:
     archetypes/surfaces/bldgs/swindon-uk--suburban-residential-ward-et-al-2016: sha256:c011d2161c6aa1c48dfac36b239a0e8773bf66054ae25d335ec0c88988d475b3
-    records/constructions/uk--lindberg-f2020--central-london-sample-run: sha256:0a538462b4cd4d132b0954b3b5caf1b744c33fa1aaa958d1e4b0c87ed7965cb1
     records/ohm/generic--ward2016--buildings: sha256:ac97725cf462e6cae47a1939e8c0f6ede4086fe8d1c1faa7f4ec002a9a589df2
     records/ohm/generic--ward2016--buildings--code-798-x-multiplier-for-winter-7982: sha256:af6ecd3076ac0934babda997a6a65bb6f57feeeed365e8a47932c0a37ef4d864
     records/surfaces/bldgs/helsinki--jarvi2014--snow-lim: sha256:10b16a93fcc643f7aec6b41713d228b613570e462695eff1fc1362a799534f8b
@@ -18,7 +17,7 @@ dependency_revisions:
     records/surfaces/bldgs/se-england--ward2016--water-storage: sha256:1b561a7e76c6a05efd95faf4cda9b441193e8909982187e7c1d9a1fbb2bb24b6
 assessment:
   status: curation_required
-  assessed_at: '2026-12-17T07:52:48Z'
+  assessed_at: '2026-12-17T08:05:27Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -32,18 +31,18 @@ assessment:
       - component-surfaces-bldgs-london-ward2016-emissivity
       - component-surfaces-bldgs-se-england-ward2016-water-storage
       - component-surfaces-bldgs-se-england-ward2016-drainage
-      - component-constructions-uk-lindberg-f2020-central-london-sample-run
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-generic-ward2016-buildings-summer
       - component-ohm-generic-ward2016-buildings-winter
       note: 'The name field of the composite reads ''Central London, Ward et al. (2016)'', its place field
-        london and its origin field ''London, UK''. Four of the eight distinct components declare source ward2016
-        (albedo, emissivity and both seasonal OHM records). Four do not: records/surfaces/bldgs/se-england--ward2016--water-storage
-        and records/surfaces/bldgs/se-england--ward2016--drainage declare source ward2018, records/constructions/uk--lindberg-f2020--central-london-sample-run
-        declares source unreferenced and method assumed, and records/surfaces/bldgs/helsinki--jarvi2014--snow-lim
-        declares source jarvi2014. They fill water storage, drainage, the thermal layer stack and the snowpack
-        limit, so the label identifies the typology correctly while falling short of a complete statement of
-        provenance.'
+        london and its origin field ''London, UK''. Four of the seven distinct components declare source ward2016
+        (albedo, emissivity and both seasonal OHM records). Three do not: records/surfaces/bldgs/se-england--ward2016--water-storage
+        and records/surfaces/bldgs/se-england--ward2016--drainage declare source ward2018 (with place swindon),
+        and records/surfaces/bldgs/helsinki--jarvi2014--snow-lim declares source jarvi2014. The legacy construction
+        slot (records/constructions/uk--lindberg-f2020--central-london-sample-run, retained in db/records/constructions/
+        as archived evidence) was removed per maintainer direction (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932),
+        keeping the entry OHM-only and aligned with Ward et al. (2016), so the label identifies the typology
+        correctly while falling short of a complete statement of provenance.'
     target:
       conclusion: supported
       evidence_ids:
@@ -51,14 +50,14 @@ assessment:
       - component-surfaces-bldgs-london-ward2016-emissivity
       - component-surfaces-bldgs-se-england-ward2016-water-storage
       - component-surfaces-bldgs-se-england-ward2016-drainage
-      - component-constructions-uk-lindberg-f2020-central-london-sample-run
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-generic-ward2016-buildings-summer
       - component-ohm-generic-ward2016-buildings-winter
       note: 'The composite declares target land_cover.bldgs, which agrees with its position under archetypes/surfaces/bldgs.
-        The albedo, emissivity, water_storage, drainage and snow_lim_patch slots each take a record declaring
-        target land_cover.bldgs; the construction slot takes a record declaring target construction; and
-        the four ohm slots take records declaring target ohm_coefficients. This is one of the few composites
+        Every populated slot (six top-level slots, nine reference positions, seven distinct component records;
+        no uses.construction slot is carried) takes a component declared for it: the albedo, emissivity,
+        water_storage, drainage and snow_lim_patch slots each take a record declaring target land_cover.bldgs,
+        and the four ohm slots take records declaring target ohm_coefficients. This is one of the few composites
         where the season mapping can be checked against the components, and it is right: records/ohm/generic--ward2016--buildings
         declares season_label Summer and fills summer_wet and summer_dry, while records/ohm/generic--ward2016--buildings--code-798-x-multiplier-for-winter-7982
         declares season_label Winter and fills winter_wet and winter_dry. Neither record distinguishes
@@ -82,24 +81,23 @@ assessment:
       - component-surfaces-bldgs-london-ward2016-emissivity
       - component-surfaces-bldgs-se-england-ward2016-water-storage
       - component-surfaces-bldgs-se-england-ward2016-drainage
-      - component-constructions-uk-lindberg-f2020-central-london-sample-run
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-generic-ward2016-buildings-summer
       - component-ohm-generic-ward2016-buildings-winter
-      note: 'The composite claims place london. The albedo, emissivity and construction components declare
-        place london; the water_storage and drainage components (records/surfaces/bldgs/se-england--ward2016--water-storage
+      note: 'The composite claims place london. The albedo and emissivity components declare place london;
+        the water_storage and drainage components (records/surfaces/bldgs/se-england--ward2016--water-storage
         and records/surfaces/bldgs/se-england--ward2016--drainage) retain SE England migration lineage in their
         stable paths and origin, while their canonical YAML declares place swindon (representativeness site,
         source ward2018), introducing a Swindon-to-London geographical transfer. The snowpack limit is the database''s
         sole buildings snowpack_limit record, now correctly documented as a generic Järvi land-cover default;
         its Helsinki path and origin retain migration lineage. Two components declare no place at all: records/ohm/generic--ward2016--buildings
         and records/ohm/generic--ward2016--buildings--code-798-x-multiplier-for-winter-7982 carry no place
-        field, so nothing in them either supports or contradicts the London claim. The construction carries
-        the name ''Central London [sample run]'' and its mapped roof and wall materials carry the sample-run
-        marker while roof layer three has no proven material record; it remains attached here pending the dedicated
-        Central London follow-up PR under #1198 (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932).
-        This composite is the buildings default for twelve region archetypes, so the decision reaches far beyond
-        London.'
+        field, so nothing in them either supports or contradicts the London claim. The legacy construction slot
+        (records/constructions/uk--lindberg-f2020--central-london-sample-run, named ''Central London [sample run]'',
+        whose roof layer three has no proven material record) was removed without replacement per maintainer
+        direction (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932), while the
+        record remains in db/records/constructions/ as archived evidence. This composite is the buildings default
+        for twelve region archetypes, so the decision reaches far beyond London.'
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -107,14 +105,13 @@ assessment:
       - component-surfaces-bldgs-london-ward2016-emissivity
       - component-surfaces-bldgs-se-england-ward2016-water-storage
       - component-surfaces-bldgs-se-england-ward2016-drainage
-      - component-constructions-uk-lindberg-f2020-central-london-sample-run
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-generic-ward2016-buildings-summer
       - component-ohm-generic-ward2016-buildings-winter
-      note: The composite is classed city. Of the eight distinct components (ten reference positions across
-        seven top-level slots), two declare city (emissivity and construction), three declare site (fitted albedo,
-        water_storage and drainage), one declares generic (snow_lim_patch), and the two seasonal OHM rows declare
-        no representativeness field at all (two of eight distinct components, occupying four of ten reference
+      note: The composite is classed city. Of the seven distinct components (nine reference positions across
+        six top-level slots), one declares city (emissivity), three declare site (fitted albedo, water_storage
+        and drainage), one declares generic (snow_lim_patch), and the two seasonal OHM rows declare no
+        representativeness field at all (two of seven distinct components, occupying four of nine reference
         positions), so the scale the composite claims cannot be checked against those two components. Extending
         the three site-scoped components (fitted albedo, water_storage and drainage) to a city composite requires
         curation. Not every OHM record with a legacy generic-- path prefix omits those fields — for example,
@@ -131,22 +128,19 @@ assessment:
       - component-surfaces-bldgs-london-ward2016-emissivity
       - component-surfaces-bldgs-se-england-ward2016-water-storage
       - component-surfaces-bldgs-se-england-ward2016-drainage
-      - component-constructions-uk-lindberg-f2020-central-london-sample-run
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-generic-ward2016-buildings-summer
       - component-ohm-generic-ward2016-buildings-winter
       related_records:
       - archetypes/surfaces/bldgs/swindon-uk--suburban-residential-ward-et-al-2016
-      note: 'Eight distinct components fill seven top-level slots (ten reference positions), with the
-        four ohm positions split by season across two records. No other surviving archetype carries
-        an identical uses block.
-        archetypes/surfaces/bldgs/swindon-uk--suburban-residential-ward-et-al-2016 is close,
-        currently differing in three top-level slots: it takes the Swindon albedo and emissivity
-        rows in place of the London ones, and omits uses.construction (removed per #1198) whereas
-        this Central London archetype still retains
-        records/constructions/uk--lindberg-f2020--central-london-sample-run pending follow-up
-        removal under #1198. The former OBTESTCASE surface was retired with its sole typology
-        consumer under issue 58.'
+      note: 'Seven distinct components fill six top-level slots (nine reference positions), with the four
+        ohm positions split by season across two records; no uses.construction slot is carried. No other
+        surviving archetype carries an identical uses block.
+        archetypes/surfaces/bldgs/swindon-uk--suburban-residential-ward-et-al-2016 is close, differing in
+        two top-level slots: it takes the Swindon albedo and emissivity rows in place of the London ones,
+        while the remaining four top-level slots (water_storage, drainage, snow_lim_patch and all four ohm
+        positions) are identical in both and neither carries uses.construction (both removed per #1198). The
+        former OBTESTCASE surface was retired with its sole typology consumer under issue 58.'
   evidence:
   - id: component-surfaces-bldgs-london-ward2016-albedo
     record: records/surfaces/bldgs/london--ward2016--albedo
@@ -170,13 +164,6 @@ assessment:
     note: Fills drainage. The stable path and origin 'SE England' retain migration lineage, while the record
       is named 'Buildings' and declares target land_cover.bldgs, place swindon, representativeness site
       and source ward2018.
-  - id: component-constructions-uk-lindberg-f2020-central-london-sample-run
-    record: records/constructions/uk--lindberg-f2020--central-london-sample-run
-    role: component
-    note: Fills construction. The record declares target construction, name 'Central London [sample run]',
-      place london, representativeness city, source unreferenced and method assumed. Its three roof and
-      three wall thicknesses follow historical code 801; the sample-run marker identifies an explicit
-      retained configuration, while roof layer three has no proven material record.
   - id: component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
     record: records/surfaces/bldgs/helsinki--jarvi2014--snow-lim
     role: component
@@ -197,23 +184,24 @@ assessment:
       name 'Code 798 x Multiplier for winter [7982]', season_label Winter and source ward2016, and declares
       neither place nor representativeness.
   scientific_note: >-
-    Across seven top-level slots (ten reference positions, eight distinct component records), four distinct
+    Across six top-level slots (nine reference positions, seven distinct component records), four distinct
     components declare source ward2016: the fitted London albedo, London emissivity and the two seasonal OHM
     rows. Water storage and drainage declare source ward2018 with place swindon and representativeness site
     (retaining SE England migration lineage in their stable paths and origin). The seasonal OHM mapping is
     genuinely correct: the summer-labelled row fills both summer positions and the winter-labelled row fills
-    both winter positions, with no wet or dry distinction in either record to honour. Four points need a
+    both winter positions, with no wet or dry distinction in either record to honour. The legacy construction
+    slot (records/constructions/uk--lindberg-f2020--central-london-sample-run, retained in
+    db/records/constructions/ as archived evidence) was removed without replacement per maintainer direction
+    (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932) because Ward et al. (2016)
+    used OHM only without layered building constructions; removing it leaves exported fragments unchanged
+    because scripts/export_record.py excludes construction from surface exports. Three points need a
     maintainer. First, three site-scoped components (fitted London albedo, plus water_storage and drainage)
     are applied to a city composite. Second, the two ward2018 hydrological records declare place swindon,
-    introducing a Swindon-to-London geographical transfer. Third, the construction slot still carries
-    records/constructions/uk--lindberg-f2020--central-london-sample-run, whose own name reads 'Central London
-    [sample run]' and whose roof layer three has no proven material record; its removal is scheduled in the
-    dedicated Central London follow-up PR under #1198 (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932).
-    Fourth, the two OHM rows declare neither place nor representativeness (two of eight distinct components,
-    four of ten reference positions), so the London and city claims cannot be checked against them. These
-    matter beyond one archetype because twelve region archetypes take this composite as their buildings
-    default. The generic Järvi snowpack default is forced because no other buildings snowpack_limit record
-    exists. This review does not revisit any component value.
-  evidence_revision: sha256:34b6002f03b4102bc8f0b48cf2fb02e73eb285cb87841d31fd62cc13048245c9
+    introducing a Swindon-to-London geographical transfer. Third, the two OHM rows declare neither place nor
+    representativeness (two of seven distinct components, four of nine reference positions), so the London and
+    city claims cannot be checked against them. These matter beyond one archetype because twelve region
+    archetypes take this composite as their buildings default. The generic Järvi snowpack default is forced
+    because no other buildings snowpack_limit record exists. This review does not revisit any component value.
+  evidence_revision: sha256:de12b98bee4a537b8b939833cb2d6d3f5977b0461d4193d40c80109452cc4f54
 verification:
   attestations: []
