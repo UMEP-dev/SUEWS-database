@@ -28,7 +28,7 @@ deployed by CI). The site is a linked graph with a faceted search front end:
 
 Design follows the suews.io token palette (dark default).
 
-Usage: python scripts/build_site.py [--out site]
+Usage: uv run --with pyyaml --with jsonschema --with rfc8785 --no-project python scripts/build_site.py [--out site]
 """
 
 from __future__ import annotations
@@ -114,6 +114,10 @@ PROVENANCE_STATE_LABEL = {
     "source_inaccessible": "Source inaccessible",
     "curation_required": "Curation required",
 }
+LEGACY_FALLBACK_VERIFIED_LABEL = "Verified · legacy fallback"
+LEGACY_FALLBACK_VERIFIED_NOTE = (
+    "Assembly and routing reviewed; regional representativeness not established"
+)
 PROVENANCE_ROLE_LABEL = {
     "parameter_source": "Parameter source",
     "input_data": "Input observations",
@@ -286,7 +290,7 @@ LC_ORDER = ["paved", "bldgs", "evetr", "dectr", "grass", "bsoil", "water"]
 
 
 def load_site_provenance(base=ROOT / "db" / "provenance"):
-    """Load sidecars without adding checker-only dependencies to site builds."""
+    """Load sidecars from db/provenance without running schema validation."""
     sidecars = {}
     if not base.exists():
         return sidecars
@@ -372,7 +376,21 @@ def attestation_states(sidecar, policy):
     return states
 
 
-def provenance_state(sidecar, policy):
+def _composition_role(sidecar):
+    if not isinstance(sidecar, dict):
+        return None
+    if sidecar.get("review_type") != "composition":
+        return None
+    return sidecar.get("assessment", {}).get("composition_role")
+
+
+def _state_label(state, composition_role=None):
+    if state == "verified" and composition_role == "legacy_fallback":
+        return LEGACY_FALLBACK_VERIFIED_LABEL
+    return PROVENANCE_STATE_LABEL.get(state, state.replace("_", " ").title())
+
+
+def provenance_state(sidecar, policy, record=None):
     """Derive the review state displayed by the already-CI-validated site."""
     if not sidecar:
         return "unaudited"
@@ -382,31 +400,10 @@ def provenance_state(sidecar, policy):
         return status
     if status != "agent_assessed":
         return "agent_assessed"
-    findings = assessment.get("findings", {})
-    review_type = sidecar.get("review_type", "evidence")
-    required_supported = (
-        ("values", "method") if review_type == "evidence" else ("method",)
-    )
-    if "urban_setting" in findings:
-        required_supported += ("urban_setting",)
-    if (
-        not findings
-        or any(
-            item.get("conclusion") not in {"supported", "not_applicable"}
-            for item in findings.values()
-        )
-        or any(
-            findings.get(scope, {}).get("conclusion") != "supported"
-            for scope in required_supported
-        )
-    ):
+    from provenance import signoff_eligible
+
+    if not signoff_eligible(sidecar, record):
         return "agent_assessed"
-    if (
-        review_type == "evidence"
-        and assessment.get("method") in {"measured", "fitted", "literature"}
-    ):
-        if findings.get("source", {}).get("conclusion") != "supported":
-            return "agent_assessed"
     if not policy:
         return "awaiting_signoff"
 
@@ -743,6 +740,8 @@ input.ffind:focus { outline: 1px solid var(--sun-gold); }
   border: 1px solid var(--border-medium); border-radius: 999px;
   color: var(--text-secondary); font-size: 0.75rem; font-weight: 600; }
 .pstate-verified { border-color: var(--veg-green); color: var(--fig-green); }
+.pstate-verified.pstate-legacy-fallback {
+  border-color: var(--gold-ink); color: var(--gold-ink); }
 .pstate-awaiting-signoff, .pstate-curation-required {
   border-color: var(--gold-ink); color: var(--gold-ink); }
 .pstate-unresolved, .pstate-source-inaccessible {
@@ -766,6 +765,7 @@ input.ffind:focus { outline: 1px solid var(--sun-gold); }
 .locator { margin: 0.35rem 0 0; color: var(--text-secondary); font-size: 0.86rem; }
 .locator b { color: var(--text-primary); font-weight: 600; }
 .finding-supported { color: var(--fig-green); }
+.finding-na { color: var(--text-muted); }
 .finding-blocked { color: var(--gold-ink); }
 .signoff { display: block; margin-top: 0.8rem; padding: 0.58rem 0.8rem;
   border-radius: 8px; border: 1px solid var(--gold-ink);
@@ -1289,7 +1289,7 @@ def construction_layer_tables(rec, records, sidecars, policy, rel):
                 pl = mat.get("place")
                 extra = f" <span class=\"chip\">{esc(pl)}</span>" if pl else ""
                 extra += " " + _state_badge(
-                    provenance_state((sidecars or {}).get(ref), policy)
+                    provenance_state((sidecars or {}).get(ref), policy, mat)
                 )
                 cell = f"<a href=\"{rel}{esc(ref)}.html\">{esc(nm)}</a>{extra}"
             else:
@@ -1782,12 +1782,12 @@ def photo_invite(path, rec, blocked):
         "</div>")
 
 
-def _state_badge(state):
-    label = PROVENANCE_STATE_LABEL.get(state, state.replace("_", " ").title())
-    return (
-        f"<span class=\"pstate pstate-{esc(state.replace('_', '-'))}\">"
-        f"{esc(label)}</span>"
-    )
+def _state_badge(state, composition_role=None):
+    label = _state_label(state, composition_role)
+    classes = f"pstate pstate-{esc(state.replace('_', '-'))}"
+    if state == "verified" and composition_role == "legacy_fallback":
+        classes += " pstate-legacy-fallback"
+    return f"<span class=\"{classes}\">{esc(label)}</span>"
 
 
 def signoff_issue_url(path, sidecar, policy):
@@ -1805,6 +1805,11 @@ def signoff_issue_url(path, sidecar, policy):
         "policy_revision": policy["revision"],
         "decision": "Verified",
     }
+    if _composition_role(sidecar) == "legacy_fallback":
+        fields["note"] = (
+            f"{LEGACY_FALLBACK_VERIFIED_LABEL}: "
+            f"{LEGACY_FALLBACK_VERIFIED_NOTE}."
+        )
     return SIGNOFF_TEMPLATE_URL + "&" + "&".join(
         f"{key}={quote(str(value), safe='')}" for key, value in fields.items()
     )
@@ -1824,7 +1829,9 @@ def review_guide_url(path, review_type, state, rel):
 
 def provenance_blocks(path, sidecar, policy, rel, sources, records):
     """Return the main evidence section and compact review rail card."""
-    state = provenance_state(sidecar, policy)
+    state = provenance_state(sidecar, policy, records.get(path))
+    composition_role = _composition_role(sidecar)
+    is_legacy_fallback = composition_role == "legacy_fallback"
     review_type = (
         sidecar.get("review_type", "evidence")
         if sidecar
@@ -1872,12 +1879,17 @@ def provenance_blocks(path, sidecar, policy, rel, sources, records):
         meta.append(str(assessment["assessed_at"])[:10])
     main = [
         f"<div class=\"provhead\"><h3>{evidence_heading}</h3>"
-        + _state_badge(state)
+        + _state_badge(state, composition_role)
         + "</div>",
         f"<p class=\"provmeta\">{esc(' · '.join(meta))}. Agent assessment is "
         f"{'composition review preparation' if is_composition else 'evidence preparation'}, "
         "not human verification.</p>",
     ]
+    if state == "verified" and is_legacy_fallback:
+        main.append(
+            f"<p class=\"provmeta\"><strong>{esc(LEGACY_FALLBACK_VERIFIED_LABEL)}</strong> — "
+            f"{esc(LEGACY_FALLBACK_VERIFIED_NOTE)}.</p>"
+        )
 
     evidence = assessment.get("evidence", [])
     # publications that only used the value are listed apart: they are not
@@ -1953,11 +1965,12 @@ def provenance_blocks(path, sidecar, policy, rel, sources, records):
         rows = []
         for scope, finding in findings.items():
             conclusion = finding.get("conclusion", "unknown")
-            klass = (
-                "finding-supported"
-                if conclusion in {"supported", "not_applicable"}
-                else "finding-blocked"
-            )
+            if conclusion == "supported":
+                klass = "finding-supported"
+            elif conclusion == "not_applicable":
+                klass = "finding-na"
+            else:
+                klass = "finding-blocked"
             detail = esc(conclusion.replace("_", " "))
             if finding.get("note"):
                 detail += f"<br><span class=\"crumbs\">{esc(finding['note'])}</span>"
@@ -1967,11 +1980,14 @@ def provenance_blocks(path, sidecar, policy, rel, sources, records):
                 links.append(f"<a href=\"{esc(url)}\">issue #{esc(issue)}</a>")
             if links:
                 detail += "<br>" + " · ".join(links)
-            scope_label = (
-                COMPOSITION_FINDING_LABEL.get(scope, scope.replace("_", " ").title())
-                if is_composition
-                else scope.replace("_", " ").title()
-            )
+            if is_composition and scope == "identity" and is_legacy_fallback:
+                scope_label = "Route identity and completeness"
+            elif is_composition:
+                scope_label = COMPOSITION_FINDING_LABEL.get(
+                    scope, scope.replace("_", " ").title()
+                )
+            else:
+                scope_label = scope.replace("_", " ").title()
             rows.append(
                 f"<tr><th>{esc(scope_label)}</th>"
                 f"<td class=\"{klass}\">{detail}</td></tr>"
@@ -1997,8 +2013,12 @@ def provenance_blocks(path, sidecar, policy, rel, sources, records):
 
     rail = [
         f"<div class=\"side\"><h4>{review_label}</h4>",
-        _state_badge(state),
+        _state_badge(state, composition_role),
     ]
+    if state == "verified" and is_legacy_fallback:
+        rail.append(
+            f"<p class=\"signoff-help\">{esc(LEGACY_FALLBACK_VERIFIED_NOTE)}.</p>"
+        )
     attestations = sidecar.get("verification", {}).get("attestations", [])
     if attestations:
         states = attestation_states(sidecar, policy)
@@ -2043,6 +2063,12 @@ def provenance_blocks(path, sidecar, policy, rel, sources, records):
             "CI accepts it only when the issue author is in the verifier registry "
             "and the evidence revision is still current.</p>"
         )
+        if is_legacy_fallback:
+            rail.append(
+                "<p class=\"signoff-help\">Signing off marks this entry as "
+                f"<strong>{esc(LEGACY_FALLBACK_VERIFIED_LABEL)}</strong>: "
+                f"{esc(LEGACY_FALLBACK_VERIFIED_NOTE)}.</p>"
+            )
     if state != "verified":
         rail.append(
             f"<a class=\"reviewguide\" href=\"{esc(guide_url)}\">"
@@ -2168,7 +2194,11 @@ def record_page(
     src = sources.get(src_key) if src_key else None
     fam = family_of(path)
     surface = surface_of(path, rec)
-    is_region_fallback = path.startswith("archetypes/regions/")
+    page_role = _composition_role((sidecars or {}).get(path))
+    is_region_fallback = (
+        page_role == "legacy_fallback"
+        or (page_role is None and path.startswith("archetypes/regions/"))
+    )
 
     crumbs = (f"<div class=\"crumbs\"><a href=\"{rel}index.html\">browse</a> · "
               f"{esc(path)}.yml</div>")
@@ -2314,6 +2344,8 @@ def record_page(
             for other_path, other in records.items()
             if other_path != path
             and other_path.startswith("archetypes/regions/")
+            and _composition_role((sidecars or {}).get(other_path))
+            != "geographic_composition"
             and all(
                 other.get(field, {}) == rec.get(field, {})
                 for field in assembly_fields
@@ -2379,7 +2411,9 @@ def record_page(
                         extra = f" <span class=\"chip\">{esc(pl)}</span>" if pl else ""
                         if ref.startswith("records/"):
                             extra += " " + _state_badge(
-                                provenance_state((sidecars or {}).get(ref), policy)
+                                provenance_state(
+                                    (sidecars or {}).get(ref), policy, target_rec
+                                )
                             )
                         else:
                             extra += " <span class=\"chip\">composite</span>"
@@ -2589,7 +2623,7 @@ def provenance_source_roles(sidecars):
     return roles
 
 
-def build_provenance_index(sidecars, policy):
+def build_provenance_index(sidecars, policy, records=None):
     """Generated lookup from records to their audit and sign-off issues."""
     index = {}
     for record_path, sidecar in sorted(sidecars.items()):
@@ -2620,12 +2654,23 @@ def build_provenance_index(sidecars, policy):
                 "evidence_revision": item.get("evidence_revision"),
                 "policy_revision": item.get("verifier_policy_revision"),
             })
-        index[record_path] = {
-            "review_type": sidecar.get("review_type", "evidence"),
-            "state": provenance_state(sidecar, policy),
+        review_type = sidecar.get("review_type", "evidence")
+        composition_role = _composition_role(sidecar)
+        state = provenance_state(
+            sidecar, policy, (records or {}).get(record_path)
+        )
+        entry = {
+            "review_type": review_type,
+            "state": state,
             "audit_issues": audit_issues,
             "signoff_issues": signoffs,
         }
+        if composition_role is not None:
+            entry["composition_role"] = composition_role
+        if state == "verified" and composition_role == "legacy_fallback":
+            entry["state_label"] = LEGACY_FALLBACK_VERIFIED_LABEL
+            entry["state_note"] = LEGACY_FALLBACK_VERIFIED_NOTE
+        index[record_path] = entry
     return index
 
 
@@ -2939,13 +2984,16 @@ function render() {
         const meta = [e.family, TYP_LABEL[e.typology],
                       e.city || e.country, e.rep, SCALE_LABEL[e.scale],
                       SETTING_LABEL[e.setting],
-                      STATE_LABEL[e.verification], METHOD_LABEL[e.method], src]
+                      e.verification_label || STATE_LABEL[e.verification],
+                      METHOD_LABEL[e.method], src]
           .filter(Boolean).join(' · ');
+        const vnote = e.verification_note
+          ? `<div class="meta2">${e.verification_note}</div>` : '';
         const kindTag = e.kind === 'typology'
           ? ' <span class="chip">composite</span>' : '';
         return `<div class="card2 ${acc}"><div class="t"><a href="${e.path}.html">` +
                `${e.name}</a>${kindTag}</div><div class="meta2">${meta}</div>` +
-               `<div>${e.vals}</div></div>`;
+               `${vnote}<div>${e.vals}</div></div>`;
       }).join('');
       if (hits.length > 200) {
         out += '<div class="crumbs">…narrow the filters to see the rest</div>';
@@ -3401,7 +3449,14 @@ def build_search_index(records, sources, places, sidecars=None, policy=None):
             else "composition" if kind == "typology" else "evidence"
         )
         method = assessment.get("method") or rec.get("method")
-        verification = provenance_state(sidecar, policy)
+        composition_role = _composition_role(sidecar)
+        verification = provenance_state(sidecar, policy, rec)
+        verification_label = _state_label(verification, composition_role)
+        verification_note = (
+            LEGACY_FALLBACK_VERIFIED_NOTE
+            if verification == "verified" and composition_role == "legacy_fallback"
+            else None
+        )
         roles = sorted({
             item.get("role")
             for item in assessment.get("evidence", [])
@@ -3419,11 +3474,14 @@ def build_search_index(records, sources, places, sidecars=None, policy=None):
             " ".join(source.get("author", "") for source in override_sources),
             " ".join(source.get("title", "") for source in override_sources),
             rec.get("target"), fam, surface or "",
-            review_type, method, verification, " ".join(roles),
+            review_type, composition_role, method, verification,
+            verification_label if verification_note else None,
+            "legacy fallback" if composition_role == "legacy_fallback" else None,
+            " ".join(roles),
             " ".join(k for k, _ in pairs),
             " ".join(str(v) for _, v in pairs),
         ] if x)
-        entries.append({
+        entry = {
             "path": path, "name": str(rec.get("name") or path.rsplit("/", 1)[-1]),
             "kind": kind,
             "surface": surface,
@@ -3440,9 +3498,15 @@ def build_search_index(records, sources, places, sidecars=None, policy=None):
             }),
             "method": method,
             "review_type": review_type,
-            "verification": verification, "role": roles,
+            "composition_role": composition_role,
+            "verification": verification,
+            "verification_label": verification_label,
+            "role": roles,
             "vals": vals, "text": text,
-        })
+        }
+        if verification_note is not None:
+            entry["verification_note"] = verification_note
+        entries.append(entry)
     # evidence records with values lead; bare pointer typologies trail, so a
     # filtered screen shows data first; alphabetical within each group so
     # entries are findable by name
@@ -3520,7 +3584,9 @@ def main():
         json.dumps(build_search_index(records, sources, places, sidecars, policy),
                    ensure_ascii=False))
     (out / "data" / "provenance.json").write_text(
-        json.dumps(build_provenance_index(sidecars, policy), ensure_ascii=False)
+        json.dumps(
+            build_provenance_index(sidecars, policy, records), ensure_ascii=False
+        )
     )
     (out / "index.html").write_text(
         build_index_page(records, sources, places, by_place))

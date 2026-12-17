@@ -100,8 +100,8 @@ make check          # structure, references, places/sources, coupling rules
 make check-strict   # as check, but coupling warnings fail
 make validate       # check + validate every fragment against the supy data model
 make export REC=<record path>    # the model-ready fragment for one record
-python3 scripts/build_site.py --out site    # rebuild the browse site
-python3 scripts/build_site.py --offline     # ...without fetching photographs
+uv run --with pyyaml --with jsonschema --with rfc8785 --no-project python scripts/build_site.py --out site    # rebuild the browse site
+uv run --with pyyaml --with jsonschema --with rfc8785 --no-project python scripts/build_site.py --offline     # ...without fetching photographs
 python3 scripts/fetch_images.py  # restage the typology photographs from their
                                  # origins, for upload to their release
 ```

@@ -28,7 +28,9 @@ properties:
       the selection and mapping of records in an archetype. Omitted legacy
       sidecars are evidence reviews.
   provenance_format_version:
-    const: '1.0'
+    enum:
+      - '1.0'
+      - '1.1'
     description: Version of this provenance sidecar format.
   record_revision:
     $ref: '#/$defs/revision'
@@ -55,6 +57,14 @@ properties:
           - unresolved
           - source_inaccessible
           - curation_required
+      composition_role:
+        enum:
+          - legacy_fallback
+          - geographic_composition
+        description: >-
+          Composition-only role distinguishing legacy routing fallbacks from
+          geographically claimed compositions. Allowed only on 1.1 composition
+          sidecars.
       assessed_at:
         type: string
         format: date-time
@@ -269,6 +279,25 @@ allOf:
                 - literature
                 - calculated
                 - assumed
+  - if:
+      properties:
+        provenance_format_version:
+          const: '1.1'
+    then:
+      required:
+        - review_type
+      properties:
+        review_type:
+          const: composition
+        assessment:
+          required:
+            - composition_role
+    else:
+      properties:
+        assessment:
+          not:
+            required:
+              - composition_role
 $defs:
   revision:
     type: string

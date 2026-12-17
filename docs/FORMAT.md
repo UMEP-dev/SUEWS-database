@@ -222,8 +222,9 @@ schema. A sidecar contains:
 - `provenance_record` — the stable evidence-record or archetype path it assesses;
 - `review_type` — `evidence` or `composition` (omitted legacy sidecars mean
   `evidence`);
-- `provenance_format_version` — the sidecar format version, independent of the
-  record's supy `schema_version`;
+- `provenance_format_version` — the sidecar format version (`'1.0'`, or `'1.1'`
+  for composition sidecars carrying `assessment.composition_role`), independent
+  of the record's supy `schema_version`;
 - `record_revision` — a SHA-256 fingerprint of the complete parsed record;
 - `dependency_revisions` — fingerprints of every source, place and record
   entry on which the assessment relies;
@@ -414,7 +415,24 @@ dependencies. Changing a selected component, its content, or the mapping makes
 the composition review stale without changing any record-level decision.
 Because a composite normally declares no parameter values of its own, its
 `values` finding is normally `not_applicable`; selection of component values is
-reviewed through the component evidence and dependency revisions instead.
+reviewed through the component evidence and dependency revisions instead. When a
+composite declares active `parameters:` overrides, `values` cannot be
+`not_applicable`.
+
+Composition sidecars at format version `'1.1'` record an explicit
+`assessment.composition_role`:
+
+- `legacy_fallback` — a routing fallback whose assembly and mapping are reviewed
+  without asserting regional representativeness; `place` and
+  `representativeness` findings may be `not_applicable`. When signed off, the
+  site retains the internal `verified` state and renders it as
+  `Verified · legacy fallback` (*Assembly and routing reviewed; regional
+  representativeness not established*), with the `identity` finding relabelled
+  *Route identity and completeness*.
+- `geographic_composition` — a composite with declared or implied geographic
+  applicability; `place` and `representativeness` cannot be `not_applicable`
+  (the same rule applies to `'1.0'` sidecars that declare or imply a geographic
+  claim).
 
 ### GitHub-backed verifier attestations
 
@@ -500,9 +518,9 @@ therefore invalidates the dependent review even when its short key is
 unchanged.
 
 `evidence_revision` covers `provenance_format_version`, `record_revision`,
-`dependency_revisions`, and the assessment's `status`, `method`, `findings`,
-`evidence`, `derivation`, `attempted_sources`, and `scientific_note` when
-present. It excludes assessor identity, assessment time, `operational_note`,
+`dependency_revisions`, and the assessment's `status`, `composition_role`,
+`method`, `findings`, `evidence`, `derivation`, `attempted_sources`, and
+`scientific_note` when present. It excludes assessor identity, assessment time, `operational_note`,
 its own digest field and all verification attestations. Re-running an unchanged
 assessment therefore keeps the revision, while any reviewed scientific claim,
 locator or dependency change invalidates earlier sign-offs.

@@ -23,10 +23,12 @@ ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "db"
 SCHEMA_PATH = ROOT / "schema" / "provenance-assessment.schema.yml"
 PROVENANCE_FORMAT_VERSION = "1.0"
+PROVENANCE_FORMAT_VERSION_COMPOSITION_ROLE = "1.1"
 GITHUB_REPOSITORY = "UMEP-dev/SUEWS-database"
 
 REVIEWED_ASSESSMENT_FIELDS = (
     "status",
+    "composition_role",
     "method",
     "findings",
     "evidence",
@@ -279,6 +281,29 @@ def _review_type(sidecar):
     return sidecar.get("review_type", "evidence")
 
 
+def _entry_declares_geo_field(record, scope):
+    """Whether an entry declares ``scope`` on its envelope or a parameter override."""
+    if record.get(scope) is not None:
+        return True
+    return any(
+        override.get(scope) is not None
+        for override in record.get("parameter_provenance", {}).values()
+    )
+
+
+def _composition_has_geographic_claim(path, record):
+    """Whether an archetype declares or implies geographic applicability."""
+    return bool(
+        _entry_declares_geo_field(record, "place")
+        or _entry_declares_geo_field(record, "representativeness")
+        or any(
+            record.get(field) is not None
+            for field in ("region", "country", "city")
+        )
+        or str(path or "").startswith(("archetypes/countries/", "archetypes/regions/"))
+    )
+
+
 def signoff_eligible(sidecar, record):
     """Whether human attestations are allowed to affect the record state."""
     if not isinstance(sidecar, dict) or not isinstance(record, dict):
@@ -301,17 +326,34 @@ def signoff_eligible(sidecar, record):
     review_type = _review_type(sidecar)
     if findings.get("method", {}).get("conclusion") != "supported":
         return False
+    values_conclusion = findings.get("values", {}).get("conclusion")
+    values_supported = values_conclusion == "supported" or (
+        # A deliberate no-active-parameter adapter row or parameter-free
+        # composition has no active values of its own to support.
+        values_conclusion == "not_applicable"
+        and not record.get("parameters")
+    )
+    if not values_supported:
+        return False
     if review_type == "evidence":
-        values_conclusion = findings.get("values", {}).get("conclusion")
-        values_supported = values_conclusion == "supported" or (
-            # A deliberate no-active-parameter adapter row is attestable
-            # as an adapter: values cannot be supported because there are
-            # no active values to support.
-            values_conclusion == "not_applicable"
-            and not record.get("parameters")
+        for geo_scope in ("place", "representativeness"):
+            if (
+                _entry_declares_geo_field(record, geo_scope)
+                and findings.get(geo_scope, {}).get("conclusion") != "supported"
+            ):
+                return False
+    elif (
+        assessment.get("composition_role") != "legacy_fallback"
+        and _composition_has_geographic_claim(
+            sidecar.get("provenance_record") or record.get("archetype"),
+            record,
         )
-        if not values_supported:
-            return False
+        and any(
+            findings.get(geo_scope, {}).get("conclusion") != "supported"
+            for geo_scope in ("place", "representativeness")
+        )
+    ):
+        return False
     if review_type == "evidence" and _record_has_published_parameter_source(
         record, assessment
     ) and findings.get("source", {}).get("conclusion") != "supported":
@@ -814,6 +856,40 @@ def check_provenance(records, sources, places, sidecars, schema=None):
             ):
                 errors.append(
                     f"{label}: declared {optional_scope} cannot be not_applicable"
+                )
+        if review_type == "evidence":
+            for geo_scope in ("place", "representativeness"):
+                if (
+                    _entry_declares_geo_field(record, geo_scope)
+                    and findings.get(geo_scope, {}).get("conclusion")
+                    == "not_applicable"
+                ):
+                    errors.append(
+                        f"{label}: declared {geo_scope} cannot be not_applicable"
+                    )
+        else:
+            if (
+                assessment.get("composition_role") != "legacy_fallback"
+                and _composition_has_geographic_claim(declared, record)
+            ):
+                for geo_scope in ("place", "representativeness"):
+                    if (
+                        findings.get(geo_scope, {}).get("conclusion")
+                        == "not_applicable"
+                    ):
+                        errors.append(
+                            f"{label}: {geo_scope} cannot be not_applicable when "
+                            "a composition declares or implies a geographic claim "
+                            "unless composition_role is 'legacy_fallback'"
+                        )
+            if (
+                record.get("parameters")
+                and findings.get("values", {}).get("conclusion")
+                == "not_applicable"
+            ):
+                errors.append(
+                    f"{label}: values cannot be not_applicable when a composition "
+                    "declares active parameters"
                 )
         for scope, finding in findings.items():
             for evidence_id in finding.get("evidence_ids", []):
