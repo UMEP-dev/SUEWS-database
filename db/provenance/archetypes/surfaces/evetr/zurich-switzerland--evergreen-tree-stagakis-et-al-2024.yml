@@ -14,14 +14,14 @@ dependency_revisions:
     records/surfaces/evetr/london--havu-m2024--drainage: sha256:5d971c9b24cc831208b16b2dd8f30ca05dd8dd42da6a5c8930fba899d1ec9d2b
     records/surfaces/evetr/se-england--ward2016--albedo: sha256:fc1d092d48ddc163f7178ed91b49ae81c1b8524297d04860b1c5f993039527e8
     records/surfaces/evetr/se-england--ward2016--emissivity: sha256:ceb78079a770f2f28ad1e311cf345aba626ebc9fd6cb2f35e243d7e8b81c5920
-    records/surfaces/evetr/se-england--ward2016--lai: sha256:b178e6d7d90d451eb9493365044d21626d5c9aca785fcac6fa9e5754e1ceb7dc
+    records/surfaces/evetr/se-england--ward2016--lai: sha256:f019e46fc8248467a69ff2b098ad0df20461be30f037d5aa85adf66bdb810f5c
     records/surfaces/evetr/se-england--ward2016--water-storage: sha256:a229a675eb04c5412b98dbd3214105307f09ba70d90824ea4cf7df9ee90e37be
     records/surfaces/evetr/zurich--stagakis-s2024--biogen-co2: sha256:b4cf93795fc296ca4d635cab2d8b61d56ac7c8556465a6379d751907ce9fc77a
     records/surfaces/evetr/zurich--stagakis-s2024--lai-power: sha256:c220a2f96de4fd910148fd9f81f9d71cb8450350ac0b2ecf1ac81fdf2cb744c1
     records/surfaces/evetr/zurich--stagakis-s2024--max-conductance: sha256:a3d5d5f3a9d46d81e6972ca52df735c95747056e6093d96e7ac3765b04452e64
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T23:00:00Z'
+  assessed_at: '2026-12-16T23:40:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -78,13 +78,14 @@ assessment:
       evidence_ids:
       - component-surfaces-evetr-london-havu-m2024-drainage
       - component-surfaces-evetr-se-england-ward2016-albedo
+      - component-surfaces-evetr-se-england-ward2016-lai
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
       - component-surfaces-evetr-helsinki-jarvi2014-phenology
-      note: Two distinctive slots take Zurich rows (leaf_growth_power and biogen_co2). Six components
-        are generic (albedo, emissivity, drainage, max_vegetation_conductance, porosity and snow limit),
-        leaf area index is a regional SE England row, and water storage is a site-scoped Swindon value.
-        No Zurich evergreen-tree phenology record exists; all eight evergreen-tree archetypes select the
-        Helsinki row rather than the unused SE England Ward et al. (2016) row. Moving the Swindon site
+      note: Two distinctive slots take Zurich rows (leaf_growth_power and biogen_co2). Seven components
+        are generic (albedo, emissivity, leaf area index retained at its stable SE England path, drainage,
+        max_vegetation_conductance, porosity and snow limit), and water storage is a site-scoped Swindon
+        value. No Zurich evergreen-tree phenology record exists; all eight evergreen-tree archetypes select
+        the Helsinki row rather than the unused SE England Ward et al. (2016) row. Moving the Swindon site
         result into a Zurich city archetype needs an explicit composition decision.
     representativeness:
       conclusion: curation_required
@@ -102,10 +103,10 @@ assessment:
       - component-surfaces-evetr-helsinki-jarvi2014-phenology
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
       note: The composite declares representativeness city. Two rows (Zurich biogen_co2 and Helsinki phenology)
-        are city; six (albedo, emissivity, drainage, max_vegetation_conductance, snow limit and porosity)
-        are generic; leaf area index is regional; and leaf-growth power and water storage are site-scoped
-        results from four Zurich parks and Swindon respectively. Those site-to-city transfers require
-        human curation; the OHM record carries no representativeness.
+        are city; seven (albedo, emissivity, leaf area index, drainage, max_vegetation_conductance, snow
+        limit and porosity) are generic; and leaf-growth power and water storage are site-scoped results
+        from four Zurich parks and Swindon respectively. Those site-to-city transfers require human curation;
+        the OHM record carries no representativeness.
     method:
       conclusion: supported
       evidence_ids:
@@ -165,9 +166,10 @@ assessment:
   - id: component-surfaces-evetr-se-england-ward2016-lai
     record: records/surfaces/evetr/se-england--ward2016--lai
     role: component
-    note: Fills leaf_area_index. The record declares target land_cover.evetr, place se-england and representativeness
-      regional, and is named "Evergreen Tree (SE England)"; it carries source jarvi2011 and declares method
-      literature.
+    note: Fills leaf_area_index. The stable path and origin retain SE England migration lineage, while
+      the record declares target land_cover.evetr, name "Evergreen Tree", place generic, representativeness
+      generic, source jarvi2011 and method literature; parameter_provenance attributes lai.lai_type 1
+      to umep-dev2020a-docs.
   - id: component-surfaces-evetr-zurich-stagakis-s2024-lai-power
     record: records/surfaces/evetr/zurich--stagakis-s2024--lai-power
     role: component
@@ -217,9 +219,9 @@ assessment:
       grimmond1991b, it declares method fitted, it carries no season_label and it declares no place or
       representativeness.
   scientific_note: 'The composite takes Zurich rows for leaf_growth_power and biogen_co2 and a Helsinki
-    city row where no Zurich phenology record exists; albedo, emissivity, drainage, maximum conductance
-    (retained at its stable Zurich path), porosity and snow limit are generic; leaf area index is a regional
-    SE England row, and water storage is a site-scoped Swindon input. The corrected Zurich leaf-growth-power
+    city row where no Zurich phenology record exists; albedo, emissivity, leaf area index (retained at
+    its stable SE England path), drainage, maximum conductance (retained at its stable Zurich path), porosity
+    and snow limit are generic, and water storage is a site-scoped Swindon input. The corrected Zurich leaf-growth-power
     component is also site-scoped to four parks. Both site-to-city transfers need explicit curation. The
     two LAI components agree on lai_type 1, the slot set is complete, and the single unlabelled coefficient
     record across all four OHM positions is consistent with a record that declares no season. A separate
@@ -227,6 +229,6 @@ assessment:
     while the inherited archetype label reads 2024; any relabelling is left to a separately traced correction.
     The corrected biogen_co2 component has three values directly supported by Supplement Table S3 and
     three retained values whose provenance remains unresolved.'
-  evidence_revision: sha256:ee1c58d41f6e2e32907b4654a463136bb6fa4f9dbf04c6c8317913eb21481023
+  evidence_revision: sha256:89ddf88e6ce7caa8820f02b58cb6907ff7cd779de1f2c17a9b68f69080988b0c
 verification:
   attestations: []
