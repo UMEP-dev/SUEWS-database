@@ -1,13 +1,12 @@
 provenance_record: archetypes/surfaces/paved/beijing--city-centre
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:93698df964bdb43e4e592980da8979cfaee0793da142f11154e1cfc0a6f3126a
+record_revision: sha256:5413947f4eecc79b8b7df29458387bd41fb420b8a750fff13bc7ecb2a42b5e2b
 dependency_revisions:
   sources: {}
   places:
     beijing: sha256:405773637c27f920f15983517ea2df18402e91477d64565508eae8aed32ba22a
   records:
-    records/constructions/generic--lindberg-f2020--placeholder: sha256:89ff1e6a525a332cd66bcd51c720b6e598ccbb469aa5529b3855994f4c6dc36f
     records/ohm/beijing--zheng-y2023--paved: sha256:d3840fc8c87eb3ee72d03958f65962a9315bb1b1ae50e4f88b6ec7cd58fb6990
     records/surfaces/paved/helsinki--jarvi2014--emissivity: sha256:a2517a1887cecc381703218a535af7588148d7c5c74e157dc8e085fdab5af473
     records/surfaces/paved/helsinki--jarvi2014--snow-lim: sha256:94211843325434e3c1873c41626d75d6a21eb7760a3f2c988db044e01968beda
@@ -17,7 +16,7 @@ dependency_revisions:
     records/surfaces/paved/shanghai--ao2016--emissivity: sha256:11545d4292418609ee4470ad16f3c310d51f8b47498784dbdc3cc0d7eee02b44
 assessment:
   status: curation_required
-  assessed_at: '2026-08-25T16:01:28Z'
+  assessed_at: '2026-12-17T08:27:23Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -31,13 +30,12 @@ assessment:
       - component-surfaces-paved-helsinki--jarvi2014--emissivity
       - component-surfaces-paved-helsinki--jarvi2014--water-storage
       - component-surfaces-paved-london--jarvi2011--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-beijing--zheng-y2023--paved
       note: The composite's name reads 'City centre ', with a trailing space, its place reads beijing
         and its origin reads Beijing, so read with those fields the label identifies a Beijing city-centre
-        paved surface. The label names the typology rather than the provenance of its parts, and six of
-        the seven components come from somewhere other than Beijing, which is dealt with under place.
+        paved surface. The label names the typology rather than the provenance of its parts, and all six
+        distinct components declare places other than Beijing, which is dealt with under place.
     target:
       conclusion: supported
       evidence_ids:
@@ -45,13 +43,12 @@ assessment:
       - component-surfaces-paved-helsinki--jarvi2014--emissivity
       - component-surfaces-paved-helsinki--jarvi2014--water-storage
       - component-surfaces-paved-london--jarvi2011--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-beijing--zheng-y2023--paved
       note: 'The composite declares target land_cover.paved. The albedo, emissivity, water_storage, drainage
-        and snow_lim_patch slots each take a record declaring target land_cover.paved; the construction
-        slot takes a record declaring target construction and the four ohm positions take records declaring
-        target ohm_coefficients, which are the entry types those slots exist for. Surface records carry
+        and snow_lim_patch slots each take a record declaring target land_cover.paved, and the four ohm
+        positions take records declaring target ohm_coefficients, which are the entry types those slots
+        exist for. Surface records carry
         no attaches_to field, since attaches_to appears in this database only on the profile records under
         records/profiles/, so the slot check rests on the parameters each component carries: alb into
         albedo, emis into emissivity, store_min and store_max into water_storage, drain_eq, drain_coef_1,
@@ -76,7 +73,6 @@ assessment:
       - component-surfaces-paved-helsinki--jarvi2014--emissivity
       - component-surfaces-paved-helsinki--jarvi2014--water-storage
       - component-surfaces-paved-london--jarvi2011--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-beijing--zheng-y2023--paved
       related_records:
@@ -84,7 +80,7 @@ assessment:
       note: The composite declares place beijing, but none of its components carries that place. The OHM
         slot takes records/ohm/beijing--zheng-y2023--paved, site evidence from Alland; the albedo slot
         takes records/surfaces/paved/shanghai--ao2016--albedo, place shanghai; emissivity, water_storage,
-        snow_lim_patch and drainage take generic literature records; construction is a generic fixture.
+        snow_lim_patch and drainage take generic literature records.
         Most of that borrowing is forced, because the database holds no paved surface record with place
         beijing. The related record records/surfaces/paved/shanghai--ao2016--emissivity is now documented
         as generic Asphalt-road literature evidence from Oke (1987), with Shanghai retained only as its
@@ -97,11 +93,10 @@ assessment:
       - component-surfaces-paved-helsinki--jarvi2014--emissivity
       - component-surfaces-paved-helsinki--jarvi2014--water-storage
       - component-surfaces-paved-london--jarvi2011--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-beijing--zheng-y2023--paved
       note: The composite declares representativeness city. No component declares city; emissivity, water_storage,
-        snow_lim_patch and drainage are generic literature records, and construction is generic; the albedo
+        snow_lim_patch and drainage are generic literature records; the albedo
         is site evidence from a Shanghai central business district and the OHM tuple is site evidence
         from one road in Alland. Extending either site value to a Beijing city composite is an unsupported
         extrapolation that needs curation.
@@ -112,11 +107,10 @@ assessment:
       - component-surfaces-paved-helsinki--jarvi2014--emissivity
       - component-surfaces-paved-helsinki--jarvi2014--water-storage
       - component-surfaces-paved-london--jarvi2011--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-beijing--zheng-y2023--paved
-      note: An assembly of seven existing records into eleven slot positions; the composite produces no
-        value of its own.
+      note: An assembly of six distinct existing records across six top-level slots (nine reference positions);
+        the composite produces no value of its own.
     identity:
       conclusion: supported
       evidence_ids:
@@ -124,12 +118,12 @@ assessment:
       - component-surfaces-paved-helsinki--jarvi2014--emissivity
       - component-surfaces-paved-helsinki--jarvi2014--water-storage
       - component-surfaces-paved-london--jarvi2011--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-beijing--zheng-y2023--paved
-      note: The composite fills all seven slots the land_cover.paved archetypes use, albedo, emissivity,
-        water_storage, drainage, construction, snow_lim_patch and ohm, which is the full set every other
-        paved archetype carries, so the assembly is complete on that pattern. It is the only Beijing paved
+      note: The composite fills all six top-level slots the land_cover.paved archetypes use — albedo,
+        emissivity, water_storage, drainage, snow_lim_patch and ohm (nine reference positions across six
+        distinct components) — which is the full set every other paved archetype carries, so the assembly
+        is complete on that pattern. It is the only Beijing paved
         typology in the database and its uses block is shared with no other archetype. records/surfaces/paved/se-england--ward2016--water-state
         carries state_limit and is referenced by no archetype, but no land_cover.paved archetype anywhere
         declares a water_state slot, so that is a target-wide design question rather than an omission
@@ -162,14 +156,6 @@ assessment:
     note: Fills the drainage slot. The record declares target land_cover.paved, name Paved, place generic,
       representativeness generic and source jarvi2011, and carries drain_eq, drain_coef_1, drain_coef_2
       and wet_threshold.
-  - id: component-constructions-generic--lindberg-f2020--placeholder
-    record: records/constructions/generic--lindberg-f2020--placeholder
-    role: component
-    note: Fills the construction slot. The record declares target construction, name Archived internal
-      construction fixture, place generic, representativeness generic, source unreferenced and method
-      assumed, and carries roof and wall layer lists with roof_insulation_layer and wall_insulation_layer.
-      scripts/export_record.py keeps the construction slot out of the surface fragment, so this reference
-      contributes no exported value.
   - id: component-surfaces-paved-helsinki--jarvi2014--snow-lim
     record: records/surfaces/paved/helsinki--jarvi2014--snow-lim
     role: component
@@ -188,17 +174,17 @@ assessment:
     evidence to all four season and wetness positions, and since it declares no season_label and is named
     ''Archived AN99 all-year paved configuration'' the four-way mapping contradicts nothing the record
     claims. Everything else is borrowed: albedo from a site in a Shanghai central business district; emissivity,
-    water storage, snowpack limit and drainage from generic Järvi et al. literature parameters; and the
-    construction reference from an archived internal construction fixture. The database holds no paved
+    water storage, snowpack limit and drainage from generic Järvi et al. literature parameters. The legacy
+    uses.construction slot (records/constructions/generic--lindberg-f2020--placeholder, legacy ID 37240000,
+    retained untouched as archived evidence) was removed under issue 1201 because paved ground surfaces do not
+    carry building roof/wall constructions; removing it leaves exported values unchanged because
+    scripts/export_record.py excludes construction from surface fragments. The database holds no paved
     surface record for Beijing, so borrowing as such is the design docs/FORMAT.md describes rather than
     a defect. The related records/surfaces/paved/shanghai--ao2016--emissivity is no longer a paired Shanghai
     site record: it is generic Oke (1987) Asphalt-road literature evidence, with Shanghai retained only
     as migrated origin. It therefore does not settle the selected generic pavement emissivity. The drainage
-    component is now documented as generic literature evidence; the construction component is explicitly
-    retained as an archived internal fixture rather than an evidence-backed physical assembly. The construction
-    reference changes no exported number in any case, because scripts/export_record.py deliberately keeps
-    the construction slot out of the surface fragment. No composition source supports transferring the
-    site-scale Shanghai albedo to city-scale Beijing.'
-  evidence_revision: sha256:6a852784329689050e02cbcfc85ab5a0973000a2f60e97798afbb5350163098b
+    component is documented as generic literature evidence. No composition source supports transferring
+    the site-scale Shanghai albedo to city-scale Beijing.'
+  evidence_revision: sha256:704590fa2650dfd5107d3337bc4a091e7ad50357f1870940f46991bb1b839e6f
 verification:
   attestations: []

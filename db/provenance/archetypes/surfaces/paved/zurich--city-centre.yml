@@ -1,15 +1,14 @@
 provenance_record: archetypes/surfaces/paved/zurich--city-centre
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:fd6cb2199c5f1a160e5a866d5491452af212729e33fcf42e5444b7d9913c88ec
+record_revision: sha256:35857c533bef08eca9aeb0d14621262ac217491ed988334e2b0c8e37ed660e4d
 dependency_revisions:
   sources: {}
   places:
     zurich: sha256:ac3f30c60ab7b645281123d92f506c840b79885cbe720a54b085fc28088e1408
   records:
-    archetypes/surfaces/paved/helsinki--city-centre: sha256:231a3aebbbe9c924d140ca3e6e1c6c68ba176dc790c5b433c2ca8172f8ee7e53
-    archetypes/surfaces/paved/helsinki--kumpula: sha256:9da1346d28ae822bf40091a56cb17317f84d050b281d4d5937600adecfca454f
-    records/constructions/generic--lindberg-f2020--placeholder: sha256:89ff1e6a525a332cd66bcd51c720b6e598ccbb469aa5529b3855994f4c6dc36f
+    archetypes/surfaces/paved/helsinki--city-centre: sha256:f0f4ce2fbbd2058955faae076dc631a56ef865d14eafb42c9c4609d2cebe55a2
+    archetypes/surfaces/paved/helsinki--kumpula: sha256:785188a7f8774090886fd5184be6219225ed7eb73e4996718b3aca879f171af4
     records/ohm/generic--unreferenced--paved: sha256:15123edba703f59b7bc19c8e62c3c10acc6d85aee62ce5f6a8a89c541a1a1066
     records/surfaces/paved/helsinki--jarvi2014--albedo: sha256:51567ff980f3f6acdcf05b3eaddfb8ab5a560c46bb1ec5b930a0f4bacf5f3797
     records/surfaces/paved/helsinki--jarvi2014--emissivity: sha256:a2517a1887cecc381703218a535af7588148d7c5c74e157dc8e085fdab5af473
@@ -18,7 +17,7 @@ dependency_revisions:
     records/surfaces/paved/london--jarvi2011--drainage: sha256:43dbcdf34b8c592438f7c40aa08554ae5d9aba37df1bfa43931b4ac735d3ebf2
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T00:43:17Z'
+  assessed_at: '2026-12-17T08:27:23Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -32,7 +31,6 @@ assessment:
       - component-surfaces-paved-helsinki--jarvi2014--emissivity
       - component-surfaces-paved-helsinki--jarvi2014--water-storage
       - component-surfaces-paved-london--jarvi2011--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--unreferenced--paved
       note: The composite's name reads 'City centre', its place reads zurich and its origin reads Zurich,
@@ -46,13 +44,12 @@ assessment:
       - component-surfaces-paved-helsinki--jarvi2014--emissivity
       - component-surfaces-paved-helsinki--jarvi2014--water-storage
       - component-surfaces-paved-london--jarvi2011--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--unreferenced--paved
       note: 'The composite declares target land_cover.paved. The albedo, emissivity, water_storage, drainage
-        and snow_lim_patch slots each take a record declaring target land_cover.paved; the construction
-        slot takes a record declaring target construction and the four ohm positions take records declaring
-        target ohm_coefficients, which are the entry types those slots exist for. Surface records carry
+        and snow_lim_patch slots each take a record declaring target land_cover.paved, and the four ohm
+        positions take records declaring target ohm_coefficients, which are the entry types those slots
+        exist for. Surface records carry
         no attaches_to field, since attaches_to appears in this database only on the profile records under
         records/profiles/, so the slot check rests on the parameters each component carries: alb into
         albedo, emis into emissivity, store_min and store_max into water_storage, drain_eq, drain_coef_1,
@@ -77,22 +74,21 @@ assessment:
       - component-surfaces-paved-helsinki--jarvi2014--emissivity
       - component-surfaces-paved-helsinki--jarvi2014--water-storage
       - component-surfaces-paved-london--jarvi2011--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--unreferenced--paved
       related_records:
       - archetypes/surfaces/paved/helsinki--city-centre
       - archetypes/surfaces/paved/helsinki--kumpula
       note: 'The composite declares place zurich, which db/places.yml records as Zurich, Koppen Cfb, country
-        switzerland. Not one of its seven components declares that place. Only the albedo slot takes a
+        switzerland. Not one of its six distinct components declares that place. Only the albedo slot takes a
         Helsinki record, which db/places.yml records as Koppen Dfb; emissivity, water_storage, snow_lim_patch
-        and drainage take generic literature records; the construction record declares place generic and
-        records/ohm/generic--unreferenced--paved declares no place. The database holds Zurich records
-        elsewhere, under records/surfaces/evetr/, records/surfaces/grass/, records/surfaces/dectr/, records/surfaces/common/
-        and records/irrigation/, but none for land_cover.paved, so no Zurich paved value is being passed
-        over. What makes this a decision rather than a forced gap is that the uses block is byte-identical
-        to those of archetypes/surfaces/paved/helsinki--city-centre and archetypes/surfaces/paved/helsinki--kumpula:
-        the entry publishes the same component set under a Zurich label, including one Helsinki city row.
+        and drainage take generic literature records; and records/ohm/generic--unreferenced--paved declares no
+        place. The database holds records declaring place zurich elsewhere, under records/surfaces/evetr/,
+        records/surfaces/grass/, records/surfaces/dectr/ and records/surfaces/common/ (records/irrigation/zurich--stagakis-s2024
+        retains origin Zurich without declaring place zurich), but none for land_cover.paved, so no Zurich paved
+        value is being passed over. What makes this a decision rather than a forced gap is that the uses block
+        is byte-identical to those of archetypes/surfaces/paved/helsinki--city-centre and archetypes/surfaces/paved/helsinki--kumpula:
+        the entry publishes the same component set under a Zurich label, including one Helsinki site-scoped row.
         A maintainer has to decide whether that is a deliberate stand-in or an artefact of the migration.'
     representativeness:
       conclusion: curation_required
@@ -101,11 +97,10 @@ assessment:
       - component-surfaces-paved-helsinki--jarvi2014--emissivity
       - component-surfaces-paved-helsinki--jarvi2014--water-storage
       - component-surfaces-paved-london--jarvi2011--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--unreferenced--paved
       note: The composite declares representativeness city. The fitted albedo is site-scoped; emissivity,
-        water storage, snow limit, drainage and construction declare generic; and the OHM record declares
+        water storage, snow limit and drainage declare generic; and the OHM record declares
         no representativeness. The site-to-city transfer compounds the already documented Helsinki-to-Zurich
         place transfer and needs a composition-level rationale.
     method:
@@ -115,11 +110,10 @@ assessment:
       - component-surfaces-paved-helsinki--jarvi2014--emissivity
       - component-surfaces-paved-helsinki--jarvi2014--water-storage
       - component-surfaces-paved-london--jarvi2011--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--unreferenced--paved
-      note: An assembly of seven existing records into eleven slot positions; the composite produces no
-        value of its own.
+      note: An assembly of six distinct existing records across six top-level slots (nine reference positions);
+        the composite produces no value of its own.
     identity:
       conclusion: supported
       evidence_ids:
@@ -127,16 +121,16 @@ assessment:
       - component-surfaces-paved-helsinki--jarvi2014--emissivity
       - component-surfaces-paved-helsinki--jarvi2014--water-storage
       - component-surfaces-paved-london--jarvi2011--drainage
-      - component-constructions-generic--lindberg-f2020--placeholder
       - component-surfaces-paved-helsinki--jarvi2014--snow-lim
       - component-ohm-generic--unreferenced--paved
       related_records:
       - archetypes/surfaces/paved/helsinki--city-centre
       - archetypes/surfaces/paved/helsinki--kumpula
-      note: The composite fills all seven slots the land_cover.paved archetypes use, so the assembly is
+      note: The composite fills all six top-level slots the land_cover.paved archetypes use (nine reference
+        positions across six distinct components), so the assembly is
         complete, and it is the only Zurich paved typology in the database. Its uses block is byte-identical
-        to those of archetypes/surfaces/paved/helsinki--city-centre, archetypes/surfaces/paved/helsinki--kumpula
-        and archetypes/surfaces/paved/zurich--city-centre, the same seven records in the same eleven positions.
+        to those of archetypes/surfaces/paved/helsinki--city-centre and archetypes/surfaces/paved/helsinki--kumpula,
+        the same six distinct records in the same nine reference positions.
         Those two declare place helsinki while this declares place zurich, so the three are not interchangeable
         entries and the consequence of the sharing is recorded under place rather than counted twice here.
         records/surfaces/paved/se-england--ward2016--water-state carries state_limit and is referenced
@@ -168,14 +162,6 @@ assessment:
     note: Fills the drainage slot. The record declares target land_cover.paved, name Paved, place generic,
       representativeness generic and source jarvi2011, and carries drain_eq, drain_coef_1, drain_coef_2
       and wet_threshold.
-  - id: component-constructions-generic--lindberg-f2020--placeholder
-    record: records/constructions/generic--lindberg-f2020--placeholder
-    role: component
-    note: Fills the construction slot. The record declares target construction, name Archived internal
-      construction fixture, place generic, representativeness generic, source unreferenced and method
-      assumed, and carries roof and wall layer lists with roof_insulation_layer and wall_insulation_layer.
-      scripts/export_record.py keeps the construction slot out of the surface fragment, so this reference
-      contributes no exported value.
   - id: component-surfaces-paved-helsinki--jarvi2014--snow-lim
     record: records/surfaces/paved/helsinki--jarvi2014--snow-lim
     role: component
@@ -192,18 +178,22 @@ assessment:
   scientific_note: 'archetypes/surfaces/paved/zurich--city-centre is a Zurich typology with no Zurich
     content. Its site-fitted albedo comes from Helsinki; emissivity, water storage and drainage are generic
     Järvi et al. (2011) literature records; snowpack limit is generic Järvi et al. (2014) literature evidence;
-    its construction comes from an archived internal fixture and its four OHM positions from a generic
-    row whose source field reads unreferenced. Scarcity explains part of that, since the database holds
-    no paved surface record for Zurich at all, and its Zurich records sit under vegetation, soil and irrigation
-    instead. Scarcity does not explain the shape of the result. The uses block is identical, record for
+    and its four OHM positions come from a generic row whose source field reads unreferenced. The legacy
+    uses.construction slot (records/constructions/generic--lindberg-f2020--placeholder, legacy ID 37240000,
+    retained untouched as archived evidence) was removed under issue 1201 because paved ground surfaces do not
+    carry building roof/wall constructions; removing it leaves exported values unchanged because
+    scripts/export_record.py excludes construction from surface fragments. Scarcity explains part of that,
+    since the database holds no paved surface record for Zurich at all, and its records declaring place zurich
+    sit under vegetation and soil instead (records/irrigation/zurich--stagakis-s2024 retains origin Zurich
+    without declaring place zurich). Scarcity does not explain the shape of the result. The uses block is identical, record for
     record and position for position, to those of archetypes/surfaces/paved/helsinki--city-centre and
     archetypes/surfaces/paved/helsinki--kumpula, so what this entry publishes is the Helsinki paved set
     relabelled. Two readings fit and the files do not decide between them: the Helsinki-linked set may
     be a deliberate stand-in chosen because nothing closer exists, or the Zurich row may simply have inherited
     its neighbours'' references during migration. The albedo additionally moves from a site fit to a city
     typology without a stated rationale. A maintainer should settle it, and should settle it together
-    with the duplication between the two Helsinki entries, because the same seven components carry all
+    with the duplication between the two Helsinki entries, because the same six distinct components carry all
     three.'
-  evidence_revision: sha256:9b3f932e07d7cbcd42c5cfdec1a9c9c5497e977c53788a05a93c5e31ba0f4e1b
+  evidence_revision: sha256:591a5a65f4287be052fb528d27a849ebd2449d6ab7d37e3b4027259685abc970
 verification:
   attestations: []
