@@ -1,14 +1,14 @@
 provenance_record: archetypes/regions/eastern-asia
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:bfeec0922104d9a5652738acdaf612f8c3b14f2de73aae2f42600355bd0de5e8
+record_revision: sha256:604ff9e091633ad4d222d184612ef1095481103308633d8db59a6ee8e027c2fe
 dependency_revisions:
   sources: {}
   places: {}
   records:
-    archetypes/regions/central-asia: sha256:f94fbf7070461189d78c9825dbdd38b1def79a4885745f31e1edbc5a346c3846
-    archetypes/regions/south-central-asia: sha256:228309371b0f4cc8c447741d4816b5a06dbb803558652655f50982a6f51b6fd2
-    archetypes/regions/southeast-asia: sha256:f3f03818cbc6ec6dae6791c6cc4432d80a389ff4a9fc0ea80500e27e3ce009cd
+    archetypes/regions/central-asia: sha256:d7559e08325486863942507748e9a63f56404bd479f2a0e3e4713baa324b1452
+    archetypes/regions/south-central-asia: sha256:be3a802f64f5195fc1764b07e988fcdf53a84c2be3daaa9eacf2ee33c47fbe45
+    archetypes/regions/southeast-asia: sha256:7da4103c8c7faf401053195580591abe80ef8ccdffb9f82b3cfd415869ebaf66
     archetypes/snow/helsinki--snow: sha256:0359e6b231a5ede34f3794564fe631be9ed9e4255fecce0214bdfde8ba1bdb29
     archetypes/surfaces/bldgs/beijing--city-centre: sha256:a30ca7ecf4294366472547ebc0226fdd2fdc5930f856ade9c1c7e1072296835c
     archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016: sha256:6bdefa3d523a4201f0c44b3eb1b06fd14734a3af4e1bfbffa971021c5a62af48
@@ -17,7 +17,7 @@ dependency_revisions:
     archetypes/surfaces/grass/beijing-china--grass: sha256:421460379062cb1c1041af8fd60f51e6d99a7947b45a9c06413310031a1fd7d2
     archetypes/surfaces/paved/beijing--city-centre: sha256:5413947f4eecc79b8b7df29458387bd41fb420b8a750fff13bc7ecb2a42b5e2b
     archetypes/surfaces/water/swindon-uk--water: sha256:790b5f7ac12d8cd6a75896d855bae8bd3973662978ccc0b4f0d9d51136c86ca3
-    records/anthropogenic/london--ward2016: sha256:4d91b0d594c19a3dea098349fa1b6fff53564889c1d884bb39351c912e129f33
+    records/anthropogenic/london--ward2016: sha256:4fbe28c0f7b2b5781e584a07ece80be4550e9522493b667de053d23ceda3e27f
     records/conductance/generic--ward2016: sha256:be9d6ebb9be42658cc9d407d4210b35d96d25164c99a01b6ae9c9dc44260b262
     records/irrigation/vancouver--unreferenced: sha256:77e762761c9f8735a8e6ec545dbdb321567564814b5efb1f96ad0673560e06cf
     records/profiles/snow-removal/helsinki--jarvi2014--snow-removed-daytime: sha256:838e785647eae5a443863f1dd00b2e8561cc3d02275d189c0b5c31e4a598a78f
@@ -26,7 +26,7 @@ dependency_revisions:
     records/surfaces/common/se-england--ward2016--soil: sha256:42602b5fd153d3f5c9a27104534ef10d57d467184995626518c392a22ed9b3e8
 assessment:
   status: curation_required
-  assessed_at: '2026-12-17T08:27:23Z'
+  assessed_at: '2026-12-17T09:02:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -81,19 +81,17 @@ assessment:
         under records/profiles/water-use-automatic supplies holiday only, which is why the same crossing
         appears in all twenty-two region defaults and should be settled once rather than region by region.'
     values:
-      conclusion: curation_required
-      note: 'The composite declares parameters of its own: anthropogenic_emissions.heat.baset_heating
-        and anthropogenic_emissions.heat.baset_cooling, each 7 for working_day and for holiday. schema/table_mapping.yml
-        maps those from the legacy Region table''s TCritic_Heating_WD and WE and TCritic_Cooling_WD and
-        WE columns, so they are migrated rather than invented, but three things about them are unsettled.
-        They carry no source of their own. They are identical in all twenty-two region defaults, so a
-        value living in a region default conveys nothing region-specific. And docs/FORMAT.md requires
-        a value a composite introduces to be represented and evidence-reviewed as a record first, which
-        these are not, even though the same document allows a migrated composite row to carry its own
-        scalars under the same rules as a record. The file''s legacy block also retains BaseT_HC: 18.2,
-        which schema/table_mapping.yml flags needs-review because BaseT_HC and TCritic_* serve different
-        QF formulations. A maintainer has to decide whether the region layer should assert a heating and
-        a cooling base temperature at all, and on what basis.'
+      conclusion: not_applicable
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1191
+      note: 'The composite declares no parameter overrides of its own. The former parameters block setting
+        anthropogenic_emissions.heat.baset_heating and baset_cooling to 7 for working_day and holiday
+        — migrated from the TCritic_Heating_WD, TCritic_Heating_WE, TCritic_Cooling_WD and TCritic_Cooling_WE
+        columns of the pre-migration Region table preserved in git history (053c004:db/region.yml) — was
+        removed so the composite inherits the coupled 18.2 °C heating and cooling base temperatures directly
+        from records/anthropogenic/london--ward2016 (which carries its own evidence assessment and profile-level
+        parameter_provenance). The file''s legacy block retains BaseT_HC: 18.2 unchanged for historical
+        traceability.'
     source:
       conclusion: not_applicable
       note: The composite declares no source field and the repository records no published rationale for
@@ -186,9 +184,7 @@ assessment:
       - component-records-profiles-water-use-manual-los-angeles--loridan2011--old-code-11
       - component-records-surfaces-common-se-england--ward2016--soil
       note: The composite selects existing entries and maps them into slots; it computes nothing and derives
-        no value from its components. The scalars it asserts in its own parameters block are assessed
-        under values rather than treated as a production method, because docs/FORMAT.md allows a migrated
-        composite row to carry its own scalars.
+        no value from its components, and it declares no parameters block of its own.
     identity:
       conclusion: curation_required
       evidence_ids:
@@ -214,8 +210,8 @@ assessment:
         (across all 229 country archetypes, every country supplies traffic and human_activity, Finland
         additionally supplies energy_use and population, and Iceland additionally supplies holiday energy_use);
         nothing outside db/archetypes/countries references this entry. Within the regional layer the assembly
-        fills all seventeen regional reference positions. It is not unique. Its uses, parameters and legacy
-        blocks are identical to those of three other region defaults, so the twenty-two-entry region vocabulary
+        fills all seventeen regional reference positions. It is not unique. Its uses and legacy blocks
+        are identical to those of three other region defaults, so the twenty-two-entry region vocabulary
         carries only seven distinct compositions. scripts/check_db.py reports duplicate value sets only
         for paths beginning records/, so this duplication is invisible to make check. A maintainer has
         to decide whether these entries should be differentiated or documented as deliberately identical.'
@@ -314,19 +310,18 @@ assessment:
     and San Gabriel (retaining los-angeles in the water-use paths). A maintainer should decide whether
     the available Beijing irrigation row belongs in its slot. Ten of its fifteen distinct components declare
     representativeness city and three declare site, so even the in-region ones travel further here than
-    their own declaration allows. Two defects need no judgement about the region: the profiles.water_use_manual.holiday
+    their own declaration allows. One defect needs no judgement about the region: the profiles.water_use_manual.holiday
     slot references the Arcadia automatic record (declaring attaches_to irrigation.wuprofa_24hr) and profiles.water_use_automatic.working_day
     references the San Gabriel manual record (declaring attaches_to irrigation.wuprofm_24hr); because
     scripts/export_record.py merges each day into the record''s own attaches_to field, exports repeat
     manual working_day and automatic holiday while leaving manual holiday and automatic working_day absent,
-    and no record in the database can close either gap. The composite also asserts baset_heating and baset_cooling
-    of 7 with no source, identical in all twenty-two region defaults, and its uses, parameters and legacy
-    blocks are identical to those of Central Asia, South Central Asia and Southeast Asia, so the Beijing
-    selection that is local here is a cross-region reach in the other three. Beyond this entry, all twenty-two
-    take archetypes/snow/helsinki--snow while archetypes/snow/suews--no-snow exists with target snow and
-    is referenced by none of them, though it carries no melt parameters and its legacy block holds -999
-    for its melt, density and albedo-decay fields. The components'' own values remain subject to their
-    evidence assessments; this review does not revisit them.'
-  evidence_revision: sha256:ee8d5957b1207a21a8f84c096b102082e48f60d9fd934c15b324ec583be1db62
+    and no record in the database can close either gap. Its uses and legacy blocks are identical to those
+    of Central Asia, South Central Asia and Southeast Asia, so the Beijing selection that is local here
+    is a cross-region reach in the other three. Beyond this entry, all twenty-two take archetypes/snow/helsinki--snow
+    while archetypes/snow/suews--no-snow exists with target snow and is referenced by none of them, though
+    it carries no melt parameters and its legacy block holds -999 for its melt, density and albedo-decay
+    fields. The components'' own values remain subject to their evidence assessments; this review does
+    not revisit them.'
+  evidence_revision: sha256:cb6141b056983022e6fde7b1ca30922244c7aa83db41bb3787e031587c34d248
 verification:
   attestations: []
