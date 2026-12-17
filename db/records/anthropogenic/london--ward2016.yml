@@ -20,6 +20,25 @@ parameters:
     qf_c:
       working_day: 0.0073
       holiday: 0.0067
+    baset_heating:
+      working_day: 18.2
+      holiday: 18.2
+    baset_cooling:
+      working_day: 18.2
+      holiday: 18.2
+parameter_provenance:
+  parameters.heat.qf_b:
+    method: assumed
+  parameters.heat.baset_heating:
+    source: jarvi2011
+    method: literature
+    place: generic
+    representativeness: generic
+  parameters.heat.baset_cooling:
+    source: jarvi2011
+    method: literature
+    place: generic
+    representativeness: generic
 legacy:
   BaseT_HC: 18.2
   AHMin_WD: -999

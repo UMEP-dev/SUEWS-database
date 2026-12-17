@@ -1,77 +1,182 @@
 provenance_record: records/anthropogenic/london--ward2016
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:4d91b0d594c19a3dea098349fa1b6fff53564889c1d884bb39351c912e129f33
+record_revision: sha256:4fbe28c0f7b2b5781e584a07ece80be4550e9522493b667de053d23ceda3e27f
 dependency_revisions:
   sources:
+    jarvi2011: sha256:c40522e721c027767eae1b9cd73748f954472b84ca83c411715958a70101f97f
+    umep-dev2016a-anthropogenic-heat-table: sha256:dc668a256329a03fa53ca2f45796e8d0c6b6a9e5ada0f1ac25ed435a5e9b82a9
     ward2016: sha256:97c6129cb1bb06cc999b0e872c8a65bcd030705ca488daa18abc881580ae1da9
   places:
+    generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
     london: sha256:c217ea5e78aa2e76f07a4fc57b5a7aae0aaa98d23225b93078d7d3e488b8a4f4
   records: {}
 assessment:
   status: agent_assessed
-  assessed_at: '2026-09-01T21:12:24Z'
+  assessed_at: '2026-12-17T09:02:00Z'
   assessor:
     kind: agent
     name: provenance-audit
     version: '1.0'
-    run_url: https://github.com/UMEP-dev/SUEWS-database/issues/26
   method: fitted
   findings:
     name:
       conclusion: supported
       evidence_ids:
       - ward-table-3
-      note: The label identifies the published parameter class or model configuration.
+      - suews2016a-ah-code-661
+      note: The label Central London identifies the central London (Kc) anthropogenic heat parameter set
+        published by Ward et al. (2016) and stored as code 661 in the SUEWS v2016a anthropogenic-heat
+        input table.
     target:
       conclusion: supported
       evidence_ids:
       - ward-table-3
-      note: The source uses the parameter for the same SUEWS target represented by the record.
+      - jarvi2011-table-2b
+      - suews2016a-ah-code-661
+      note: Both the degree-day coefficients (fitted qf_a and qf_c, plus qf_b fixed to zero, under qf_model
+        2) and the paired heating and cooling base temperatures (baset_heating, baset_cooling) map directly
+        onto SUEWS anthropogenic_emissions.heat for the Järvi et al. (2011) degree-day formulation.
     values:
       conclusion: supported
       evidence_ids:
       - ward-table-3
-      note: The cited locator publishes the stored values at the available precision.
+      - jarvi2011-table-2b
+      - suews2016a-ah-code-661
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1191
+      note: 'Ward et al. (2016) Table 3 (p. 12) publishes the central London Kc coefficients at the stored
+        precision: fitted qf_a = 0.3743/0.3412 and qf_c = 0.0073/0.0067, plus qf_b = 0/0 (working_day/holiday),
+        with cooling-degree dependence removed and aF1 explicitly fixed to zero (Sect. 4.3, p. 12). Ward
+        et al. (2016) do not state 18.2 °C in prose as an explicit regression constraint; however, the
+        pinned SUEWS v2016a text table (code 661, line 7) establishes that BaseTHDD = 18.2 °C was paired
+        directly with these exact Kc coefficients in the released configuration (with AHMin, AHSlope and
+        TCritic set to -999), and Fig. 7 (p. 13) visually shows the heating response flattening near 18.2
+        °C (from which 18.2 °C is inferred to have been the coupled fitting base). Järvi et al. (2011)
+        Table 2b (p. 223, footnote h) and Sect. 2.1 (p. 221) publish TBaseQF = 18.2 °C, citing Sailor
+        and Vasireddy (2006) (sailor2006; full text not inspected directly in this review). Both baset_heating
+        and baset_cooling are set to 18.2 °C for working_day and holiday because legacy SUEWS applied
+        the single shared BaseTHDD = 18.2 °C to both heating and cooling degree days and current SUEWS
+        (QF_HEAT_J11) reads both profiles for their respective degree-day calculations (HDD from baset_heating
+        and diagnostic CDD from baset_cooling), with qf_b = 0 giving zero cooling contribution to QF.
+        Historical legacy fields (BaseT_HC: 18.2 and TCritic_*: -999) remain preserved.'
     source:
       conclusion: supported
       evidence_ids:
       - ward-table-3
-      note: The cited source is a direct parameter publication or an explicit published model-input table.
+      - jarvi2011-table-2b
+      - suews2016a-ah-code-661
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1191
+      note: The record-level source ward2016 is the direct publication for qf_a, qf_b and qf_c (including
+        qf_b = 0, fixed by Ward et al. 2016 Sect. 4.3, p. 12). Because the paired 18.2 °C base temperature
+        comes from the Järvi et al. (2011) degree-day default (Table 2b footnote h, referencing Sailor
+        and Vasireddy 2006, sailor2006, whose full text was not inspected directly here), parameter_provenance
+        attributes parameters.heat.baset_heating and parameters.heat.baset_cooling to jarvi2011. The pinned
+        SUEWS v2016a text table umep-dev2016a-anthropogenic-heat-table (code 661) serves as compilation
+        evidence pairing BaseTHDD = 18.2 °C with the exact Ward et al. (2016) London coefficients, distinct
+        from umep-dev2016a (SUEWS_SiteInfo18_Lo.xlsm), whose code 661 holds generic Vancouver coefficients.
     place:
       conclusion: supported
       evidence_ids:
       - ward-table-3
-      note: The place agrees with the source scope or is explicitly generic.
+      - jarvi2011-table-2b
+      note: The record-level place london matches the central London Kc coefficients from Ward et al.
+        (2016) (fitted qf_a and qf_c, and qf_b fixed to zero for the London evaluation). Because Järvi
+        et al. (2011) present 18.2 °C as a general method-default human comfort temperature rather than
+        a London-specific observation, parameter_provenance sets place generic on baset_heating and baset_cooling.
     representativeness:
       conclusion: supported
       evidence_ids:
       - ward-table-3
-      note: The record is classed site, matching the fitted coefficients for the central London Kc evaluation
-        site; the publication does not establish city-wide evidence reach.
+      - jarvi2011-table-2b
+      note: The record is classed site, matching the central London Kc evaluation site coefficients (fitted
+        qf_a and qf_c, and qf_b fixed to zero); the publication does not establish city-wide evidence
+        reach. The two base-temperature profiles override representativeness to generic via parameter_provenance,
+        reflecting their role as the method-default base temperature rather than a site-specific fit.
     method:
       conclusion: supported
       evidence_ids:
       - ward-table-3
-      note: The production or literature-compilation method is stated in the source.
+      - jarvi2011-table-2b
+      note: The record-level method fitted matches the regression of qf_a and qf_c against central London
+        Kc data in Ward et al. (2016). A per-profile override sets method assumed on parameters.heat.qf_b
+        because Ward et al. (2016) (Sect. 4.3, p. 12) removed cooling-degree dependence and explicitly
+        fixed aF1 = 0 rather than estimating it by regression, while retaining ward2016 as the parameter
+        source. Further per-profile overrides set method literature on parameters.heat.baset_heating and
+        parameters.heat.baset_cooling because 18.2 °C was adopted from Järvi et al. (2011) (citing Sailor
+        and Vasireddy 2006) rather than fitted to the London observations.
     identity:
       conclusion: supported
       evidence_ids:
       - ward-table-3
-      note: Stable path, target, source and values identify one retained database record.
+      - suews2016a-ah-code-661
+      note: Stable path, target, source and values identify one retained database record (legacy_id 53240050),
+        now carrying the paired 18.2 °C base temperatures alongside the Ward et al. (2016) coefficients.
   evidence:
   - id: ward-table-3
     source: ward2016
     role: parameter_source
+    parameter_paths:
+    - parameters.heat.qf_a
+    - parameters.heat.qf_b
+    - parameters.heat.qf_c
     locators:
     - kind: table
-      label: Table 3, fitted central-London anthropogenic heat coefficients
+      label: Table 3, central-London anthropogenic heat coefficients
       url: https://doi.org/10.1016/j.uclim.2016.05.001
       page: 12
-      note: The Kc weekday/weekend columns publish 0.3743/0.3412, zero cooling terms, and 0.0073/0.0067
-        heating terms.
-  scientific_note: Ward et al. fit the stored anthropogenic heat coefficients to the central London Kc data.
-    The record is therefore classed site rather than city.
-  evidence_revision: sha256:3d33115b4a3cab50f6daff7bca4f24510b76c7b41af9d2a4369e2d9d08e31444
+      note: The Kc weekday/weekend columns publish fitted qf_a = 0.3743/0.3412 and qf_c = 0.0073/0.0067,
+        with cooling-degree dependence removed and qf_b (aF1) explicitly fixed to 0/0 (Sect. 4.3, Eq.
+        5, pp. 11-12).
+  - id: jarvi2011-table-2b
+    source: jarvi2011
+    role: parameter_source
+    parameter_paths:
+    - parameters.heat.baset_heating
+    - parameters.heat.baset_cooling
+    locators:
+    - kind: table
+      label: Table 2b, general SUEWS anthropogenic heat base temperature TBaseQF
+      url: https://doi.org/10.1016/j.jhydrol.2011.10.001
+      page: 223
+      note: Publishes TBaseQF = 18.2 °C with footnote h attributing the value to Sailor and Vasireddy
+        (2006) (source key sailor2006, doi:10.1016/j.envsoft.2005.08.001; full text not inspected directly
+        in this review).
+    - kind: section
+      label: Section 2.1, anthropogenic heat base temperature
+      url: https://doi.org/10.1016/j.jhydrol.2011.10.001
+      page: 221
+      note: Describes TBaseQF as a base human comfort temperature, citing 18.2 °C from Sailor and Vasireddy
+        (2006) for the SUEWS degree-day formulation.
+  - id: suews2016a-ah-code-661
+    source: umep-dev2016a-anthropogenic-heat-table
+    role: compilation
+    parameter_paths:
+    - parameters.heat.qf_a
+    - parameters.heat.qf_b
+    - parameters.heat.qf_c
+    - parameters.heat.baset_heating
+    - parameters.heat.baset_cooling
+    locators:
+    - kind: dataset
+      label: ReleaseRepo/InputTables/2016a/SUEWS_AnthropogenicHeat.txt, code 661 (line 7)
+      url: https://github.com/UMEP-dev/SUEWS/blob/57b25c10d05000a862bbf8bd34b0122ce26d267d/ReleaseRepo/InputTables/2016a/SUEWS_AnthropogenicHeat.txt#L7
+      note: Code 661 (London fit, QF corrected by 25%) pairs BaseTHDD = 18.2 directly with Ward et al.
+        (2016) Table 3 coefficients (0.3743/0.3412, 0/0, 0.0073/0.0067) and -999 for AHMin, AHSlope and
+        TCritic. Distinct from umep-dev2016a (SUEWS_SiteInfo18_Lo.xlsm), whose code 661 holds generic
+        Vancouver coefficients. Identical git blob 8fd1c71d74ec58ca6aa9544b821346fea694a8ae to test/fixtures/legacy_format/2016a/Input/SUEWS_AnthropogenicHeat.txt.
+  scientific_note: Ward et al. (2016) fit qf_a and qf_c to the central London Kc data and explicitly fix
+    qf_b (aF1) to zero (Sect. 4.3, p. 12). Ward et al. (2016) do not state 18.2 °C in prose as an explicit
+    regression constraint; however, the pinned SUEWS v2016a input table (code 661, line 7) pairs BaseTHDD
+    = 18.2 °C directly with these exact coefficients in the released configuration, and Ward et al. (2016)
+    Fig. 7 (p. 13) visually shows the heating response flattening near 18.2 °C, from which 18.2 °C is
+    inferred to have been the coupled fitting base. The record-level class remains site (london) for the
+    Ward et al. (2016) coefficients, with parameter_provenance setting method assumed on qf_b and attributing
+    baset_heating and baset_cooling (18.2 °C) to jarvi2011 (literature, place generic, representativeness
+    generic; citing Sailor and Vasireddy 2006, sailor2006, not inspected directly). Storing baset_heating
+    and baset_cooling directly on this record keeps the degree-day base paired with the London coefficients
+    and removes the need for duplicated 7 °C region-level overrides.
+  evidence_revision: sha256:c80fda0aca3664c993857b87cb5d5a6b00d85711c49b97b881c311f517c5559c
 verification:
   attestations: []

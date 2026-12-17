@@ -1,7 +1,7 @@
 provenance_record: archetypes/regions/western-europe
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:9a2ef380b297bab809feb40cb3cd68513c462a111158d17b1429b4a3adafe0a1
+record_revision: sha256:e91fee39321202ba50f9b2fccd72b8261e3738082cb5b6c1e40418a5f95d2d31
 dependency_revisions:
   sources: {}
   places: {}
@@ -14,7 +14,7 @@ dependency_revisions:
     archetypes/surfaces/grass/swindon-uk--grass-ward-et-al-2016: sha256:81734ed14e16afdb5267323ae1fefc0c9e6c928f24838ccae7c146975eb05a87
     archetypes/surfaces/paved/zurich--city-centre: sha256:35857c533bef08eca9aeb0d14621262ac217491ed988334e2b0c8e37ed660e4d
     archetypes/surfaces/water/swindon-uk--water: sha256:790b5f7ac12d8cd6a75896d855bae8bd3973662978ccc0b4f0d9d51136c86ca3
-    records/anthropogenic/london--ward2016: sha256:4d91b0d594c19a3dea098349fa1b6fff53564889c1d884bb39351c912e129f33
+    records/anthropogenic/london--ward2016: sha256:4fbe28c0f7b2b5781e584a07ece80be4550e9522493b667de053d23ceda3e27f
     records/conductance/generic--ward2016: sha256:be9d6ebb9be42658cc9d407d4210b35d96d25164c99a01b6ae9c9dc44260b262
     records/irrigation/vancouver--unreferenced: sha256:77e762761c9f8735a8e6ec545dbdb321567564814b5efb1f96ad0673560e06cf
     records/profiles/snow-removal/helsinki--jarvi2014--snow-removed-daytime: sha256:838e785647eae5a443863f1dd00b2e8561cc3d02275d189c0b5c31e4a598a78f
@@ -23,7 +23,7 @@ dependency_revisions:
     records/surfaces/common/se-england--ward2016--soil: sha256:42602b5fd153d3f5c9a27104534ef10d57d467184995626518c392a22ed9b3e8
 assessment:
   status: curation_required
-  assessed_at: '2026-12-17T08:27:23Z'
+  assessed_at: '2026-12-17T09:02:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -94,34 +94,17 @@ assessment:
         matching day types. The land-cover slots are target-compatible: land_cover.grass takes archetypes/surfaces/grass/swindon-uk--grass-ward-et-al-2016
         and land_cover.evetr takes archetypes/surfaces/evetr/swindon-uk--evergreen-tree-ward-et-al-2016.'
     values:
-      conclusion: curation_required
-      evidence_ids:
-      - component-records-anthropogenic-london-ward2016
-      - component-records-irrigation-vancouver-unreferenced
-      - component-records-surfaces-common-se-england-ward2016-soil
-      - component-archetypes-snow-helsinki-snow
-      - component-records-conductance-generic-ward2016
-      - component-archetypes-surfaces-paved-zurich-city-centre
-      - component-archetypes-surfaces-bldgs-helsinki-city-centre
-      - component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
-      - component-archetypes-surfaces-evetr-swindon-uk-evergreen-tree-ward-et-al-2016
-      - component-archetypes-surfaces-grass-swindon-uk-grass-ward-et-al-2016
-      - component-archetypes-surfaces-dectr-london-uk-deciduous-tree-ward-et-al-2016
-      - component-archetypes-surfaces-water-swindon-uk-water
-      - component-records-profiles-snow-removal-helsinki-jarvi2014-snow-removed-daytime
-      - component-records-profiles-water-use-manual-los-angeles-loridan2011-old-code-11
-      - component-records-profiles-water-use-automatic-los-angeles-lindberg2013-old-code-12
-      note: 'The composite declares one set of overrides of its own: anthropogenic_emissions.heat.baset_heating
-        and anthropogenic_emissions.heat.baset_cooling, each 7 for both working_day and holiday. The entry
-        names no source for them, and the same four numbers appear in all 22 region defaults. They do
-        not displace a component value: schema/table_mapping.yml maps the legacy columns TCritic_Heating_WD,
-        TCritic_Heating_WE, TCritic_Cooling_WD and TCritic_Cooling_WE onto exactly these four fields,
-        and records/anthropogenic/london--ward2016, the record mapped into the anthropogenic_emissions
-        slot, carries all four at -999, so the override fills fields the component leaves unset. The entry''s
-        own legacy block records BaseT_HC 18.2, which the same mapping deliberately retains under legacy
-        as a separate Jarvi-method degree-day base rather than as the origin of these values. Where the
-        7 came from cannot be settled inside the repository, which holds no legacy region table, so a
-        maintainer with the migration source must record its provenance or replace it.'
+      conclusion: not_applicable
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1191
+      note: 'The composite declares no parameter overrides of its own. The former parameters block setting
+        anthropogenic_emissions.heat.baset_heating and baset_cooling to 7 for working_day and holiday
+        — migrated from the TCritic_Heating_WD, TCritic_Heating_WE, TCritic_Cooling_WD and TCritic_Cooling_WE
+        columns of the pre-migration Region table preserved in git history (053c004:db/region.yml) — was
+        removed so the composite inherits the coupled 18.2 °C heating and cooling base temperatures directly
+        from records/anthropogenic/london--ward2016 (which carries its own evidence assessment and profile-level
+        parameter_provenance). The file''s legacy block retains BaseT_HC: 18.2 unchanged for historical
+        traceability.'
     source:
       conclusion: not_applicable
       note: The composite claims no composition source, and the repository records no published rationale
@@ -213,9 +196,8 @@ assessment:
       - component-records-profiles-snow-removal-helsinki-jarvi2014-snow-removed-daytime
       - component-records-profiles-water-use-manual-los-angeles-loridan2011-old-code-11
       - component-records-profiles-water-use-automatic-los-angeles-lindberg2013-old-code-12
-      note: The entry maps existing records and archetypes into slots and computes nothing, so assembled
-        is the right method. Its only values of its own are the two anthropogenic base-temperature overrides,
-        which are declared directly rather than derived from any component and are dealt with under values.
+      note: The entry maps existing records and archetypes into slots, computes nothing and declares no
+        parameter overrides of its own, so assembled is the right method.
     identity:
       conclusion: supported
       evidence_ids:
@@ -334,9 +316,9 @@ assessment:
     region default, archetypes/regions/eastern-europe. On top of that sit the crossed water-use composition
     references common to all 22 region defaults (leaving manual holiday and automatic working_day absent
     in exports because scripts/export_record.py routes each day via the record''s own attaches_to field),
-    which cannot be repaired by exchanging the two records because each holds only one day-type, ten city-scale
-    and three site-scale components carrying a regional default, and two base temperatures declared on
-    the composite with no recorded origin. These remaining questions need a curator.'
-  evidence_revision: sha256:e1401b4e12670f3e59890a8b3c6a370030e8398a5195d4596cc63333cf720a80
+    which cannot be repaired by exchanging the two records because each holds only one day-type, and ten
+    city-scale and three site-scale components carrying a regional default. These remaining questions
+    need a curator.'
+  evidence_revision: sha256:83f896a014ac2cacfbc7d8ba6577cb850b442386724876e2fbd1e7c9d0d04ac7
 verification:
   attestations: []
