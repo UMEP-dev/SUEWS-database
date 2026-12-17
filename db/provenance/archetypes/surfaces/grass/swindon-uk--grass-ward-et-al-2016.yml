@@ -24,7 +24,7 @@ dependency_revisions:
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T23:00:00Z'
+  assessed_at: '2026-12-17T07:47:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -147,7 +147,7 @@ assessment:
         the ohm slot taking a summer set and a winter set, and assembled is the method a composition sidecar
         takes. The composite produces no value of its own.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids: *id001
       related_records:
       - archetypes/surfaces/grass/london-uk--grass-ward-et-al-2016
@@ -156,18 +156,29 @@ assessment:
         biogen_co2, snow_lim_patch, vegetation_growth and ohm, which is the slot vocabulary every land_cover.grass,
         land_cover.dectr and land_cover.evetr archetype in the database uses, so no slot is missing. The
         ohm slot names a summer set and a winter set, which is why thirteen distinct records fill twelve
-        slots. The entry is not unique: archetypes/surfaces/grass/london-uk--grass-ward-et-al-2016 carries
-        a byte-identical uses block and the identical name field, "Grass Ward et al. (2016)", differing
-        from this entry only in archetype path, place, origin and legacy_id, this one declaring legacy_id
-        24240025. Because the entries select the same components (including the same two Swindon site-scoped
-        hydrological inputs), no component differentiates London from Swindon, so the two published typologies
-        present identical values. The same pair of cities repeats this in three other surfaces: archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016
+        slots. This entry (legacy_id 24240025) and archetypes/surfaces/grass/london-uk--grass-ward-et-al-2016
+        (legacy_id 24240028) carry a byte-identical uses block and the identical name field, "Grass Ward
+        et al. (2016)", differing only in archetype path, place, origin and legacy_id. Because the entries
+        select the same components (including the same two Swindon site-scoped hydrological inputs), no
+        component differentiates Swindon from London, so the two published typologies present identical
+        values. Under the maintainer A3 ruling on identical archetypes (16 December 2026, https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
+        both site entries are retained and reciprocally cross-referenced, matching the shared composition
+        in the pre-migration workbook transcript (053c004:db/veg.yml, 24240023-24240028, which already
+        assigned identical component rows to 24240025 and 24240028), the SUEWS v2016a companion tables
+        (SUEWS_Veg.txt codes 551-553 and 661-663 share identical vegetation-parameter columns apart from
+        OHM codes (551-553 use baseline 200 throughout, whereas 661-663 use summer 2011 and winter 2012), with Swindon comments on both blocks, and SUEWS_SiteSelect.txt
+        for London Kc references code 663), and Ward et al. (2016), which applied shared per-land-cover
+        vegetation parameter selections across London (Kc) and Swindon (Sw) (Table 2, p. 8; Table 4, p.
+        13; Section 4.1, p. 7; Section 4.4, pp. 13-15; Section 5, pp. 25-26). This establishes shared
+        per-land-cover vegetation parameter selections rather than identical complete site configurations
+        (for example, within-grid water-routing proportions differed between Kc and Sw in Section 3.2,
+        p. 6). The same pair of cities repeats this in three other surfaces: archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016
         and archetypes/surfaces/bsoil/swindon-uk--suburban-residential-ward-et-al-2016, archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016
         and archetypes/surfaces/dectr/swindon-uk--deciduous-tree-ward-et-al-2016, and archetypes/surfaces/evetr/london-uk--evergreen-tree-ward-et-al-2016
         and archetypes/surfaces/evetr/swindon-uk--evergreen-tree-ward-et-al-2016 each carry an identical
-        uses block. The duplicate-value quality warning in scripts/check_db.py scans entries under records/
-        only, so make check does not report this. Whether to keep two city entries, collapse them into
-        one SE England regional archetype, or differentiate them is a curation decision.'
+        uses block. The archetype is retained as an inherited configuration rather than an exact reproduction
+        of the Ward et al. (2016) runs; geographical transfer and scale questions remain open under place
+        and representativeness.'
   evidence:
   - id: component-ohm-generic-ward2016-all-vegetation
     record: records/ohm/generic--ward2016--all-vegetation
@@ -258,16 +269,17 @@ assessment:
     place Helsinki. The biogen_co2 slot combines a generic Ruimy light-response fit with site-scoped Schmid
     and Järvi fields, which requires composition-level adjudication. The ohm season mapping is right,
     the summer-labelled code 201 set filling summer_wet and summer_dry and the winter-labelled set filling
-    winter_wet and winter_dry. Two questions need a maintainer. The first is the vegetation_growth slot,
+    winter_wet and winter_dry. The main unresolved selection question is the vegetation_growth slot,
     which takes records/surfaces/grass/helsinki--jarvi2014--phenology although records/surfaces/grass/se-england--ward2016--phenology
     is an available regional record referenced by no archetype at all; snow_lim_patch beside it is the
-    generic Järvi default, while the phenology slot is not forced. The second is that this entry and archetypes/surfaces/grass/london-uk--grass-ward-et-al-2016
-    carry byte-identical uses blocks and the identical name field. Both include the same two Swindon site-scoped
-    hydrological inputs, and no component differentiates the two city entries. The same duplication runs
-    through the bsoil, dectr and evetr archetypes for the same two cities, so the pattern should be settled
-    once rather than surface by surface. Neither question can be closed from the composition layer: exchanging
-    the phenology component changes a model input, and collapsing or differentiating two published typologies
-    is a curation decision.'
-  evidence_revision: sha256:3bb233aff0d95cdfd486cf91f15ed894f30c2ac6f51cd7a5e1386e4c45ca2bca
+    generic Järvi default, while the phenology slot is not forced, and exchanging the phenology component
+    changes a model input. Mixed-scope biogen_co2 and site-to-city scale also remain open under place
+    and representativeness. Separately, this entry and archetypes/surfaces/grass/london-uk--grass-ward-et-al-2016
+    carry byte-identical uses blocks and the identical name field (both include the same two Swindon site-scoped
+    hydrological inputs, so no component differentiates the two city entries); both entries are retained
+    and cross-referenced under the maintainer A3 ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
+    reflecting shared inherited per-land-cover vegetation parameter selections in Ward et al. (2016)
+    rather than identical complete site configurations.'
+  evidence_revision: sha256:7a1cf5399e3951ab963ec2870237294dfa286b2ae2ee14201f5c08aa869b8f50
 verification:
   attestations: []

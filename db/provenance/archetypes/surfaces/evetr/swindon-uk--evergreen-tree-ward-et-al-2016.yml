@@ -23,7 +23,7 @@ dependency_revisions:
     records/surfaces/evetr/se-england--ward2016--water-storage: sha256:a229a675eb04c5412b98dbd3214105307f09ba70d90824ea4cf7df9ee90e37be
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T23:40:00Z'
+  assessed_at: '2026-12-17T07:47:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -139,7 +139,7 @@ assessment:
       - component-ohm-generic-ward2016-all-vegetation-code-201-x-multiplier-for
       note: An assembly of existing records into slots; the composite asserts no value of its own.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-surfaces-evetr-se-england-ward2016-albedo
       - component-surfaces-evetr-se-england-ward2016-emissivity
@@ -158,17 +158,32 @@ assessment:
         every deciduous-tree, evergreen-tree and grass archetype in this database uses, so the assembly
         is complete. The porosity slot takes records/surfaces/evetr/generic--unreferenced--porosity, whose
         parameters block is empty and whose origin reads "Porisity only used for Deciduous Tree. This
-        is a Dummy Variable", so that slot contributes no value by design rather than by omission. The
-        composite is not unique. archetypes/surfaces/evetr/london-uk--evergreen-tree-ward-et-al-2016 carries
-        a byte-identical uses block, the identical name "Evergreen Tree Ward et al. (2016)" and no parameters
-        of its own, so the two differ only in archetype path, place, origin and legacy_id and deliver
-        identical values under two labels. The same duplication holds in three other surface classes,
-        where archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016 and archetypes/surfaces/bsoil/swindon-uk--suburban-residential-ward-et-al-2016,
-        archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016 and archetypes/surfaces/dectr/swindon-uk--deciduous-tree-ward-et-al-2016,
-        and archetypes/surfaces/grass/london-uk--grass-ward-et-al-2016 and archetypes/surfaces/grass/swindon-uk--grass-ward-et-al-2016
-        each share a uses block. Whether these pairs should stay as two site labels pointing at one regional
-        parameterisation or be merged is a curation decision, and it should be taken once across the four
-        classes.
+        is a Dummy Variable", so that slot contributes no value by design rather than by omission. This
+        entry (legacy_id 24240023) and archetypes/surfaces/evetr/london-uk--evergreen-tree-ward-et-al-2016
+        (legacy_id 24240026) carry a byte-identical uses block, the identical name "Evergreen Tree Ward
+        et al. (2016)" and no parameters of their own, so no component differentiates Swindon from London
+        (both include the same two Swindon site-scoped hydrological inputs); the two differ only in archetype
+        path, place, origin and legacy_id and deliver identical values under two labels. Under the maintainer
+        A3 ruling on identical archetypes (16 December 2026, https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
+        both site entries are retained and reciprocally cross-referenced, matching the shared composition
+        in the pre-migration workbook transcript (053c004:db/veg.yml, 24240023-24240028, which already
+        assigned identical component rows to 24240023 and 24240026), the SUEWS v2016a companion tables
+        (SUEWS_Veg.txt codes 551-553 and 661-663 share identical vegetation-parameter columns apart from
+        OHM codes (551-553 use baseline 200 throughout, whereas 661-663 use summer 2011 and winter 2012), with Swindon comments on both blocks, and SUEWS_SiteSelect.txt
+        for London Kc references code 661), and Ward et al. (2016), which applied shared per-land-cover
+        vegetation parameter selections across London (Kc) and Swindon (Sw) (Table 2, p. 8; Table 4, p.
+        13; Section 4.1, p. 7; Section 4.4, pp. 13-15; Section 5, pp. 25-26). This establishes shared
+        per-land-cover vegetation parameter selections rather than identical complete site configurations
+        (for example, within-grid water-routing proportions differed between Kc and Sw in Section 3.2,
+        p. 6). Note that Swindon had Fr_EveTr = 0.01 whereas its London counterpart had Fr_EveTr = 0.00
+        (Ward et al., 2016, Table 1, p. 5; retained legacy configuration entry referencing code 661, so
+        the London run cannot validate evergreen behaviour). The same pairing recurs across the bare-soil,
+        deciduous-tree and grass classes (archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016
+        and archetypes/surfaces/bsoil/swindon-uk--suburban-residential-ward-et-al-2016, archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016
+        and archetypes/surfaces/dectr/swindon-uk--deciduous-tree-ward-et-al-2016, and archetypes/surfaces/grass/london-uk--grass-ward-et-al-2016
+        and archetypes/surfaces/grass/swindon-uk--grass-ward-et-al-2016). The archetype is retained as
+        an inherited configuration rather than an exact reproduction of the Ward et al. (2016) runs; geographical
+        transfer and scale questions remain open under place and representativeness.
       related_records:
       - archetypes/surfaces/evetr/london-uk--evergreen-tree-ward-et-al-2016
   evidence:
@@ -257,13 +272,17 @@ assessment:
     from the named Ward et al. (2016) study and region, exists and is used by no archetype at all, and
     the degree-day thresholds are a tight group in schema/parameter_groups.yml. The second is the biogen_co2
     tuple, which combines Ruimy''s generic fit with site-scoped Schmid respiration coefficients and a
-    site-scoped Järvi minimum-respiration floor without a published composition rationale. The third is
-    duplication: this composite and its counterpart carry identical uses blocks, the identical name "Evergreen
-    Tree Ward et al. (2016)", and no parameters of their own, so they deliver identical values under two
-    labels, and the same pairing recurs in the bare-soil, deciduous-tree and grass classes. All three
-    questions are about selection, not about any component''s value, and are better settled once across
-    the Ward et al. (2016) archetypes than one composite at a time. Snowpack_limit is the generic Järvi
+    site-scoped Järvi minimum-respiration floor without a published composition rationale. Separately,
+    this composite and its London counterpart carry identical uses blocks and the identical name "Evergreen
+    Tree Ward et al. (2016)"; both entries are retained and cross-referenced under the maintainer A3 ruling
+    (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594), reflecting shared
+    inherited per-land-cover vegetation parameter selections in Ward et al. (2016) rather than identical
+    complete site configurations (Swindon had Fr_EveTr = 0.01; London Kc had Fr_EveTr = 0.00 in Table
+    1, p. 5, so its counterpart is a retained legacy configuration entry that cannot validate evergreen
+    behaviour). The remaining open questions under place and representativeness (phenology, biogen_co2
+    and site-to-city scale) are about selection, not about any component''s value. Snowpack_limit is the
+    generic Järvi
     land-cover default.'
-  evidence_revision: sha256:c33796a0fe31ba941e57242f122a038151cdc20b85b533b284d6565ad263deec
+  evidence_revision: sha256:6b1f519000c1dcf758bbedafdddda2999376d08f73a311e14fdc63d29f74f9d9
 verification:
   attestations: []

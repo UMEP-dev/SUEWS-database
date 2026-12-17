@@ -24,7 +24,7 @@ dependency_revisions:
     records/surfaces/dectr/swindon--ward2016--emissivity: sha256:ce9e14157c1915bb42687e731c8248ab4940dbebbe8f9d84704a9a5fe7051eed
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T23:00:00Z'
+  assessed_at: '2026-12-17T07:47:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -126,16 +126,32 @@ assessment:
         each season, which is all the entries allow, since no OHM record in the database declares a wet
         or dry label.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       note: 'Thirteen distinct records fill the fifteen slot positions, and every slot the deciduous-tree
-        composites use is filled. Uniqueness is not satisfied: archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016
-        carries the identical name "Deciduous Tree Ward et al. (2016)" and an identical uses block, component
-        for component and slot for slot, so the two differ only in archetype path, place, origin and legacy_id
-        and export the same fragment. The emissivity component retains a Swindon stable path but now correctly
-        declares the generic Oke literature value, so it does not distinguish the two compositions. A
-        maintainer should either differentiate them or record that one entry serves both sites. scripts/export_record.py
-        also recognises a water_state slot and db/records/surfaces/dectr holds records/surfaces/dectr/se-england--ward2016--water-state,
-        which no deciduous-tree composite references.'
+        composites use is filled. This entry (legacy_id 24240024) and archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016
+        (legacy_id 24240027) carry the identical name "Deciduous Tree Ward et al. (2016)" and an identical
+        uses block, component for component and slot for slot, so no component differentiates Swindon
+        from London (both include the same two Swindon site-scoped hydrological inputs); the two differ
+        only in archetype path, place, origin and legacy_id and export the same fragment. The emissivity
+        component retains a Swindon stable path but declares the generic Oke literature value, so it does
+        not distinguish the two compositions. Under the maintainer A3 ruling on identical archetypes (16
+        December 2026, https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
+        both site entries are retained and reciprocally cross-referenced. That shared composition matches
+        the pre-migration workbook transcript (053c004:db/veg.yml, 24240023-24240028, which already assigned
+        identical component rows to 24240024 and 24240027), the SUEWS v2016a companion tables (SUEWS_Veg.txt
+        codes 551-553 and 661-663 share identical vegetation-parameter columns apart from OHM codes (551-553
+        use baseline 200 throughout, whereas 661-663 use summer 2011 and winter 2012), with Swindon comments on both blocks, and SUEWS_SiteSelect.txt
+        for London Kc references code 662), and Ward et al. (2016), which applied shared per-land-cover
+        vegetation parameter selections across London (Kc) and Swindon (Sw) (Table 2, p. 8; Table 4, p.
+        13; Section 4.1, p. 7; Section 4.4, pp. 13-15; Section 5, pp. 25-26). This establishes shared
+        per-land-cover vegetation parameter selections rather than identical complete site configurations
+        (for example, within-grid water-routing proportions differed between Kc and Sw in Section 3.2,
+        p. 6). The archetype is retained as an inherited configuration rather than an exact reproduction
+        of the Ward et al. (2016) runs; geographical transfer and scale questions (including Helsinki
+        phenology and mixed-scope biogenic CO2) remain open under place and
+        representativeness. scripts/export_record.py also recognises a water_state slot and db/records/surfaces/dectr
+        holds records/surfaces/dectr/se-england--ward2016--water-state, which no deciduous-tree composite
+        references.'
       related_records:
       - archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016
   evidence:
@@ -234,11 +250,12 @@ assessment:
     temperatures and is referenced by no archetype in the database. Snowpack limit is the generic Järvi
     land-cover default. The biogen_co2 tuple combines Ruimy''s generic fit with site-scoped Schmid respiration
     coefficients and a site-scoped Järvi minimum-respiration floor without a published composition rationale.
-    The larger problem is not in this file alone: the London composite is identical to it in every component
-    and in its name, so the database offers two entries for two different UK sites that cannot be told
-    apart by their content. A maintainer should settle the phenology and mixed-scope biogenic tuple, and
-    decide whether the two site typologies should differ at all. The components'' values remain subject
+    The London counterpart is identical in every component and in its name; both site entries are retained
+    and cross-referenced under the maintainer A3 ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
+    reflecting shared inherited per-land-cover vegetation parameter selections in Ward et al. (2016)
+    rather than identical complete site configurations. A maintainer should still settle the phenology
+    and mixed-scope biogenic tuple under place and representativeness. The components'' values remain subject
     to their own evidence assessments; this review does not revisit them.'
-  evidence_revision: sha256:616ed5a164d9895f9edec75695bce6370b48aa7a305e77114680db6335fc7569
+  evidence_revision: sha256:2df0acfc29c0b8b1e56b1ae8bec8275b044fc1dfb4f7565a57c3d0151bc0a3e0
 verification:
   attestations: []
