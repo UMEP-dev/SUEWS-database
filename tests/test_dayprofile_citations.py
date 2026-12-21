@@ -31,8 +31,16 @@ from provenance import (  # noqa: E402
 
 
 SOURCES = {
-    "ward2016": {"doi": "10.1016/j.uclim.2016.05.001"},
-    "jarvi2011": {"doi": "10.1016/j.jhydrol.2011.10.001"},
+    "ward2016": {
+        "author": "Ward, H. C.; Kotthaus, S.; Järvi, L.; Grimmond, C. S. B.",
+        "year": 2016,
+        "doi": "10.1016/j.uclim.2016.05.001",
+    },
+    "jarvi2011": {
+        "author": "Järvi, L., Grimmond, C. S. B., & Christen, A.",
+        "year": 2011,
+        "doi": "10.1016/j.jhydrol.2011.10.001",
+    },
     "other2020": {"doi": "10.0000/other"},
     "unreferenced": {"title": "Unreferenced"},
 }
@@ -144,11 +152,12 @@ class DayProfileCitationTests(unittest.TestCase):
         baset = frag["heat"]["baset_heating"]
         self.assertEqual(qf_a["working_day"], 0.3743)
         self.assertEqual(qf_a["holiday"], 0.3412)
-        self.assertEqual(qf_a["ref"]["ID"], "ward2016")
+        self.assertEqual(qf_a["ref"]["ID"], RECORD_KEY)
+        self.assertEqual(qf_a["ref"]["desc"], "Ward et al. (2016)")
         self.assertEqual(baset["working_day"], 18.2)
         self.assertEqual(baset["holiday"], 18.2)
-        self.assertEqual(baset["ref"]["ID"], "jarvi2011")
-        self.assertEqual(baset["ref"]["desc"], "london, generic")
+        self.assertEqual(baset["ref"]["ID"], RECORD_KEY)
+        self.assertEqual(baset["ref"]["desc"], "Jarvi et al. (2011)")
         self.assertIsNot(qf_a["ref"], baset["ref"])
 
     def test_one_sided_and_none_dayprofile_supported_and_child_paths_rejected(self):
@@ -222,10 +231,16 @@ class DayProfileCitationTests(unittest.TestCase):
         # Atomic replacement: holiday from base is not left under override's ref.
         self.assertEqual(
             heat["baset_heating"],
-            {"working_day": 7, "ref": {"ID": None, "DOI": None, "desc": None}},
+            {
+                "working_day": 7,
+                "ref": {
+                    "ID": "archetypes/regions/test",
+                    "desc": "SUEWS-database record (currently unreferenced in database)",
+                },
+            },
         )
         # Sibling qf_a ref is not mutated by merging baset_heating.
-        self.assertEqual(heat["qf_a"]["ref"]["ID"], "ward2016")
+        self.assertEqual(heat["qf_a"]["ref"]["desc"], "Ward et al. (2016)")
 
         # Hourly profile sides (no ref) still merge recursively under one key.
         merged = deep_merge(
@@ -250,7 +265,7 @@ class DayProfileCitationTests(unittest.TestCase):
                 )
                 self.assertTrue(signoff_eligible(sidecar, rec))
                 frag = suews_configuration_fragment(rec, self.sources)
-                self.assertEqual(frag["heat"]["qf_a"]["ref"]["ID"], rec["source"])
+                self.assertEqual(frag["heat"]["qf_a"]["ref"]["ID"], key)
 
     def test_dayprofile_provenance_alignment_and_day_level_checks(self):
         rec = _mixed_dayprofile_record()
@@ -349,7 +364,7 @@ class DayProfileCitationTests(unittest.TestCase):
         }
         self.assertEqual(export_ref_leaf_paths(rec), set())
         ref = {"ID": "ward2016", "DOI": None, "desc": None}
-        wrapped = wrap_ref(rec["parameters"], ref)
+        wrapped = wrap_ref(rec["parameters"], lambda path: ref)
         for key in ("hourly", "daywat", "daywatper", "flags", "labels", "empty"):
             self.assertNotIn("ref", wrapped[key], key)
 

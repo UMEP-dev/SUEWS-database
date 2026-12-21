@@ -45,6 +45,8 @@ from pathlib import Path
 
 import yaml
 
+from citations import citation
+
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "db"
 URBAN_SETTINGS_FILE = ROOT / "schema" / "urban_settings.yml"
@@ -510,8 +512,11 @@ def image_check(records):
 # ---------------- SUEWS configuration validation via SuPy ----------------
 
 
-def wrap_ref(params, ref_info, ref_overrides=None):
+def wrap_ref(params, ref_for):
     """Wrap each leaf value as a RefValue dict, mirroring the exporter.
+
+    ``ref_for`` takes a parameter path (``parameters.lai.lai_min``) and returns
+    the ``ref`` block for the value stored there.
 
     Three shapes stay bare because their supy fields are not FlexibleRefValue:
     WeeklyProfile day fields (daywat/daywatper), the hour dictionaries inside
@@ -520,18 +525,11 @@ def wrap_ref(params, ref_info, ref_overrides=None):
     bare and receive a sibling profile-level ``ref``. A list of scalars wraps
     as ONE RefValue holding the whole list (thermal_layers.dz etc.).
     """
-    ref_overrides = ref_overrides or {}
 
     def wrap(node, path="", bare=False):
         if isinstance(node, dict):
             if path and not bare and is_scalar_day_profile(node):
-                effective_ref = ref_overrides.get(f"parameters.{path}", ref_info)
-                copied_ref = (
-                    dict(effective_ref)
-                    if isinstance(effective_ref, dict)
-                    else effective_ref
-                )
-                return {**node, "ref": copied_ref}
+                return {**node, "ref": ref_for(f"parameters.{path}")}
             return {
                 k: wrap(
                     v,
@@ -542,63 +540,47 @@ def wrap_ref(params, ref_info, ref_overrides=None):
             }
         if isinstance(node, list):
             if all(v is None or isinstance(v, (int, float)) for v in node):
-                effective_ref = ref_overrides.get(f"parameters.{path}", ref_info)
-                return node if bare else {"value": node, "ref": effective_ref}
+                if bare:
+                    return node
+                return {"value": node, "ref": ref_for(f"parameters.{path}")}
             return [wrap(v, path, bare) for v in node]
         if bare or node is None or isinstance(node, (str, bool)):
             return node
-        effective_ref = ref_overrides.get(f"parameters.{path}", ref_info)
-        return {"value": node, "ref": effective_ref}
+        return {"value": node, "ref": ref_for(f"parameters.{path}")}
 
     return wrap(params)
 
 
-def reference_info(rec, sources, override=None):
-    """Build one export citation from the record envelope plus an override."""
-    metadata = {
-        key: rec.get(key)
-        for key in (
-            "source",
-            "place",
-            "representativeness",
-            "urban_setting",
-            "applicable_scale",
-        )
-    }
-    metadata.update(override or {})
-    src_key = metadata.get("source")
-    src = sources.get(src_key, {}) if src_key else {}
-    desc_bits = []
-    if metadata.get("place"):
-        desc_bits.append(metadata["place"])
-    if metadata.get("urban_setting"):
-        desc_bits.append(metadata["urban_setting"])
-    if metadata.get("representativeness"):
-        desc_bits.append(metadata["representativeness"])
-    if metadata.get("applicable_scale"):
-        desc_bits.append(metadata["applicable_scale"])
-    bounds = metadata.get("source_bounds")
+def reference_info(rec, sources, parameter_path):
+    """Build the ``ref`` block of one exported parameter.
+
+    ``ID`` is the record's own path, so a reader can open its page. ``DOI`` and
+    ``desc`` describe the effective source: the record's, or the one that
+    ``parameter_provenance`` names for this parameter.
+    """
+    entry_key = rec.get("record") or rec.get("archetype")
+    override = rec.get("parameter_provenance", {}).get(parameter_path, {})
+    source_key = override.get("source", rec.get("source"))
+    source = sources.get(source_key) or {}
+
+    desc = citation(entry_key, source_key, source, parameter_path)
+    bounds = override.get("source_bounds")
     if isinstance(bounds, dict):
-        desc_bits.append(
-            f"source bounds {bounds.get('minimum')}–{bounds.get('maximum')} "
+        desc += (
+            f"; source bounds {bounds.get('minimum')} to {bounds.get('maximum')} "
             f"(active: {bounds.get('active_role')})"
         )
-    return {
-        "ID": src_key,
-        "DOI": src.get("doi"),
-        "desc": ", ".join(desc_bits) or None,
-    }
+    ref = {"ID": entry_key}
+    if source.get("doi"):
+        ref["DOI"] = source["doi"]
+    ref["desc"] = desc
+    return ref
 
 
 def suews_configuration_fragment(rec, sources):
     """Build the SUEWS configuration fragment emitted for a record."""
-    ref_info = reference_info(rec, sources)
-    ref_overrides = {
-        path: reference_info(rec, sources, override)
-        for path, override in rec.get("parameter_provenance", {}).items()
-    }
     params = {k: v for k, v in rec.get("parameters", {}).items() if k != "context"}
-    return wrap_ref(params, ref_info, ref_overrides)
+    return wrap_ref(params, lambda path: reference_info(rec, sources, path))
 
 
 def supy_check(records, sources):
