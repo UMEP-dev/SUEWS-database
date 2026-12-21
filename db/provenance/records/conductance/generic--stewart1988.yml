@@ -1,7 +1,7 @@
 provenance_record: records/conductance/generic--stewart1988
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:14311c7b7aa128e3af9c97346b59ad5b70e01259cf55ffc1674fc100a4643d2a
+record_revision: sha256:3cddcf176aff503363d06665c789fd06d4f3f858dac9c2c9043fa8a884bcad63
 dependency_revisions:
   sources:
     stewart1988: sha256:7e4217d5634107c0a6700a14c1159a4bac6831082756b936432b004a49661c00
@@ -10,7 +10,7 @@ dependency_revisions:
   records: {}
 assessment:
   status: agent_assessed
-  assessed_at: '2026-08-24T11:45:26Z'
+  assessed_at: '2026-12-21T21:35:41Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -21,19 +21,27 @@ assessment:
       conclusion: supported
       evidence_ids:
       - stewart1988-fitted-parameters
-      note: Stewart (1988) identifies the publication and fitted conductance model represented by this
-        record.
+      note: The Site and measurements section (p. 20) places the instrument towers in a stand of Scots
+        pine planted in 1931, near the centre of one of the three main blocks of Thetford Forest, Norfolk.
+        The name gives the publication, the stand and the site.
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1160
     target:
       conclusion: supported
       evidence_ids:
       - stewart1988-fitted-parameters
-      note: Equations 9-24 define the surface-conductance model and its environmental response functions.
+      note: Equations 9 and 12 with 17-24 define the surface-conductance model and its environmental response
+        functions. The model treats the forest as one canopy with a single surface conductance (p. 19).
     values:
       conclusion: supported
       evidence_ids:
       - stewart1988-fitted-parameters
       note: Table 2's all-days non-linear-model row and Eqs. 17-24 reproduce every stored coefficient
-        at the published precision.
+        at the published precision. g_max is Stewart's K1 (23.53), which Eq. 9 (p. 24) defines as the
+        maximum value of the surface conductance in a single-canopy model. Table 2 prints no unit for
+        it.
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1160
     source:
       conclusion: supported
       evidence_ids:
@@ -43,15 +51,19 @@ assessment:
       conclusion: supported
       evidence_ids:
       - stewart1988-fitted-parameters
-      note: The Site and measurements section places the observations near the centre of Thetford
-        Forest, Norfolk, at 52 degrees 25 minutes N, 0 degrees 40 minutes E and 46 m altitude, matching
-        the record and place registry.
+      note: The Site and measurements section places the observations near the centre of one of the three
+        main blocks of Thetford Forest, Norfolk, at 52 degrees 25 minutes N, 0 degrees 40 minutes E and
+        46 m altitude, matching the record and place registry.
     representativeness:
       conclusion: supported
       evidence_ids:
       - stewart1988-fitted-parameters
-      note: The coefficients were fitted to dry-canopy observations from one instrumented Scots pine
-        stand at Thetford Forest, so site is the source-supported evidence scale.
+      note: The coefficients were fitted to dry-canopy observations from one instrumented Scots pine stand
+        at Thetford Forest, so site is the source-supported evidence scale. The surrounding area held
+        stands of Scots and Corsican pine, and bracken formed a nearly complete ground cover beneath the
+        trees each summer (p. 20). Stewart notes that where some of the vapour comes from the litter layer
+        and understorey, the calculated surface conductance also reflects that source (pp. 23-24); that
+        this applies to this stand is inferred.
     method:
       conclusion: supported
       evidence_ids:
@@ -67,17 +79,42 @@ assessment:
     role: parameter_source
     locators:
     - kind: section
+      label: Introduction, Penman-Monteith canopy
+      page: 19
+      url: https://doi.org/10.1016/0168-1923(88)90003-2
+      note: States that the Penman-Monteith equation replaces the leaf conductances of the forest with
+        a single hypothetical big-leaf with a single surface conductance and aerodynamic conductance.
+    - kind: section
       label: Site and measurements
       page: 20
       url: https://doi.org/10.1016/0168-1923(88)90003-2
-      note: Locates the instrumented Scots pine stand near the centre of Thetford Forest, Norfolk,
-        at 52 degrees 25 minutes N, 0 degrees 40 minutes E and 46 m altitude.
+      note: Locates the site near the centre of one of the three main blocks of Thetford Forest, Norfolk,
+        at 52 degrees 25 minutes N, 0 degrees 40 minutes E and 46 m altitude, with the instrument towers
+        in a stand of Scots pine planted in 1931.
+    - kind: equation
+      label: Equation 8, seasonal leaf area index
+      page: 24
+      url: https://doi.org/10.1016/0168-1923(88)90003-2
+      note: Gives leaf area index as a function of day of year; evaluated for March to October it runs
+        from 1.83 to 2.77.
+    - kind: equation
+      label: Equation 9, form of all the surface-conductance models
+      page: 24
+      url: https://doi.org/10.1016/0168-1923(88)90003-2
+      note: Gives gs = L K1 f(variables), where L is leaf area index, K1 is the maximum value of the surface
+        conductance and the functions of the variables lie between zero and unity.
     - kind: table
       label: Table 2, non-linear functions, All days row
       page: 27
       url: https://doi.org/10.1016/0168-1923(88)90003-2
-      note: Gives K1 23.53, K2 104.4, K3 0.0812, K4 9.44, K5 18.35 and K6 0.0810,
-        matching g_max, g_k, g_q_base, g_q_shape, g_t and g_sm.
+      note: Gives K1 23.53, K2 104.4, K3 0.0812, K4 9.44, K5 18.35 and K6 0.0810, matching g_max, g_k,
+        g_q_base, g_q_shape, g_t and g_sm.
+    - kind: figure
+      label: Figure 2, estimated against measured mean daily surface conductance
+      page: 29
+      url: https://doi.org/10.1016/0168-1923(88)90003-2
+      note: Plots surface conductance in mm s-1 on axes that place the constant-model estimates in panel
+        (a) below 10 mm s-1.
     - kind: equation
       label: Equations 17-18, radiation response
       page: 25
@@ -93,11 +130,29 @@ assessment:
       page: 26
       url: https://doi.org/10.1016/0168-1923(88)90003-2
       note: Gives K10 1.08 and K11 69.7, matching s1 and s2.
-    note: The all-days row was fitted to all measurement hours from 1974, 1975 and 1976 at Thetford
-      Forest.
-  scientific_note: The original article supports the current source and all eleven conductance coefficients.
-    It establishes that the values are a site-scale parameter set fitted to dry-canopy observations
-    from the instrumented Scots pine stand at Thetford Forest, rather than generic pine-forest coefficients.
-  evidence_revision: sha256:572c20b5cde5547965b5725ef478141b51eb33d79c7a4f3a6e81b4856c494ccb
+    note: The all-days row was fitted to all measurement hours from 1974, 1975 and 1976 at Thetford Forest.
+  scientific_note: 'The original article supports the current source and all eleven conductance coefficients.
+    It establishes that the values are a site-scale parameter set fitted to dry-canopy observations from
+    the instrumented Scots pine stand at Thetford Forest, rather than generic pine-forest coefficients.
+    The stored g_max is Stewart''s K1, the maximum surface conductance of a single-canopy model: Eq. 9
+    (p. 24), as printed, multiplies it by leaf area index L and by response functions between zero and
+    unity, and by no other conductance. That printed form does not match the magnitudes the article reports:
+    Eq. 8 gives L of 1.83 to 2.77 for March to October, so L x K1 for the constant model (K1 7.40 and
+    7.25, Table 2) is about 13 to 21 mm s-1, whereas Fig. 2a (p. 29) plots its estimates below 10 mm s-1
+    and p. 20 cites surface resistances of 100 to 500 s m-1, or 2 to 10 mm s-1, from an earlier study
+    (Stewart and Thom, 1973). With L divided by its maximum the same model gives about 4.8 to 7.4 mm s-1,
+    so a normalised leaf area index is inferred to have been used in the fit; the article does not say
+    so. Table 2 prints no unit for K1; mm s-1 is inferred from the units in which the article plots surface
+    conductance (Figs. 2 and 3, pp. 29 and 32). Caveat, inferred by comparing the article with the SUEWS
+    code and not stated in the article: with surface_conductance_model 1, SUEWS multiplies g_max not only
+    by the response functions but also by the sum over the vegetated surfaces of snow-free cover fraction
+    x LAI/maximum LAI x max_conductance (src/suews/src/suews_phys_resist.f95, lines 399 and 406, UMEP-dev/SUEWS
+    commit 3e752fb73b636c2ead6cefbc6c692088997139af). The article has no counterpart to max_conductance
+    or to the cover fraction. SUEWS also treats g_max as dimensionless and max_conductance as a conductance
+    in mm s-1 (lines 240 and 254 of the same file), so K1 does not carry the unit SUEWS assumes for g_max.
+    The surface conductance SUEWS computes with this record is therefore not the one Stewart fitted unless
+    max_conductance is chosen to reproduce the single-canopy form. This record does not supply or recommend
+    a max_conductance value.'
+  evidence_revision: sha256:22f68dce5aab4962ed26eb19ae03d59c0fee2c40405875f782676c199fc19552
 verification:
   attestations: []
