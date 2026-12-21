@@ -10,7 +10,7 @@ dependency_revisions:
   records: {}
 assessment:
   status: agent_assessed
-  assessed_at: '2026-12-21T21:15:38Z'
+  assessed_at: '2026-12-21T21:27:41Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -38,9 +38,8 @@ assessment:
       - stewart1988-fitted-parameters
       note: Table 2's all-days non-linear-model row and Eqs. 17-24 reproduce every stored coefficient
         at the published precision. g_max is Stewart's K1 (23.53), which Eq. 9 (p. 24) defines as the
-        maximum value of the surface conductance in a single-canopy model and multiplies by leaf area
-        index, so it is in effect a maximum per unit leaf area index (inferred from the equation). Table
-        2 prints no unit for it.
+        maximum value of the surface conductance in a single-canopy model. Table 2 prints no unit for
+        it.
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/1160
     source:
@@ -93,6 +92,12 @@ assessment:
         at 52 degrees 25 minutes N, 0 degrees 40 minutes E and 46 m altitude, with the instrument towers
         in a stand of Scots pine planted in 1931.
     - kind: equation
+      label: Equation 8, seasonal leaf area index
+      page: 24
+      url: https://doi.org/10.1016/0168-1923(88)90003-2
+      note: Gives leaf area index as a function of day of year; evaluated for March to October it runs
+        from 1.83 to 2.77.
+    - kind: equation
       label: Equation 9, form of all the surface-conductance models
       page: 24
       url: https://doi.org/10.1016/0168-1923(88)90003-2
@@ -104,6 +109,12 @@ assessment:
       url: https://doi.org/10.1016/0168-1923(88)90003-2
       note: Gives K1 23.53, K2 104.4, K3 0.0812, K4 9.44, K5 18.35 and K6 0.0810, matching g_max, g_k,
         g_q_base, g_q_shape, g_t and g_sm.
+    - kind: figure
+      label: Figure 2, estimated against measured mean daily surface conductance
+      page: 29
+      url: https://doi.org/10.1016/0168-1923(88)90003-2
+      note: Plots surface conductance in mm s-1 on axes that place the constant-model estimates in panel
+        (a) below 10 mm s-1.
     - kind: equation
       label: Equations 17-18, radiation response
       page: 25
@@ -124,19 +135,24 @@ assessment:
     It establishes that the values are a site-scale parameter set fitted to dry-canopy observations from
     the instrumented Scots pine stand at Thetford Forest, rather than generic pine-forest coefficients.
     The stored g_max is Stewart''s K1, the maximum surface conductance of a single-canopy model: Eq. 9
-    (p. 24) multiplies it by the leaf area index of the stand and by response functions between zero and
-    unity, and by no other conductance. Table 2 prints no unit for K1; mm s-1 is inferred from the units
-    in which the article plots surface conductance (Figs. 2 and 3, pp. 29 and 32). Caveat, inferred by
-    comparing the article with the SUEWS code and not stated in the article: with surface_conductance_model
-    1, SUEWS multiplies g_max not only by the response functions but also by the sum over the vegetated
-    surfaces of snow-free cover fraction x LAI/maximum LAI x max_conductance (src/suews/src/suews_phys_resist.f95,
-    lines 399 and 406, UMEP-dev/SUEWS commit 3e752fb73b636c2ead6cefbc6c692088997139af). The article has
-    no counterpart to max_conductance and scales by leaf area index itself, not by its ratio to the maximum.
-    SUEWS also treats g_max as dimensionless and max_conductance as a conductance in mm s-1 (lines 240
-    and 254 of the same file), so K1 does not carry the unit SUEWS assumes for g_max. The surface conductance
-    SUEWS computes with this record is therefore not the one Stewart fitted unless max_conductance is
-    chosen to reproduce the single-canopy form. This record does not supply or recommend a max_conductance
-    value.'
-  evidence_revision: sha256:6adeecf15444b61571b2cf6e9a5787b3aee45cb9bf18b368236d8547fd4addae
+    (p. 24), as printed, multiplies it by leaf area index L and by response functions between zero and
+    unity, and by no other conductance. That printed form does not match the magnitudes the article reports:
+    Eq. 8 gives L of 1.83 to 2.77 for March to October, so L x K1 for the constant model (K1 7.40 and
+    7.25, Table 2) is about 13 to 21 mm s-1, whereas Fig. 2a (p. 29) plots its estimates below 10 mm s-1
+    and p. 20 cites earlier surface resistances of 100 to 500 s m-1 for this forest, or 2 to 10 mm s-1.
+    With L divided by its maximum the same model gives about 4.8 to 7.4 mm s-1, so a normalised leaf area
+    index is inferred to have been used in the fit; the article does not say so. Table 2 prints no unit
+    for K1; mm s-1 is inferred from the units in which the article plots surface conductance (Figs. 2
+    and 3, pp. 29 and 32). Caveat, inferred by comparing the article with the SUEWS code and not stated
+    in the article: with surface_conductance_model 1, SUEWS multiplies g_max not only by the response
+    functions but also by the sum over the vegetated surfaces of snow-free cover fraction x LAI/maximum
+    LAI x max_conductance (src/suews/src/suews_phys_resist.f95, lines 399 and 406, UMEP-dev/SUEWS commit
+    3e752fb73b636c2ead6cefbc6c692088997139af). The article has no counterpart to max_conductance or to
+    the cover fraction. SUEWS also treats g_max as dimensionless and max_conductance as a conductance
+    in mm s-1 (lines 240 and 254 of the same file), so K1 does not carry the unit SUEWS assumes for g_max.
+    The surface conductance SUEWS computes with this record is therefore not the one Stewart fitted unless
+    max_conductance is chosen to reproduce the single-canopy form. This record does not supply or recommend
+    a max_conductance value.'
+  evidence_revision: sha256:8a062f0df1b5b65e686b181f80f5b4ff07b7dc462503ed34b687f5892051489c
 verification:
   attestations: []
