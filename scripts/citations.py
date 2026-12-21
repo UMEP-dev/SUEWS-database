@@ -20,8 +20,9 @@ UNREFERENCED = "SUEWS-database record (currently unreferenced in database)"
 
 # One name part made only of initials: "C. S. B.", "H.C.", "X.-Q.", "K", "Lb".
 _INITIALS = re.compile(r"(?:[A-Z][.\s-]*){1,4}")
-# A printed table states a value most directly, so it is cited first.
-_LOCATOR_ORDER = ("table", "supplementary")
+# SUEWS's own option codes. A paper's table does not print them, so they get a
+# location only from evidence that names them.
+_OPTION_CODES = {"drain_eq", "lai_type"}
 _PUNCTUATION = str.maketrans(
     {
         "\u2010": "-",
@@ -40,6 +41,8 @@ _PUNCTUATION = str.maketrans(
         "\u00e6": "ae",
         "\u00f8": "o",
         "\u00d8": "O",
+        "\u0142": "l",
+        "\u0141": "L",
     }
 )
 
@@ -113,31 +116,39 @@ def _covers(evidence, parameter_path):
 
 
 def verified_locator(assessment, source_key, parameter_path):
-    """Return where the source states the value, or None if that is unverified.
+    """Return where the source states the value, or None if that is not settled.
 
-    Only evidence that the assessment itself cites for a supported ``values``
-    finding counts, and only as a ``parameter_source`` of the effective source.
-    A source that merely supplied inputs, or could not be opened, gets no
+    Only a ``parameter_source`` item of the effective source counts, under a
+    supported ``values`` finding that cites it or for a parameter it names. A
+    source that merely supplied inputs, or could not be opened, gets no
     locator: its citation must not suggest that the value is printed there.
+
+    An item often lists the site or the method beside the table. Its order
+    says nothing about which place states the value, so with several places the
+    one marked ``states_values`` is cited, or none.
     """
     finding = (assessment.get("findings") or {}).get("values") or {}
     if finding.get("conclusion") != "supported":
         return None
     cited = set(finding.get("evidence_ids") or [])
-    locators = [
-        locator
-        for evidence in assessment.get("evidence") or []
-        if evidence.get("id") in cited
-        and evidence.get("role") == "parameter_source"
-        and evidence.get("source") == source_key
-        and _covers(evidence, parameter_path)
-        for locator in evidence.get("locators") or []
-    ]
-    return min(
-        locators,
-        key=lambda locator: locator.get("kind") not in _LOCATOR_ORDER,
-        default=None,
-    )
+    locators = []
+    for evidence in assessment.get("evidence") or []:
+        if (
+            evidence.get("role") != "parameter_source"
+            or evidence.get("source") != source_key
+            or not _covers(evidence, parameter_path)
+        ):
+            continue
+        named = parameter_path in (evidence.get("parameter_paths") or [])
+        if named or (
+            evidence.get("id") in cited
+            and parameter_path.rsplit(".", 1)[-1] not in _OPTION_CODES
+        ):
+            locators += evidence.get("locators") or []
+    marked = [locator for locator in locators if locator.get("states_values")]
+    if marked:
+        return marked[0]
+    return locators[0] if len(locators) == 1 else None
 
 
 def describe_locator(locator, source):
@@ -161,4 +172,10 @@ def citation(entry_key, source_key, source, parameter_path):
     locator = verified_locator(
         _assessment(entry_key) if entry_key else {}, source_key, parameter_path
     )
-    return f"{label}, {describe_locator(locator, source)}" if locator else label
+    if locator:
+        return f"{label}, {describe_locator(locator, source)}"
+    if not source.get("doi") and source.get("title"):
+        # Several releases share "UMEP-dev (2020)"; without a DOI only the title
+        # tells them apart.
+        return f"{label}, {ascii_text(source['title'])}"
+    return label

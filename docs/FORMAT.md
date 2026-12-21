@@ -275,6 +275,8 @@ Every source claim carries one or more structured locators: a table, figure,
 equation, section, page, supplementary file, dataset or exact text location.
 A source key existing in `db/sources.yml` is not enough; the locator records
 where the claimed relationship was checked.
+When an item lists several places, `states_values: true` marks the one that
+states the stored values; exported references cite it.
 
 Every evidence item has an ID. Each finding cites the evidence IDs supporting
 it, or records a scientific note when no supporting evidence can exist, as for
@@ -985,11 +987,14 @@ travels with the value into the user's config.
 - `ref.DOI` is the DOI of the effective source, and is left out when the source
   has none.
 - `ref.desc` names the effective source by author and year. It adds the table,
-  section or dataset row that states the value, with its page, only where the
-  provenance sidecar supports the values and cites that place in a
-  `parameter_source` item covering the parameter. A source that supplied only
-  inputs, or that could not be opened, is named without a location. A record
-  with `source: unreferenced` says
+  section or dataset row that states the value, with its page, only from a
+  `parameter_source` item of the provenance sidecar that covers the parameter,
+  under a supported `values` finding. When an item lists several places, the one
+  marked `states_values: true` is cited; without a mark none is, because their
+  order does not say which one states the value. The option codes `lai_type` and
+  `drain_eq` get a place only from an item that names them in
+  `parameter_paths`. A source with neither a DOI nor a cited place is followed
+  by its title. A record with `source: unreferenced` says
   `SUEWS-database record (currently unreferenced in database)`.
 - The text is plain ASCII: accents are dropped and dashes become hyphens.
 

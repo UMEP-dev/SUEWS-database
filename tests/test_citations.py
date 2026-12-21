@@ -29,15 +29,18 @@ def _refs(node):
             yield from _refs(value)
 
 
-def _assessment(conclusion="supported", role="parameter_source", paths=None):
+SECTION = {"kind": "section", "label": "Section 2", "page": 4}
+TABLE = {"kind": "table", "label": "Table 1", "page": 5}
+
+
+def _assessment(
+    conclusion="supported", role="parameter_source", paths=None, locators=(TABLE,)
+):
     evidence = {
         "id": "paper-table",
         "source": "paper",
         "role": role,
-        "locators": [
-            {"kind": "section", "label": "Section 2", "page": 4},
-            {"kind": "table", "label": "Table 1", "page": 5},
-        ],
+        "locators": list(locators),
     }
     if paths:
         evidence["parameter_paths"] = paths
@@ -56,6 +59,7 @@ class AuthorYearTests(unittest.TestCase):
             "Asaeda, T.; Ca, V. T.": "Asaeda and Ca",
             "Högström, Ulf": "Hogstrom",
             "Yap, David Hamilton": "Yap",
+            "Łapiński, K.": "Lapinski",
             "Stewart, J.B": "Stewart",
             "Ao, X., C. S. B. Grimmond, D. Liu, and J. Tan": "Ao et al.",
             "Järvi, L., Grimmond, C. S. B., & Christen, A.": "Jarvi et al.",
@@ -81,9 +85,26 @@ class AuthorYearTests(unittest.TestCase):
 
 
 class LocatorTests(unittest.TestCase):
-    def test_a_table_is_cited_before_other_locators(self):
-        locator = verified_locator(_assessment(), "paper", "parameters.alb")
-        self.assertEqual(locator["label"], "Table 1")
+    def test_several_places_need_a_mark(self):
+        both = _assessment(locators=(SECTION, TABLE))
+        self.assertIsNone(verified_locator(both, "paper", "parameters.alb"))
+        marked = _assessment(locators=(SECTION, {**TABLE, "states_values": True}))
+        self.assertEqual(
+            verified_locator(marked, "paper", "parameters.alb")["label"], "Table 1"
+        )
+
+    def test_an_option_code_needs_evidence_that_names_it(self):
+        path = "parameters.storage_drain_params.drain_eq"
+        self.assertIsNone(verified_locator(_assessment(), "paper", path))
+        self.assertIsNotNone(
+            verified_locator(_assessment(paths=[path]), "paper", path)
+        )
+
+    def test_evidence_naming_the_parameter_need_not_be_listed_by_the_finding(self):
+        assessment = _assessment(paths=["parameters.alb"])
+        assessment["findings"]["values"]["evidence_ids"] = []
+        self.assertIsNotNone(verified_locator(assessment, "paper", "parameters.alb"))
+        self.assertIsNone(verified_locator(assessment, "paper", "parameters.emis"))
 
     def test_only_verified_evidence_for_the_value_gives_a_locator(self):
         cases = {
@@ -149,6 +170,36 @@ class ExportedReferenceTests(unittest.TestCase):
                     "cells A5:N5"
                 ),
             },
+        )
+
+    def test_a_place_that_does_not_state_the_value_is_not_cited(self):
+        cases = {
+            # Table 4 prints the coefficients before the seasonal adjustment.
+            "records/ohm/generic--ward2016--paved--code-851-x-multiplier-for-winter-8512": (
+                "Ward et al. (2016)"
+            ),
+            # The site description is listed before the fitted equation.
+            "records/ohm/nanjing--wang2008--buildings": "Wang et al. (2008)",
+            # Table 2 prints only some of the coefficients.
+            "records/conductance/generic--stewart1988": "Stewart (1988)",
+        }
+        for key, expected in cases.items():
+            with self.subTest(record=key):
+                descriptions = {ref["desc"] for ref in _refs(self.fragment(key))}
+                self.assertEqual(descriptions, {expected})
+
+    def test_a_source_without_doi_or_place_keeps_its_title(self):
+        key = "records/ohm/generic--ward2016--paved"
+        rec = {
+            **self.records[key],
+            "record": "records/test",
+            "source": "umep-dev2020a-docs",
+        }
+        (description,) = {
+            ref["desc"] for ref in _refs(suews_configuration_fragment(rec, self.sources))
+        }
+        self.assertEqual(
+            description, "UMEP-dev (2020), SUEWS Documentation, Release v2020a"
         )
 
     def test_an_unreferenced_record_says_so(self):
