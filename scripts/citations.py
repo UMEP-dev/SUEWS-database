@@ -98,9 +98,9 @@ def author_year(source):
 
 
 @lru_cache(maxsize=None)
-def _assessment(entry_key, base=PROVENANCE):
+def _assessment(entry_key):
     """Return the provenance assessment of an entry, or an empty mapping."""
-    path = base / f"{entry_key}.yml"
+    path = PROVENANCE / f"{entry_key}.yml"
     if not path.is_file():
         return {}
     return yaml.safe_load(path.read_text()).get("assessment") or {}
@@ -125,7 +125,8 @@ def verified_locator(assessment, source_key, parameter_path):
 
     An item often lists the site or the method beside the table. Its order
     says nothing about which place states the value, so with several places the
-    one marked ``states_values`` is cited, or none.
+    one marked ``states_values`` is cited, or none. A place marked false is
+    never cited, not even when it is the only one.
     """
     finding = (assessment.get("findings") or {}).get("values") or {}
     if finding.get("conclusion") != "supported":
@@ -144,7 +145,11 @@ def verified_locator(assessment, source_key, parameter_path):
             evidence.get("id") in cited
             and parameter_path.rsplit(".", 1)[-1] not in _OPTION_CODES
         ):
-            locators += evidence.get("locators") or []
+            locators += [
+                locator
+                for locator in evidence.get("locators") or []
+                if locator.get("states_values") is not False
+            ]
     marked = [locator for locator in locators if locator.get("states_values")]
     if marked:
         return marked[0]
@@ -172,10 +177,8 @@ def citation(entry_key, source_key, source, parameter_path):
     locator = verified_locator(
         _assessment(entry_key) if entry_key else {}, source_key, parameter_path
     )
-    if locator:
-        return f"{label}, {describe_locator(locator, source)}"
     if not source.get("doi") and source.get("title"):
         # Several releases share "UMEP-dev (2020)"; without a DOI only the title
         # tells them apart.
-        return f"{label}, {ascii_text(source['title'])}"
-    return label
+        label = f"{label}, {ascii_text(source['title'])}"
+    return f"{label}, {describe_locator(locator, source)}" if locator else label

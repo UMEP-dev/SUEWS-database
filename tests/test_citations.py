@@ -92,6 +92,14 @@ class LocatorTests(unittest.TestCase):
         self.assertEqual(
             verified_locator(marked, "paper", "parameters.alb")["label"], "Table 1"
         )
+        excluded = _assessment(locators=(SECTION, {**TABLE, "states_values": False}))
+        self.assertEqual(
+            verified_locator(excluded, "paper", "parameters.alb")["label"], "Section 2"
+        )
+
+    def test_a_place_marked_false_is_not_cited(self):
+        only = _assessment(locators=({**TABLE, "states_values": False},))
+        self.assertIsNone(verified_locator(only, "paper", "parameters.alb"))
 
     def test_an_option_code_needs_evidence_that_names_it(self):
         path = "parameters.storage_drain_params.drain_eq"
@@ -166,7 +174,8 @@ class ExportedReferenceTests(unittest.TestCase):
             {
                 "ID": key,
                 "desc": (
-                    "UMEP-dev (2016) dataset, SUEWS_Conductance, row 5, code 200, "
+                    "UMEP-dev (2016) dataset, SUEWS v2016a release workbook: "
+                    "SUEWS_SiteInfo18_Lo.xlsm, SUEWS_Conductance, row 5, code 200, "
                     "cells A5:N5"
                 ),
             },
