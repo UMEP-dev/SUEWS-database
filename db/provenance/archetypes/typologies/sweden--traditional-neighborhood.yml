@@ -1,18 +1,18 @@
 provenance_record: archetypes/typologies/sweden--traditional-neighborhood
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:4f3fed8fba678cd69748e91d13c635c2839b9c4357e1fa5f03cee4e734a7548c
+record_revision: sha256:885f8f23ab32e0def0c2c0a39d3943a911f3e16f17cabe0b33c6d9e4f36c46ca
 dependency_revisions:
   sources: {}
   places:
     sweden: sha256:6ea90f635d11649358ce77ad84b1d35252306a1a3fba8ded2f78a4855d1590af
   records:
     archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood: sha256:f1d978d90a398d73c2afb30ac14aa27c846f79d63416e6938e2f125233c17ef6
-    archetypes/surfaces/paved/sweden--asphalt-mixed-city: sha256:3906a77131af167c1139ca5f3225b6e6bb497dc2d5ce66a99cdd14d7a3d80a09
+    archetypes/surfaces/paved/helsinki--kumpula: sha256:785188a7f8774090886fd5184be6219225ed7eb73e4996718b3aca879f171af4
     archetypes/typologies/sweden--traditional-stone-house-neighbourhood: sha256:4ead611aa3c47ac1d57475781fb51e45a6ca526bb02a2b05d034cf54c221770d
 assessment:
   status: curation_required
-  assessed_at: '2026-12-17T08:27:23Z'
+  assessed_at: '2026-12-21T21:09:26Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -26,8 +26,8 @@ assessment:
       note: 'The composite is named ''Traditional neighborhood'' and described as ''Traditional neighborhood
         (Stone houses)''. The bldgs slot takes archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood,
         named ''Brick House, Traditional Neighbourhood'', whose construction is records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s,
-        named ''Archived UMEP 4.4.3 Traditional Neighbourhood construction''. The description therefore says stone while the
-        component it selects says brick, and this database keeps the two apart: archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
+        named ''Archived UMEP 4.4.3 Traditional Neighbourhood construction''. The description therefore
+        says stone while the component it selects says brick, and this database keeps the two apart: archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
         exists separately, is named ''Stone Houses, Traditional Neighbourhood'', rests on records/constructions/gothenburg--bjork2002--traditional-stone-neighbourhood-city-late-1800s-early-1900s,
         and is the bldgs component of archetypes/typologies/sweden--traditional-stone-house-neighbourhood.
         Either the description names a wall material this composite does not assemble, or the wrong building
@@ -37,7 +37,7 @@ assessment:
       conclusion: supported
       evidence_ids:
       - component-surfaces-bldgs-sweden-brick-house-traditional-neighbourhood
-      - component-surfaces-paved-sweden-asphalt-mixed-city
+      - component-surfaces-paved-helsinki-kumpula
       note: 'The composite''s own target is ''typology'', which is what every entry under archetypes/typologies
         declares, and each slot takes a component declared for it: the bldgs slot takes an archetype declaring
         target land_cover.bldgs and the paved slot an archetype declaring target land_cover.paved. Neither
@@ -55,26 +55,52 @@ assessment:
       conclusion: supported
       evidence_ids:
       - component-surfaces-bldgs-sweden-brick-house-traditional-neighbourhood
-      - component-surfaces-paved-sweden-asphalt-mixed-city
-      note: 'The composite claims place ''sweden'' and both components declare place ''sweden'', so the
-        typology is assembled entirely from Swedish rows. The claim survives a level down as well: the
-        bldgs component''s construction, records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s,
-        declares place ''gothenburg'', which db/places.yml resolves to country ''sweden''.'
+      - component-surfaces-paved-helsinki-kumpula
+      note: 'The composite claims place sweden. The building component declares place sweden, and its
+        construction, records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s,
+        declares place gothenburg, which db/places.yml resolves to country sweden. The paved component,
+        archetypes/surfaces/paved/helsinki--kumpula, declares place helsinki, which db/places.yml resolves
+        to country finland, so a Finnish city surface stands in for the paved slot of a Swedish typology.
+        Maintainer decision (21 December 2026, recorded on issue 990, https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7925237275,
+        accepting the suggestion in https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7908668644):
+        all seven Swedish typologies take a Helsinki paved surface for now rather than archetypes/surfaces/paved/sweden--asphalt-mixed-city,
+        and a separate class for older, lighter asphalt is left for a later version. The decision does
+        not say which of the two Helsinki paved archetypes to use. archetypes/surfaces/paved/helsinki--kumpula
+        is chosen here because two of the three Swedish typologies already on a Helsinki surface used
+        it; it and archetypes/surfaces/paved/helsinki--city-centre at present select the same record in
+        every slot (issue 1190), so the choice changes no value. That settles that a Helsinki surface
+        fills this slot, and this finding is supported for that recorded selection only. It does not make
+        the surface Swedish: its albedo of 0.09 is a value fitted to Helsinki data and its emissivity
+        of 0.91 is a generic literature value, and neither is documented as a Swedish measurement or as
+        specific to asphalt.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids:
       - component-surfaces-bldgs-sweden-brick-house-traditional-neighbourhood
-      - component-surfaces-paved-sweden-asphalt-mixed-city
-      note: The composite declares representativeness 'regional' and both components declare 'regional',
-        so nothing here stretches a narrower class to cover a country-scale typology. Four of the seven
-        Swedish typologies are assembled this way; the other three (archetypes/typologies/sweden--industrial,
-        archetypes/typologies/sweden--sub-urban and archetypes/typologies/sweden--traditional-stone-house-neighbourhood)
-        reach into Helsinki city surfaces for their paved slot.
+      - component-surfaces-paved-helsinki-kumpula
+      note: 'The composite declares representativeness regional. The building component declares regional
+        and matches it; the paved component declares city, so a surface classed for one Finnish city stands
+        in for the paved half of a country-scale Swedish typology. Maintainer decision (21 December 2026,
+        recorded on issue 990, https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7925237275,
+        accepting the suggestion in https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7908668644):
+        all seven Swedish typologies take a Helsinki paved surface for now rather than archetypes/surfaces/paved/sweden--asphalt-mixed-city,
+        and a separate class for older, lighter asphalt is left for a later version. That decision settles
+        which surface fills this slot, not whether a city surface can stand under a regional class. That
+        question stays open, and no evidence shows that the Helsinki surface is representative of Swedish
+        paved surfaces. It would be settled by a sourced Swedish paved surface, which the older, lighter
+        asphalt class tracked in issue 1232 (https://github.com/UMEP-dev/SUEWS-database/issues/1232) could
+        provide if it rests on Swedish evidence, or by a recorded maintainer decision that these typologies
+        keep the regional class with a disclosed city stand-in.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1232
     method:
       conclusion: supported
       evidence_ids:
       - component-surfaces-bldgs-sweden-brick-house-traditional-neighbourhood
-      - component-surfaces-paved-sweden-asphalt-mixed-city
+      - component-surfaces-paved-helsinki-kumpula
       note: An assembly of two existing surface archetypes into the two slots the typology format defines;
         the composite produces no value of its own. A typology carries no season and no wet/dry mapping
         of its own, because those live inside the surface components' ohm blocks, so there is no seasonal
@@ -83,13 +109,13 @@ assessment:
       conclusion: supported
       evidence_ids:
       - component-surfaces-bldgs-sweden-brick-house-traditional-neighbourhood
-      - component-surfaces-paved-sweden-asphalt-mixed-city
+      - component-surfaces-paved-helsinki-kumpula
       note: 'The assembly is complete: scripts/migrate_to_records.py maps only the legacy Types table''s
         ''Buildings'' and ''Paved'' columns into a typology''s uses block, and both slots are filled.
-        The bldgs component is used by no other typology. The paved component is the Swedish set''s common
-        surface, shared with archetypes/typologies/sweden--mixed-city-ideal, archetypes/typologies/sweden--modernism
-        and archetypes/typologies/sweden--residential-functionalism, which is reuse rather than duplication.
-        The nearest composite is archetypes/typologies/sweden--traditional-stone-house-neighbourhood,
+        The bldgs component is used by no other typology. The paved component is shared with archetypes/typologies/finland--sub-urban,
+        archetypes/typologies/sweden--industrial, archetypes/typologies/sweden--mixed-city-ideal, archetypes/typologies/sweden--modernism,
+        archetypes/typologies/sweden--residential-functionalism and archetypes/typologies/sweden--sub-urban,
+        which is reuse rather than duplication. The nearest composite is archetypes/typologies/sweden--traditional-stone-house-neighbourhood,
         which shares this one''s place ''sweden'', representativeness ''regional'', profile_type ''Residential''
         and period ''Pre80'' and also describes a traditional neighbourhood, but selects different components
         in both slots and carries a distinct legacy_id (12251392 against 12240002 here). The two are separate
@@ -104,24 +130,28 @@ assessment:
     note: Fills bldgs. The archetype is named 'Brick House, Traditional Neighbourhood' and declares target
       land_cover.bldgs, place 'sweden' and representativeness 'regional'. It declares no attaches_to,
       and its construction slot takes records/constructions/gothenburg--bjork2002--traditional-neighbourhood-early-1900s.
-  - id: component-surfaces-paved-sweden-asphalt-mixed-city
-    record: archetypes/surfaces/paved/sweden--asphalt-mixed-city
+  - id: component-surfaces-paved-helsinki-kumpula
+    record: archetypes/surfaces/paved/helsinki--kumpula
     role: component
-    note: Fills paved. The archetype is named 'Asphalt, mixed city' and declares target land_cover.paved,
-      place 'sweden' and representativeness 'regional'. It declares no attaches_to.
-  scientific_note: 'On place and reach this is the cleanest of the Swedish typologies: both components
-    declare place ''sweden'' and representativeness ''regional'', so a Swedish country-scale typology
-    is assembled entirely from Swedish country-scale surfaces, and the paved component is the same one
-    three sibling Swedish typologies use. The problem is what the entry says it assembles. Its description
-    reads ''Traditional neighborhood (Stone houses)'', but the building archetype it selects is named
-    ''Brick House, Traditional Neighbourhood'' and rests on a construction named ''Archived UMEP 4.4.3
-    Traditional Neighbourhood construction''. The database is not indifferent to that distinction: it holds a separate archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
+    note: Fills paved. The archetype is named 'Kumpula' and declares target land_cover.paved, place 'helsinki'
+      and representativeness 'city'. It declares no attaches_to.
+  scientific_note: 'The building side of this typology declares place ''sweden'' and representativeness
+    ''regional''. The paved side is a recorded stand-in: archetypes/surfaces/paved/helsinki--kumpula declares
+    place helsinki and representativeness city, so a Finnish city surface fills the paved slot of a Swedish
+    country-scale typology by the maintainer decision of 21 December 2026 on issue 990 (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7925237275).
+    The decision settles the selection, not the evidence behind it: the Helsinki albedo is a fit to Helsinki
+    data, the emissivity is a generic literature value, and neither is documented as a Swedish measurement.
+    Whether a city surface can stand under the regional class this composite claims stays open under representativeness.
+    The other open problem is what the entry says it assembles. Its description reads ''Traditional neighborhood
+    (Stone houses)'', but the building archetype it selects is named ''Brick House, Traditional Neighbourhood''
+    and rests on a construction named ''Archived UMEP 4.4.3 Traditional Neighbourhood construction''.
+    The database is not indifferent to that distinction: it holds a separate archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
     with its own stone construction, and a separate typology, archetypes/typologies/sweden--traditional-stone-house-neighbourhood,
     that uses it. So either this composite''s description belongs to that other typology and should be
     corrected here, or the bldgs slot is filled by the wrong archetype and the two Swedish traditional-neighbourhood
     entries are crossed. The evidence in the repository does not distinguish those two readings, and they
     have different consequences for anyone selecting this typology, so a maintainer should settle it.
     Nothing here turns on a component''s values, which remain subject to their own assessments.'
-  evidence_revision: sha256:a7c1eaba529f844cc9eff11ee82611778a93527d72fd32ab884c06eeed513ea2
+  evidence_revision: sha256:47c75fe9d6d172103edf6c3c52d7ca06b3130d19b8d9f84ab8df487f23b826dc
 verification:
   attestations: []
