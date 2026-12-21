@@ -13,8 +13,8 @@ dependency_revisions:
     archetypes/typologies/sweden--residential-functionalism: sha256:7df73390fb370d80b5bf90ac17bca71a35b289d16daef5b143fc17f9644ccd22
     archetypes/typologies/sweden--traditional-neighborhood: sha256:885f8f23ab32e0def0c2c0a39d3943a911f3e16f17cabe0b33c6d9e4f36c46ca
 assessment:
-  status: agent_assessed
-  assessed_at: '2026-12-21T20:35:30Z'
+  status: curation_required
+  assessed_at: '2026-12-21T21:09:25Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -75,7 +75,7 @@ assessment:
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids: *id001
       note: 'The composite declares representativeness regional. The building component declares regional
         and matches it; the paved component declares city, so a surface classed for one Finnish city stands
@@ -83,13 +83,16 @@ assessment:
         recorded on issue 990, https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7925237275,
         accepting the suggestion in https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7908668644):
         all seven Swedish typologies take a Helsinki paved surface for now rather than archetypes/surfaces/paved/sweden--asphalt-mixed-city,
-        and a separate class for older, lighter asphalt is left for a later version. The narrower class
-        is therefore a disclosed stand-in accepted by a recorded decision, and this finding is supported
-        on that basis only: no evidence shows that the Helsinki surface is representative of Swedish paved
-        surfaces, and the decision does not address typologies of other countries that place city components
-        under a regional class.'
+        and a separate class for older, lighter asphalt is left for a later version. That decision settles
+        which surface fills this slot, not whether a city surface can stand under a regional class. That
+        question stays open, and no evidence shows that the Helsinki surface is representative of Swedish
+        paved surfaces. It would be settled by a sourced Swedish paved surface, which the older, lighter
+        asphalt class tracked in issue 1232 (https://github.com/UMEP-dev/SUEWS-database/issues/1232) could
+        provide if it rests on Swedish evidence, or by a recorded maintainer decision that these typologies
+        keep the regional class with a disclosed city stand-in.'
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1232
     method:
       conclusion: supported
       evidence_ids: *id001
@@ -136,6 +139,7 @@ assessment:
     decision of 21 December 2026 on issue 990 (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7925237275).
     The decision settles the selection, not the evidence behind it: the Helsinki albedo is a fit to Helsinki
     data, the emissivity is a generic literature value, and neither is documented as a Swedish measurement.
+    Whether a city surface can stand under the regional class this composite claims stays open under representativeness.
     The building slot takes an archetype declaring land_cover.bldgs and the paved slot one declaring land_cover.paved,
     and both of the two slots a typology has are filled. A reader should also know how little separates
     it from the other Swedish residential typologies: all but the stone-house one share the same paved
@@ -145,6 +149,6 @@ assessment:
     set aside as unlicensable, which is an image question and not a composition one. The components''
     own compositions and values remain subject to their own assessments; this review does not revisit
     them.'
-  evidence_revision: sha256:acbb25b6b05593c78ed53172a7f4a9f3d50f1c49508c6fbb5c8f6886dec31cde
+  evidence_revision: sha256:428f45cb2ea24ad8820ca8c8f65ec12924870195a2d6423729b04baaae18f07e
 verification:
   attestations: []

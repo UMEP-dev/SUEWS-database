@@ -12,7 +12,7 @@ dependency_revisions:
     archetypes/typologies/sweden--traditional-stone-house-neighbourhood: sha256:4ead611aa3c47ac1d57475781fb51e45a6ca526bb02a2b05d034cf54c221770d
 assessment:
   status: curation_required
-  assessed_at: '2026-12-21T20:35:30Z'
+  assessed_at: '2026-12-21T21:09:26Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -76,7 +76,7 @@ assessment:
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
     representativeness:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids:
       - component-surfaces-bldgs-sweden-brick-house-traditional-neighbourhood
       - component-surfaces-paved-helsinki-kumpula
@@ -86,13 +86,16 @@ assessment:
         recorded on issue 990, https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7925237275,
         accepting the suggestion in https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7908668644):
         all seven Swedish typologies take a Helsinki paved surface for now rather than archetypes/surfaces/paved/sweden--asphalt-mixed-city,
-        and a separate class for older, lighter asphalt is left for a later version. The narrower class
-        is therefore a disclosed stand-in accepted by a recorded decision, and this finding is supported
-        on that basis only: no evidence shows that the Helsinki surface is representative of Swedish paved
-        surfaces, and the decision does not address typologies of other countries that place city components
-        under a regional class.'
+        and a separate class for older, lighter asphalt is left for a later version. That decision settles
+        which surface fills this slot, not whether a city surface can stand under a regional class. That
+        question stays open, and no evidence shows that the Helsinki surface is representative of Swedish
+        paved surfaces. It would be settled by a sourced Swedish paved surface, which the older, lighter
+        asphalt class tracked in issue 1232 (https://github.com/UMEP-dev/SUEWS-database/issues/1232) could
+        provide if it rests on Swedish evidence, or by a recorded maintainer decision that these typologies
+        keep the regional class with a disclosed city stand-in.'
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/990
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1232
     method:
       conclusion: supported
       evidence_ids:
@@ -138,7 +141,8 @@ assessment:
     country-scale typology by the maintainer decision of 21 December 2026 on issue 990 (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7925237275).
     The decision settles the selection, not the evidence behind it: the Helsinki albedo is a fit to Helsinki
     data, the emissivity is a generic literature value, and neither is documented as a Swedish measurement.
-    The open problem is what the entry says it assembles. Its description reads ''Traditional neighborhood
+    Whether a city surface can stand under the regional class this composite claims stays open under representativeness.
+    The other open problem is what the entry says it assembles. Its description reads ''Traditional neighborhood
     (Stone houses)'', but the building archetype it selects is named ''Brick House, Traditional Neighbourhood''
     and rests on a construction named ''Archived UMEP 4.4.3 Traditional Neighbourhood construction''.
     The database is not indifferent to that distinction: it holds a separate archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
@@ -148,6 +152,6 @@ assessment:
     entries are crossed. The evidence in the repository does not distinguish those two readings, and they
     have different consequences for anyone selecting this typology, so a maintainer should settle it.
     Nothing here turns on a component''s values, which remain subject to their own assessments.'
-  evidence_revision: sha256:f9d2a5543df321cd6bbc927165d14784a4411216d95b955ff3a3d8f2eb7a2511
+  evidence_revision: sha256:47c75fe9d6d172103edf6c3c52d7ca06b3130d19b8d9f84ab8df487f23b826dc
 verification:
   attestations: []
