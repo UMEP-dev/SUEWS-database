@@ -9,10 +9,10 @@ dependency_revisions:
   records:
     archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood: sha256:6d69dd86a2dc3e39d87a6a8945507934782021d050ca5a5eb10bf3c052e35b67
     archetypes/surfaces/paved/helsinki--city-centre: sha256:f0f4ce2fbbd2058955faae076dc631a56ef865d14eafb42c9c4609d2cebe55a2
-    archetypes/typologies/sweden--traditional-neighborhood: sha256:885f8f23ab32e0def0c2c0a39d3943a911f3e16f17cabe0b33c6d9e4f36c46ca
+    archetypes/typologies/sweden--traditional-neighborhood: sha256:e7abeddc60cfce1b961dc208eb361092d9cb280fe079cb009c9507ce573ce6fd
 assessment:
   status: curation_required
-  assessed_at: '2026-12-21T21:09:25Z'
+  assessed_at: '2026-12-22T10:16:48Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -110,11 +110,10 @@ assessment:
         The bldgs component is used by no other typology; the paved component is shared with archetypes/typologies/finland--cbd,
         which is reuse of a curated surface rather than duplication. The nearest composite is archetypes/typologies/sweden--traditional-neighborhood,
         which shares this one''s place ''sweden'', representativeness ''regional'', profile_type ''Residential''
-        and period ''Pre80'' and is described as ''Traditional neighborhood (Stone houses)'' although
-        its own bldgs component is named ''Brick House, Traditional Neighbourhood''. The two select different
-        components in both slots and carry distinct legacy_ids (12251392 here against 12240002 there),
-        so they are separate entries rather than a migration duplicate; it is the other composite''s description,
-        not this one''s, that overlaps where the contents do not.'
+        and period ''Pre80'' but describes landshövdingehus, with a brick or stone ground floor and timber
+        upper storeys (its description formerly read ''Traditional neighborhood (Stone houses)''). The
+        two select different components in both slots and carry distinct legacy_ids (12251392 here against
+        12240002 there), so they are separate entries rather than a migration duplicate.'
       related_records:
       - archetypes/typologies/sweden--traditional-neighborhood
   evidence:
@@ -142,6 +141,6 @@ assessment:
     The other six Swedish typologies take archetypes/surfaces/paved/helsinki--kumpula, which at present
     selects the same record as archetypes/surfaces/paved/helsinki--city-centre in every slot (issue 1190).
     The components'' values remain subject to their own assessments.'
-  evidence_revision: sha256:f71da464cf1dec1434f0a49a0f1b642415c33bff397db40728dd9277d7fc7586
+  evidence_revision: sha256:b627edb4e52495fe77d5e7cd8b5dc771d3b93989efc6f51dd86bce07e1b3b9c5
 verification:
   attestations: []
