@@ -84,11 +84,13 @@ Envelope fields:
 - `applicable_scale` (optional) — the spatial unit described by the value,
   independent of where it was measured and how far it can be reused. The
   controlled vocabulary in `schema/applicable_scales.yml` is:
-  `neighborhood` for a grid-cell or whole-neighbourhood aggregate;
+  `neighborhood` for a grid-cell or whole-neighbourhood aggregate, or for a
+  single street canyon, which takes more than one facet together;
   `land_cover` for a sub-grid SUEWS land-cover class; `facet` for a roof,
-  wall or other physical component; and `material` for a material, specimen
-  or explicitly defined specimen group. The fourth term is deliberate: a
-  roof-facet fit and a laboratory material specimen are not interchangeable.
+  wall or other physical component, or for a complete building of a stated
+  typology; and `material` for a material, specimen or explicitly defined
+  specimen group. The fourth term is deliberate: a roof-facet fit and a
+  laboratory material specimen are not interchangeable.
   `target` says where a fragment enters the model; it does not determine this
   scale, and records with the same target may legitimately describe different
   spatial units. The record page shows the scale; exported references do not

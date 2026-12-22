@@ -1,7 +1,7 @@
 provenance_record: records/ohm/london--xie2024--buildings--flats-with-gas-boilers-operated-in-whole-buildings
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:97d3fe0c792bd450ebb1d9a3760e3e07e87e6991371d3470a3caec293d848c04
+record_revision: sha256:0e2dcee7dc2df1381264d7c80b95ecbf34dbcd61e4f5640f80fcd6cebb8e073c
 dependency_revisions:
   sources:
     xie2024: sha256:7f8cce92cf2b85e545cbee66b3c57f747633ff992bfc82e689884737a4c23f4e
@@ -10,7 +10,7 @@ dependency_revisions:
   records: {}
 assessment:
   status: agent_assessed
-  assessed_at: '2026-08-21T21:13:18Z'
+  assessed_at: '2026-12-22T07:20:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -54,8 +54,13 @@ assessment:
       conclusion: supported
       evidence_ids:
       - xie2024-ohm
-      note: Xie et al. Equation (4) and Table S1 define building-surface-class coefficients before cover-fraction weighting produces neighborhood storage heat, so these scenarios are land-cover-scale inputs.
+      note: Each Table S1 column gives the coefficients for one building type with a stated heating system
+        and operating mode, derived from EnergyPlus simulation of that building type set among buildings
+        of an idealised neighbourhood. The values describe the building surface, separate from grass and
+        other covers, so the unit is a complete building of a stated typology. The cover-fraction weighting in Equation (4) is how the
+        model uses them, not what they describe.
       issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1170
       - https://github.com/UMEP-dev/SUEWS-database/issues/46
     method:
       conclusion: supported
@@ -110,6 +115,6 @@ assessment:
     a later compilation, external validation, or an internal database calculation. No separate input_data,
     compilation, or validation relationship is asserted. London is a model-scenario application using
     an idealised neighbourhood rather than an observational study site.'
-  evidence_revision: sha256:eb5d9cc7bab14cb3bae64662fae5b4a45a8aa9d90a6f2bbf907a1ffc50fb87fb
+  evidence_revision: sha256:962856e85e51e4f1a6b84b74360224a6ce45a8d13641b7aa62adf108376f940a
 verification:
   attestations: []

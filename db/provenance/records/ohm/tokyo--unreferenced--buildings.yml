@@ -1,6 +1,6 @@
 provenance_record: records/ohm/tokyo--unreferenced--buildings
 provenance_format_version: '1.0'
-record_revision: sha256:c73f86e56833977d1582eddd1a8ad5940595d6c3f971fe8448806c59439d4d9c
+record_revision: sha256:99507302be8c7eff673da2c97feb870db81d27b228298852de71854bf4fde714
 dependency_revisions:
   sources:
     grimmond1999: sha256:b17eb734e176c6c87f64f182ada3678426075b4fcf0612c1dd73318a341240f3
@@ -10,7 +10,7 @@ dependency_revisions:
   records: {}
 assessment:
   status: agent_assessed
-  assessed_at: '2026-12-16T21:02:11Z'
+  assessed_at: '2026-12-22T07:00:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -60,8 +60,10 @@ assessment:
         Yoshida treats the east-west canyon system, integrating its road and wall surfaces, as
         a basic physical surface unit represented at the canyon-top plane. Grimmond and Oke list
         it as the individual physical surface type Canyon before such types are area-weighted to
-        form site coefficients. It is therefore a physical component (facet), not a SUEWS
-        land-cover class.
+        form site coefficients. The canyon takes more than one facet together, so the values
+        describe a neighborhood-scale unit, not a single facet and not a SUEWS land-cover class.
+      issue_urls:
+        - https://github.com/UMEP-dev/SUEWS-database/issues/1169
     method:
       conclusion: supported
       evidence_ids:
@@ -111,12 +113,12 @@ assessment:
     Grimmond and Oke (1999) publishes the stored fitted triplet. The corrected origin, resolved
     place and site-specific representativeness now all identify Kyoto while the stable path
     deliberately remains unchanged. The evidence-backed coefficient set applies to the canyon
-    physical component (facet), not directly to a SUEWS land-cover class. The duplicate
+    as a whole, its road and walls taken together, not directly to a SUEWS land-cover class. The duplicate
     unnumbered Ref-null Tokyo entry (legacy ID 50240017) was removed following
     @suegrimmond's assessment that it looks like a mistake on
     https://github.com/UMEP-dev/SUEWS-database/issues/12#issuecomment-7784995531.
     No source identifies which current building archetype should attach this record, so any such
     attachment remains a separate composition decision.
-  evidence_revision: sha256:54159da70e0ed757d2146c731ecf563c30704eab2df5b9efece33ec857991d97
+  evidence_revision: sha256:5c1bfe4c2c46445bfeef3df4fb36ee4a4a1f214f795c551e523357bff77d4775
 verification:
   attestations: []
