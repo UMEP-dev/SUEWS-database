@@ -10,7 +10,7 @@ dependency_revisions:
     records/ohm/generic--unreferenced--buildings: sha256:f373e9fb5425a870ac8f6a7f413484340f7bd5d7044751c77a6de6d414ab5db7
 assessment:
   status: agent_assessed
-  assessed_at: '2026-12-22T07:00:00Z'
+  assessed_at: '2026-12-22T07:20:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -49,10 +49,10 @@ assessment:
       evidence_ids:
       - ward-seasonal-parameterisation
       - base-code-798
-      note: The tuple is code 798, a mean of rooftop coefficient sets, multiplied by a seasonal factor.
-        The factor changes the season, not the unit described, so the tuple keeps the facet scale of
-        code 798. Equation 6 and Table 4 use it as the building surface type, which is how the model
-        uses the values, not what they describe.
+      note: The tuple is code 798, a mean of rooftop coefficient sets, with a1 and a3 scaled for the
+        season and a2 unchanged. The scaling changes the season, not the unit described, so the tuple
+        keeps the facet scale of code 798. Table 4 lists code 798 as the building input to Equation 6,
+        which is how the model uses the values, not what they describe.
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/1171
     method:
@@ -104,6 +104,6 @@ assessment:
     rows, then calculate seasonal a1 and a3 values using Anandakumar-derived multipliers. Their London
     and Swindon runs validate/apply the coefficients but are not their observation input. The separate code
     798 input record now documents its calculated lineage from the three rooftop source-table rows.
-  evidence_revision: sha256:1c85d2ead2d657df4691cc6bd1d84d1d30b80c2a5d26d0a9778b6d9e9409bf0f
+  evidence_revision: sha256:7122d7cacb937f47340c2a812fccaeb72881799ce5c7ff3e1f924199e4eb5929
 verification:
   attestations: []

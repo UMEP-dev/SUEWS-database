@@ -10,7 +10,7 @@ dependency_revisions:
   records: {}
 assessment:
   status: agent_assessed
-  assessed_at: '2026-12-22T07:00:00Z'
+  assessed_at: '2026-12-22T07:20:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -55,8 +55,9 @@ assessment:
       evidence_ids:
       - xie2024-ohm
       note: Each Table S1 column gives the coefficients for one building type with a stated heating system
-        and operating mode, derived from EnergyPlus simulation of that building, so the values describe
-        a complete building of a stated typology. The cover-fraction weighting in Equation (4) is how the
+        and operating mode, derived from EnergyPlus simulation of that building type set among buildings
+        of an idealised neighbourhood. The values describe the building surface, separate from grass and
+        other covers, so the unit is a complete building of a stated typology. The cover-fraction weighting in Equation (4) is how the
         model uses them, not what they describe.
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/1170
@@ -114,6 +115,6 @@ assessment:
     a later compilation, external validation, or an internal database calculation. No separate input_data,
     compilation, or validation relationship is asserted. London is a model-scenario application using
     an idealised neighbourhood rather than an observational study site.'
-  evidence_revision: sha256:cfec1e2d4d6c3c290f4b510960170d6340f503a3320a93c4294ea437d2edf779
+  evidence_revision: sha256:8758a754304d117c5f02e51cbc6e7a0d6f1669f045cbbecbf30e24d38f7c979a
 verification:
   attestations: []

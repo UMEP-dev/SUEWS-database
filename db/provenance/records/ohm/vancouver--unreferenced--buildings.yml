@@ -11,7 +11,7 @@ dependency_revisions:
   records: {}
 assessment:
   status: agent_assessed
-  assessed_at: '2026-12-22T07:00:00Z'
+  assessed_at: '2026-12-22T07:20:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -51,9 +51,11 @@ assessment:
       conclusion: supported
       evidence_ids:
       - parameter-publication
-      note: The coefficients are fitted to one north-south urban canyon dataset, so the described
-        unit is the canyon as a whole. A canyon takes more than one facet together, which makes it a
-        neighborhood-scale unit rather than a single facet.
+      note: The coefficients are fitted to one north-south urban canyon dataset. Fig. 2 separates the
+        individual canyon facets from the total canyon system, whose averages are calculated as an
+        equivalent flux through the canyon top, so the described unit is the canyon as a whole. A canyon
+        takes more than one facet together, which makes it a neighborhood-scale unit rather than a
+        single facet.
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/1169
       - https://github.com/UMEP-dev/SUEWS-database/issues/46
@@ -76,6 +78,13 @@ assessment:
       page: 314
       url: https://gibbs.science/teaching/efd/projects/grimmond_etal_1991.pdf
       note: States 0.32, 0.01 h and -27.7 W m-2 and credits Nunez (1974) observations.
+      states_values: true
+    - kind: figure
+      label: Figure 2, individual canyon facets and the total canyon system
+      page: 315
+      url: https://gibbs.science/teaching/efd/projects/grimmond_etal_1991.pdf
+      note: The caption gives the canyon averages of net all-wave radiation and substrate heat flux as an
+        equivalent flux through the canyon top.
   - id: later-compilation
     source: grimmond1999
     role: compilation
@@ -87,6 +96,6 @@ assessment:
   scientific_note: Grimmond et al. (1991) is the canonical parameter publication and Nunez is the observation
     source. The record is classified at the site scale supported by the single canyon dataset; the raw
     origin typo is retained only as migration history and is not treated as evidence.
-  evidence_revision: sha256:57c0c56bf5956415e945a26153bb611ffcf467e54608c03e9e990683926c51c4
+  evidence_revision: sha256:76c82a716da4706cea18cec1ccec5dd6fe6285c8d3d8118981713f8f54d933e7
 verification:
   attestations: []
