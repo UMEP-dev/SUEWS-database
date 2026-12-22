@@ -1,7 +1,7 @@
 provenance_record: records/ohm/generic--ward2016--buildings--code-798-x-multiplier-for-winter-7982
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:af6ecd3076ac0934babda997a6a65bb6f57feeeed365e8a47932c0a37ef4d864
+record_revision: sha256:ce9b19058f55ec6506d134849eb45b596d38a573735bf29c49187e46c23ea9b7
 dependency_revisions:
   sources:
     ward2016: sha256:97c6129cb1bb06cc999b0e872c8a65bcd030705ca488daa18abc881580ae1da9
@@ -10,7 +10,7 @@ dependency_revisions:
     records/ohm/generic--unreferenced--buildings: sha256:f373e9fb5425a870ac8f6a7f413484340f7bd5d7044751c77a6de6d414ab5db7
 assessment:
   status: agent_assessed
-  assessed_at: '2026-08-24T12:37:09Z'
+  assessed_at: '2026-12-22T07:00:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -48,9 +48,13 @@ assessment:
       conclusion: supported
       evidence_ids:
       - ward-seasonal-parameterisation
-      note: Equation 6 weights the coefficients for each surface type by its surface cover fraction,
-        and Table 4 lists this input as Bldgs, so the tuple describes the building land-cover class
-        before neighborhood aggregation.
+      - base-code-798
+      note: The tuple is code 798, a mean of rooftop coefficient sets, multiplied by a seasonal factor.
+        The factor changes the season, not the unit described, so the tuple keeps the facet scale of
+        code 798. Equation 6 and Table 4 use it as the building surface type, which is how the model
+        uses the values, not what they describe.
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1171
     method:
       conclusion: supported
       evidence_ids:
@@ -100,6 +104,6 @@ assessment:
     rows, then calculate seasonal a1 and a3 values using Anandakumar-derived multipliers. Their London
     and Swindon runs validate/apply the coefficients but are not their observation input. The separate code
     798 input record now documents its calculated lineage from the three rooftop source-table rows.
-  evidence_revision: sha256:c294bbe890709ab17e6f5e117fbed780591ef18beafa1c243b4fdec693d73492
+  evidence_revision: sha256:1c85d2ead2d657df4691cc6bd1d84d1d30b80c2a5d26d0a9778b6d9e9409bf0f
 verification:
   attestations: []

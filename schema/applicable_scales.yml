@@ -9,14 +9,18 @@
 # the source establishes the unit; never infer it from a filename or target.
 applicable_scales:
   neighborhood:
-    label: Whole neighbourhood
-    description: A grid-cell or local-scale aggregate over the whole modelled neighbourhood.
+    label: Neighbourhood or canyon
+    description: >-
+      A grid-cell or local-scale aggregate over the whole modelled neighbourhood, or a single street
+      canyon, which takes more than one facet together.
   land_cover:
     label: Land-cover class
     description: A sub-grid parameter for one SUEWS land-cover class.
   facet:
-    label: Facet or component
-    description: A building or surface facet or another physical component, such as a roof or wall.
+    label: Facet, component or building
+    description: >-
+      A building or surface facet or another physical component, such as a roof or wall, or a complete
+      building of a stated typology.
   material:
     label: Material or specimen
     description: A physical material, individual specimen, or explicitly defined specimen group.

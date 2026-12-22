@@ -1,7 +1,7 @@
 provenance_record: records/ohm/london--xie2024--buildings--detached-houses-with-gas-boilers-operated-in-whole-buildings
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:027b6a9f2b782ce10f83ebae8bac50f6b16e324d63a86cca72c6e25f7219212f
+record_revision: sha256:296ae64cc9b996f4a842077022f8bba8aa3ec4cfccf5413e4a3dfdefce5a6680
 dependency_revisions:
   sources:
     xie2024: sha256:7f8cce92cf2b85e545cbee66b3c57f747633ff992bfc82e689884737a4c23f4e
@@ -10,7 +10,7 @@ dependency_revisions:
   records: {}
 assessment:
   status: agent_assessed
-  assessed_at: '2026-08-21T21:13:18Z'
+  assessed_at: '2026-12-22T07:00:00Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -54,8 +54,12 @@ assessment:
       conclusion: supported
       evidence_ids:
       - xie2024-ohm
-      note: Xie et al. Equation (4) and Table S1 define building-surface-class coefficients before cover-fraction weighting produces neighborhood storage heat, so these scenarios are land-cover-scale inputs.
+      note: Each Table S1 column gives the coefficients for one building type with a stated heating system
+        and operating mode, derived from EnergyPlus simulation of that building, so the values describe
+        a complete building of a stated typology. The cover-fraction weighting in Equation (4) is how the
+        model uses them, not what they describe.
       issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1170
       - https://github.com/UMEP-dev/SUEWS-database/issues/46
     method:
       conclusion: supported
@@ -110,6 +114,6 @@ assessment:
     a later compilation, external validation, or an internal database calculation. No separate input_data,
     compilation, or validation relationship is asserted. London is a model-scenario application using
     an idealised neighbourhood rather than an observational study site.'
-  evidence_revision: sha256:dff40b12a0c1a87b975b52a3d891a62a1f0230e87e1423de5071abc363ba172c
+  evidence_revision: sha256:cfec1e2d4d6c3c290f4b510960170d6340f503a3320a93c4294ea437d2edf779
 verification:
   attestations: []

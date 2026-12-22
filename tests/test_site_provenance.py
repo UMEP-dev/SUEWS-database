@@ -490,7 +490,7 @@ class SiteProvenanceTests(unittest.TestCase):
             policy=self.policy,
         )
         self.assertIn("Applicable scale", page)
-        self.assertIn("Facet or component", page)
+        self.assertIn("Facet, component or building", page)
         self.assertIn("#scale=facet", page)
 
         index = build_search_index(
