@@ -21,14 +21,20 @@ PINNED_URL = (
     "ReleaseRepo/InputTables/2016a/SUEWS_AnthropogenicHeat.txt"
 )
 EXPECTED_BASET_REF = {
-    "ID": "jarvi2011",
+    "ID": LONDON_RECORD,
     "DOI": "10.1016/j.jhydrol.2011.10.001",
-    "desc": "generic, generic",
+    "desc": (
+        "Jarvi et al. (2011), Table 2b, general SUEWS anthropogenic heat base "
+        "temperature TBaseQF (p. 223)"
+    ),
 }
 EXPECTED_WARD_REF = {
-    "ID": "ward2016",
+    "ID": LONDON_RECORD,
     "DOI": "10.1016/j.uclim.2016.05.001",
-    "desc": "london, site",
+    "desc": (
+        "Ward et al. (2016), Table 3, central-London anthropogenic heat "
+        "coefficients (p. 12)"
+    ),
 }
 EXPECTED_WARD_COEFFS = {
     "qf_a": {"working_day": 0.3743, "holiday": 0.3412},

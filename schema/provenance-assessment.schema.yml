@@ -691,6 +691,14 @@ $defs:
       url:
         type: string
         format: uri
+      states_values:
+        type: boolean
+        description: >-
+          Whether the cited source states the stored values at this place. True
+          picks the place to cite when several are listed. False keeps a place
+          out of exported references, for example because it gives a slightly
+          different number or lies in a deposit that the source entry does not
+          name.
       note:
         type: string
         minLength: 1

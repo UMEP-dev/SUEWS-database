@@ -186,7 +186,8 @@ class SiteProvenanceTests(unittest.TestCase):
         self.assertIn("source/yoshida1991.html", page)
         self.assertIn("Yoshida 1991", page)
         self.assertIn("source bounds 0.1–0.2 · active minimum", page)
-        self.assertIn("ID: yoshida1991", page)
+        self.assertIn(f"ID: {key}", page)
+        self.assertIn("Yoshida et al. (1991)", page)
         index = build_search_index(
             records, self.sources, self.places, self.sidecars, self.policy
         )
@@ -227,7 +228,8 @@ class SiteProvenanceTests(unittest.TestCase):
         )
         self.assertIn("source/yoshida1991.html", page)
         self.assertIn("Applies to parameters.public_holiday.1", page)
-        self.assertIn("ID: yoshida1991", page)
+        self.assertIn(f"ID: {key}", page)
+        self.assertIn("Yoshida et al. (1991)", page)
 
     def test_remaining_review_states_are_explicit(self):
         self.assertEqual(provenance_state(None, self.policy), "unaudited")

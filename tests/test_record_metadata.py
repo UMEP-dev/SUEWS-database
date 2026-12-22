@@ -27,7 +27,10 @@ BASE_RECORD = {
     "source": "paper",
     "parameters": {"alb": 0.12},
 }
-SOURCES = {"paper": {"doi": "10.0000/example"}}
+SOURCES = {
+    "paper": {"author": "Smith, J.", "year": 2020, "doi": "10.0000/example"}
+}
+ARCHIVE = {"author": "Jones, A.; Lee, B.", "year": 2021, "doi": "10.0000/archive"}
 PLACES = {"london": {"name": "London"}}
 
 
@@ -74,14 +77,6 @@ class UrbanSettingMetadataTests(unittest.TestCase):
                     any("urban_setting" in error for error in errors), errors
                 )
 
-    def test_export_reference_description_includes_setting(self):
-        record = deepcopy(BASE_RECORD)
-        record["urban_setting"] = "city_centre"
-        fragment = suews_configuration_fragment(record, SOURCES)
-        self.assertEqual(
-            fragment["alb"]["ref"]["desc"], "london, city_centre, site"
-        )
-
     def test_absent_and_registered_applicable_scales_are_valid(self):
         self.assertEqual(self.errors_for(deepcopy(BASE_RECORD)), [])
         for scale in load_applicable_scales():
@@ -99,14 +94,6 @@ class UrbanSettingMetadataTests(unittest.TestCase):
                 self.assertTrue(
                     any("applicable_scale" in error for error in errors), errors
                 )
-
-    def test_export_reference_description_includes_applicable_scale(self):
-        record = deepcopy(BASE_RECORD)
-        record["applicable_scale"] = "material"
-        fragment = suews_configuration_fragment(record, SOURCES)
-        self.assertEqual(
-            fragment["alb"]["ref"]["desc"], "london, site, material"
-        )
 
 
 class ParameterProvenanceTests(unittest.TestCase):
@@ -134,7 +121,7 @@ class ParameterProvenanceTests(unittest.TestCase):
         }
         sources = {
             **SOURCES,
-            "archive": {"doi": "10.0000/archive"},
+            "archive": ARCHIVE,
         }
         places = {**PLACES, "generic": {"name": "Generic"}}
         records, repo_sources, repo_places = load_all()
@@ -149,13 +136,22 @@ class ParameterProvenanceTests(unittest.TestCase):
         )
 
         fragment = suews_configuration_fragment(record, sources)
-        self.assertEqual(fragment["alb"]["ref"]["ID"], "archive")
         self.assertEqual(
-            fragment["alb"]["ref"]["desc"],
-            "generic, generic, land_cover",
+            fragment["alb"]["ref"],
+            {
+                "ID": "records/test",
+                "DOI": "10.0000/archive",
+                "desc": "Jones and Lee (2021)",
+            },
         )
-        self.assertEqual(fragment["emis"]["ref"]["ID"], "paper")
-        self.assertEqual(fragment["emis"]["ref"]["desc"], "london, site")
+        self.assertEqual(
+            fragment["emis"]["ref"],
+            {
+                "ID": "records/test",
+                "DOI": "10.0000/example",
+                "desc": "Smith (2020)",
+            },
+        )
 
     def test_numeric_list_is_one_exportable_leaf(self):
         record = deepcopy(BASE_RECORD)
@@ -166,7 +162,7 @@ class ParameterProvenanceTests(unittest.TestCase):
         self.assertEqual(self.errors_for(record), [])
         fragment = suews_configuration_fragment(record, SOURCES)
         self.assertEqual(fragment["dz"]["value"], [0.1, 0.2])
-        self.assertEqual(fragment["dz"]["ref"]["ID"], "paper")
+        self.assertEqual(fragment["dz"]["ref"]["desc"], "Smith (2020)")
 
     def test_source_bounds_are_validated_and_exported(self):
         record = deepcopy(BASE_RECORD)
@@ -183,7 +179,7 @@ class ParameterProvenanceTests(unittest.TestCase):
         fragment = suews_configuration_fragment(record, SOURCES)
         self.assertEqual(
             fragment["alb"]["ref"]["desc"],
-            "london, site, source bounds 0.12–0.14 (active: minimum)",
+            "Smith (2020); source bounds 0.12 to 0.14 (active: minimum)",
         )
 
     def test_invalid_source_bounds_are_rejected(self):
@@ -221,10 +217,11 @@ class ParameterProvenanceTests(unittest.TestCase):
         fragment = assemble(
             "archetypes/test",
             {"records/test": record, "archetypes/test": archetype},
-            {**SOURCES, "archive": {"doi": "10.0000/archive"}},
+            {**SOURCES, "archive": ARCHIVE},
         )
-        self.assertEqual(fragment["alb"]["ref"]["ID"], "archive")
-        self.assertEqual(fragment["emis"]["ref"]["ID"], "paper")
+        self.assertEqual(fragment["alb"]["ref"]["ID"], "records/test")
+        self.assertEqual(fragment["alb"]["ref"]["desc"], "Jones and Lee (2021)")
+        self.assertEqual(fragment["emis"]["ref"]["desc"], "Smith (2020)")
 
     def test_invalid_override_shapes_and_paths_are_rejected(self):
         candidates = [

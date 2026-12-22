@@ -91,8 +91,8 @@ Envelope fields:
   roof-facet fit and a laboratory material specimen are not interchangeable.
   `target` says where a fragment enters the model; it does not determine this
   scale, and records with the same target may legitimately describe different
-  spatial units. `make export` carries the vocabulary key in each value's
-  `ref.desc` alongside place and representativeness.
+  spatial units. The record page shows the scale; exported references do not
+  repeat it.
   Omit the field when the source does not establish the scale; never infer it
   from `target`, the filename or the record name.
 - `method` (optional) — measured | fitted | literature | calculated | assumed.
@@ -275,6 +275,10 @@ Every source claim carries one or more structured locators: a table, figure,
 equation, section, page, supplementary file, dataset or exact text location.
 A source key existing in `db/sources.yml` is not enough; the locator records
 where the claimed relationship was checked.
+When an item lists several places, `states_values: true` marks the one that
+states the stored values; exported references cite it. `states_values: false`
+keeps a place out of them, because the source as cited does not state the stored
+value there.
 
 Every evidence item has an ID. Each finding cites the evidence IDs supporting
 it, or records a scientific note when no supporting evidence can exist, as for
@@ -969,16 +973,39 @@ renders a model-ready fragment: every value becomes supy's RefValue form
 ```yaml
 alb:
   value: 0.12
-  ref: {ID: ward2016, DOI: 10.1016/j.uclim.2016.05.001, desc: london, city}
+  ref:
+    ID: records/surfaces/bldgs/london--ward2016--albedo
+    DOI: 10.1016/j.uclim.2016.05.001
+    desc: Ward et al. (2016), Section 4.2.2 and Table 2, original and adjusted
+      building albedo (p. 8)
 ```
 
 which pastes directly into a SUEWS YAML configuration under the path named
 by `target` (`sites[].properties.land_cover.bldgs` here). The citation
-travels with the value into the user's config. Where declared, the controlled
-urban setting is included between place and representativeness in `ref.desc`.
+travels with the value into the user's config.
+
+- `ref.ID` is the path of the record that holds the value, so
+  `https://database.suews.io/<ID>.html` opens its page. It is never a source key.
+- `ref.DOI` is the DOI of the effective source, and is left out when the source
+  has none.
+- `ref.desc` names the effective source by author and year, and by title as well
+  when it has no DOI. It adds the table, section or dataset row that states the
+  value, with its page, only from a `parameter_source` item of the provenance
+  sidecar that covers the parameter, under a supported `values` finding. When an
+  item lists several places, the one marked `states_values: true` is cited;
+  without a mark none is, because their order does not say which one states the
+  value. A place marked `states_values: false` is never cited. The option codes
+  `lai_type` and `drain_eq` get a place only from an item that names them in
+  `parameter_paths`. A record with `source: unreferenced` says
+  `SUEWS-database record (currently unreferenced in database)`.
+- The text is plain ASCII: accents are dropped and dashes become hyphens.
+
+Place, urban setting, representativeness and applicable scale stay on the
+record page and are not repeated in `ref.desc`.
 Where a record declares `parameter_provenance`, the affected value (or scalar
 `DayProfile`, via its sibling `ref`) instead carries its effective field-level
-source and scope; all other values retain the record-level citation. The record page labels those fields explicitly and the
+source, followed by any `source_bounds`; all other values retain the
+record-level citation. The record page labels those fields explicitly and the
 source page lists records that cite a publication through either route.
 This is verified end to end:
 `make validate` checks every fragment against the supy data model

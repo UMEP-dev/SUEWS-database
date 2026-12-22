@@ -51,7 +51,8 @@ make verify-release-bundle BUNDLE=/path/to/copied/archive.zip
 
 `make export` renders any record or archetype as a fragment that pastes
 directly into a SUEWS YAML configuration, each value carrying its citation
-in supy's native `{value, ref: {ID, DOI}}` form.
+in supy's native `{value, ref: {ID, DOI, desc}}` form. `ID` is the record's path,
+and `desc` names the source and, where it is settled, the table or section.
 
 `docs/FORMAT.md` specifies the format and how to contribute a value;
 `docs/LAYOUT.md` maps the repository; `docs/PROVENANCE_RUNNER.md` documents the
