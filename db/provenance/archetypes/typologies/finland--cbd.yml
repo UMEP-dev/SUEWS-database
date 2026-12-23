@@ -7,7 +7,7 @@ dependency_revisions:
   places:
     finland: sha256:d019fee6965fbbd6e2d78764962aea1cf5d35af62b537d61d1ef6bdb26f20821
   records:
-    archetypes/surfaces/bldgs/helsinki--city-centre: sha256:1be8e36d5862b1bdf5930efa257243fe94077d4abcc5f62e942c65662f779d04
+    archetypes/surfaces/bldgs/helsinki--city-centre: sha256:18709c3a03e8ed7f9e3d3e02aa41dd6016dc25896119ac50ce2babfdefd7c968
     archetypes/surfaces/paved/helsinki--city-centre: sha256:f0f4ce2fbbd2058955faae076dc631a56ef865d14eafb42c9c4609d2cebe55a2
     archetypes/typologies/china--cbd: sha256:c532dac2a6e13cabd974294145a91edbe66be82019a1295155da8aaee752fed9
     archetypes/typologies/sweden--traditional-stone-house-neighbourhood: sha256:4ead611aa3c47ac1d57475781fb51e45a6ca526bb02a2b05d034cf54c221770d
@@ -15,7 +15,7 @@ dependency_revisions:
     archetypes/typologies/uk--cbd-sample-run: sha256:def583aae58bc8fd41282a592f31587f93c4bd74578757b68af72f5f75c77594
 assessment:
   status: curation_required
-  assessed_at: '2026-12-17T08:27:23Z'
+  assessed_at: '2026-12-23T16:11:07Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -24,7 +24,7 @@ assessment:
   findings:
     name:
       conclusion: supported
-      evidence_ids: &id001
+      evidence_ids:
       - component-surfaces-bldgs-helsinki-city-centre
       - component-surfaces-paved-helsinki-city-centre
       note: The composite is named CBD, described 'Central Helsinki' and carries profile_type 'Commercial',
@@ -32,7 +32,9 @@ assessment:
         Label, description, profile type and components all describe the same thing.
     target:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-city-centre
+      - component-surfaces-paved-helsinki-city-centre
       note: 'The composite''s own target is typology, and each slot takes a component declared for it:
         the bldgs slot takes an archetype declaring target land_cover.bldgs and the paved slot an archetype
         declaring target land_cover.paved. No archetype in this database declares attaches_to, which is
@@ -49,17 +51,20 @@ assessment:
         not to this review.
     place:
       conclusion: supported
-      evidence_ids: *id001
-      note: The composite claims place finland, and both directly selected surface archetypes declare place
-        helsinki, which db/places.yml resolves to country finland. At the typology level neither directly
-        selected component declares a place outside Finland (any underlying borrowing inside those surface
-        archetypes belongs to their own composition assessments).
-        The only Finnish building and paved archetypes are the two city-centre entries and the two Kumpula
-        entries, all four of them Helsinki, so a Finnish typology can only be a Helsinki typology in this
-        database as it stands.
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-city-centre
+      - component-surfaces-paved-helsinki-city-centre
+      note: The composite claims place finland, and both directly selected surface archetypes declare
+        place helsinki, which db/places.yml resolves to country finland. At the typology level neither
+        directly selected component declares a place outside Finland (any underlying borrowing inside
+        those surface archetypes belongs to their own composition assessments). The only Finnish building
+        and paved archetypes are the two city-centre entries and the two Kumpula entries, all four of
+        them Helsinki, so a Finnish typology can only be a Helsinki typology in this database as it stands.
     representativeness:
       conclusion: curation_required
-      evidence_ids: *id001
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-city-centre
+      - component-surfaces-paved-helsinki-city-centre
       note: The composite declares representativeness regional while both components declare city, so
         one city's archetypes stand for a national typology. The database holds no Finnish building or
         paved archetype classed regional, so the substitution was not avoidable, but the national reach
@@ -68,14 +73,18 @@ assessment:
         settle it once across the typology set rather than entry by entry.
     method:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-city-centre
+      - component-surfaces-paved-helsinki-city-centre
       note: An assembly of two existing archetypes into two slots; the composite produces no value of
         its own. A typology carries no seasonal or wet/dry axis, because the four OHM positions live inside
         the surface archetypes, so the only mapping made here is one archetype per slot and each slot
         receives exactly one.
     identity:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-city-centre
+      - component-surfaces-paved-helsinki-city-centre
       note: 'A typology has two component slots and no others: the migration maps the legacy Types table''s
         Buildings and Paved columns into bldgs and paved and nothing else (scripts/migrate_to_records.py),
         and all thirteen entries under archetypes/typologies fill exactly those two. This composite fills
@@ -112,6 +121,6 @@ assessment:
     is embedded in every typology built on a named city. It should be settled once for the set. The components''
     own compositions and values remain subject to their own assessments; this review does not revisit
     them.'
-  evidence_revision: sha256:d9971b025e04d15a24f2fb15fec1238b3cb0478f2f7988033b70221f8aaba093
+  evidence_revision: sha256:06820b49a992092177264b9f39b818bf52f76a10d5dbfc78351d779cb9d1e60a
 verification:
   attestations: []

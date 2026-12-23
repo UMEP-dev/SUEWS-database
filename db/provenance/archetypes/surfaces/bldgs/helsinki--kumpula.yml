@@ -1,23 +1,24 @@
 provenance_record: archetypes/surfaces/bldgs/helsinki--kumpula
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:50f2ec5d1276f428c2bf9f6941c4baec1fb5e44be2a88bfd4963b63a3222ee22
+record_revision: sha256:2978548c717b790f53b46bd818852a40b8d37fd440ff3cabec05b83e2dde9b5e
 dependency_revisions:
-  sources: {}
+  sources:
+    jarvi2014: sha256:745a5f003c8127da65fc8fc3c76a3d1d0367e2223bb5c57abf770aa7b11f24ed
   places:
     helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
   records:
-    archetypes/surfaces/bldgs/helsinki--city-centre: sha256:1be8e36d5862b1bdf5930efa257243fe94077d4abcc5f62e942c65662f779d04
+    archetypes/surfaces/bldgs/helsinki--city-centre: sha256:18709c3a03e8ed7f9e3d3e02aa41dd6016dc25896119ac50ce2babfdefd7c968
     archetypes/surfaces/bldgs/zurich--city-centre: sha256:04475648d5675dcd4516e9fb978748573c7f2440435dd40d38beb9bb4d2c6569
     records/ohm/helsinki--jarvi2014--buildings: sha256:de4cbdafdfa8a2d9266cc504cdfbb245abdc69a6ec374bd03fadcca2968e68ec
+    records/surfaces/bldgs/generic--jarvi2011--albedo: sha256:666e7ac95b1b705eb5afaf42b82eb71b31792972f858c01150612ca29073ffee
     records/surfaces/bldgs/helsinki--jarvi2011--drainage: sha256:8b1ea6eba8a0ade3232ce59438ad9b49d81e3a61b98fcd728602d8930315c094
     records/surfaces/bldgs/helsinki--jarvi2014--emissivity: sha256:91644f5e826604a06c9dfe9280a0d9469a2d33567ff34cae94b6367ae48b653b
     records/surfaces/bldgs/helsinki--jarvi2014--snow-lim: sha256:10b16a93fcc643f7aec6b41713d228b613570e462695eff1fc1362a799534f8b
     records/surfaces/bldgs/helsinki--ward2016--water-storage: sha256:f316a03e797a28e8ef4065243a0b21994553806a901d2b8e9b6f00156d3b8e20
-    records/surfaces/bldgs/london--ward2016--albedo: sha256:c8672d5e57524679e92d314ed210df6db2f43822e3669d986cf634d584a61df1
 assessment:
-  status: curation_required
-  assessed_at: '2026-12-23T15:31:41Z'
+  status: agent_assessed
+  assessed_at: '2026-12-23T16:11:06Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -33,7 +34,7 @@ assessment:
     target:
       conclusion: supported
       evidence_ids:
-      - component-surfaces-bldgs-london-ward2016-albedo
+      - component-surfaces-bldgs-generic-jarvi2011-albedo
       - component-surfaces-bldgs-helsinki-jarvi2014-emissivity
       - component-surfaces-bldgs-helsinki-ward2016-water-storage
       - component-surfaces-bldgs-helsinki-jarvi2011-drainage
@@ -55,47 +56,45 @@ assessment:
       note: The composite declares no parameters block, so it overrides no component value.
     source:
       conclusion: not_applicable
-      note: The composite claims no composition source, and the repository records no published rationale
-        for assembling these particular records into a Kumpula building typology. The sources of the components
-        belong to their own evidence assessments, not to this review.
+      note: The composite declares no source of its own. Table 4(a) of Järvi et al. (2014) gives the building
+        albedo and emissivity selected here. Each component's own source belongs to that component's evidence
+        assessment.
+      evidence_ids:
+      - jarvi2014-table-4a
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
-      - component-surfaces-bldgs-london-ward2016-albedo
+      - component-surfaces-bldgs-generic-jarvi2011-albedo
       - component-surfaces-bldgs-helsinki-jarvi2014-emissivity
       - component-surfaces-bldgs-helsinki-ward2016-water-storage
       - component-surfaces-bldgs-helsinki-jarvi2011-drainage
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-helsinki-jarvi2014-buildings
-      note: 'The composite claims place helsinki. One of the six distinct components declares place helsinki
-        (OHM, anchoring the local Helsinki identity). Emissivity, water_storage, drainage and snow_lim_patch
-        declare place generic. Albedo declares place london: borrowing albedo is necessary because the
-        database holds no Finnish buildings albedo record, but the absence of a Finnish row does not force
-        the specific choice of Central London over other available buildings albedo records (Swindon,
-        Shanghai and three generic rows). The legacy Central London sample-run construction was removed
-        per maintainer direction (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932)
-        because no verified composition evidence connects that Central London configuration to this Kumpula
-        archetype. The specific Central London albedo transfer remains a curation question.'
+      - jarvi2014-table-4a
+      note: The composite claims place helsinki. The OHM record carries place helsinki and the other five
+        components are generic building-class values, so no component is borrowed from another city. Kumpula
+        is the tower site of Järvi et al. (2014), whose Table 4(a) gives the building albedo, 0.15, and
+        emissivity, 0.95, selected here. The Central London albedo that filled this slot before was not
+        part of that study. The legacy Central London sample-run construction was removed earlier per
+        maintainer direction (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932).
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
-      - component-surfaces-bldgs-london-ward2016-albedo
+      - component-surfaces-bldgs-generic-jarvi2011-albedo
       - component-surfaces-bldgs-helsinki-jarvi2014-emissivity
       - component-surfaces-bldgs-helsinki-ward2016-water-storage
       - component-surfaces-bldgs-helsinki-jarvi2011-drainage
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-helsinki-jarvi2014-buildings
-      note: The composite is classed city. One of the six distinct components declares city (OHM); four
-        declare generic (emissivity, water_storage, drainage and snow_lim_patch); and one declares site
-        (the Central London albedo). The site-scale albedo is narrower than the city reach claimed by
-        the composite. This site-to-city extrapolation requires curation.
+      note: The composite is classed city. The OHM record declares city and the other five components
+        declare generic, which is broader than the composite and creates no city over-claim.
     method:
       conclusion: supported
       note: An assembly of existing records into slots; the composite produces no value of its own.
     identity:
       conclusion: supported
       evidence_ids:
-      - component-surfaces-bldgs-london-ward2016-albedo
+      - component-surfaces-bldgs-generic-jarvi2011-albedo
       - component-surfaces-bldgs-helsinki-jarvi2014-emissivity
       - component-surfaces-bldgs-helsinki-ward2016-water-storage
       - component-surfaces-bldgs-helsinki-jarvi2011-drainage
@@ -107,18 +106,18 @@ assessment:
       note: 'Six top-level slots are filled (nine reference positions across six distinct component records;
         no uses.construction slot is carried following #1198), and the four ohm positions take one record,
         consistent with records/ohm/helsinki--jarvi2014--buildings declaring no season_label. No other
-        archetype in the repository carries an identical uses block. Two selected comparisons illustrate
-        its nearest neighbours: archetypes/surfaces/bldgs/zurich--city-centre shares five of the six distinct
-        components and differs only in taking records/ohm/beijing--zheng-y2023--buildings in the four
-        ohm positions, and archetypes/surfaces/bldgs/helsinki--city-centre shares all six remaining components
-        and differs by carrying a uses.construction slot (a Gothenburg stone construction); three Swedish
-        building archetypes likewise share all six populated components and differ only by carrying uses.construction.'
+        archetype in the repository carries an identical uses block. Three selected comparisons illustrate
+        its nearest neighbours: archetypes/surfaces/bldgs/beijing--city-centre shares five of the six
+        distinct components and differs only in taking records/ohm/beijing--zheng-y2023--buildings in
+        the four ohm positions; archetypes/surfaces/bldgs/helsinki--city-centre shares all six components
+        and differs by carrying a uses.construction slot (a Gothenburg stone construction); and three
+        Swedish building archetypes share the five components other than albedo and also carry uses.construction.'
   evidence:
-  - id: component-surfaces-bldgs-london-ward2016-albedo
-    record: records/surfaces/bldgs/london--ward2016--albedo
+  - id: component-surfaces-bldgs-generic-jarvi2011-albedo
+    record: records/surfaces/bldgs/generic--jarvi2011--albedo
     role: component
-    note: Fills albedo. The record declares target land_cover.bldgs, name 'Central London', place london,
-      representativeness site, applicable_scale land_cover, source ward2016 and method fitted.
+    note: Fills albedo. The record declares target land_cover.bldgs, name Building, place generic, representativeness
+      generic, applicable_scale land_cover, source jarvi2011 and method literature.
   - id: component-surfaces-bldgs-helsinki-jarvi2014-emissivity
     record: records/surfaces/bldgs/helsinki--jarvi2014--emissivity
     role: component
@@ -149,22 +148,37 @@ assessment:
     note: Fills the summer_wet, summer_dry, winter_wet and winter_dry ohm slots. The record declares target
       ohm_coefficients, name 'Roof (own for SMEAR III, Helsinki) [750]', place helsinki, representativeness
       city, source unreferenced and method calculated, and carries no season_label.
+  - id: jarvi2014-table-4a
+    source: jarvi2014
+    role: composition_source
+    locators:
+    - kind: table
+      label: Table 4(a), building column
+      page: '1701'
+      url: https://doi.org/10.5194/gmd-7-1691-2014
+      note: Gives building albedo 0.15 and emissivity 0.95 for the Helsinki and Montreal sites. The caption
+        takes values without a footnote from Järvi et al. (2011).
+    - kind: section
+      label: Section 2.2.1, Helsinki, Finland
+      page: '1695'
+      url: https://doi.org/10.5194/gmd-7-1691-2014
+      note: The Helsinki areas are Kumpula, where the flux tower stands, and the Pasila and Pihlajamäki
+        catchments.
   scientific_note: 'Across six top-level slots (nine reference positions, six distinct component records),
     Kumpula carries a local Helsinki OHM anchor: records/ohm/helsinki--jarvi2014--buildings names a specific
     measurement site in its own name field, ''Roof (own for SMEAR III, Helsinki) [750]'' (canonical source
     unreferenced and method calculated), and Kumpula is a named Helsinki neighbourhood rather than a generic
     city typology. Generic building-class or default rows supply emissivity, snowpack_limit, water_storage
-    and drainage. The Central London albedo is site evidence and is therefore narrower than this Kumpula
-    city composite; borrowing albedo is necessary because no Finnish buildings albedo record exists, though
-    that absence does not force the specific choice of Central London over Swindon, Shanghai or the three
-    generic buildings albedo records. The legacy construction slot (records/constructions/uk--lindberg-f2020--central-london-sample-run,
+    and drainage. The albedo is the building value of Järvi et al. (2014), Table 4(a), p. 1701, 0.15,
+    which that study takes from Järvi et al. (2011); the slot previously held the Central London value
+    of 0.12. The legacy construction slot (records/constructions/uk--lindberg-f2020--central-london-sample-run,
     retained as archived evidence) was removed per maintainer direction (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932)
     because no verified composition evidence connects that Central London configuration to this Kumpula
     archetype; removing it leaves exported fragments unchanged because scripts/export_record.py excludes
     construction from surface exports. The sibling archetype archetypes/surfaces/bldgs/helsinki--city-centre
-    shares all six remaining components and retains a Gothenburg stone construction. The choice of Central
-    London albedo, its site-to-city extrapolation, and whether Kumpula should remain without a construction
-    slot remain open for curation. This review does not revisit any component value.'
-  evidence_revision: sha256:dc0e5858fd3d32761fe6c17633f95ba754a5118936c99af4c78da328acedcd27
+    shares all six remaining components and retains a Gothenburg stone construction. Whether Kumpula should
+    remain without a construction slot is left to the maintainers; it does not affect the exported values.
+    This review does not revisit any component value.'
+  evidence_revision: sha256:405e1670c92a8583350dd1760f14e2582b258e22a235cfd3ea85487c0b9778b1
 verification:
   attestations: []
