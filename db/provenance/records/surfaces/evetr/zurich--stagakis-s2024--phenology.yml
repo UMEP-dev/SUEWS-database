@@ -27,6 +27,7 @@ assessment:
       conclusion: supported
       evidence_ids:
       - stagakis-table-s3
+      - stagakis-scope
       note: Table S3 lists the values as SUEWS leaf-area parameters in its Trees column, which this record
         holds for land_cover.evetr. The study prints one Trees class, and p. 2140 says that a large majority
         of trees in Zurich are deciduous; it does not say how that class maps onto the two SUEWS tree
@@ -49,7 +50,9 @@ assessment:
         Parameter-level provenance gives Järvi et al. (2011) for GDD and Tbase,GDD, as Table S3 does.
         Table S3 also credits Järvi et al. (2011) for Tbase,SDD, but that paper prints 11 degC (Table
         2(b), p. 223); 10 degC is the value in Järvi et al. (2014), Table 4(b), p. 1701, so that leaf
-        is attributed there.
+        is attributed there. The caption of that table refers values without a footnote to Järvi et al.
+        (2011); because the 2011 paper prints 11, the 2014 paper is the earliest checked publication of
+        10 degC.
     place:
       conclusion: supported
       evidence_ids:
@@ -103,6 +106,11 @@ assessment:
       url: https://doi.org/10.5194/bg-22-2133-2025
       note: Describes the study area, four urban parks in Zurich.
     - kind: section
+      label: Section 2.4.1, Land cover, item d
+      page: '2140'
+      url: https://doi.org/10.5194/bg-22-2133-2025
+      note: States that a large majority of the trees in Zurich are deciduous.
+    - kind: section
       label: Section 3.3, Model evaluation
       page: '2147'
       url: https://doi.org/10.5194/bg-22-2133-2025
@@ -135,11 +143,11 @@ assessment:
     rate in the matching lai-power record, 0.0025, is marked as modified in the same table, so the two
     belong together. The study reports that SUEWS still overestimated tree leaf area outside mid-summer
     (p. 2147).'
-  assessed_at: '2026-12-23T15:55:35Z'
+  assessed_at: '2026-12-23T16:31:06Z'
   assessor:
     kind: agent
     name: provenance-audit
     version: '1.0'
-  evidence_revision: sha256:047b30bb756edc5e9e1cccbd50a09c92f0c761702f1079e39ec40c3e7600088f
+  evidence_revision: sha256:bd71f49b64a3e5f0723cd1428e89b508ef938c313d191bd3518520d75a354077
 verification:
   attestations: []
