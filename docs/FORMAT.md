@@ -870,9 +870,8 @@ and the evidence-review state of that record. A separate composition sidecar
 can document and sign off why that generic value was selected for Kumpula and
 how every component was mapped; it does not replace the record-level review.
 
-Region archetypes preserve the 22 routing choices in the legacy database.
-Northern and Western Europe depart from them in one slot: their buildings now
-come from a Swedish entry that holds the values the legacy choice had.
+Region archetypes started from the 22 routing choices in the legacy database;
+a few slots have been changed since, and the git history records why.
 All 22 are **fallbacks**, not claims that every selected component was measured
 in, or shown to represent, the named region. Several region routes carry the
 same assembly because that is how the legacy table recorded them; the migration

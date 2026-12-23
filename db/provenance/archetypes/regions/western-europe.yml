@@ -23,7 +23,7 @@ dependency_revisions:
 assessment:
   status: agent_assessed
   composition_role: legacy_fallback
-  assessed_at: '2026-12-23T18:54:43Z'
+  assessed_at: '2026-12-23T19:09:35Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -140,10 +140,8 @@ assessment:
         to archetypes/regions/north-america. records/conductance/generic--ward2016 carries place generic,
         a row that names no country at all. Zurich rows for bldgs, grass, evetr and dectr also exist in
         the database (used by eastern-europe and southern-europe), so the mixture here does not come from
-        a lack of Zurich entries: the vegetation slots keep the legacy selection, and the buildings slot
-        keeps the values of the legacy selection through the Swedish entry; under the legacy_fallback
-        classification it is not asserted as regionally representative, and any future replacement would
-        be a separate curation decision.'
+        a lack of Zurich entries; under the legacy_fallback classification it is not asserted as regionally
+        representative, and any future replacement would be a separate curation decision.'
     representativeness:
       conclusion: not_applicable
       evidence_ids:
@@ -332,7 +330,9 @@ assessment:
     until that entry changed its albedo from 0.12 to 0.15. The Swedish entry holds the values the slot
     had before, so the exported default is unchanged. Ward et al. (2016), Section 4.2.2 and Table 2 (pp.
     7-8), lowered the building albedo from 0.15 to 0.12 after comparison with observations in London and
-    Swindon, and note that European cities may have lower bulk albedos than North American ones.'
-  evidence_revision: sha256:679e4d64c587db81e7f273193ac883cd63b01f41fe063873233e16e7acb1ec35
+    Swindon, and note that European cities may have lower bulk albedos than North American ones. The Swedish
+    entry marks its own choice of the London albedo as an open question, so this default would follow
+    if that entry changed.'
+  evidence_revision: sha256:52a188516c492ec4777684278db05255bd0c21717d9f5b3b52cc87f48e8eff84
 verification:
   attestations: []
