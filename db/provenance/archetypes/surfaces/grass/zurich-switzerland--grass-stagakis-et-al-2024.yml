@@ -21,7 +21,7 @@ dependency_revisions:
     records/surfaces/grass/zurich--stagakis-s2024--max-conductance: sha256:e63d8bccfa4cfef78d1a69f907a9af5aa1f3bf09a351866e0f64092b9877f6a4
 assessment:
   status: agent_assessed
-  assessed_at: '2026-12-23T14:47:44Z'
+  assessed_at: '2026-12-23T15:01:21Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -158,12 +158,11 @@ assessment:
         biogen_co2, snow_lim_patch, vegetation_growth and ohm, which is the slot vocabulary every land_cover.grass,
         land_cover.dectr and land_cover.evetr archetype in the database uses, so no slot is missing. The
         ohm slot names one record in all four positions. This is the only Zurich grass composite in the
-        database and no other archetype repeats its uses block; the three nearest entries, archetypes/surfaces/grass/beijing-china--grass,
-        archetypes/surfaces/grass/helsinki-finland--grass-havu-et-al-2024 and archetypes/surfaces/grass/helsinki-finland--low-vegetation-havu-et-al-2024,
-        each differ from it in the leaf_area_index, leaf_growth_power, max_vegetation_conductance and
-        biogen_co2 slots; the Beijing entry also differs in drainage and vegetation_growth. The Zurich
-        study supplies evidence for three of those selections; max_vegetation_conductance is the retained
-        Zurich application instance of the Helsinki/Havu fit.
+        database and no other archetype repeats its uses block; the two nearest entries, archetypes/surfaces/grass/helsinki-finland--grass-havu-et-al-2024
+        and archetypes/surfaces/grass/helsinki-finland--low-vegetation-havu-et-al-2024, each differ from
+        it in the leaf_area_index, leaf_growth_power, max_vegetation_conductance and biogen_co2 slots.
+        The Zurich study supplies evidence for three of those selections; max_vegetation_conductance is
+        the retained Zurich application instance of the Helsinki/Havu fit.
   evidence:
   - id: component-ohm-generic-unreferenced-grass
     record: records/ohm/generic--unreferenced--grass
@@ -249,6 +248,6 @@ assessment:
     evidence rather than a Zurich observation. The composite now uses site representativeness because
     its biogenic CO2 and LAI-power components are supported at the four studied park sites rather than
     city-wide.'
-  evidence_revision: sha256:9183c3ec2f6a637995ad5527ee8211937d17edea6d753bd297ae0f01e06fad3c
+  evidence_revision: sha256:ed3150f9a8c9c5168657f3e07b9b61211e0706497e4ff3a6f30e0e8a867ed8bd
 verification:
   attestations: []

@@ -16,8 +16,8 @@ dependency_revisions:
     records/surfaces/bldgs/helsinki--jarvi2014--snow-lim: sha256:10b16a93fcc643f7aec6b41713d228b613570e462695eff1fc1362a799534f8b
     records/surfaces/bldgs/helsinki--ward2016--water-storage: sha256:f316a03e797a28e8ef4065243a0b21994553806a901d2b8e9b6f00156d3b8e20
 assessment:
-  status: agent_assessed
-  assessed_at: '2026-12-23T14:47:44Z'
+  status: curation_required
+  assessed_at: '2026-12-23T15:01:21Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -25,12 +25,16 @@ assessment:
   method: assembled
   findings:
     name:
-      conclusion: supported
-      note: The name field of the composite reads 'City centre ', with a trailing space, its place field
-        reads beijing and its origin field Beijing, so together with the entry path archetypes/surfaces/bldgs/beijing--city-centre
-        the label identifies a Beijing city-centre building typology. The trailing space is cosmetic and
-        does not impair identification; it is shared with archetypes/surfaces/bldgs/helsinki--city-centre
-        and with no other buildings archetype.
+      conclusion: curation_required
+      note: 'The name field reads ''City centre '', with a trailing space that is cosmetic and shared
+        with archetypes/surfaces/bldgs/helsinki--city-centre. The entry path, place and origin identify
+        a Beijing building entry, but the traced source does not support the city-centre part: the values
+        are the building set of Zheng et al. (2023), whose study area is a 1 km circle around the IAP
+        tower in the 6th Ring Road area, where most impervious surfaces are residential buildings (Sect.
+        3, p. 4554). A maintainer should decide whether to rename the entry or keep the legacy name with
+        this limit stated.'
+      evidence_ids:
+      - zheng-building-inputs
     target:
       conclusion: supported
       evidence_ids:
@@ -186,6 +190,6 @@ assessment:
     archetype; scripts/export_record.py excludes construction from surface exports. Six region archetypes
     take this composite as their buildings default, so the same generic set is inherited across much of
     Asia, the Caribbean and Oceania. This review does not revisit any component value.'
-  evidence_revision: sha256:3e64f393e7b069345e89f3b8043aea3d00059832eac48475722b6aa3e8676ab4
+  evidence_revision: sha256:9ac1597f7512fd01ac12e66400a3284df9e6ccc8f3da8ed45d46a372c46a5d82
 verification:
   attestations: []

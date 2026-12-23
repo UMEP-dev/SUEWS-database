@@ -22,7 +22,7 @@ dependency_revisions:
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T14:47:44Z'
+  assessed_at: '2026-12-23T15:01:21Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -152,10 +152,9 @@ assessment:
         biogen_co2, snow_lim_patch, vegetation_growth and ohm, which is the slot vocabulary every land_cover.grass,
         land_cover.dectr and land_cover.evetr archetype in the database uses, so no slot is missing. The
         ohm slot names one record in all four positions. This is the only Beijing grass composite in the
-        database, and its uses block is not repeated anywhere: the three nearest entries, archetypes/surfaces/grass/helsinki-finland--grass-havu-et-al-2024,
-        archetypes/surfaces/grass/helsinki-finland--low-vegetation-havu-et-al-2024 and archetypes/surfaces/grass/zurich-switzerland--grass-stagakis-et-al-2024,
-        each differ from it in the leaf_area_index, leaf_growth_power, drainage, max_vegetation_conductance,
-        biogen_co2 and vegetation_growth slots.'
+        database, and its uses block is not repeated anywhere: the nearest entry, archetypes/surfaces/grass/helsinki-finland--irrigated-grass-jarvi-et-al-2014,
+        differs from it in the leaf_area_index, leaf_growth_power, max_vegetation_conductance, biogen_co2
+        and vegetation_growth slots.'
   evidence:
   - id: component-ohm-generic-unreferenced-grass
     record: records/ohm/generic--unreferenced--grass
@@ -268,6 +267,6 @@ assessment:
     declares none. The site-scoped leaf_growth_power and vegetation_growth, mixed-site biogen_co2 and
     Swindon water-storage inputs inside this city-classed composite, together with the lai_type 1 vs 0
     mismatch, require explicit composition curation.'
-  evidence_revision: sha256:17833c01ff39cbf1f34975bf974dbbece09f1de8b6a470a414cf12f19716897c
+  evidence_revision: sha256:0bb87dfdf9560f1b371db43bd37e9b0bfa59afe87028a7567dcf2402d8f19413
 verification:
   attestations: []
