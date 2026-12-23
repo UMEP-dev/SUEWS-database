@@ -8,6 +8,8 @@ dependency_revisions:
   places:
     beijing: sha256:405773637c27f920f15983517ea2df18402e91477d64565508eae8aed32ba22a
   records:
+    archetypes/surfaces/bldgs/helsinki--city-centre: sha256:18709c3a03e8ed7f9e3d3e02aa41dd6016dc25896119ac50ce2babfdefd7c968
+    archetypes/surfaces/bldgs/helsinki--kumpula: sha256:2978548c717b790f53b46bd818852a40b8d37fd440ff3cabec05b83e2dde9b5e
     archetypes/surfaces/bldgs/zurich--city-centre: sha256:04475648d5675dcd4516e9fb978748573c7f2440435dd40d38beb9bb4d2c6569
     records/ohm/beijing--zheng-y2023--buildings: sha256:4ebd7373c8e5b8c1c08b5786cc227396d9a6407253c7a0d76794e9a22b15fa2c
     records/surfaces/bldgs/generic--jarvi2011--albedo: sha256:666e7ac95b1b705eb5afaf42b82eb71b31792972f858c01150612ca29073ffee
@@ -17,7 +19,7 @@ dependency_revisions:
     records/surfaces/bldgs/helsinki--ward2016--water-storage: sha256:f316a03e797a28e8ef4065243a0b21994553806a901d2b8e9b6f00156d3b8e20
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T16:11:06Z'
+  assessed_at: '2026-12-23T16:38:04Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -106,14 +108,18 @@ assessment:
       - component-ohm-beijing-zheng-y2023-buildings
       related_records:
       - archetypes/surfaces/bldgs/zurich--city-centre
+      - archetypes/surfaces/bldgs/helsinki--kumpula
+      - archetypes/surfaces/bldgs/helsinki--city-centre
       note: 'Six top-level slots are filled (nine reference positions across six distinct component records):
         albedo, emissivity, water_storage, drainage, snow_lim_patch and the four ohm season and wetness
         positions, which take one record apiece because records/ohm/beijing--zheng-y2023--buildings makes
         no season, wet or dry distinction; no uses.construction slot is carried following #1198. No other
-        archetype in the repository carries an identical uses block. Two entries share five of the six
+        archetype in the repository carries an identical uses block. Three entries share five of the six
         distinct components: archetypes/surfaces/bldgs/zurich--city-centre, which has the Beijing OHM
-        row and differs only in taking records/surfaces/bldgs/london--ward2016--albedo, and archetypes/surfaces/bldgs/helsinki--kumpula,
-        which has the generic Järvi albedo and differs only in taking records/ohm/helsinki--jarvi2014--buildings.'
+        row and differs only in taking records/surfaces/bldgs/london--ward2016--albedo; archetypes/surfaces/bldgs/helsinki--kumpula,
+        which has the generic Järvi albedo and differs only in taking records/ohm/helsinki--jarvi2014--buildings;
+        and archetypes/surfaces/bldgs/helsinki--city-centre, which differs in the same OHM record and
+        also carries a uses.construction slot.'
   evidence:
   - id: component-surfaces-bldgs-generic-jarvi2011-albedo
     record: records/surfaces/bldgs/generic--jarvi2011--albedo
@@ -192,6 +198,6 @@ assessment:
     archetype; scripts/export_record.py excludes construction from surface exports. Six region archetypes
     take this composite as their buildings default, so the same generic set is inherited across much of
     Asia, the Caribbean and Oceania. This review does not revisit any component value.'
-  evidence_revision: sha256:a59daa1ddd3922f655cce6a16566b22136309a63be17229c7df7a2cf9464f59c
+  evidence_revision: sha256:ed3cb14226c2cd22525ce03bb29e21d7781a142fac8f8be0bfe10a835f9b3932
 verification:
   attestations: []
