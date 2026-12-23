@@ -1,18 +1,18 @@
 provenance_record: archetypes/surfaces/dectr/zurich-switzerland--deciduous-tree-stagakis-et-al-2024
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:2d0caeca527df6f839d5b94a59da59d8e5e409526f52ab85cb62ed62c8f6a3cc
+record_revision: sha256:55ea31fa433e3ef7d7da69fc1c2079c32f676f2c972d7991899c5579f078ef52
 dependency_revisions:
   sources:
     stagakis-s2024: sha256:184d3eaffbf3877b3d5ca00f289ceffe7380cfd11b749de4eebf22aee5433f25
   places:
     zurich: sha256:ac3f30c60ab7b645281123d92f506c840b79885cbe720a54b085fc28088e1408
   records:
-    archetypes/surfaces/dectr/helsinki-finland--deciduous-park-trees-havu-et-al-2024: sha256:bd55c117e163e26c748207d84d3a9b14f05533b4c51020eb494ff85c548bc777
+    archetypes/surfaces/dectr/helsinki-finland--deciduous-park-trees-havu-et-al-2024: sha256:c66a571a9ab4817fa05688e57ca225810691e4c9aacbb735dd5f4608c5d0a37c
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/dectr/helsinki--jarvi2014--snow-lim: sha256:eba4a453e2edafec40bfd2ef9d0cef661aeeb9b399b09fb2a448067fd1b47ec5
     records/surfaces/dectr/helsinki--vargo2013--albedo: sha256:efaf8aea925a9874d9b959303a74983a5d2c64bf6b3c4587b3b9defee16ed733
-    records/surfaces/dectr/london--havu-m2024--drainage: sha256:72da5083a8f9eafce6ef846d43998c7b299b7e1bb513995db56c34ff74beccb7
+    records/surfaces/dectr/london--jarvi2011--drainage: sha256:0d44c78e8bbc720e82e4c4ba789d4c6fc0c7d3c63e8ebd0503ec9b3540d66bfc
     records/surfaces/dectr/london--jarvi2011--porosity: sha256:a8ff5d7348b751b745fb269a4d65e3a98a81439388f987802ce7f7fd99c3dd78
     records/surfaces/dectr/london--ward2016--emissivity: sha256:1e8a4522cc509cb1c7aeb1dd71e4daf105df2ab5147814f033b7270f11f29bb3
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
@@ -23,7 +23,7 @@ dependency_revisions:
     records/surfaces/dectr/zurich--stagakis-s2024--phenology: sha256:9150f43fbf15fe0ea12752e9d42623bcb3f687146a8021d5df093fc8061b4a90
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T20:23:09Z'
+  assessed_at: '2026-12-23T20:50:34Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -76,7 +76,7 @@ assessment:
       - component-surfaces-dectr-helsinki-jarvi2014-snow-lim
       - component-surfaces-dectr-zurich-stagakis-s2024-phenology
       - component-surfaces-dectr-helsinki-vargo2013-albedo
-      - component-surfaces-dectr-london-havu-m2024-drainage
+      - component-surfaces-dectr-london-jarvi2011-drainage
       - component-surfaces-dectr-london-ward2016-emissivity
       - component-surfaces-dectr-london-jarvi2011-porosity
       - component-surfaces-dectr-se-england-ward2016-water-storage
@@ -151,11 +151,12 @@ assessment:
     role: component
     note: Fills albedo. The record declares target land_cover.dectr, place generic and representativeness
       generic. It is named "Deciduous Forest", carries source vargo2013 and declares method literature.
-  - id: component-surfaces-dectr-london-havu-m2024-drainage
-    record: records/surfaces/dectr/london--havu-m2024--drainage
+  - id: component-surfaces-dectr-london-jarvi2011-drainage
+    record: records/surfaces/dectr/london--jarvi2011--drainage
     role: component
-    note: Fills drainage. The record is the generic, land-cover-scale Deciduous Tree literature tuple
-      compiled by Järvi et al.; Havu's archive is retained as later application evidence.
+    note: Fills drainage. The record holds the generic deciduous-tree values of Järvi et al. (2011), 0.013
+      and 1.71, with drainage equation 2, the exponential form that paper uses for unirrigated vegetation
+      (Eq. 18, p. 224). The slot previously took the same coefficients with equation 3, the power form.
   - id: component-surfaces-dectr-london-jarvi2011-porosity
     record: records/surfaces/dectr/london--jarvi2011--porosity
     role: component
@@ -225,6 +226,6 @@ assessment:
     values remain subject to their own evidence assessments; this review does not revisit them. The corrected
     biogen_co2 component has three values directly supported by Supplement Table S3 and three retained
     values whose provenance remains unresolved.
-  evidence_revision: sha256:09e20336d44c0d84e6ce7bdf5d1c5792a014b95055b903e391fdb086edc56191
+  evidence_revision: sha256:9b33064f6f31160eaa23fb91d9353f46aff1adc630d7abce3ed33cfe4fbdf9cc
 verification:
   attestations: []

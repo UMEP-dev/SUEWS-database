@@ -1,7 +1,7 @@
 provenance_record: archetypes/surfaces/grass/beijing-china--grass
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:93dab88ead91c9e328cedee331d4167c8fb5d511c3f25a3e66569f9338a6a423
+record_revision: sha256:103066984fc5be666410250f103d05363b48fa69fa3b4d6cb372988d6b402b61
 dependency_revisions:
   sources:
     zheng-y2023: sha256:2f35517cafbe604358ba0d6b92d9c0d82ee1718b387d32aa0d35042f6dce82e0
@@ -14,7 +14,7 @@ dependency_revisions:
     records/surfaces/grass/beijing--zheng-y2023--max-conductance: sha256:61bee12cc6d664285f66efddf8eeb976d44277fe85cecc421e248d703e05f86a
     records/surfaces/grass/beijing--zheng-y2023--phenology: sha256:947c828f7c9bcaaf6c246704e44aebfd15c1164820223941baf08c6c95c91a7f
     records/surfaces/grass/generic--unreferenced--porosity: sha256:4602e1781769cfe582816b1068d260a0157a49a45beb62be6767377eb3d60b0d
-    records/surfaces/grass/helsinki--jarvi2014--drainage--grass-irrigated: sha256:6324318373f921d47dd49ac86cc4a3df1c5d47cece30f24f9df0d88bd1053967
+    records/surfaces/grass/helsinki--jarvi2014--drainage: sha256:efd26d448c986d8e9b41f4a788bc5eacf3a8011f7eb3f3ba6bd15bf961f89e15
     records/surfaces/grass/helsinki--jarvi2014--snow-lim: sha256:a231ae2f6b10bcaa9796cd2c0c39dfb7d43f4565fcc79ddbde25358997bc19c5
     records/surfaces/grass/helsinki--vargo2013--albedo: sha256:86904115545a68179ef83dab377e9f0be0280cb9f0539ddd20524e89174c6f5a
     records/surfaces/grass/se-england--ward2016--emissivity: sha256:b86e994e12bd5565a64fd94450a022eef8a9d2bf62fda52847be57bdc8a9796f
@@ -22,7 +22,7 @@ dependency_revisions:
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T15:31:40Z'
+  assessed_at: '2026-12-23T20:50:35Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -53,7 +53,7 @@ assessment:
       - component-surfaces-grass-beijing-zheng-y2023-phenology
       - component-surfaces-grass-helsinki-jarvi2014-snow-lim
       - component-surfaces-grass-helsinki-vargo2013-albedo
-      - component-surfaces-grass-helsinki-jarvi2014-drainage-grass-irrigated
+      - component-surfaces-grass-helsinki-jarvi2014-drainage
       - component-surfaces-grass-se-england-ward2016-emissivity
       - component-surfaces-grass-se-england-ward2016-lai
       - component-surfaces-grass-se-england-ward2016-water-storage
@@ -77,11 +77,11 @@ assessment:
         fragment is its components merged into their slots.
     source:
       conclusion: supported
-      note: 'The composite declares no source field, but Zheng et al. (2023) ran this whole set in Beijing
-        and archive it as one input row: Veg code 993 carries the albedo, emissivity, storage, drainage,
-        snowpack limit, leaf-area bounds, growth, threshold and conductance values selected here, and
-        points to OHM code 30 and biogenic code 33. The row uses LAI equation 0, which agrees with the
-        leaf_growth_power record and not with the lai_type 1 of the leaf_area_index record. The sources
+      note: 'The composite declares no source field, but Zheng et al. (2023) ran this set, apart from
+        drainage, in Beijing and archive it as one input row: Veg code 993 carries the albedo, emissivity,
+        storage, snowpack limit, leaf-area bounds, growth, threshold and conductance values selected here,
+        and points to OHM code 30 and biogenic code 33. The row uses LAI equation 0, which agrees with
+        the leaf_growth_power record and not with the lai_type 1 of the leaf_area_index record. The sources
         of the single values belong to the assessments of the components.'
       evidence_ids:
       - zheng-selection
@@ -94,7 +94,7 @@ assessment:
       - component-surfaces-grass-beijing-zheng-y2023-biogen-co2
       - component-surfaces-grass-helsinki-vargo2013-albedo
       - component-surfaces-grass-se-england-ward2016-emissivity
-      - component-surfaces-grass-helsinki-jarvi2014-drainage-grass-irrigated
+      - component-surfaces-grass-helsinki-jarvi2014-drainage
       - component-surfaces-grass-se-england-ward2016-water-storage
       - zheng-selection
       note: The composite declares place beijing. Three of twelve components carry that place; one site-scoped
@@ -131,7 +131,7 @@ assessment:
       - component-surfaces-grass-beijing-zheng-y2023-phenology
       - component-surfaces-grass-helsinki-jarvi2014-snow-lim
       - component-surfaces-grass-helsinki-vargo2013-albedo
-      - component-surfaces-grass-helsinki-jarvi2014-drainage-grass-irrigated
+      - component-surfaces-grass-helsinki-jarvi2014-drainage
       - component-surfaces-grass-se-england-ward2016-emissivity
       - component-surfaces-grass-se-england-ward2016-lai
       - component-surfaces-grass-se-england-ward2016-water-storage
@@ -149,7 +149,7 @@ assessment:
       - component-surfaces-grass-beijing-zheng-y2023-phenology
       - component-surfaces-grass-helsinki-jarvi2014-snow-lim
       - component-surfaces-grass-helsinki-vargo2013-albedo
-      - component-surfaces-grass-helsinki-jarvi2014-drainage-grass-irrigated
+      - component-surfaces-grass-helsinki-jarvi2014-drainage
       - component-surfaces-grass-se-england-ward2016-emissivity
       - component-surfaces-grass-se-england-ward2016-lai
       - component-surfaces-grass-se-england-ward2016-water-storage
@@ -158,7 +158,7 @@ assessment:
         biogen_co2, snow_lim_patch, vegetation_growth and ohm, which is the slot vocabulary every land_cover.grass,
         land_cover.dectr and land_cover.evetr archetype in the database uses, so no slot is missing. The
         ohm slot names one record in all four positions. This is the only Beijing grass composite in the
-        database, and its uses block is not repeated anywhere: the nearest entry, archetypes/surfaces/grass/helsinki-finland--irrigated-grass-jarvi-et-al-2014,
+        database, and its uses block is not repeated anywhere: the nearest entry, archetypes/surfaces/grass/helsinki-finland--unirrigated-grass-jarvi-et-al-2014,
         differs from it in the leaf_area_index, leaf_growth_power, max_vegetation_conductance, biogen_co2
         and vegetation_growth slots.'
   evidence:
@@ -207,13 +207,12 @@ assessment:
     role: component
     note: Fills the albedo slot. The record declares target land_cover.grass, name "Grassland/herbaceous",
       place generic, representativeness generic, source vargo2013 and method literature.
-  - id: component-surfaces-grass-helsinki-jarvi2014-drainage-grass-irrigated
-    record: records/surfaces/grass/helsinki--jarvi2014--drainage--grass-irrigated
+  - id: component-surfaces-grass-helsinki-jarvi2014-drainage
+    record: records/surfaces/grass/helsinki--jarvi2014--drainage
     role: component
-    note: Fills the drainage slot. The stable path retains Helsinki migration lineage, while the record
-      declares target land_cover.grass, name "Grass, irrigated", place generic, representativeness generic,
-      source jarvi2011 and method literature. It is the irrigated-grass column of Järvi et al. (2011)
-      Table 2(a).
+    note: Fills drainage. The record holds the generic unirrigated-grass values of Järvi et al. (2011),
+      0.013 and 1.71, with drainage equation 2, the exponential form that paper uses for unirrigated vegetation
+      (Eq. 18, p. 224).
   - id: component-surfaces-grass-se-england-ward2016-emissivity
     record: records/surfaces/grass/se-england--ward2016--emissivity
     role: component
@@ -272,18 +271,21 @@ assessment:
     max_vegetation_conductance (a literature-derived species average compiled by Zheng et al.). The Zheng-sourced
     biogen_co2 component retains its stable Beijing path but carries mixed site-scoped evidence (an Espoo
     lawn fit for beta_bio_co2, Helsinki fits for resp_a and resp_b, and a Finnish assumption for min_res_bioco2),
-    so the other nine slots have no Beijing evidence of their own. Two slots were corrected to what the
-    Beijing study ran. Vegetation growth previously took the Helsinki degree-day thresholds, which are
-    the base case that Zheng et al. (2023, Table 3, p. 4559) replaced. Drainage previously took the unirrigated-grass
-    set; Zheng et al. (2023, Supplement Table S4, p. 2, and the archived Veg code 993) use the irrigated-grass
-    set, with 70 % of the grass irrigated. The radiative and hydrological slots are mostly generic literature
-    inputs, with site-scoped water storage from Swindon; porosity uses the deliberately empty assumed
-    Dummy value adapter; snowpack limit is generic; and the ohm slot takes "Short grass [30]", which declares
-    source grimmond1991b and method fitted with no place or representativeness (retaining unreferenced
-    only in its stable path). Eleven components declare a place on their record while the OHM component
-    declares none. The site-scoped leaf_growth_power and vegetation_growth, mixed-site biogen_co2 and
-    Swindon water-storage inputs inside this city-classed composite, together with the lai_type 1 vs 0
-    mismatch, require explicit composition curation.'
-  evidence_revision: sha256:23b3e7358a95ad00ae41c2cd1f493da5d1933542c5b0128dee027bc92c18ac06
+    so the other nine slots have no Beijing evidence of their own. One slot was corrected to what the
+    Beijing study ran: vegetation growth previously took the Helsinki degree-day thresholds, which are
+    the base case that Zheng et al. (2023, Table 3, p. 4559) replaced. Drainage does not follow the study.
+    Zheng et al. (2023, Supplement Table S4, p. 2, and the archived Veg code 993) use 10 and 0.013 for
+    irrigated grass, with 70 % of the grass irrigated. That 0.013 is probably a misprint carried over
+    from Järvi et al. (2011), as records/surfaces/grass/helsinki--jarvi2014--drainage--grass-irrigated
+    explains. The entry is also the default grass of four Asian regions, and the maintainer chose the
+    unirrigated set for it on 23 December 2026. The radiative and hydrological slots are mostly generic
+    literature inputs, with site-scoped water storage from Swindon; porosity uses the deliberately empty
+    assumed Dummy value adapter; snowpack limit is generic; and the ohm slot takes "Short grass [30]",
+    which declares source grimmond1991b and method fitted with no place or representativeness (retaining
+    unreferenced only in its stable path). Eleven components declare a place on their record while the
+    OHM component declares none. The site-scoped leaf_growth_power and vegetation_growth, mixed-site biogen_co2
+    and Swindon water-storage inputs inside this city-classed composite, together with the lai_type 1
+    vs 0 mismatch, require explicit composition curation.'
+  evidence_revision: sha256:92f39ab0eda735a4db18609680581f99611b06e29e972f9f5472fa7f1bdcc63a
 verification:
   attestations: []

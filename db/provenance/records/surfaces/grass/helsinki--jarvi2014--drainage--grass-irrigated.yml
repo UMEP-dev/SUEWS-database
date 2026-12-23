@@ -4,16 +4,18 @@ provenance_format_version: '1.0'
 record_revision: sha256:6324318373f921d47dd49ac86cc4a3df1c5d47cece30f24f9df0d88bd1053967
 dependency_revisions:
   sources:
+    grimmond1991a: sha256:e9541b04691b7ea8c632e4abe57f82c8575556f4bf7c7f8f5ba32569fd1f6310
     jarvi2011: sha256:c40522e721c027767eae1b9cd73748f954472b84ca83c411715958a70101f97f
     jarvi2014: sha256:745a5f003c8127da65fc8fc3c76a3d1d0367e2223bb5c57abf770aa7b11f24ed
     umep-dev2020a-docs: sha256:f1644d69483c7f8dd4878a8662885d01f4d3ff6293c9c4512a0cd36792b7437d
   places:
     generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
   records:
+    records/surfaces/grass/generic--grimmond1991a--drainage--grass-irrigated: sha256:a06e71b289f71c22e0e21346da16554798e4dc2f141310058939df31a45b3cf8
     records/surfaces/grass/helsinki--jarvi2014--drainage: sha256:efd26d448c986d8e9b41f4a788bc5eacf3a8011f7eb3f3ba6bd15bf961f89e15
 assessment:
   status: agent_assessed
-  assessed_at: '2026-09-02T11:27:35Z'
+  assessed_at: '2026-12-23T20:50:33Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -38,12 +40,17 @@ assessment:
       evidence_ids:
       - jarvi2011-table-2a
       - jarvi2011-equation-19
+      - grimmond-oke-table-2
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/1087
       note: Table 2(a) gives irrigated grass Si 1.9 mm, D0,i 10 and b 0.013, while Section 2.5 assigns
         irrigated vegetation to Eq. 19's power-law form. The official v2020a documentation separately
         pairs DrainageEq 3 with irrigated grass. Every stored value is therefore covered without treating
-        a paper equation number as an interface selector.
+        a paper equation number as an interface selector. Grimmond and Oke (1991), the older paper, give
+        3 as the exponent for irrigated grass. With an exponent of 0.013 the power form drains about 10
+        mm h-1 whatever the amount of stored water, so the printed 0.013 is probably a misprint that repeats
+        the coefficient of the neighbouring grass column. This is an inference from the two papers; the
+        authors have not confirmed it. No entry selects this record; the one with exponent 3 is records/surfaces/grass/generic--grimmond1991a--drainage--grass-irrigated.
     source:
       conclusion: supported
       evidence_ids:
@@ -54,8 +61,8 @@ assessment:
       - https://github.com/UMEP-dev/SUEWS-database/issues/1087
       note: Järvi et al. (2011) directly publish the three physical parameters and drainage form. The
         source-only parameter override attributes the interface selector to the official v2020a documentation.
-        Järvi et al. (2014) is retained only as compilation evidence; its Table 4(a) repeats D0,i and b
-        but leaves the irrigated-vegetation Si cell blank, which does not supersede the original table.
+        Järvi et al. (2014) is retained only as compilation evidence; its Table 4(a) repeats D0,i and
+        b but leaves the irrigated-vegetation Si cell blank, which does not supersede the original table.
     place:
       conclusion: supported
       evidence_ids:
@@ -82,6 +89,7 @@ assessment:
       - jarvi2011-table-2a
       related_records:
       - records/surfaces/grass/helsinki--jarvi2014--drainage
+      - records/surfaces/grass/generic--grimmond1991a--drainage--grass-irrigated
       note: The original table distinguishes irrigated grass from grass and publishes different drainage
         forms and coefficients for them. The stable Helsinki path and origin retain migration identity.
   evidence:
@@ -108,7 +116,8 @@ assessment:
       page: 224-225
       url: https://doi.org/10.1016/j.jhydrol.2011.10.001
       note: States that paved surfaces, roofs and irrigated vegetation use the power-law drainage equation
-        Di = D0,i(Ci,t-1)^b. It establishes the scientific form but does not print the SUEWS interface selector.
+        Di = D0,i(Ci,t-1)^b. It establishes the scientific form but does not print the SUEWS interface
+        selector.
   - id: suews2020a-drainage-selector
     source: umep-dev2020a-docs
     role: parameter_source
@@ -131,10 +140,20 @@ assessment:
       url: https://doi.org/10.5194/gmd-7-1691-2014
       note: The later compilation repeats irrigated-vegetation D0,i 10 and b 0.013 but leaves Si blank.
         Its caption points unfootnoted parameters back to Järvi et al. (2011).
-  scientific_note: 'The previous unresolved finding came from treating a blank in the later Järvi et al.
-    (2014) compilation as missing original evidence. Järvi et al. (2011) publishes the three physical parameters
-    and equation directly; official SUEWS documentation establishes the separate selector mapping. The source
-    and scope metadata are corrected without changing any parameter, target, stable path, origin or legacy ID.'
-  evidence_revision: sha256:0d5e2e2f7a158e7c999dace5a279f5fe391b343bb6d5649966a430dfdef40eb9
+  - id: grimmond-oke-table-2
+    source: grimmond1991a
+    role: validation
+    locators:
+    - kind: table
+      label: Table 2, Irrigated Grass column
+      page: '1745'
+      url: https://doi.org/10.1029/91WR00557
+      note: Gives drainage function 7, the power form, with coefficients 10 and 3.
+  scientific_note: The previous unresolved finding came from treating a blank in the later Järvi et al.
+    (2014) compilation as missing original evidence. Järvi et al. (2011) publishes the three physical
+    parameters and equation directly; official SUEWS documentation establishes the separate selector mapping.
+    The source and scope metadata are corrected without changing any parameter, target, stable path, origin
+    or legacy ID.
+  evidence_revision: sha256:308565f7de43ce497174a5ec49b4fee3b9e8e647f1056e0166f724f6dbedd0e7
 verification:
   attestations: []

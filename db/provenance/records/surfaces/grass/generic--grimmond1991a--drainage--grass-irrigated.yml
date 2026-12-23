@@ -1,0 +1,150 @@
+provenance_record: records/surfaces/grass/generic--grimmond1991a--drainage--grass-irrigated
+review_type: evidence
+provenance_format_version: '1.0'
+record_revision: sha256:a06e71b289f71c22e0e21346da16554798e4dc2f141310058939df31a45b3cf8
+dependency_revisions:
+  sources:
+    grimmond1991a: sha256:e9541b04691b7ea8c632e4abe57f82c8575556f4bf7c7f8f5ba32569fd1f6310
+    jarvi2011: sha256:c40522e721c027767eae1b9cd73748f954472b84ca83c411715958a70101f97f
+    jarvi2014: sha256:745a5f003c8127da65fc8fc3c76a3d1d0367e2223bb5c57abf770aa7b11f24ed
+    umep-dev2020a-docs: sha256:f1644d69483c7f8dd4878a8662885d01f4d3ff6293c9c4512a0cd36792b7437d
+  places:
+    generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
+  records:
+    records/surfaces/grass/helsinki--jarvi2014--drainage--grass-irrigated: sha256:6324318373f921d47dd49ac86cc4a3df1c5d47cece30f24f9df0d88bd1053967
+assessment:
+  status: agent_assessed
+  method: literature
+  findings:
+    name:
+      conclusion: supported
+      evidence_ids:
+      - grimmond-oke-table-2
+      note: Table 2 of Grimmond and Oke (1991) has a separate Irrigated Grass column.
+    target:
+      conclusion: supported
+      evidence_ids:
+      - grimmond-oke-table-2
+      - jarvi2011-table-2a
+      note: The values are published for irrigated grass as an urban surface type, which this record holds
+        for land_cover.grass.
+    values:
+      conclusion: supported
+      evidence_ids:
+      - grimmond-oke-table-2
+      - jarvi2011-table-2a
+      - jarvi2014-table-4a
+      - suews2020a-drainage-selector
+      note: Grimmond and Oke (1991) give the power form (their Eq. 7) for irrigated grass, with coefficients
+        10 and 3. Järvi et al. (2011, 2014) keep the power form and the 10 but print 0.013 as the exponent.
+        With an exponent of 0.013 the power form drains about 10 mm h-1 whatever the amount of stored
+        water, so the printed 0.013 is probably a misprint that repeats the coefficient of the neighbouring
+        grass column. This is an inference from the two papers; the authors have not confirmed it. The
+        storage threshold of 1.9 mm is the one Järvi et al. (2011) use for grass; Grimmond and Oke use
+        1.3 mm.
+    source:
+      conclusion: supported
+      evidence_ids:
+      - grimmond-oke-table-2
+      - jarvi2011-table-2a
+      - suews2020a-drainage-selector
+      note: Grimmond and Oke (1991) are the source of both drainage coefficients. Parameter-level provenance
+        gives Järvi et al. (2011) for the storage threshold and the v2020a documentation for the equation
+        selector.
+    place:
+      conclusion: supported
+      evidence_ids:
+      - grimmond-oke-table-2
+      note: The coefficients are taken from the literature by surface type and are not fitted to Vancouver,
+        so generic is the supported place. Origin Vancouver records where the study applied them.
+    representativeness:
+      conclusion: supported
+      evidence_ids:
+      - grimmond-oke-table-2
+      note: The values are literature values for a surface type, without a city- or site-specific determination.
+    applicable_scale:
+      conclusion: supported
+      evidence_ids:
+      - grimmond-oke-table-2
+      note: Table 2 assigns the values to the irrigated-grass surface type, which is a land-cover class.
+    method:
+      conclusion: supported
+      evidence_ids:
+      - grimmond-oke-table-2
+      note: The values are adopted as published; the database adds no fit or conversion.
+    identity:
+      conclusion: supported
+      evidence_ids:
+      - grimmond-oke-table-2
+      - jarvi2011-table-2a
+      note: The record at helsinki--jarvi2014--drainage--grass-irrigated differs only in the exponent,
+        0.013 as printed in Järvi et al. (2011). It stays on file and no entry selects it.
+      related_records:
+      - records/surfaces/grass/helsinki--jarvi2014--drainage--grass-irrigated
+  evidence:
+  - id: grimmond-oke-table-2
+    source: grimmond1991a
+    role: parameter_source
+    parameter_paths:
+    - parameters.storage_drain_params.drain_coef_1
+    - parameters.storage_drain_params.drain_coef_2
+    locators:
+    - kind: section
+      label: Section 3.6, Drainage, Equations 5 to 7
+      page: '1744'
+      url: https://doi.org/10.1029/91WR00557
+      note: Uses Eq. 5, the exponential form, for unirrigated vegetation and Eq. 7, the power form, for
+        paved and built surfaces and irrigated grass.
+    - kind: table
+      label: Table 2, Irrigated Grass column
+      page: '1745'
+      url: https://doi.org/10.1029/91WR00557
+      states_values: true
+      note: Gives drainage function 7 with coefficients 10 and 3, and a storage capacity of 1.3 mm.
+  - id: jarvi2011-table-2a
+    source: jarvi2011
+    role: parameter_source
+    parameter_paths:
+    - parameters.wet_threshold
+    locators:
+    - kind: table
+      label: Table 2(a), Irrigated grass column
+      page: '223'
+      url: https://doi.org/10.1016/j.jhydrol.2011.10.001
+      note: Gives a storage capacity of 1.9 mm, D0 10 and b 0.013.
+    - kind: equation
+      label: Section 2.5, Equation 19
+      page: '224'
+      url: https://doi.org/10.1016/j.jhydrol.2011.10.001
+      note: Uses the power form for paved surfaces, roofs and irrigated vegetation.
+  - id: jarvi2014-table-4a
+    source: jarvi2014
+    role: validation
+    locators:
+    - kind: table
+      label: Table 4(a), parameters used in SUEWS by surface
+      page: '1701'
+      url: https://doi.org/10.5194/gmd-7-1691-2014
+      note: Repeats D0 10 and b 0.013 for irrigated vegetation.
+  - id: suews2020a-drainage-selector
+    source: umep-dev2020a-docs
+    role: parameter_source
+    parameter_paths:
+    - parameters.storage_drain_params.drain_eq
+    locators:
+    - kind: section
+      label: DrainageCoef1 configuration, SUEWS_Veg.txt example values
+      page: '62'
+      url: https://suews.readthedocs.io/_/downloads/en/2020a/pdf/
+      note: Pairs DrainageEq 3 and DrainageCoef1 10 with irrigated grass.
+  scientific_note: Paved surfaces and buildings use the same form and the same coefficients, 10 and 3,
+    in both Grimmond and Oke (1991, Table 2, p. 1745) and Järvi et al. (2011, Table 2(a), p. 223). Only
+    the irrigated-grass exponent differs between the two papers.
+  assessed_at: '2026-12-23T20:50:33Z'
+  assessor:
+    kind: agent
+    name: provenance-audit
+    version: '1.0'
+  evidence_revision: sha256:5cc78684be8e85eeaeafffd727bcd436dbf07340dd6efd0eaa482b272f0ba020
+verification:
+  attestations: []

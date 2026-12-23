@@ -8,7 +8,7 @@ dependency_revisions:
   places:
     helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
   records:
-    archetypes/surfaces/dectr/helsinki-finland--deciduous-street-trees-havu-et-al-2022: sha256:a4c4bccd6e7b906ee40bde8c64cf5f300f337e146d7ee2ad4d0458c30a590c0d
+    archetypes/surfaces/dectr/helsinki-finland--deciduous-street-trees-havu-et-al-2022: sha256:8dcb638775c46d0e128288ab5342567b43ecf58cf50eceeb003ae97bf5b9f8db
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-street: sha256:7a33e6f9c8d1329cf3b8e0d8e18a8944a954ac46729461720613cc7acc408d5e
     records/surfaces/dectr/helsinki--havu-m2024--max-conductance: sha256:f2a8cb35a22ceb08c1a5b909406383d8f3f2d4ec1370d734fcc1bceccf66e65e
@@ -25,7 +25,7 @@ dependency_revisions:
     records/surfaces/dectr/vancouver--jarvi2011--max-conductance: sha256:f4571a9f8f86075e0df82cd8e605b30d659bc63c3488a6e50fa17f4003e69fcb
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T16:54:31Z'
+  assessed_at: '2026-12-23T20:50:35Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -118,12 +118,11 @@ assessment:
     identity:
       conclusion: supported
       note: Twelve distinct records fill the fifteen slot positions the deciduous-tree composites use,
-        and every one of those slots is filled. The composite is the only one of the eight to take records/surfaces/dectr/london--jarvi2011--drainage
-        and records/surfaces/dectr/vancouver--jarvi2011--max-conductance, so it is not a duplicate of
-        any sibling; it is, however, the composite that holds the biogenic CO2 record named for street
-        trees. scripts/export_record.py also recognises a water_state slot and db/records/surfaces/dectr
-        holds records/surfaces/dectr/se-england--ward2016--water-state, which no deciduous-tree composite
-        references.
+        and every one of those slots is filled. The composite is the only one of the eight to take records/surfaces/dectr/vancouver--jarvi2011--max-conductance,
+        so it is not a duplicate of any sibling; it is, however, the composite that holds the biogenic
+        CO2 record named for street trees. scripts/export_record.py also recognises a water_state slot
+        and db/records/surfaces/dectr holds records/surfaces/dectr/se-england--ward2016--water-state,
+        which no deciduous-tree composite references.
       related_records:
       - archetypes/surfaces/dectr/helsinki-finland--deciduous-street-trees-havu-et-al-2022
   evidence:
@@ -238,6 +237,6 @@ assessment:
     values. A maintainer should read the two Helsinki typologies against their publications together,
     since a swap in one implies the other. The components'' values remain subject to their own evidence
     assessments; this review does not revisit them.'
-  evidence_revision: sha256:abf78fb0ac6adf908faaf8a22b9d35bef6ebaf492008abcf6cc5c0e2099a9197
+  evidence_revision: sha256:e0c92172d80f1279726d0cf39146b143f6e57cbde18f6414e901c7a2274e402a
 verification:
   attestations: []

@@ -1,26 +1,26 @@
 provenance_record: records/surfaces/dectr/london--havu-m2024--drainage
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:72da5083a8f9eafce6ef846d43998c7b299b7e1bb513995db56c34ff74beccb7
+record_revision: sha256:a16d3efe4819ae6c0fe7f8d1a343d1428d72b4e82544b856c10f50c9974342e8
 dependency_revisions:
   sources:
     breuer2003: sha256:bc93e69b047884d6ad6dbab7429e60aa4af9b6dcf2cc6ac39a8d6bfacff224ef
     calder1986: sha256:d73a30e09ebfe24406af5f530d5fb2172f7f967d12a68fbb110fcd7ec9260fdc
     grimmond1986: sha256:53075317bc44388b62880d5e3b599e2f23d0e5024a6811ab83bc8ee426b16fb6
     grimmond1991a: sha256:e9541b04691b7ea8c632e4abe57f82c8575556f4bf7c7f8f5ba32569fd1f6310
-    havu-m2024: sha256:a25f04d6f232403d69a0ef9afd1e7ecd1709ce5fc697b7ea2c29675304cc5611
+    havu-m2024-data: sha256:d6b7854dbc4fbd25452c77d23e0da254bcc227da21a4bc1b1719bc05c641c124
     jarvi2011: sha256:c40522e721c027767eae1b9cd73748f954472b84ca83c411715958a70101f97f
   places:
     generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
-  records: {}
+  records:
+    records/surfaces/dectr/london--jarvi2011--drainage: sha256:0d44c78e8bbc720e82e4c4ba789d4c6fc0c7d3c63e8ebd0503ec9b3540d66bfc
 assessment:
   status: agent_assessed
-  assessed_at: '2026-08-24T15:19:59Z'
+  assessed_at: '2026-12-23T20:50:33Z'
   assessor:
     kind: agent
     name: provenance-audit
     version: '1.0'
-    run_url: https://github.com/UMEP-dev/SUEWS-database/issues/231
   method: literature
   findings:
     name:
@@ -52,6 +52,9 @@ assessment:
         Calder and Wright fit D = 0.013(exp(1.71 C) - 1) to Sitka-spruce measurements; Grimmond and Oke
         then explicitly assign D0 0.013 and b 1.71 to deciduous vegetation and state 0.8 mm for in-leaf
         deciduous trees. Järvi assemble the exact stored upper-limit tuple, and Havu reproduce it unchanged.
+        Equation 3 is the power form and comes from the run files. Järvi et al. (2011, Eq. 18, p. 224)
+        use the exponential form for unirrigated vegetation, which is equation 2, so the pair stored here
+        does not follow the paper. No entry selects this record; the pair that follows the paper is records/surfaces/dectr/london--jarvi2011--drainage.
     source:
       conclusion: supported
       evidence_ids:
@@ -63,7 +66,8 @@ assessment:
       note: Järvi et al. are the immediate publication of the complete SUEWS tuple carried by the record's
         single source field. The evidence list keeps the original deciduous storage summary, original
         conifer drainage fit, explicit urban-model transfer to deciduous vegetation, and Havu application
-        distinct. Järvi's b-row footnote to Grimmond et al. (1986) is unsupported by that full text.
+        distinct. Järvi's b-row footnote to Grimmond et al. (1986) is unsupported by that full text. Parameter-level
+        provenance gives the run files for the equation selector.
     place:
       conclusion: supported
       evidence_ids:
@@ -110,27 +114,29 @@ assessment:
       - havu-archive
       note: The stable path, origin, target, source, legacy ID and all four values preserve the migrated
         record identity while the active name and scope now describe the evidence rather than applications.
+      related_records:
+      - records/surfaces/dectr/london--jarvi2011--drainage
   evidence:
   - id: breuer-table-7
     source: breuer2003
-    role: parameter_source
+    role: validation
     locators:
     - kind: table
       label: Table 7, deciduous forest interception capacity
       page: 286
       url: https://doi.org/10.1016/S0304-3800(03)00274-6
-      note: Reports Ic = 0.8 mm as the median of 30 deciduous-forest values; this is the exact upper
-        storage value carried by the record, not a London or Havu measurement.
+      note: Reports Ic = 0.8 mm as the median of 30 deciduous-forest values; this is the exact upper storage
+        value carried by the record, not a London or Havu measurement.
   - id: calder-wright-fit
     source: calder1986
-    role: parameter_source
+    role: validation
     locators:
     - kind: equation
       label: Accepted manuscript Appendix 1, abstract and Eqs. 9 and 13
       url: https://nora.nerc.ac.uk/id/eprint/13072/1/N013072CR.pdf
-      note: Fits D = 0.013(exp(1.71 C) - 1) mm h-1 to Sitka-spruce canopy-storage measurements. This
-        is the original source of both coefficients, not a deciduous measurement; the later deciduous
-        assignment is located separately.
+      note: Fits D = 0.013(exp(1.71 C) - 1) mm h-1 to Sitka-spruce canopy-storage measurements. This is
+        the original source of both coefficients, not a deciduous measurement; the later deciduous assignment
+        is located separately.
   - id: grimmond-oke-adoption
     source: grimmond1991a
     role: compilation
@@ -147,7 +153,8 @@ assessment:
       page: 1745
       url: https://doi.org/10.1029/91WR00557
       note: Assigns D0 = 0.013 and b = 1.71 to deciduous vegetation and states 0.3 mm when leafless and
-        0.8 mm when in leaf, explicitly establishing the stored upper value and cross-surface coefficient transfer.
+        0.8 mm when in leaf, explicitly establishing the stored upper value and cross-surface coefficient
+        transfer.
   - id: jarvi-table-2
     source: jarvi2011
     role: parameter_source
@@ -163,11 +170,15 @@ assessment:
       label: Equation 18, unirrigated vegetation drainage
       page: 224
       url: https://doi.org/10.1016/j.jhydrol.2011.10.001
-      note: Defines the exponential drainage form used by the equation selector and states that maximum
-        rates and coefficients come from the literature.
+      note: Defines the exponential drainage form for unirrigated vegetation and states that maximum rates
+        and coefficients come from the literature.
+    parameter_paths:
+    - parameters.storage_drain_params.drain_coef_1
+    - parameters.storage_drain_params.drain_coef_2
+    - parameters.wet_threshold
   - id: havu-archive
-    source: havu-m2024
-    role: compilation
+    source: havu-m2024-data
+    role: parameter_source
     locators:
     - kind: dataset
       label: Input_rcp.zip/Input_rcp/SUEWS_Veg.txt, rows 831–834
@@ -175,18 +186,21 @@ assessment:
       note: The Helsinki forest, street and two park deciduous rows each carry WetThreshold 0.8, DrainageEq
         3, DrainageCoef1 0.013 and DrainageCoef2 1.71, demonstrating later Helsinki application rather
         than original parameter derivation.
+    parameter_paths:
+    - parameters.storage_drain_params.drain_eq
   attempted_sources:
   - source: grimmond1986
     attempted_at: '2026-08-24T15:19:59Z'
     outcome: not_found
     note: The complete paper was close-read because Järvi Table 2 footnotes the b row to it. It contains
-      neither 1.71 nor 0.013, does not define the exponential drainage function, and is not the coefficient source.
-  scientific_note: 'The active record is a generic deciduous-tree literature tuple. Breuer et al. provide
+      neither 1.71 nor 0.013, does not define the exponential drainage function, and is not the coefficient
+      source.
+  scientific_note: The active record is a generic deciduous-tree literature tuple. Breuer et al. provide
     the 0.8 mm deciduous median. Calder and Wright originally fit D0 = 0.013 and b = 1.71 to Sitka-spruce
-    canopy data; Grimmond and Oke explicitly transfer those coefficients to deciduous vegetation and
-    define 0.8 mm as the in-leaf storage capacity. Järvi compile the complete deciduous SUEWS tuple, and
-    Havu later apply it in Helsinki. Järvi''s b-row footnote to Grimmond et al. (1986) is unsupported.
-    The stable path and origin retain migration lineage; no value, source key, target or legacy identity changed.'
-  evidence_revision: sha256:8460b2e53d0a24bdab8f7aaf24d05e116ef8c166b39565590ee70b2b8c953d40
+    canopy data; Grimmond and Oke explicitly transfer those coefficients to deciduous vegetation and define
+    0.8 mm as the in-leaf storage capacity. Järvi compile the complete deciduous SUEWS tuple, and Havu
+    later apply it in Helsinki. Järvi's b-row footnote to Grimmond et al. (1986) is unsupported. The stable
+    path and origin retain migration lineage; no value, source key, target or legacy identity changed.
+  evidence_revision: sha256:36a418df7b9108387a237ea19e92963c6b6d26434d5df3eb7fc9eb531d5ddb02
 verification:
   attestations: []

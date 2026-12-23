@@ -1,0 +1,21 @@
+record: records/surfaces/grass/generic--grimmond1991a--drainage--grass-irrigated
+schema_version: '2026.5'
+target: land_cover.grass
+name: Grass, irrigated
+place: generic
+origin: Vancouver
+representativeness: generic
+applicable_scale: land_cover
+source: grimmond1991a
+method: literature
+parameters:
+  storage_drain_params:
+    drain_eq: 3
+    drain_coef_1: 10
+    drain_coef_2: 3
+  wet_threshold: 1.9
+parameter_provenance:
+  parameters.storage_drain_params.drain_eq:
+    source: umep-dev2020a-docs
+  parameters.wet_threshold:
+    source: jarvi2011

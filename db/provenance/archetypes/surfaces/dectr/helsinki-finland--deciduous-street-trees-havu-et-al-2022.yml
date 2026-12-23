@@ -1,15 +1,15 @@
 provenance_record: archetypes/surfaces/dectr/helsinki-finland--deciduous-street-trees-havu-et-al-2022
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:a4c4bccd6e7b906ee40bde8c64cf5f300f337e146d7ee2ad4d0458c30a590c0d
+record_revision: sha256:8dcb638775c46d0e128288ab5342567b43ecf58cf50eceeb003ae97bf5b9f8db
 dependency_revisions:
   sources:
     havu2022: sha256:a3279510f3c601e95ee46e1d391eb4efa617df1244f2d3a07eeded647d789be9
   places:
     helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
   records:
-    archetypes/surfaces/dectr/helsinki-finland--deciduous-forest-trees-havu-et-al-2024: sha256:8005ad3ba7f2ad510bd44dfa47baec326cf376a9cd6547d4a8c6addf9440368f
-    archetypes/surfaces/dectr/helsinki-finland--deciduous-park-trees-havu-et-al-2024: sha256:bd55c117e163e26c748207d84d3a9b14f05533b4c51020eb494ff85c548bc777
+    archetypes/surfaces/dectr/helsinki-finland--deciduous-forest-trees-havu-et-al-2024: sha256:257648c693665d5832fb24c1d3e00d7f1e8eff108f027ec84317eeb01fdf933e
+    archetypes/surfaces/dectr/helsinki-finland--deciduous-park-trees-havu-et-al-2024: sha256:c66a571a9ab4817fa05688e57ca225810691e4c9aacbb735dd5f4608c5d0a37c
     archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014: sha256:7191a57bf2fdadcc6c8104ecafd97de9d68f0bff6dca51fc1a5d3607a4911115
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-grass: sha256:7c0161f18c7cc2225b24ee841c56f36b452e61c87a9f198fa297c933fa83154c
@@ -19,14 +19,14 @@ dependency_revisions:
     records/surfaces/dectr/helsinki--jarvi2014--phenology: sha256:ab836366727a244854af35436cab8ca9f0bada2aac79ff65e310a2cb6ef4b762
     records/surfaces/dectr/helsinki--jarvi2014--snow-lim: sha256:eba4a453e2edafec40bfd2ef9d0cef661aeeb9b399b09fb2a448067fd1b47ec5
     records/surfaces/dectr/helsinki--vargo2013--albedo: sha256:efaf8aea925a9874d9b959303a74983a5d2c64bf6b3c4587b3b9defee16ed733
-    records/surfaces/dectr/london--havu-m2024--drainage: sha256:72da5083a8f9eafce6ef846d43998c7b299b7e1bb513995db56c34ff74beccb7
+    records/surfaces/dectr/london--jarvi2011--drainage: sha256:0d44c78e8bbc720e82e4c4ba789d4c6fc0c7d3c63e8ebd0503ec9b3540d66bfc
     records/surfaces/dectr/london--jarvi2011--porosity: sha256:a8ff5d7348b751b745fb269a4d65e3a98a81439388f987802ce7f7fd99c3dd78
     records/surfaces/dectr/london--ward2016--emissivity: sha256:1e8a4522cc509cb1c7aeb1dd71e4daf105df2ab5147814f033b7270f11f29bb3
     records/surfaces/dectr/se-england--ward2016--lai: sha256:eec9ce137d6fb9fb6e3eb88300a32f7b8a60366a43a4321d98e8f8fe74527138
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T16:38:04Z'
+  assessed_at: '2026-12-23T20:50:34Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -88,7 +88,7 @@ assessment:
       - component-surfaces-dectr-se-england-ward2016-lai
       - component-surfaces-dectr-se-england-ward2016-water-storage
       - component-surfaces-dectr-london-ward2016-emissivity
-      - component-surfaces-dectr-london-havu-m2024-drainage
+      - component-surfaces-dectr-london-jarvi2011-drainage
       - component-surfaces-dectr-london-jarvi2011-porosity
       - component-surfaces-dectr-helsinki-vargo2013-albedo
       note: The composite claims place helsinki, and four of its twelve components carry that place. The
@@ -172,11 +172,12 @@ assessment:
     role: component
     note: Fills albedo. The record declares target land_cover.dectr, place generic and representativeness
       generic. It is named "Deciduous Forest", carries source vargo2013 and declares method literature.
-  - id: component-surfaces-dectr-london-havu-m2024-drainage
-    record: records/surfaces/dectr/london--havu-m2024--drainage
+  - id: component-surfaces-dectr-london-jarvi2011-drainage
+    record: records/surfaces/dectr/london--jarvi2011--drainage
     role: component
-    note: Fills drainage. The record is the generic, land-cover-scale Deciduous Tree literature tuple
-      compiled by Järvi et al.; Havu's archive is retained as later Helsinki application evidence.
+    note: Fills drainage. The record holds the generic deciduous-tree values of Järvi et al. (2011), 0.013
+      and 1.71, with drainage equation 2, the exponential form that paper uses for unirrigated vegetation
+      (Eq. 18, p. 224). The slot previously took the same coefficients with equation 3, the power form.
   - id: component-surfaces-dectr-london-jarvi2011-porosity
     record: records/surfaces/dectr/london--jarvi2011--porosity
     role: component
@@ -245,6 +246,6 @@ assessment:
     to their own evidence assessments; this review does not revisit them. The 2022 run files keep the
     senescence base temperature at 10 degC, which is the value held here, so this composite does not take
     the 15 degC set of the 2024 study that the forest and park composites take.'
-  evidence_revision: sha256:d0f1a5b179a0a6b8a7df3a893129b42b19f35a0fe01f1fb730873a1db68f3671
+  evidence_revision: sha256:6e9ef7547304360d0ff2819855570c867d5ccc344f2b6a6aac6e96d927a10655
 verification:
   attestations: []
