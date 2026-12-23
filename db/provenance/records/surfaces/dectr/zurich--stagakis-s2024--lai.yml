@@ -1,0 +1,184 @@
+provenance_record: records/surfaces/dectr/zurich--stagakis-s2024--lai
+review_type: evidence
+provenance_format_version: '1.0'
+record_revision: sha256:fd7087c634974c6b51165edc0aa4a9299f70376f40b1e6e066e43359f18dbf99
+dependency_revisions:
+  sources:
+    havu-m2024: sha256:a25f04d6f232403d69a0ef9afd1e7ecd1709ce5fc697b7ea2c29675304cc5611
+    jarvi2011: sha256:c40522e721c027767eae1b9cd73748f954472b84ca83c411715958a70101f97f
+    stagakis-s2024: sha256:184d3eaffbf3877b3d5ca00f289ceffe7380cfd11b749de4eebf22aee5433f25
+    umep-dev2020a-docs: sha256:f1644d69483c7f8dd4878a8662885d01f4d3ff6293c9c4512a0cd36792b7437d
+  places:
+    zurich: sha256:ac3f30c60ab7b645281123d92f506c840b79885cbe720a54b085fc28088e1408
+  records:
+    records/surfaces/dectr/zurich--jarvi2011--lai: sha256:669ffe9b3871af7ee48bb73c4a54443b4ce339d868e3ce7eed447eb90e789fe2
+    records/surfaces/dectr/zurich--stagakis-s2024--lai-power: sha256:720c62cdb681b4577473d261f8563bc7f70e6ebe5466e4d89b0f2c84c6b4234d
+assessment:
+  status: agent_assessed
+  method: literature
+  findings:
+    name:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-table-s3
+      note: The name is the SUEWS surface class of this record. Table S3 publishes the two bounds under
+        Trees.
+    target:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-table-s3
+      - stagakis-scope
+      note: Table S3 lists the values as SUEWS leaf-area parameters in its Trees column, which this record
+        holds for land_cover.dectr. The study prints one Trees class, and p. 2140 says that a large majority
+        of trees in Zurich are deciduous; it does not say how that class maps onto the two SUEWS tree
+        surfaces.
+    values:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-table-s3
+      - stagakis-figure-b1
+      - havu-table-b1
+      - jarvi2011-lai
+      - suews2020a-laieq
+      note: 'Table S3 gives a leaf-off wintertime value of 0.66 and a full leaf-on summertime value of
+        4.8 m2 m-2. Its reference column credits them to Havu et al. (2024), whose Table B.1 prints 4.8
+        for Street trees but a minimum of 1.0, so the origin of 0.66 is not traced further than this study.
+        The study did run it: the SUEWS tree curve in its Fig. B1(a) stays near 0.66 in winter. The equation
+        selector 1 is the one the matching lai-power record declares.'
+    source:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-table-s3
+      - havu-table-b1
+      note: Stagakis et al. (2025) publish both bounds and are the source of the minimum. Parameter-level
+        provenance gives Havu et al. (2024) for the maximum, as Table S3 does, and the v2020a documentation
+        for the equation selector, as the lai-power record does.
+    place:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-scope
+      - stagakis-table-s3
+      note: Zurich is where the study ran and evaluated SUEWS with these bounds.
+    representativeness:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-scope
+      note: The study evaluates SUEWS in four named Zurich parks, not across the city, so site is the
+        supported reach.
+    method:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-table-s3
+      note: The values are adopted as published in Table S3; the database adds no fit or conversion.
+    identity:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-table-s3
+      note: The archived Zurich sample at zurich--jarvi2011--lai shares the maximum of 4.8 but has a minimum
+        of 0 and no published source, so it stays a separate record. The growth and senescence rates from
+        the same table are held in the matching lai-power record.
+      related_records:
+      - records/surfaces/dectr/zurich--jarvi2011--lai
+      - records/surfaces/dectr/zurich--stagakis-s2024--lai-power
+  evidence:
+  - id: stagakis-table-s3
+    source: stagakis-s2024
+    role: parameter_source
+    parameter_paths:
+    - parameters.lai.lai_min
+    locators:
+    - kind: supplementary
+      label: Supplement Table S3, Parameters used by SUEWS model, Trees column
+      page: '3'
+      url: https://doi.org/10.5194/bg-22-2133-2025-supplement
+      states_values: true
+      note: Gives LAI max 4.8 and LAI min 0.66 m2 m-2 for Trees, and credits them to Havu et al. (2024).
+  - id: stagakis-scope
+    source: stagakis-s2024
+    role: validation
+    locators:
+    - kind: section
+      label: Section 2.1, Site description
+      page: '2136'
+      url: https://doi.org/10.5194/bg-22-2133-2025
+      note: Describes the study area, four urban parks in Zurich.
+    - kind: section
+      label: Section 2.4.1, Land cover, item d
+      page: '2140'
+      url: https://doi.org/10.5194/bg-22-2133-2025
+      note: States that a large majority of the trees in Zurich are deciduous.
+    - kind: section
+      label: Section 3.3, Model evaluation
+      page: '2147'
+      url: https://doi.org/10.5194/bg-22-2133-2025
+      note: SUEWS overestimated tree leaf area outside mid-summer and underestimated the mid-summer peak.
+  - id: stagakis-figure-b1
+    source: stagakis-s2024
+    role: validation
+    locators:
+    - kind: figure
+      label: Fig. B1(a), modelled and observed tree leaf area index
+      page: '2156'
+      url: https://doi.org/10.5194/bg-22-2133-2025
+      note: The SUEWS curve stays near 0.66 through both winters shown.
+  - id: stagakis-table-a1
+    source: stagakis-s2024
+    role: validation
+    locators:
+    - kind: table
+      label: Table A1, SUEWS phenology equation
+      page: '2155'
+      url: https://doi.org/10.5194/bg-22-2133-2025
+      note: Prints the leaf-off equation of the study, in which the leaf area of the previous day is raised
+        to a power.
+  - id: havu-table-b1
+    source: havu-m2024
+    role: parameter_source
+    parameter_paths:
+    - parameters.lai.lai_max
+    locators:
+    - kind: table
+      label: Appendix B, Table B.1, Site characteristics and used model parameters for Helsinki
+      page: '11'
+      url: https://doi.org/10.1016/j.ufug.2024.128261
+      note: Gives LAI max 4.8 for Street and Park trees, and LAI min 1.0 for Street, Park and deciduous
+        forest trees; it does not give 0.66 as a leaf-area minimum.
+  - id: jarvi2011-lai
+    source: jarvi2011
+    role: validation
+    locators:
+    - kind: section
+      label: Section 2.2, Leaf area index
+      page: '221'
+      url: https://doi.org/10.1016/j.jhydrol.2011.10.001
+      note: States that the minimum leaf area index should always be larger than zero.
+    - kind: table
+      label: Table 2(b), general model run options
+      page: '223'
+      url: https://doi.org/10.1016/j.jhydrol.2011.10.001
+      note: Gives a minimum leaf area index of 1 for deciduous trees.
+  - id: suews2020a-laieq
+    source: umep-dev2020a-docs
+    role: parameter_source
+    parameter_paths:
+    - parameters.lai.lai_type
+    locators:
+    - kind: section
+      label: LAIEq and Leaf Growth/Off Power entries
+      page: '88'
+      url: https://suews.readthedocs.io/_/downloads/en/2020a/pdf/
+      note: Defines LAIEq 1 as the Järvi et al. (2014) formulation, the one the matching lai-power record
+        uses.
+  scientific_note: In the leaf-off equation of the study (Table A1, p. 2155) the leaf area of the previous
+    day is raised to a power, which Table S3 sets to -1.5; that has no value at zero. Järvi et al. (2011,
+    p. 221) also ask for a minimum above zero. 0.66 is lower than the 1.0 that Havu et al. (2024) and
+    Järvi et al. (2011) print for deciduous trees; the difference is between studies and is not resolved
+    here.
+  assessed_at: '2026-12-23T20:47:09Z'
+  assessor:
+    kind: agent
+    name: provenance-audit
+    version: '1.0'
+  evidence_revision: sha256:67afa7e18bd9abfe57aeda556eba191676ab85c0982f4b250721e33c042d392f
+verification:
+  attestations: []

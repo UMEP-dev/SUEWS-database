@@ -170,8 +170,8 @@ class ProvenanceRunnerTests(unittest.TestCase):
         summary = plan_run(
             ["evidence", "composition"], records=records, existing_sidecars={}
         )
-        self.assertEqual(summary["counts"], {"evidence": 856, "composition": 315})
-        self.assertEqual(summary["total"], 1171)
+        self.assertEqual(summary["counts"], {"evidence": 857, "composition": 315})
+        self.assertEqual(summary["total"], 1172)
 
     def test_integer_profile_keys_have_unambiguous_revisions(self):
         self.assertEqual(
