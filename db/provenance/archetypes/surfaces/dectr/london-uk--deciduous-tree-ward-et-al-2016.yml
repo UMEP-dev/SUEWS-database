@@ -1,17 +1,18 @@
 provenance_record: archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:ee9703069152b5adb93085f1e95de0f01bdbfe625312ebbc79cdfcf28202b64f
+record_revision: sha256:1ed5838c5fc2d2ed24e373c262cbae42110480caa9ef2c28846e02c7dda3da2d
 dependency_revisions:
-  sources: {}
+  sources:
+    umep-dev2016a: sha256:6a0251f5934f643f4bba1dc2c6d042900cef839fa13f49b6a109d664a5f02451
+    ward2016: sha256:97c6129cb1bb06cc999b0e872c8a65bcd030705ca488daa18abc881580ae1da9
   places:
     london: sha256:c217ea5e78aa2e76f07a4fc57b5a7aae0aaa98d23225b93078d7d3e488b8a4f4
   records:
-    archetypes/surfaces/dectr/swindon-uk--deciduous-tree-ward-et-al-2016: sha256:38f3ce959a62e50c9416b30e99bd539fae7779db6e41cd23672cbb7b02c3ceee
+    archetypes/surfaces/dectr/swindon-uk--deciduous-tree-ward-et-al-2016: sha256:6b8397d2af9e177c994ac428a752243e520cc9c40671503f7cb7db26ee2d74a2
     records/ohm/generic--ward2016--all-vegetation: sha256:bb273913489ca97578418fcda9744bbe5ded96fae600f4d2657d56f815bc46cd
     records/ohm/generic--ward2016--all-vegetation--code-201-x-multiplier-for-winter-2012: sha256:f86b56498a5ba79b61934415cffe25b859072ef13a4b0670008e879bf1ab644f
     records/surfaces/common/se-england--ruimy1995--biogen-co2: sha256:83e0780da5dd5c3ed135d3f5f54081d0536b48e6ed991275f59ba875c569c680
-    records/surfaces/dectr/helsinki--jarvi2014--phenology: sha256:ab836366727a244854af35436cab8ca9f0bada2aac79ff65e310a2cb6ef4b762
     records/surfaces/dectr/helsinki--jarvi2014--snow-lim: sha256:eba4a453e2edafec40bfd2ef9d0cef661aeeb9b399b09fb2a448067fd1b47ec5
     records/surfaces/dectr/london--jarvi2011--porosity: sha256:a8ff5d7348b751b745fb269a4d65e3a98a81439388f987802ce7f7fd99c3dd78
     records/surfaces/dectr/se-england--ward2016--albedo: sha256:6081a2375d5404d1fb6e687e852feeb81a6ddae44e29ffabde5db5110b8df83a
@@ -24,7 +25,7 @@ dependency_revisions:
     records/surfaces/dectr/swindon--ward2016--emissivity: sha256:ce9e14157c1915bb42687e731c8248ab4940dbebbe8f9d84704a9a5fe7051eed
 assessment:
   status: curation_required
-  assessed_at: '2026-12-17T07:47:00Z'
+  assessed_at: '2026-12-23T15:49:28Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -35,11 +36,12 @@ assessment:
       conclusion: supported
       evidence_ids:
       - component-surfaces-dectr-se-england-ward2016-albedo
+      - component-surfaces-dectr-se-england-ward2016-phenology
       - component-surfaces-dectr-se-england-ward2016-lai
       - component-surfaces-dectr-se-england-ward2016-max-conductance
       - component-ohm-generic-ward2016-all-vegetation
       - component-ohm-generic-ward2016-all-vegetation-code-201-x-multiplier-for-winter-2012
-      note: 'The composite is named "Deciduous Tree Ward et al. (2016)" and three of its thirteen components
+      note: 'The composite is named "Deciduous Tree Ward et al. (2016)" and four of its thirteen components
         declare source ward2016, registered in db/sources.yml as Ward, H. C.; Kotthaus, S.; Järvi, L.;
         Grimmond, C. S. B., 2016, "Surface Urban Energy and Water Balance Scheme (SUEWS): Development
         and evaluation at two UK sites", Urban Climate. The label names the study rather than the city,
@@ -66,40 +68,49 @@ assessment:
       note: The composite declares no parameter overrides of its own.
     source:
       conclusion: not_applicable
-      note: The composite claims no composition source, and the repository records no published rationale
-        for this typology. The components' own sources belong to their evidence assessments, not to this
-        review.
+      note: The composite declares no source of its own. Ward et al. (2016) publish the base temperatures
+        selected here, and the v2016a input tables carry the same albedo, emissivity, storage, drainage,
+        leaf-area, growth, threshold and conductance values (SUEWS_Veg.txt codes 552 and 662); they carry
+        no biogenic CO2, porosity or snowpack-limit values. The London row, code 662, also takes the seasonal
+        OHM codes 2011 and 2012 used here. Each component's own source belongs to that component's evidence
+        assessment.
+      evidence_ids:
+      - ward-phenology-selection
+      - release-veg-rows
     place:
       conclusion: curation_required
       evidence_ids:
       - component-surfaces-dectr-swindon-ward2016-emissivity
-      - component-surfaces-dectr-helsinki-jarvi2014-phenology
+      - component-surfaces-dectr-se-england-ward2016-phenology
       - component-surfaces-dectr-helsinki-jarvi2014-snow-lim
       - component-surfaces-dectr-london-jarvi2011-porosity
       - component-surfaces-common-se-england-ruimy1995-biogen-co2
       - component-surfaces-dectr-se-england-ward2016-drainage
       - component-surfaces-dectr-se-england-ward2016-water-storage
-      note: The composite claims place london, registered in db/places.yml with Köppen class Cfb, but
-        no component carries that place. Two carry place se-england, which db/places.yml marks subnational
+      - ward-phenology-selection
+      - release-veg-rows
+      note: 'The composite claims place london, registered in db/places.yml with Köppen class Cfb, but
+        no component carries that place. Three carry place se-england, which db/places.yml marks subnational
         (lat 51.2, lon -0.8, Köppen Cfb), reflecting the shared UK application lineage of Ward et al.
         (2016) without establishing administrative containment of Greater London; emissivity, leaf area
-        index, maximum conductance, porosity and snow_lim_patch are generic and do not overreach. Three
-        whole-record slots do not follow; drainage and water_storage use site-scoped Swindon records,
-        while the vegetation_growth slot takes records/surfaces/dectr/helsinki--jarvi2014--phenology (base_temperature
-        5, base_temperature_senescence 10) although records/surfaces/dectr/se-england--ward2016--phenology
-        exists from the named Ward et al. (2016) study and region (base_temperature 6, base_temperature_senescence
-        11) and is referenced by no archetype in the database; schema/parameter_groups.yml classes those
-        thresholds as a tightly linked set whose base temperature was localised for SE England. Water
-        storage and drainage import site evidence from Swindon without a recorded London composition rationale.
-        The snow_lim_patch slot takes the generic Järvi land-cover default and creates no Helsinki-to-London
-        transfer. The biogen_co2 slot also contains site-scoped respiration coefficients from Morgan-Monroe
-        State Forest and a site-scoped minimum respiration floor from Finland, although its Ruimy light-response
-        pair is generic. A maintainer should settle these cross-site selections.
+        index, maximum conductance, porosity and snow_lim_patch are generic and do not overreach. Two
+        whole-record slots do not follow: drainage and water_storage use site-scoped Swindon records.
+        The v2016a input tables give London the same values (SUEWS_Veg.txt code 662), so the selection
+        follows the published configuration, but whether Swindon site evidence may stand for London stays
+        open. The vegetation_growth slot takes records/surfaces/dectr/se-england--ward2016--phenology,
+        the base temperatures that Ward et al. (2016) set for their two UK sites (Section 4.1, p. 7).
+        The two degree-day totals stay at 300 and -450: they were not re-derived for the new base temperatures,
+        which schema/parameter_groups.yml notes, and the v2016a rows run the same combination. The snow_lim_patch
+        slot takes the generic Järvi land-cover default and creates no Helsinki-to-London transfer. The
+        biogen_co2 slot also contains site-scoped respiration coefficients from Morgan-Monroe State Forest
+        and a site-scoped minimum respiration floor from Finland, although its Ruimy light-response pair
+        is generic. A maintainer should settle these cross-site selections.'
       related_records:
       - records/surfaces/dectr/se-england--ward2016--phenology
     representativeness:
       conclusion: curation_required
       evidence_ids:
+      - component-surfaces-dectr-se-england-ward2016-phenology
       - component-surfaces-dectr-se-england-ward2016-albedo
       - component-surfaces-dectr-se-england-ward2016-drainage
       - component-surfaces-dectr-se-england-ward2016-lai-power
@@ -108,13 +119,13 @@ assessment:
       - component-surfaces-common-se-england-ruimy1995-biogen-co2
       - component-ohm-generic-ward2016-all-vegetation
       - component-ohm-generic-ward2016-all-vegetation-code-201-x-multiplier-for-winter-2012
-      note: The composite claims representativeness city. No component is classed regional; albedo, drainage,
+      note: The composite claims representativeness city. The phenology record is regional; albedo, drainage,
         LAI-power and water storage are site-scoped; emissivity, leaf area index, maximum conductance,
-        porosity and snow limit are generic; the phenology record is city; and the two OHM records declare
-        no class. The biogen_co2 component has mixed scope. Ruimy's alpha_bio_co2 and beta_bio_co2 are
-        generic, but Schmid's resp_a and resp_b and Järvi's min_res_bioco2 are site-scoped. The site-scoped
-        and mixed-scope inputs are narrower than the city composite, and no published composition rationale
-        documents the transplant, so city representativeness needs maintainer adjudication.
+        porosity and snow limit are generic; and the two OHM records declare no class. The biogen_co2
+        component has mixed scope. Ruimy's alpha_bio_co2 and beta_bio_co2 are generic, but Schmid's resp_a
+        and resp_b and Järvi's min_res_bioco2 are site-scoped. The site-scoped and mixed-scope inputs
+        are narrower than the city composite, and no published composition rationale covers the biogenic
+        transfer, so city representativeness needs maintainer adjudication.
     method:
       conclusion: supported
       evidence_ids:
@@ -129,7 +140,7 @@ assessment:
         or dry label.
     identity:
       conclusion: supported
-      note: 'Thirteen distinct records fill the fifteen slot positions, and every slot the deciduous-tree
+      note: Thirteen distinct records fill the fifteen slot positions, and every slot the deciduous-tree
         composites use is filled. This entry (legacy_id 24240027) and archetypes/surfaces/dectr/swindon-uk--deciduous-tree-ward-et-al-2016
         (legacy_id 24240024) carry the identical name "Deciduous Tree Ward et al. (2016)" and an identical
         uses block, component for component and slot for slot, so no component differentiates London from
@@ -140,18 +151,17 @@ assessment:
         the pre-migration workbook transcript (053c004:db/veg.yml, 24240023-24240028, which already assigned
         identical component rows to 24240027 and 24240024), the SUEWS v2016a companion tables (SUEWS_Veg.txt
         codes 551-553 and 661-663 share identical vegetation-parameter columns apart from OHM codes (551-553
-        use baseline 200 throughout, whereas 661-663 use summer 2011 and winter 2012), and SUEWS_SiteSelect.txt for London Kc references code 662
-        with Fr_DecTr = 0.02 alongside Swindon comments), and Ward et al. (2016), which applied shared per-land-cover
-        vegetation parameter selections across London (Kc) and Swindon (Sw) (Table 2, p. 8; Table 4, p.
-        13; Section 4.1, p. 7; Section 4.4, pp. 13-15; Section 5, pp. 25-26). This establishes shared
-        per-land-cover vegetation parameter selections rather than identical complete site configurations
-        (for example, within-grid water-routing proportions differed between Kc and Sw in Section 3.2,
-        p. 6). The archetype is retained as an inherited configuration rather than an exact reproduction
-        of the Ward et al. (2016) runs; geographical transfer and scale questions (including Helsinki
-        phenology and Swindon hydrological imports) remain open under place
-        and representativeness. scripts/export_record.py also recognises a water_state slot and db/records/surfaces/dectr
-        holds records/surfaces/dectr/se-england--ward2016--water-state, which no deciduous-tree composite
-        references.'
+        use baseline 200 throughout, whereas 661-663 use summer 2011 and winter 2012), and SUEWS_SiteSelect.txt
+        for London Kc references code 662 with Fr_DecTr = 0.02 alongside Swindon comments), and Ward et
+        al. (2016), which applied shared per-land-cover vegetation parameter selections across London
+        (Kc) and Swindon (Sw) (Table 2, p. 8; Table 4, p. 13; Section 4.1, p. 7; Section 4.4, pp. 13-15;
+        Section 5, pp. 25-26). This establishes shared per-land-cover vegetation parameter selections
+        rather than identical complete site configurations (for example, within-grid water-routing proportions
+        differed between Kc and Sw in Section 3.2, p. 6). The archetype is retained as an inherited configuration
+        rather than an exact reproduction of the Ward et al. (2016) runs; geographical transfer and scale
+        questions (including the Swindon hydrological imports) remain open under place and representativeness.
+        scripts/export_record.py also recognises a water_state slot and db/records/surfaces/dectr holds
+        records/surfaces/dectr/se-england--ward2016--water-state, which no deciduous-tree composite references.
       related_records:
       - archetypes/surfaces/dectr/swindon-uk--deciduous-tree-ward-et-al-2016
   evidence:
@@ -176,12 +186,12 @@ assessment:
       docs/FORMAT.md defines land_cover.common as the surface-agnostic target, so it is structurally admissible
       in a deciduous-tree composite, while the cross-site selection remains a composition-level curation
       question.
-  - id: component-surfaces-dectr-helsinki-jarvi2014-phenology
-    record: records/surfaces/dectr/helsinki--jarvi2014--phenology
+  - id: component-surfaces-dectr-se-england-ward2016-phenology
+    record: records/surfaces/dectr/se-england--ward2016--phenology
     role: component
-    note: Fills vegetation_growth. The record declares target land_cover.dectr, place helsinki and representativeness
-      city. It carries source jarvi2014 and supplies base_temperature, base_temperature_senescence, gdd_full
-      and sdd_full, which schema/parameter_groups.yml classes as one tightly linked set.
+    note: Fills vegetation_growth. The record declares target land_cover.dectr, place se-england, representativeness
+      regional, source ward2016 and method assumed; its two degree-day totals keep source jarvi2011 and
+      generic reach.
   - id: component-surfaces-dectr-helsinki-jarvi2014-snow-lim
     record: records/surfaces/dectr/helsinki--jarvi2014--snow-lim
     role: component
@@ -238,28 +248,50 @@ assessment:
     note: Fills emissivity. The record declares target land_cover.dectr, place generic and representativeness
       generic. It is named "Deciduous trees", carries source oke1987 and declares method literature; its
       stable path retains the Swindon migration lineage.
-  scientific_note: Three of the thirteen components come from Ward et al. 2016, the study the label names,
-    while two components carry place se-england, reflecting the shared UK application lineage rather than
-    asserting administrative containment of Greater London. The albedo is a site-scoped Ward input, LAI-power
-    is a site-scoped Järvi formulation evaluated in the UK, drainage and water storage are site-scoped
+  - id: ward-phenology-selection
+    source: ward2016
+    role: composition_source
+    locators:
+    - kind: section
+      label: Section 4.1, vegetation phenology
+      page: '7'
+      url: https://doi.org/10.1016/j.uclim.2016.05.001
+      note: Raises the growing-degree-day base temperature from 5 to 6 degC for the UK sites, sets the
+        senescence base temperature to 11 degC, and checks the seasonal cycle against photographs of vegetation
+        in Swindon and London.
+  - id: release-veg-rows
+    source: umep-dev2016a
+    role: compilation
+    locators:
+    - kind: dataset
+      label: Fixed v2016a SUEWS_Veg.txt transcript, code 552
+      url: https://github.com/UMEP-dev/SUEWS/blob/0b3d64e2338ff5e1f123f79f505b004ef4ff0324/test/fixtures/legacy_tables/2016a/SUEWS_Veg.txt#L8
+      note: Carries BaseT 6, BaseTe 11, GDDFull 300 and SDDFull -450 for the UK vegetation row.
+    - kind: dataset
+      label: Fixed v2016a SUEWS_Veg.txt transcript, code 662
+      url: https://github.com/UMEP-dev/SUEWS/blob/0b3d64e2338ff5e1f123f79f505b004ef4ff0324/test/fixtures/legacy_tables/2016a/SUEWS_Veg.txt#L11
+      note: Carries the same four values in the row that the London site entry points to.
+  scientific_note: Four of the thirteen components come from Ward et al. 2016, the study the label names,
+    while three components carry place se-england, reflecting the shared UK application lineage rather
+    than asserting administrative containment of Greater London. The albedo is a site-scoped Ward input,
+    LAI-power is a site-scoped Järvi formulation evaluated in the UK, drainage and water storage are site-scoped
     Swindon inputs, and leaf area index and maximum conductance are generic literature values retained
     at their stable SE England paths; the two LAI records agree on lai.lai_type 1; and the OHM mapping
     is the best in this family, with the summer record in both summer positions and the winter record
     in both winter positions, each confirmed by its own season_label. The emissivity component carries
     the generic Oke literature value, so its stable Swindon path does not create a place mismatch or distinguish
-    this composition from its Swindon counterpart. The Swindon water-storage and drainage imports, one
-    Helsinki whole-record slot and one mixed-scope tuple do not follow. The phenology comes from Helsinki
-    when an SE England Ward 2016 phenology record exists, carries the localised base temperatures, and
-    is referenced by no archetype at all. Snowpack limit is the generic Järvi land-cover default. The
-    biogen_co2 tuple combines Ruimy's generic fit with site-scoped Schmid respiration coefficients and
-    a site-scoped Järvi minimum-respiration floor without a published composition rationale. Separately,
-    this composite and the Swindon one are identical in every component and in their name, differing only
-    in archetype path, place, origin and legacy_id; both entries are retained and cross-referenced under
-    the maintainer A3 ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
-    reflecting shared inherited per-land-cover vegetation parameter selections in Ward et al. (2016)
-    rather than identical complete site configurations. None of this questions a stored value; all of it is selection and mapping, which is where a composition
-    review can act. The components' values remain subject to their own evidence assessments; this review
-    does not revisit them.
-  evidence_revision: sha256:ba13424cd4c8bfb118a47ffb60665144f8cdbc5ed598681623bddc03474f29d5
+    this composition from its Swindon counterpart. The Swindon water-storage and drainage imports and
+    one mixed-scope tuple do not follow. The phenology previously came from Helsinki; it is now the SE
+    England Ward 2016 record, which carries the localised base temperatures. Snowpack limit is the generic
+    Järvi land-cover default. The biogen_co2 tuple combines Ruimy's generic fit with site-scoped Schmid
+    respiration coefficients and a site-scoped Järvi minimum-respiration floor without a published composition
+    rationale. Separately, this composite and the Swindon one are identical in every component and in
+    their name, differing only in archetype path, place, origin and legacy_id; both entries are retained
+    and cross-referenced under the maintainer A3 ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
+    reflecting shared inherited per-land-cover vegetation parameter selections in Ward et al. (2016) rather
+    than identical complete site configurations. None of this questions a stored value; all of it is selection
+    and mapping, which is where a composition review can act. The components' values remain subject to
+    their own evidence assessments; this review does not revisit them.
+  evidence_revision: sha256:8df1bfbb5ab94ad96c12e3da7e475b86743f3cdac9300b1ab7b64574cdb4405c
 verification:
   attestations: []
