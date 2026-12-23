@@ -22,7 +22,7 @@ dependency_revisions:
     records/surfaces/evetr/se-england--ward2016--water-storage: sha256:a229a675eb04c5412b98dbd3214105307f09ba70d90824ea4cf7df9ee90e37be
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T15:01:20Z'
+  assessed_at: '2026-12-23T15:11:03Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -70,12 +70,16 @@ assessment:
       conclusion: not_applicable
       note: The composite declares no parameters of its own, so every value it delivers is the component's.
     source:
-      conclusion: not_applicable
-      note: The composite declares no source of its own. Zheng et al. (2023) publish the pairing of thresholds
-        and growth rates selected here; the repository records no published rationale for the rest of
-        the assembly. Each component's own source belongs to that component's evidence assessment.
+      conclusion: supported
+      note: 'The composite declares no source field, but Zheng et al. (2023) ran this whole set in Beijing
+        and archive it as one input row: Veg code 991 carries the albedo, emissivity, storage, drainage,
+        snowpack limit, leaf-area, growth, threshold and conductance values selected here, and points
+        to OHM code 20 and biogenic code 26. The sources of the single values belong to the assessments
+        of the components.'
+      evidence_ids:
+      - zheng-selection
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-surfaces-evetr-london-havu-m2024-drainage
       - component-surfaces-evetr-se-england-ward2016-albedo
@@ -86,8 +90,9 @@ assessment:
       note: The composite declares place beijing. Three components declare Beijing, namely leaf growth
         power, vegetation growth and maximum conductance; albedo, emissivity, leaf area index, drainage,
         porosity and snow limit are generic; water storage is a site-scoped Swindon value; and biogenic
-        CO2 comes from Helsinki. The Swindon and Helsinki transfers have no published composition rationale
-        and require human curation.
+        CO2 comes from Helsinki. Both transfers are the choice of the Beijing study itself, which ran
+        them in Beijing (Veg code 991); Sect. 4.5.1 gives the Havu et al. (2022a) update as the reason
+        for the biogenic values.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -158,8 +163,8 @@ assessment:
   - id: component-surfaces-evetr-se-england-ward2016-water-storage
     record: records/surfaces/evetr/se-england--ward2016--water-storage
     role: component
-    note: Fills water_storage. The record declares target land_cover.evetr, place se-england and representativeness
-      regional, and is named "Evergreen Tree"; its source field reads jarvi2011.
+    note: Fills water_storage. The record declares target land_cover.evetr, place swindon and representativeness
+      site, and is named "Evergreen Tree"; its source field reads ward2018.
   - id: component-surfaces-evetr-beijing-ward2016-lai
     record: records/surfaces/evetr/beijing--ward2016--lai
     role: component
@@ -227,6 +232,17 @@ assessment:
       label: ModelRuns/Input/SUEWS_Veg.txt, code 991
       url: https://doi.org/10.5281/zenodo.8012194
       note: Carries thresholds 5.7, 22, 446 and -1000 with rates -1.42, 0.00258, 2 and 0.0001.
+    - kind: section
+      label: Sect. 4.5.1 and Table 2
+      page: 4558-4559
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: States that parameters not changed for the model cases follow Kokkonen et al. (2019), that
+        the biogenic parameters were updated following Havu et al. (2022a), and that the grass and lawn
+        photosynthesis value was fitted to observations over an urban lawn in Helsinki.
+    - kind: dataset
+      label: ModelRuns/Input/SUEWS_SiteSelect.txt, Beijing grid 1
+      url: https://doi.org/10.5281/zenodo.8012194
+      note: Assigns Code_EveTr 991 to the modelled Beijing grid.
   scientific_note: 'Where Beijing evidence exists this composite uses it: leaf growth power, vegetation
     growth and maximum conductance come from rows placed at beijing and sourced to zheng-y2023. Vegetation
     growth previously took the Helsinki degree-day thresholds, which are the base case that Zheng et al.
@@ -243,6 +259,6 @@ assessment:
     is a single- species site-scale value applied by the released model in Beijing, and the biogenic CO2
     component is a Viikki site compilation inside this city-classed composite, so their scale needs explicit
     composition curation.'
-  evidence_revision: sha256:b47d92a578063b497edb3b902705b03d2853c8b62b495715c2c5839adf1da120
+  evidence_revision: sha256:b7b39433ea7e0a2de7dc4dbff5bb896e6ce273b83b98e275ff7aacfc792e3514
 verification:
   attestations: []

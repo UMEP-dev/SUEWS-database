@@ -22,7 +22,7 @@ dependency_revisions:
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T15:01:21Z'
+  assessed_at: '2026-12-23T15:11:03Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -76,13 +76,16 @@ assessment:
       note: The composite declares no parameters of its own, so it overrides no component value; the exported
         fragment is its components merged into their slots.
     source:
-      conclusion: not_applicable
-      note: The composite declares no source of its own. Zheng et al. (2023) publish the pairing of thresholds
-        and growth rates and the drainage set selected here; the repository records no published rationale
-        for the rest of the assembly. Each component's own source belongs to that component's evidence
-        assessment.
+      conclusion: supported
+      note: 'The composite declares no source field, but Zheng et al. (2023) ran this whole set in Beijing
+        and archive it as one input row: Veg code 993 carries the albedo, emissivity, storage, drainage,
+        snowpack limit, leaf-area, growth, threshold and conductance values selected here, and points
+        to OHM code 30 and biogenic code 33. The sources of the single values belong to the assessments
+        of the components.'
+      evidence_ids:
+      - zheng-selection
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-surfaces-grass-beijing-zheng-y2023-lai-power
       - component-surfaces-grass-beijing-zheng-y2023-phenology
@@ -96,8 +99,9 @@ assessment:
       note: The composite declares place beijing. Three of twelve components carry that place; one site-scoped
         biogenic record carries place espoo, one site-scoped water-storage record carries place swindon,
         six components are generic and the OHM record carries no place. Snowpack limit and drainage are
-        generic literature inputs. The Espoo and Swindon selections need an explicit composition rationale
-        rather than being presented as Beijing evidence.
+        generic literature inputs. The Espoo and Swindon selections are not Beijing evidence, but they
+        are the choice of the Beijing study itself, which ran them in Beijing (Veg code 993); Sect. 4.5.1
+        says that the grass photosynthesis value was fitted to lawn observations in Finland.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -247,6 +251,17 @@ assessment:
       url: https://doi.org/10.5281/zenodo.8012194
       note: Carries thresholds 5.7, 22, 446 and -1000 with rates -1.42, 0.00258, 2 and 0.0001, and drainage
         equation 3 with 10 and 0.013.
+    - kind: section
+      label: Sect. 4.5.1 and Table 2
+      page: 4558-4559
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: States that parameters not changed for the model cases follow Kokkonen et al. (2019), that
+        the biogenic parameters were updated following Havu et al. (2022a), and that the grass and lawn
+        photosynthesis value was fitted to observations over an urban lawn in Helsinki.
+    - kind: dataset
+      label: ModelRuns/Input/SUEWS_SiteSelect.txt, Beijing grid 1
+      url: https://doi.org/10.5281/zenodo.8012194
+      note: Assigns Code_Grass 993 to the modelled Beijing grid.
   scientific_note: 'The slot selection is only in part a Beijing set and carries one unresolved LAI-equation
     coupling contradiction: leaf_area_index (records/surfaces/grass/se-england--ward2016--lai) declares
     lai_type 1 whereas leaf_growth_power (records/surfaces/grass/beijing--zheng-y2023--lai-power) declares
@@ -267,6 +282,6 @@ assessment:
     declares none. The site-scoped leaf_growth_power and vegetation_growth, mixed-site biogen_co2 and
     Swindon water-storage inputs inside this city-classed composite, together with the lai_type 1 vs 0
     mismatch, require explicit composition curation.'
-  evidence_revision: sha256:0bb87dfdf9560f1b371db43bd37e9b0bfa59afe87028a7567dcf2402d8f19413
+  evidence_revision: sha256:9997090f125c935b5ae9821ba7a4b3f6983b934b611f7e68ee6badbc0d135d0b
 verification:
   attestations: []

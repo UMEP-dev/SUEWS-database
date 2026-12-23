@@ -22,7 +22,7 @@ dependency_revisions:
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T15:01:21Z'
+  assessed_at: '2026-12-23T15:11:03Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -61,12 +61,16 @@ assessment:
       conclusion: not_applicable
       note: The composite declares no parameter overrides of its own.
     source:
-      conclusion: not_applicable
-      note: The composite declares no source of its own. Zheng et al. (2023) publish the pairing of thresholds
-        and growth rates selected here; the repository records no published rationale for the rest of
-        the assembly. Each component's own source belongs to that component's evidence assessment.
+      conclusion: supported
+      note: 'The composite declares no source field, but Zheng et al. (2023) ran this whole set in Beijing
+        and archive it as one input row: Veg code 992 carries the albedo, emissivity, storage, drainage,
+        snowpack limit, leaf-area, growth, threshold and conductance values selected here, and points
+        to OHM code 20 and biogenic code 26. The sources of the single values belong to the assessments
+        of the components.'
+      evidence_ids:
+      - zheng-selection
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-surfaces-dectr-helsinki-vargo2013-albedo
       - component-surfaces-dectr-helsinki-jarvi2014-snow-lim
@@ -82,10 +86,11 @@ assessment:
         one carries place swindon, registered Cfb; six are generic; and the OHM record carries no place
         at all. The Helsinki component is the Viikki Tilia biogenic fit applied by Zheng in Beijing, and
         the Swindon component is the water storage. Snowpack limit and drainage are generic land-cover
-        literature inputs and create no Helsinki- or London-to-Beijing transfer. The biogenic CO2 and
-        water-storage imports still need an explicit composition rationale.
+        literature inputs and create no Helsinki- or London-to-Beijing transfer. Both transfers are the
+        choice of the Beijing study itself, which ran them in Beijing (Veg code 992); Sect. 4.5.1 gives
+        the Havu et al. (2022a) update as the reason for the biogenic values.
     representativeness:
-      conclusion: correction_required
+      conclusion: curation_required
       evidence_ids:
       - component-surfaces-dectr-beijing-zheng-y2023-lai-power
       - component-surfaces-dectr-beijing-zheng-y2023-phenology
@@ -202,6 +207,17 @@ assessment:
       label: ModelRuns/Input/SUEWS_Veg.txt, code 992
       url: https://doi.org/10.5281/zenodo.8012194
       note: Carries thresholds 5.7, 22, 446 and -1000 with rates -1.42, 0.00258, 2 and 0.0001.
+    - kind: section
+      label: Sect. 4.5.1 and Table 2
+      page: 4558-4559
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: States that parameters not changed for the model cases follow Kokkonen et al. (2019), that
+        the biogenic parameters were updated following Havu et al. (2022a), and that the grass and lawn
+        photosynthesis value was fitted to observations over an urban lawn in Helsinki.
+    - kind: dataset
+      label: ModelRuns/Input/SUEWS_SiteSelect.txt, Beijing grid 1
+      url: https://doi.org/10.5281/zenodo.8012194
+      note: Assigns Code_DecTr 992 to the modelled Beijing grid.
   scientific_note: 'The Beijing-specific content of this typology is real but partial. Three slots take
     Beijing evidence from zheng-y2023: leaf growth power, vegetation growth and maximum conductance. Vegetation
     growth previously took the Helsinki degree-day thresholds, which are the base case that Zheng et al.
@@ -213,9 +229,10 @@ assessment:
     vegetation_growth components are a one-park site fit inside this city-classed composite, which requires
     explicit composition curation. The biogenic site transfer creates the same explicit scale question,
     as does the site-scoped Swindon water-storage import. Snowpack limit and drainage are openly generic
-    literature evidence and do not compound that question. A maintainer should record why the biogenic
-    and water-storage transfers are acceptable for Beijing or replace those slots. The components'' values
-    remain subject to their own evidence assessments; this review does not revisit them.'
-  evidence_revision: sha256:8e05e01c54826494ccc53c21bcc6844112767391ef0b2cb8e33fa7e563218431
+    literature evidence and do not compound that question. The biogenic and water-storage transfers are
+    what Zheng et al. (2023) ran in Beijing (archived Veg code 992); what stays open is whether site-scoped
+    inputs may stand for a city. The components'' values remain subject to their own evidence assessments;
+    this review does not revisit them.'
+  evidence_revision: sha256:678e8bd223e73584c4dd4d3dea742f66970ba352ed7545922f0f6d08bb9cd81c
 verification:
   attestations: []
