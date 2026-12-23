@@ -1,7 +1,7 @@
 provenance_record: archetypes/surfaces/grass/helsinki-finland--irrigated-grass-jarvi-et-al-2014
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:805f8365644ac5e82e53f7f252bd2fb177303c53df6f8136c8df99f268c7f1a9
+record_revision: sha256:6ebebcb9971a75a73f90eb9e58621f9ede0f065d491f47cc88658840f7cb1f5c
 dependency_revisions:
   sources:
     jarvi2014: sha256:745a5f003c8127da65fc8fc3c76a3d1d0367e2223bb5c57abf770aa7b11f24ed
@@ -10,9 +10,9 @@ dependency_revisions:
   records:
     archetypes/surfaces/grass/helsinki-finland--unirrigated-grass-jarvi-et-al-2014: sha256:114d8562e86234d351c22fe0d2a46ebe86645628429ad900fa0a356afb7b0fa4
     records/ohm/generic--unreferenced--grass: sha256:cbc7a879d6bca55549668ed974825618db00e187281040aaf1cac90472c5c33b
+    records/surfaces/grass/generic--grimmond1991a--drainage--grass-irrigated: sha256:a06e71b289f71c22e0e21346da16554798e4dc2f141310058939df31a45b3cf8
     records/surfaces/grass/generic--unreferenced--porosity: sha256:4602e1781769cfe582816b1068d260a0157a49a45beb62be6767377eb3d60b0d
     records/surfaces/grass/helsinki--havu-m2024--biogen-co2: sha256:c173d882f4b7ed8489cf229d5a18e7b8f728b2b797e94ad74cc0a7ff1dd47912
-    records/surfaces/grass/helsinki--jarvi2014--drainage--grass-irrigated: sha256:6324318373f921d47dd49ac86cc4a3df1c5d47cece30f24f9df0d88bd1053967
     records/surfaces/grass/helsinki--jarvi2014--phenology: sha256:9a2a470943f33f38ac8276258d3960020b7922e5bfdea7cd6c4128914f53b541
     records/surfaces/grass/helsinki--jarvi2014--snow-lim: sha256:a231ae2f6b10bcaa9796cd2c0c39dfb7d43f4565fcc79ddbde25358997bc19c5
     records/surfaces/grass/helsinki--vargo2013--albedo: sha256:86904115545a68179ef83dab377e9f0be0280cb9f0539ddd20524e89174c6f5a
@@ -23,7 +23,7 @@ dependency_revisions:
     records/surfaces/grass/vancouver--jarvi2011--max-conductance: sha256:7d1cc1897bf26bf1d29a68b2dbc392cdd1ecb6e5bca6e59bb9e246329325ac55
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T18:54:43Z'
+  assessed_at: '2026-12-23T21:27:51Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -33,7 +33,7 @@ assessment:
     name:
       conclusion: supported
       evidence_ids:
-      - component-surfaces-grass-helsinki-jarvi2014-drainage-grass-irrigated
+      - component-surfaces-grass-generic-grimmond1991a-drainage-grass-irrigated
       - component-surfaces-grass-vancouver-jarvi2011-max-conductance
       - component-surfaces-grass-helsinki-jarvi2014-snow-lim
       - component-surfaces-grass-helsinki-jarvi2014-phenology
@@ -43,8 +43,8 @@ assessment:
         path slug convention requires. Three of the twelve components declare source jarvi2014, filling
         snow_lim_patch, vegetation_growth and leaf_growth_power. Two more declare source havu-m2024, filling
         leaf_area_index and biogen_co2, so the study in the label supplies a quarter of the assembly rather
-        than most of it. The irrigated qualifier is carried by two components that do declare it: records/surfaces/grass/helsinki--jarvi2014--drainage--grass-irrigated,
-        named "Grass, irrigated" and now traced to jarvi2011, and records/surfaces/grass/vancouver--jarvi2011--max-conductance,
+        than most of it. The irrigated qualifier is carried by two components that do declare it: records/surfaces/grass/generic--grimmond1991a--drainage--grass-irrigated,
+        named "Grass, irrigated" and sourced to grimmond1991a, and records/surfaces/grass/vancouver--jarvi2011--max-conductance,
         named "Irrigated Grass". records/surfaces/grass/helsinki--vargo2013--albedo is the only Helsinki
         grass albedo record in the database, so the albedo slot had no alternative. Its corrected name,
         "Grassland/herbaceous", makes no irrigation claim and is therefore neutral rather than contradictory
@@ -56,7 +56,7 @@ assessment:
       - component-surfaces-grass-generic-unreferenced-porosity
       - component-surfaces-grass-helsinki-havu-m2024-biogen-co2
       - component-surfaces-grass-se-england-ward2016-lai-power
-      - component-surfaces-grass-helsinki-jarvi2014-drainage-grass-irrigated
+      - component-surfaces-grass-generic-grimmond1991a-drainage-grass-irrigated
       - component-surfaces-grass-helsinki-jarvi2014-phenology
       - component-surfaces-grass-helsinki-jarvi2014-snow-lim
       - component-surfaces-grass-helsinki-vargo2013-albedo
@@ -94,7 +94,7 @@ assessment:
       - component-surfaces-grass-se-england-havu-m2024-lai
       - component-surfaces-grass-se-england-ward2016-emissivity
       - component-surfaces-grass-se-england-ward2016-water-storage
-      - component-surfaces-grass-helsinki-jarvi2014-drainage-grass-irrigated
+      - component-surfaces-grass-generic-grimmond1991a-drainage-grass-irrigated
       - component-surfaces-grass-helsinki-vargo2013-albedo
       - component-surfaces-grass-se-england-ward2016-lai-power
       note: The composite declares place helsinki. Three components carry that place, one site-scoped
@@ -129,7 +129,7 @@ assessment:
       - component-surfaces-grass-generic-unreferenced-porosity
       - component-surfaces-grass-helsinki-havu-m2024-biogen-co2
       - component-surfaces-grass-se-england-ward2016-lai-power
-      - component-surfaces-grass-helsinki-jarvi2014-drainage-grass-irrigated
+      - component-surfaces-grass-generic-grimmond1991a-drainage-grass-irrigated
       - component-surfaces-grass-helsinki-jarvi2014-phenology
       - component-surfaces-grass-helsinki-jarvi2014-snow-lim
       - component-surfaces-grass-helsinki-vargo2013-albedo
@@ -147,7 +147,7 @@ assessment:
       - component-surfaces-grass-generic-unreferenced-porosity
       - component-surfaces-grass-helsinki-havu-m2024-biogen-co2
       - component-surfaces-grass-se-england-ward2016-lai-power
-      - component-surfaces-grass-helsinki-jarvi2014-drainage-grass-irrigated
+      - component-surfaces-grass-generic-grimmond1991a-drainage-grass-irrigated
       - component-surfaces-grass-helsinki-jarvi2014-phenology
       - component-surfaces-grass-helsinki-jarvi2014-snow-lim
       - component-surfaces-grass-helsinki-vargo2013-albedo
@@ -192,12 +192,12 @@ assessment:
     note: Fills leaf_growth_power. The record declares target land_cover.grass, place se-england and representativeness
       site. It is named "Grass (SE England)", carries source jarvi2014 and declares lai.lai_type 1, matching
       the leaf_area_index component.
-  - id: component-surfaces-grass-helsinki-jarvi2014-drainage-grass-irrigated
-    record: records/surfaces/grass/helsinki--jarvi2014--drainage--grass-irrigated
+  - id: component-surfaces-grass-generic-grimmond1991a-drainage-grass-irrigated
+    record: records/surfaces/grass/generic--grimmond1991a--drainage--grass-irrigated
     role: component
-    note: Fills the drainage slot. The record declares target land_cover.grass, name "Grass, irrigated",
-      place generic, representativeness generic, source jarvi2011 and method literature. Its stable path
-      and origin retain the Helsinki migration identity.
+    note: Fills drainage. The record declares target land_cover.grass, name "Grass, irrigated", place
+      generic, representativeness generic, source grimmond1991a and method literature. It holds 10 and
+      3 with drainage equation 3, the power form.
   - id: component-surfaces-grass-helsinki-jarvi2014-phenology
     record: records/surfaces/grass/helsinki--jarvi2014--phenology
     role: component
@@ -257,16 +257,17 @@ assessment:
   scientific_note: 'The assembly is coherent as an irrigated Helsinki grass surface: max_vegetation_conductance
     takes the generic record named "Irrigated Grass" rather than the Helsinki record named simply "Grass",
     because the jarvi2011 pair is the only irrigation-differentiated conductance the database holds, and
-    that distinction is what the composite exists to carry. The generic jarvi2011 drainage record independently
-    preserves the same irrigation distinction. Snowpack limit is a generic Järvi literature default, while
-    water storage is a site-scoped Swindon import that needs a Helsinki composition rationale. The label
-    is looser than the assembly: only three of twelve components declare source jarvi2014, two more declare
-    havu-m2024, and the albedo slot takes the irrigation-neutral Vargo grassland class because it is the
-    only Helsinki-path grass albedo record there is. The ohm slot now takes the grass-specific "Short
-    grass [30]" set in all four positions, as six of the eight grass composites do, in place of the removed
-    code 200 vegetation average that included bare soil and water. The leaf-growth rates previously came
-    from the Havu et al. (2024) run files, with 0.002 and 0.0005; they are now the 0.001 and 0.0015 that
-    Järvi et al. (2014) set for Helsinki.'
-  evidence_revision: sha256:2c075b0f97db3f830d8b8f461433e54c1b6737667b1a5e39398b5f53ddc7b174
+    that distinction is what the composite exists to carry. The generic grimmond1991a drainage record
+    independently preserves the same irrigation distinction. It replaces the 10 and 0.013 that Järvi et
+    al. (2011, 2014) print; 0.013 is probably a misprint, as the record explains. Snowpack limit is a
+    generic Järvi literature default, while water storage is a site-scoped Swindon import that needs a
+    Helsinki composition rationale. The label is looser than the assembly: only three of twelve components
+    declare source jarvi2014, two more declare havu-m2024, and the albedo slot takes the irrigation-neutral
+    Vargo grassland class because it is the only Helsinki-path grass albedo record there is. The ohm slot
+    now takes the grass-specific "Short grass [30]" set in all four positions, as six of the eight grass
+    composites do, in place of the removed code 200 vegetation average that included bare soil and water.
+    The leaf-growth rates previously came from the Havu et al. (2024) run files, with 0.002 and 0.0005;
+    they are now the 0.001 and 0.0015 that Järvi et al. (2014) set for Helsinki.'
+  evidence_revision: sha256:5eb4cddc639fa874abcabe765773b66ccdf19a05203a9d821d1aa0df4427c6b9
 verification:
   attestations: []

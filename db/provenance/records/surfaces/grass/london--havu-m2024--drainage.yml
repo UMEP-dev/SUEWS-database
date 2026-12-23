@@ -1,17 +1,18 @@
 provenance_record: records/surfaces/grass/london--havu-m2024--drainage
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:69e6d1e8b45069dee97da41aaa90004596cda10b825b5cc6656da0b2eed0abe9
+record_revision: sha256:8b2b0b565c76dc68ecc1effbb7519f838bfc1e476f2d105e3b10a910e0d5029e
 dependency_revisions:
   sources:
-    havu-m2024: sha256:a25f04d6f232403d69a0ef9afd1e7ecd1709ce5fc697b7ea2c29675304cc5611
+    havu-m2024-data: sha256:d6b7854dbc4fbd25452c77d23e0da254bcc227da21a4bc1b1719bc05c641c124
     jarvi2011: sha256:c40522e721c027767eae1b9cd73748f954472b84ca83c411715958a70101f97f
   places:
     generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
-  records: {}
+  records:
+    records/surfaces/grass/london--jarvi2011--drainage: sha256:2e4030e0bec64221184c856dc7b97fab73896a1024fd7d8295cacebca23e570c
 assessment:
   status: agent_assessed
-  assessed_at: '2026-08-24T12:50:00Z'
+  assessed_at: '2026-12-23T21:27:50Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -22,7 +23,8 @@ assessment:
       conclusion: supported
       evidence_ids:
       - jarvi-table-2
-      note: Grass is the source surface category and avoids presenting later application cities as parameter origins.
+      note: Grass is the source surface category and avoids presenting later application cities as parameter
+        origins.
     target:
       conclusion: supported
       evidence_ids:
@@ -35,17 +37,19 @@ assessment:
       evidence_ids:
       - jarvi-table-2
       - havu-archive
-      note: Järvi et al. (2011) Table 2 gives grass storage 1.9 mm, D0 0.013 and b 1.71, with Eq. 18
-        defining the exponential drainage form. Havu's archived grass rows 860, 865, 8602 and 8652 carry
-        WetThreshold 1.9, DrainageEq 3, DrainageCoef1 0.013 and DrainageCoef2 1.71, exactly matching the
-        record.
+      note: Järvi et al. (2011) Table 2 gives grass storage 1.9 mm, D0 0.013 and b 1.71, with Eq. 18 defining
+        the exponential drainage form. Havu's archived grass rows 860, 865, 8602 and 8652 carry WetThreshold
+        1.9, DrainageEq 3, DrainageCoef1 0.013 and DrainageCoef2 1.71, exactly matching the record. Equation
+        3 is the power form and comes from the run files. Järvi et al. (2011, Eq. 18, p. 224) use the
+        exponential form for unirrigated vegetation, which is equation 2, so the pair stored here does
+        not follow the paper. No entry selects this record; the pair that follows the paper is records/surfaces/grass/london--jarvi2011--drainage.
     source:
       conclusion: supported
       evidence_ids:
       - jarvi-table-2
       - havu-archive
-      note: Järvi et al. (2011) is the parameter publication. The Havu archive is retained as compilation
-        evidence showing where the later configuration reused the tuple.
+      note: Järvi et al. (2011) is the parameter publication. Parameter-level provenance gives the run
+        files for the equation selector.
     place:
       conclusion: supported
       evidence_ids:
@@ -60,7 +64,8 @@ assessment:
       - jarvi-table-2
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/233
-      note: Generic reach reflects a literature parameter reused across cities rather than a city-wide determination.
+      note: Generic reach reflects a literature parameter reused across cities rather than a city-wide
+        determination.
     applicable_scale:
       conclusion: supported
       evidence_ids:
@@ -78,6 +83,8 @@ assessment:
       - havu-archive
       note: One grass drainage record holds the storage threshold, drainage equation selector and two
         coefficients that travel together in the archived SUEWS vegetation rows.
+      related_records:
+      - records/surfaces/grass/london--jarvi2011--drainage
   evidence:
   - id: jarvi-table-2
     source: jarvi2011
@@ -89,19 +96,25 @@ assessment:
       url: https://doi.org/10.1016/j.jhydrol.2011.10.001
       note: Gives grass storage Si 1.9 mm, maximum drainage rate D0 0.013 and coefficient b 1.71; Eq.
         18 on p. 224 defines the exponential drainage form for unirrigated vegetation.
+    parameter_paths:
+    - parameters.storage_drain_params.drain_coef_1
+    - parameters.storage_drain_params.drain_coef_2
+    - parameters.wet_threshold
   - id: havu-archive
-    source: havu-m2024
-    role: compilation
+    source: havu-m2024-data
+    role: parameter_source
     locators:
     - kind: dataset
       label: Input_rcp.zip/Input_rcp/SUEWS_Veg.txt, rows 860, 865, 8602 and 8652
       url: https://doi.org/10.5281/zenodo.10572180
       note: The Helsinki lawn and mixed-low-vegetation grass rows each carry WetThreshold 1.9, DrainageEq
         3, DrainageCoef1 0.013 and DrainageCoef2 1.71, demonstrating later configuration reuse.
-  scientific_note: 'Järvi et al. (2011) publishes the generic grass storage and drainage tuple, and Havu''s
-    archived input later reuses it in Helsinki configurations. The stable path and origin preserve migration
-    lineage; the active name and scope now describe the source evidence rather than later application cities.
-    No parameter value changed.'
-  evidence_revision: sha256:017747e249ea3c040a3bafac2defb14c801f6c0d3d53842adf96e99a4dcdfa0f
+    parameter_paths:
+    - parameters.storage_drain_params.drain_eq
+  scientific_note: Järvi et al. (2011) publishes the generic grass storage threshold and drainage coefficients,
+    and Havu's archived input later uses them with equation 3 in Helsinki configurations. The stable path
+    and origin preserve migration lineage; the active name and scope now describe the source evidence
+    rather than later application cities. No parameter value changed.
+  evidence_revision: sha256:0a8a16187588d2408169067718142998169a1ea88c7ad94595154614b5e1e343
 verification:
   attestations: []

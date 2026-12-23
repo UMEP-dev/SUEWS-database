@@ -7,7 +7,7 @@ dependency_revisions:
   places:
     helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
   records:
-    archetypes/surfaces/evetr/helsinki-finland--evergreen-street-trees-havu-et-al-2022: sha256:43ecfdbdd8fd56c6eccaae11fa83d583e72f0016e631d5ccbf38202b14fea15b
+    archetypes/surfaces/evetr/helsinki-finland--evergreen-street-trees-havu-et-al-2022: sha256:b13ccfa172ef79a8849cd2e29b45a313a5f7fb78c0964140f0c1edcba44415f5
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/evetr/generic--unreferenced--porosity: sha256:f39fa7f5617d2a49c5716789470db32b64c93e5c011d5001318910d9cef000fa
     records/surfaces/evetr/helsinki--havu-m2024--biogen-co2--evergreen-trees-street: sha256:8569731d017f27d91401e5a477ff7a156f6e136bce644f5f0e6a6fcc9d1100a7
@@ -22,7 +22,7 @@ dependency_revisions:
     records/surfaces/evetr/vancouver--jarvi2011--max-conductance: sha256:12cd9fe96f1d725b9187a1630d333cce27dddb8bf3836d84a8d334fb8196069e
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T16:06:58Z'
+  assessed_at: '2026-12-23T21:27:52Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -129,10 +129,9 @@ assessment:
         is complete. The porosity slot takes records/surfaces/evetr/generic--unreferenced--porosity, whose
         parameters block is empty and whose origin reads "Porisity only used for Deciduous Tree. This
         is a Dummy Variable", so that slot contributes no value by design rather than by omission. It
-        is the only one of the four Helsinki evergreen-tree composites not built on the Havu et al. drainage
-        and conductance rows, and although it shares its biogenic CO2 record with archetypes/surfaces/evetr/helsinki-finland--evergreen-street-trees-havu-et-al-2022
-        it differs from it in drainage, maximum conductance and degree-day thresholds, so it is not a
-        duplicate.
+        is the only one of the four Helsinki evergreen-tree composites not built on the Havu et al. conductance
+        row, and although it shares its biogenic CO2 record with archetypes/surfaces/evetr/helsinki-finland--evergreen-street-trees-havu-et-al-2022
+        it differs from it in maximum conductance and degree-day thresholds, so it is not a duplicate.
       related_records:
       - archetypes/surfaces/evetr/helsinki-finland--evergreen-street-trees-havu-et-al-2022
   evidence:
@@ -216,6 +215,6 @@ assessment:
     Swindon water-storage import still needs a composition rationale for a Helsinki city archetype. Both
     remaining questions are about selection, so they can be settled inside the composite without touching
     any record.'
-  evidence_revision: sha256:79f2041f5d7416e36b345aafef9868e3a07d9fc3a7d83ed42eaed08553c6a451
+  evidence_revision: sha256:4c94b0cb4b9fcc5854f737fdc7b2d5e4f7add9bc8cc5d0ac233758be5085cef7
 verification:
   attestations: []

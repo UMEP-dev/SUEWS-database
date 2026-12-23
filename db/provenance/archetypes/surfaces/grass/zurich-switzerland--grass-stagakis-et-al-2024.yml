@@ -1,7 +1,7 @@
 provenance_record: archetypes/surfaces/grass/zurich-switzerland--grass-stagakis-et-al-2024
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:4cd2e35a1194e242ca108bcead0dcfe8f4a2ef73dfa98e246afced980f6216e8
+record_revision: sha256:0fb348b11b9f624f03921df04e19ea6e6e87c681680eee2071cae06d13054dbc
 dependency_revisions:
   sources:
     stagakis-s2024: sha256:184d3eaffbf3877b3d5ca00f289ceffe7380cfd11b749de4eebf22aee5433f25
@@ -12,7 +12,7 @@ dependency_revisions:
     records/surfaces/grass/generic--unreferenced--porosity: sha256:4602e1781769cfe582816b1068d260a0157a49a45beb62be6767377eb3d60b0d
     records/surfaces/grass/helsinki--jarvi2014--snow-lim: sha256:a231ae2f6b10bcaa9796cd2c0c39dfb7d43f4565fcc79ddbde25358997bc19c5
     records/surfaces/grass/helsinki--vargo2013--albedo: sha256:86904115545a68179ef83dab377e9f0be0280cb9f0539ddd20524e89174c6f5a
-    records/surfaces/grass/london--havu-m2024--drainage: sha256:69e6d1e8b45069dee97da41aaa90004596cda10b825b5cc6656da0b2eed0abe9
+    records/surfaces/grass/london--jarvi2011--drainage: sha256:2e4030e0bec64221184c856dc7b97fab73896a1024fd7d8295cacebca23e570c
     records/surfaces/grass/se-england--ward2016--emissivity: sha256:b86e994e12bd5565a64fd94450a022eef8a9d2bf62fda52847be57bdc8a9796f
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
     records/surfaces/grass/zurich--ao2018--lai: sha256:446974f3fd26a7b144e9c849ce8cdeb9b0c36d15dd5bd48883aee28b1058c0a8
@@ -22,7 +22,7 @@ dependency_revisions:
     records/surfaces/grass/zurich--stagakis-s2024--phenology: sha256:b0a3acf9dc8ed86695b0d98e29a9d9328d9b6832bcff9b8edfea9b30643439e1
 assessment:
   status: agent_assessed
-  assessed_at: '2026-12-23T15:55:35Z'
+  assessed_at: '2026-12-23T21:27:51Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -55,7 +55,7 @@ assessment:
       - component-surfaces-grass-zurich-stagakis-s2024-phenology
       - component-surfaces-grass-helsinki-jarvi2014-snow-lim
       - component-surfaces-grass-helsinki-vargo2013-albedo
-      - component-surfaces-grass-london-havu-m2024-drainage
+      - component-surfaces-grass-london-jarvi2011-drainage
       - component-surfaces-grass-se-england-ward2016-emissivity
       - component-surfaces-grass-se-england-ward2016-water-storage
       - component-surfaces-grass-zurich-ao2018-lai
@@ -92,7 +92,7 @@ assessment:
       - component-surfaces-grass-zurich-stagakis-s2024-phenology
       - component-surfaces-grass-helsinki-jarvi2014-snow-lim
       - component-surfaces-grass-helsinki-vargo2013-albedo
-      - component-surfaces-grass-london-havu-m2024-drainage
+      - component-surfaces-grass-london-jarvi2011-drainage
       - component-surfaces-grass-se-england-ward2016-emissivity
       - component-surfaces-grass-se-england-ward2016-water-storage
       - component-surfaces-grass-zurich-ao2018-lai
@@ -107,11 +107,10 @@ assessment:
         snow_lim_patch declare place generic; and the ohm component carries no place field. The leaf-area
         component now cites Stagakis et al.'s exact SUEWS Lawn values for four Zurich parks, resolving
         its former mismatch between a Zurich place and a Shanghai source. The drainage component is a
-        generic grass parameter published by Järvi et al.; its Havu archive locator records later reuse
-        rather than a Zurich fit. The max-conductance record similarly retains Zurich only as application
-        lineage while its active Helsinki place follows the Havu fit. The vegetation_growth slot takes
-        records/surfaces/grass/zurich--stagakis-s2024--phenology, the four degree-day values that Stagakis
-        et al. (2025) print for SUEWS in Zurich (Supplement Table S3, Lawn column, p. 3).
+        generic grass parameter published by Järvi et al. The max-conductance record retains Zurich only
+        as application lineage while its active Helsinki place follows the Havu fit. The vegetation_growth
+        slot takes records/surfaces/grass/zurich--stagakis-s2024--phenology, the four degree-day values
+        that Stagakis et al. (2025) print for SUEWS in Zurich (Supplement Table S3, Lawn column, p. 3).
     representativeness:
       conclusion: supported
       evidence_ids:
@@ -137,7 +136,7 @@ assessment:
       - component-surfaces-grass-zurich-stagakis-s2024-phenology
       - component-surfaces-grass-helsinki-jarvi2014-snow-lim
       - component-surfaces-grass-helsinki-vargo2013-albedo
-      - component-surfaces-grass-london-havu-m2024-drainage
+      - component-surfaces-grass-london-jarvi2011-drainage
       - component-surfaces-grass-se-england-ward2016-emissivity
       - component-surfaces-grass-se-england-ward2016-water-storage
       - component-surfaces-grass-zurich-ao2018-lai
@@ -155,7 +154,7 @@ assessment:
       - component-surfaces-grass-zurich-stagakis-s2024-phenology
       - component-surfaces-grass-helsinki-jarvi2014-snow-lim
       - component-surfaces-grass-helsinki-vargo2013-albedo
-      - component-surfaces-grass-london-havu-m2024-drainage
+      - component-surfaces-grass-london-jarvi2011-drainage
       - component-surfaces-grass-se-england-ward2016-emissivity
       - component-surfaces-grass-se-england-ward2016-water-storage
       - component-surfaces-grass-zurich-ao2018-lai
@@ -202,11 +201,12 @@ assessment:
     role: component
     note: Fills the albedo slot. The record declares target land_cover.grass, name "Grassland/herbaceous",
       place generic, representativeness generic, source vargo2013 and method literature.
-  - id: component-surfaces-grass-london-havu-m2024-drainage
-    record: records/surfaces/grass/london--havu-m2024--drainage
+  - id: component-surfaces-grass-london-jarvi2011-drainage
+    record: records/surfaces/grass/london--jarvi2011--drainage
     role: component
-    note: Fills the drainage slot. The record is the generic, land-cover-scale Grass tuple published by
-      Järvi et al.; Havu's archive is retained as later compilation evidence.
+    note: Fills drainage. The record holds the generic grass values of Järvi et al. (2011), 0.013 and
+      1.71, with drainage equation 2, the exponential form that paper uses for unirrigated vegetation
+      (Eq. 18, p. 224). The slot previously took the same coefficients with equation 3, the power form.
   - id: component-surfaces-grass-se-england-ward2016-emissivity
     record: records/surfaces/grass/se-england--ward2016--emissivity
     role: component
@@ -269,6 +269,6 @@ assessment:
     is openly generic literature evidence rather than a Zurich observation. The composite now uses site
     representativeness because its biogenic CO2, LAI-power and phenology components are supported at the
     four studied park sites rather than city-wide.'
-  evidence_revision: sha256:4506dd6daa530676b558d8ded1a72f1db238a69a691b13b8ec6a6ad87bfa5ca5
+  evidence_revision: sha256:7dfe6a9cc3cc4b0df6b1cfc68d5894820ed2e28287b06feef193874f72c22046
 verification:
   attestations: []

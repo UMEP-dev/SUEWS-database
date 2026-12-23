@@ -1,7 +1,7 @@
 provenance_record: archetypes/surfaces/evetr/zurich-switzerland--evergreen-tree-stagakis-et-al-2024
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:1bd566afc26641ed808bca10743a0da05d99601ce947584d294030c11e337cb2
+record_revision: sha256:062ffd731506f827148258863f5796a859c04497f5e7245fb877d09138071635
 dependency_revisions:
   sources:
     stagakis-s2024: sha256:184d3eaffbf3877b3d5ca00f289ceffe7380cfd11b749de4eebf22aee5433f25
@@ -11,7 +11,7 @@ dependency_revisions:
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/evetr/generic--unreferenced--porosity: sha256:f39fa7f5617d2a49c5716789470db32b64c93e5c011d5001318910d9cef000fa
     records/surfaces/evetr/helsinki--jarvi2014--snow-lim: sha256:8d2ef843e57cc68d2fc0b47b5ccf70a0ff642625bf640322f49cc16498374140
-    records/surfaces/evetr/london--havu-m2024--drainage: sha256:5d971c9b24cc831208b16b2dd8f30ca05dd8dd42da6a5c8930fba899d1ec9d2b
+    records/surfaces/evetr/london--jarvi2011--drainage: sha256:fa50f1584a2e5f7624a500f1d6d30383bfec6f54eeac147de6ef4720862384ca
     records/surfaces/evetr/se-england--ward2016--albedo: sha256:fc1d092d48ddc163f7178ed91b49ae81c1b8524297d04860b1c5f993039527e8
     records/surfaces/evetr/se-england--ward2016--emissivity: sha256:ceb78079a770f2f28ad1e311cf345aba626ebc9fd6cb2f35e243d7e8b81c5920
     records/surfaces/evetr/se-england--ward2016--lai: sha256:f019e46fc8248467a69ff2b098ad0df20461be30f037d5aa85adf66bdb810f5c
@@ -22,7 +22,7 @@ dependency_revisions:
     records/surfaces/evetr/zurich--stagakis-s2024--phenology: sha256:919788bdf8e074da6633fb0f1d90fcc416d04a11d99b3e97338afae4a81dd2a6
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T15:55:35Z'
+  assessed_at: '2026-12-23T21:27:51Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -53,7 +53,7 @@ assessment:
       - component-surfaces-evetr-se-england-ward2016-water-storage
       - component-surfaces-evetr-se-england-ward2016-lai
       - component-surfaces-evetr-zurich-stagakis-s2024-lai-power
-      - component-surfaces-evetr-london-havu-m2024-drainage
+      - component-surfaces-evetr-london-jarvi2011-drainage
       - component-surfaces-evetr-zurich-stagakis-s2024-max-conductance
       - component-surfaces-evetr-generic-unreferenced-porosity
       - component-surfaces-evetr-zurich-stagakis-s2024-biogen-co2
@@ -82,7 +82,7 @@ assessment:
     place:
       conclusion: curation_required
       evidence_ids:
-      - component-surfaces-evetr-london-havu-m2024-drainage
+      - component-surfaces-evetr-london-jarvi2011-drainage
       - component-surfaces-evetr-se-england-ward2016-albedo
       - component-surfaces-evetr-se-england-ward2016-lai
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
@@ -104,7 +104,7 @@ assessment:
       - component-surfaces-evetr-se-england-ward2016-water-storage
       - component-surfaces-evetr-se-england-ward2016-lai
       - component-surfaces-evetr-zurich-stagakis-s2024-lai-power
-      - component-surfaces-evetr-london-havu-m2024-drainage
+      - component-surfaces-evetr-london-jarvi2011-drainage
       - component-surfaces-evetr-zurich-stagakis-s2024-max-conductance
       - component-surfaces-evetr-generic-unreferenced-porosity
       - component-surfaces-evetr-zurich-stagakis-s2024-biogen-co2
@@ -124,7 +124,7 @@ assessment:
       - component-surfaces-evetr-se-england-ward2016-water-storage
       - component-surfaces-evetr-se-england-ward2016-lai
       - component-surfaces-evetr-zurich-stagakis-s2024-lai-power
-      - component-surfaces-evetr-london-havu-m2024-drainage
+      - component-surfaces-evetr-london-jarvi2011-drainage
       - component-surfaces-evetr-zurich-stagakis-s2024-max-conductance
       - component-surfaces-evetr-generic-unreferenced-porosity
       - component-surfaces-evetr-zurich-stagakis-s2024-biogen-co2
@@ -140,7 +140,7 @@ assessment:
       - component-surfaces-evetr-se-england-ward2016-water-storage
       - component-surfaces-evetr-se-england-ward2016-lai
       - component-surfaces-evetr-zurich-stagakis-s2024-lai-power
-      - component-surfaces-evetr-london-havu-m2024-drainage
+      - component-surfaces-evetr-london-jarvi2011-drainage
       - component-surfaces-evetr-zurich-stagakis-s2024-max-conductance
       - component-surfaces-evetr-generic-unreferenced-porosity
       - component-surfaces-evetr-zurich-stagakis-s2024-biogen-co2
@@ -186,11 +186,12 @@ assessment:
       site and method literature. It is named "Evergreen Tree, LaiEq = 1", carries the exact Stagakis
       tuple with per-leaf Järvi and SUEWS-documentation provenance, and declares lai.lai_type 1, matching
       the leaf_area_index component.
-  - id: component-surfaces-evetr-london-havu-m2024-drainage
-    record: records/surfaces/evetr/london--havu-m2024--drainage
+  - id: component-surfaces-evetr-london-jarvi2011-drainage
+    record: records/surfaces/evetr/london--jarvi2011--drainage
     role: component
-    note: Fills drainage. The record is the generic, land-cover-scale EvergreenTree literature tuple compiled
-      by Järvi et al.; Havu's archive is retained as later application evidence.
+    note: Fills drainage. The record holds the generic evergreen-tree values of Järvi et al. (2011), 0.013
+      and 1.71, with drainage equation 2, the exponential form that paper uses for unirrigated vegetation
+      (Eq. 18, p. 224). The slot previously took the same coefficients with equation 3, the power form.
   - id: component-surfaces-evetr-zurich-stagakis-s2024-max-conductance
     record: records/surfaces/evetr/zurich--stagakis-s2024--max-conductance
     role: component
@@ -250,6 +251,6 @@ assessment:
     while the inherited archetype label reads 2024; any relabelling is left to a separately traced correction.
     The corrected biogen_co2 component has three values directly supported by Supplement Table S3 and
     three retained values whose provenance remains unresolved.'
-  evidence_revision: sha256:16da27f05a102ebd97219aa00f02535a17432f1951026fbd1ea91e727110e717
+  evidence_revision: sha256:3cb772619a18161231bf0f05ed05b7194b8834b2e2b08a8849ae29395e8e2a67
 verification:
   attestations: []
