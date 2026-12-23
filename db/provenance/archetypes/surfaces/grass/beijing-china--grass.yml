@@ -22,7 +22,7 @@ dependency_revisions:
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T21:17:48Z'
+  assessed_at: '2026-12-23T21:27:51Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -275,17 +275,16 @@ assessment:
     Beijing study ran: vegetation growth previously took the Helsinki degree-day thresholds, which are
     the base case that Zheng et al. (2023, Table 3, p. 4559) replaced. Drainage does not follow the study.
     Zheng et al. (2023, Supplement Table S4, p. 2, and the archived Veg code 993) use 10 and 0.013 for
-    irrigated grass, with 70 % of the grass irrigated. That 0.013 is probably a misprint carried over
-    from Järvi et al. (2011), as records/surfaces/grass/helsinki--jarvi2014--drainage--grass-irrigated
-    explains. The entry is also the default grass of four Asian regions, and the maintainer chose the
-    unirrigated set for it on 23 December 2026. The radiative and hydrological slots are mostly generic
-    literature inputs, with site-scoped water storage from Swindon; porosity uses the deliberately empty
-    assumed Dummy value adapter; snowpack limit is generic; and the ohm slot takes "Short grass [30]",
-    which declares source grimmond1991b and method fitted with no place or representativeness (retaining
-    unreferenced only in its stable path). Eleven components declare a place on their record while the
-    OHM component declares none. The site-scoped leaf_growth_power and vegetation_growth, mixed-site biogen_co2
-    and Swindon water-storage inputs inside this city-classed composite, together with the lai_type 1
-    vs 0 mismatch, require explicit composition curation.'
-  evidence_revision: sha256:92f39ab0eda735a4db18609680581f99611b06e29e972f9f5472fa7f1bdcc63a
+    grass, 70 % of which is irrigated. That 0.013 is probably a misprint carried over from Järvi et al.
+    (2011), as records/surfaces/grass/helsinki--jarvi2014--drainage--grass-irrigated explains. The entry
+    is also the default grass of four Asian regions, so it takes the unirrigated set. The radiative and
+    hydrological slots are mostly generic literature inputs, with site-scoped water storage from Swindon;
+    porosity uses the deliberately empty assumed Dummy value adapter; snowpack limit is generic; and the
+    ohm slot takes "Short grass [30]", which declares source grimmond1991b and method fitted with no place
+    or representativeness (retaining unreferenced only in its stable path). Eleven components declare
+    a place on their record while the OHM component declares none. The site-scoped leaf_growth_power and
+    vegetation_growth, mixed-site biogen_co2 and Swindon water-storage inputs inside this city-classed
+    composite, together with the lai_type 1 vs 0 mismatch, require explicit composition curation.'
+  evidence_revision: sha256:62310b72202f09f6c07764cc1b43020826fcc4b8d461006b8d95d7315b5e95a9
 verification:
   attestations: []

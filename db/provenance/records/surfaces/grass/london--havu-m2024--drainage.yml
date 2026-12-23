@@ -12,7 +12,7 @@ dependency_revisions:
     records/surfaces/grass/london--jarvi2011--drainage: sha256:2e4030e0bec64221184c856dc7b97fab73896a1024fd7d8295cacebca23e570c
 assessment:
   status: agent_assessed
-  assessed_at: '2026-12-23T21:17:47Z'
+  assessed_at: '2026-12-23T21:27:50Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -48,9 +48,8 @@ assessment:
       evidence_ids:
       - jarvi-table-2
       - havu-archive
-      note: Järvi et al. (2011) is the parameter publication. The Havu archive is retained as compilation
-        evidence showing where the later configuration reused the tuple. Parameter-level provenance gives
-        the run files for the equation selector.
+      note: Järvi et al. (2011) is the parameter publication. Parameter-level provenance gives the run
+        files for the equation selector.
     place:
       conclusion: supported
       evidence_ids:
@@ -112,10 +111,10 @@ assessment:
         3, DrainageCoef1 0.013 and DrainageCoef2 1.71, demonstrating later configuration reuse.
     parameter_paths:
     - parameters.storage_drain_params.drain_eq
-  scientific_note: Järvi et al. (2011) publishes the generic grass storage and drainage tuple, and Havu's
-    archived input later reuses it in Helsinki configurations. The stable path and origin preserve migration
-    lineage; the active name and scope now describe the source evidence rather than later application
-    cities. No parameter value changed.
-  evidence_revision: sha256:27e0621fd1beeabc59f1ffe4294aade34861941af544553588a741ef08b41ea9
+  scientific_note: Järvi et al. (2011) publishes the generic grass storage threshold and drainage coefficients,
+    and Havu's archived input later uses them with equation 3 in Helsinki configurations. The stable path
+    and origin preserve migration lineage; the active name and scope now describe the source evidence
+    rather than later application cities. No parameter value changed.
+  evidence_revision: sha256:0a8a16187588d2408169067718142998169a1ea88c7ad94595154614b5e1e343
 verification:
   attestations: []
