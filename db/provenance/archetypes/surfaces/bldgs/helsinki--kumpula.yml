@@ -20,7 +20,7 @@ dependency_revisions:
     records/surfaces/bldgs/helsinki--ward2016--water-storage: sha256:f316a03e797a28e8ef4065243a0b21994553806a901d2b8e9b6f00156d3b8e20
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T16:38:04Z'
+  assessed_at: '2026-12-23T16:54:31Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -120,6 +120,8 @@ assessment:
         (https://github.com/UMEP-dev/SUEWS-database/issues/1190) asks what should set them apart, and
         no source checked so far gives separate building values for the two sites. A maintainer has to
         decide whether both entries should stay.'
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/1190
   evidence:
   - id: component-surfaces-bldgs-generic-jarvi2011-albedo
     record: records/surfaces/bldgs/generic--jarvi2011--albedo
@@ -188,7 +190,9 @@ assessment:
       page: '406'
       url: https://doi.org/10.1002/qj.2659
       note: Reports that all three models overestimate outgoing short-wave radiation at Torni, which the
-        authors read as a surface albedo that is too high in the models.
+        authors read as a surface albedo that is too high in the models. At Kumpula, SUEWS underestimates
+        outgoing short-wave radiation in the daytime in winter and spring, and all three models simulate
+        it correctly in summer.
   scientific_note: 'Across six top-level slots (nine reference positions, six distinct component records),
     Kumpula carries a local Helsinki OHM anchor: records/ohm/helsinki--jarvi2014--buildings names a specific
     measurement site in its own name field, ''Roof (own for SMEAR III, Helsinki) [750]'' (canonical source
@@ -205,6 +209,6 @@ assessment:
     to the maintainers: how this entry and helsinki--city-centre should differ (issue 1190), and whether
     Kumpula should remain without a construction slot, which does not affect the exported values. This
     review does not revisit any component value.'
-  evidence_revision: sha256:129798163a4655babb411f65c54bce26d3689cb8ac8c4d656b2696a42b4c0634
+  evidence_revision: sha256:178e90e37137adf5d74f556c6871e7f5c68e1000e32653f7d9c2c75a4ae6abd3
 verification:
   attestations: []
