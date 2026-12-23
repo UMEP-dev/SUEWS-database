@@ -20,7 +20,7 @@ dependency_revisions:
     records/surfaces/bldgs/helsinki--ward2016--water-storage: sha256:f316a03e797a28e8ef4065243a0b21994553806a901d2b8e9b6f00156d3b8e20
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T16:54:31Z'
+  assessed_at: '2026-12-23T16:56:36Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -209,13 +209,13 @@ assessment:
     held the Central London value of 0.12. The four ohm slots correctly take one record because that record
     declares no season. archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood held
     an identical set until the albedo changed here, and still shares the other six records. The two Helsinki
-    building entries export the same surface values, which issue 1190 leaves open. Three further points
+    building entries export the same surface values, which issue 1190 leaves open. Two further points
     a later reader should not have to rediscover. records/ohm/helsinki--jarvi2014--buildings is a calculated
     mean of earlier roof records and therefore uses source unreferenced; its Järvi 2014 path remains a
     stable legacy identity rather than a source claim. The emissivity row declares source jarvi2011, while
-    the snowpack-limit row declares source jarvi2014. And this city-scale composite is the buildings default
-    for two region archetypes, western Europe and northern Europe, which stretches one Helsinki city centre
-    across a continent. This review does not revisit any component value.
-  evidence_revision: sha256:95101d6effd8d6589de1080515075086019314e096eb613265d781dad4bcba7a
+    the snowpack-limit row declares source jarvi2014. This entry was the buildings default of the Northern
+    Europe and Western Europe regions until its albedo changed; both now take archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood,
+    which keeps the earlier values. This review does not revisit any component value.
+  evidence_revision: sha256:fc1c1cdfa9d29a2130266917f221695f3f99fe630e70e4b047a2c1d65094ad20
 verification:
   attestations: []
