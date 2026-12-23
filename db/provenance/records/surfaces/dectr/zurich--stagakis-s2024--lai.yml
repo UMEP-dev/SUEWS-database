@@ -1,7 +1,7 @@
 provenance_record: records/surfaces/dectr/zurich--stagakis-s2024--lai
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:9d062c8dca220d61dabab8337a4de50dd9a09e444207f376e64709368a83e2a3
+record_revision: sha256:fd7087c634974c6b51165edc0aa4a9299f70376f40b1e6e066e43359f18dbf99
 dependency_revisions:
   sources:
     havu-m2024: sha256:a25f04d6f232403d69a0ef9afd1e7ecd1709ce5fc697b7ea2c29675304cc5611
@@ -35,21 +35,22 @@ assessment:
       conclusion: supported
       evidence_ids:
       - stagakis-table-s3
+      - stagakis-figure-b1
       - havu-table-b1
-      - jarvi2011-lai
       - suews2020a-laieq
-      note: Table S3 gives a leaf-off wintertime value of 0.66 and a full leaf-on summertime value of
+      note: 'Table S3 gives a leaf-off wintertime value of 0.66 and a full leaf-on summertime value of
         4.8 m2 m-2. Its reference column credits them to Havu et al. (2024), whose Table B.1 prints 4.8
-        for Street trees but a minimum of 1.0, so the origin of 0.66 is not traced further than Table
-        S3. The equation selector 1 is the one the matching lai-power record declares.
+        for Street trees but a minimum of 1.0, so the origin of 0.66 is not traced further than this study.
+        The study did run it: the SUEWS tree curve in its Fig. B1(a) stays near 0.66 in winter. The equation
+        selector 1 is the one the matching lai-power record declares.'
     source:
       conclusion: supported
       evidence_ids:
       - stagakis-table-s3
       - havu-table-b1
-      note: Stagakis et al. (2025) publish both bounds as the values they ran in Zurich and are the only
-        publication read here that prints 0.66 as a leaf-area minimum. Parameter-level provenance gives
-        the v2020a documentation for the equation selector, as the lai-power record does.
+      note: Stagakis et al. (2025) publish both bounds and are the source of the minimum. Parameter-level
+        provenance gives Havu et al. (2024) for the maximum, as Table S3 does, and the v2020a documentation
+        for the equation selector, as the lai-power record does.
     place:
       conclusion: supported
       evidence_ids:
@@ -83,7 +84,6 @@ assessment:
     role: parameter_source
     parameter_paths:
     - parameters.lai.lai_min
-    - parameters.lai.lai_max
     locators:
     - kind: supplementary
       label: Supplement Table S3, Parameters used by SUEWS model, Trees column
@@ -105,9 +105,20 @@ assessment:
       page: '2147'
       url: https://doi.org/10.5194/bg-22-2133-2025
       note: SUEWS overestimated tree leaf area outside mid-summer and underestimated the mid-summer peak.
+  - id: stagakis-figure-b1
+    source: stagakis-s2024
+    role: validation
+    locators:
+    - kind: figure
+      label: Fig. B1(a), modelled and observed tree leaf area index
+      page: '2156'
+      url: https://doi.org/10.5194/bg-22-2133-2025
+      note: The SUEWS curve stays near 0.66 through both winters shown.
   - id: havu-table-b1
     source: havu-m2024
-    role: validation
+    role: parameter_source
+    parameter_paths:
+    - parameters.lai.lai_max
     locators:
     - kind: table
       label: Appendix B, Table B.1, Site characteristics and used model parameters for Helsinki
@@ -141,15 +152,16 @@ assessment:
       url: https://suews.readthedocs.io/_/downloads/en/2020a/pdf/
       note: Defines LAIEq 1 as the Järvi et al. (2014) formulation, the one the matching lai-power record
         uses.
-  scientific_note: The leaf-area equation multiplies by a power of the previous day's leaf area, so Järvi
-    et al. (2011, p. 221) require a minimum above zero. 0.66 meets that. It is lower than the 1.0 that
-    Havu et al. (2024) and Järvi et al. (2011) print for deciduous trees; the difference is between studies
-    and is not resolved here.
-  assessed_at: '2026-12-23T20:11:01Z'
+  scientific_note: With equation 1 the leaf area of the previous day is raised to a negative power in
+    leaf-off, which has no value at zero. Järvi et al. (2011, p. 221) already asked for a minimum above
+    zero with the earlier form of the equation. 0.66 is lower than the 1.0 that Havu et al. (2024) and
+    Järvi et al. (2011) print for deciduous trees; the difference is between studies and is not resolved
+    here.
+  assessed_at: '2026-12-23T20:23:09Z'
   assessor:
     kind: agent
     name: provenance-audit
     version: '1.0'
-  evidence_revision: sha256:fbda987c89b760f18aea1f42899c7b3aef031fb8cc2c3485f16849e898a07197
+  evidence_revision: sha256:71f06b993e3300c525ca96007f3d3e738ed2ee64325416ebbfd916f09ae37fc3
 verification:
   attestations: []
