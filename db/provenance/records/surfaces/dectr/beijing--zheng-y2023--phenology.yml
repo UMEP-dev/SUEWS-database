@@ -1,0 +1,136 @@
+provenance_record: records/surfaces/dectr/beijing--zheng-y2023--phenology
+review_type: evidence
+provenance_format_version: '1.0'
+record_revision: sha256:1775be3884f3f220121a425d706ba4b55b465859cb297fb885495ef7fd1f5ccd
+dependency_revisions:
+  sources:
+    zheng-y2023: sha256:2f35517cafbe604358ba0d6b92d9c0d82ee1718b387d32aa0d35042f6dce82e0
+  places:
+    beijing: sha256:405773637c27f920f15983517ea2df18402e91477d64565508eae8aed32ba22a
+  records:
+    records/surfaces/dectr/beijing--zheng-y2023--lai-power: sha256:309d2e790f7ed2af64375b6be7d4766cacf4b3c8e4952c3acbd616e25ebf08de
+    records/surfaces/evetr/beijing--zheng-y2023--phenology: sha256:002a7fa744e6e6f1bde1bc51a693b3f949a58212400db071b77ee17ba4d18755
+    records/surfaces/grass/beijing--zheng-y2023--phenology: sha256:947c828f7c9bcaaf6c246704e44aebfd15c1164820223941baf08c6c95c91a7f
+assessment:
+  status: agent_assessed
+  method: fitted
+  findings:
+    name:
+      conclusion: supported
+      evidence_ids:
+      - zheng-parameter-publication
+      - zheng-model-archive
+      note: The name is the SUEWS surface class. Table 3 states that every vegetation type uses the same
+        LAI parameters within one case, and the archived Veg code 992 is the deciduous row that carries
+        them.
+    target:
+      conclusion: supported
+      evidence_ids:
+      - zheng-model-archive
+      note: Veg code 992 is the deciduous row of the modelled Beijing grid.
+    values:
+      conclusion: supported
+      evidence_ids:
+      - zheng-parameter-publication
+      - zheng-model-archive
+      note: Table 3 gives Tbase,GDD 5.7, Tbase,SDD 22, GDDfull 446 and SDDfull -1000 for the LAI and gs_LAI
+        cases, against 5, 10, 300 and -450 for the base case. The archived Veg row carries the same 5.7,
+        22, 446 and -1000.
+    source:
+      conclusion: supported
+      evidence_ids:
+      - zheng-parameter-publication
+      note: 'Zheng et al. is the parameter publication: Appendix A sets out the optimisation and Table
+        3 publishes the result.'
+    place:
+      conclusion: supported
+      evidence_ids:
+      - zheng-parameter-publication
+      note: The LAI series and the modelling domain are both in Beijing.
+    representativeness:
+      conclusion: supported
+      evidence_ids:
+      - zheng-parameter-publication
+      - zheng-domain
+      note: Site matches the fit to a 2011-2016 Landsat LAI series for one park near the IAP tower and
+        the 1 km model domain; the paper describes the LAI parameters as site-specific.
+    method:
+      conclusion: supported
+      evidence_ids:
+      - zheng-parameter-publication
+      note: Appendix A describes a covariance matrix adaptation evolution strategy fit of the LAI sub-model
+        to the satellite LAI series.
+    identity:
+      conclusion: supported
+      evidence_ids:
+      - zheng-parameter-publication
+      - zheng-model-archive
+      note: The three Beijing vegetation records hold the same four values because the source prescribes
+        one set for all vegetation types within a case, and the archived Veg rows 991, 992 and 993 repeat
+        it. The growth and senescence rates of the same fit are held in the matching lai-power record.
+      related_records:
+      - records/surfaces/evetr/beijing--zheng-y2023--phenology
+      - records/surfaces/grass/beijing--zheng-y2023--phenology
+      - records/surfaces/dectr/beijing--zheng-y2023--lai-power
+  evidence:
+  - id: zheng-parameter-publication
+    source: zheng-y2023
+    role: parameter_source
+    locators:
+    - kind: table
+      label: Table 3, LAI parameters for the base case and the LAI and gs_LAI cases
+      page: '4559'
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      states_values: true
+      note: Gives Tbase,GDD 5.7 degC, Tbase,SDD 22 degC, GDDfull 446 degC and SDDfull -1000 degC for the
+        LAI and gs_LAI cases, and states that all vegetation types share one set within a case.
+    - kind: section
+      label: Appendix A, Workflow of LAI parameters optimization
+      page: '4566'
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: Derives the parameters by CMA-ES from a 2011-2016 Landsat 7 ETM+ LAI series for a park near
+        the IAP tower.
+    - kind: section
+      label: Conclusion
+      page: '4566'
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: Describes the optimised LAI parameters as site-specific.
+    - kind: section
+      label: Sect. 4.5.1, model cases
+      page: '4558'
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: Defines the LAI and gs_LAI cases in which the optimised parameters are used.
+  - id: zheng-model-archive
+    source: zheng-y2023
+    role: compilation
+    locators:
+    - kind: dataset
+      label: ModelRuns/Input/SUEWS_Veg.txt, code 992, columns BaseT, BaseTe, GDDFull, SDDFull
+      url: https://doi.org/10.5281/zenodo.8012194
+      note: Carries 5.7, 22, 446 and -1000 for this surface.
+    - kind: dataset
+      label: ModelRuns/Input/SUEWS_SiteSelect.txt, Beijing grid 1 (2015 and 2016)
+      url: https://doi.org/10.5281/zenodo.8012194
+      note: Assigns Code_EveTr 991, Code_DecTr 992 and Code_Grass 993 to the modelled Beijing grid, so
+        those rows are the ones the published runs used.
+  - id: zheng-domain
+    source: zheng-y2023
+    role: compilation
+    locators:
+    - kind: section
+      label: Sect. 3, Study site and measurements
+      page: '4554'
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: The model domain is a 1 km circle around the IAP tower; no city-wide domain is modelled.
+  scientific_note: The four degree-day values belong to the same published fit as the growth and senescence
+    rates already held in the Beijing lai-power record, and the two sets are meant to be used together.
+    The fit uses one park's satellite LAI series, so the record is site-scoped. The identical evergreen,
+    deciduous and grass tuples are intentional.
+  assessed_at: '2026-12-23T15:31:40Z'
+  assessor:
+    kind: agent
+    name: provenance-audit
+    version: '1.0'
+  evidence_revision: sha256:337c0e07b0e33f23aff246adefa52c8da041871218042dc9bce1d6ac5e951713
+verification:
+  attestations: []

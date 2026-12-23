@@ -1,23 +1,23 @@
 provenance_record: archetypes/surfaces/bldgs/beijing--city-centre
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:a30ca7ecf4294366472547ebc0226fdd2fdc5930f856ade9c1c7e1072296835c
+record_revision: sha256:5955b4c95c3b2d961a9715e2f9ab0b2f6bab1e5258d4970f215e05593c425ded
 dependency_revisions:
-  sources: {}
+  sources:
+    zheng-y2023: sha256:2f35517cafbe604358ba0d6b92d9c0d82ee1718b387d32aa0d35042f6dce82e0
   places:
     beijing: sha256:405773637c27f920f15983517ea2df18402e91477d64565508eae8aed32ba22a
   records:
     archetypes/surfaces/bldgs/zurich--city-centre: sha256:04475648d5675dcd4516e9fb978748573c7f2440435dd40d38beb9bb4d2c6569
     records/ohm/beijing--zheng-y2023--buildings: sha256:4ebd7373c8e5b8c1c08b5786cc227396d9a6407253c7a0d76794e9a22b15fa2c
+    records/surfaces/bldgs/generic--jarvi2011--albedo: sha256:666e7ac95b1b705eb5afaf42b82eb71b31792972f858c01150612ca29073ffee
     records/surfaces/bldgs/helsinki--jarvi2011--drainage: sha256:8b1ea6eba8a0ade3232ce59438ad9b49d81e3a61b98fcd728602d8930315c094
     records/surfaces/bldgs/helsinki--jarvi2014--emissivity: sha256:91644f5e826604a06c9dfe9280a0d9469a2d33567ff34cae94b6367ae48b653b
     records/surfaces/bldgs/helsinki--jarvi2014--snow-lim: sha256:10b16a93fcc643f7aec6b41713d228b613570e462695eff1fc1362a799534f8b
     records/surfaces/bldgs/helsinki--ward2016--water-storage: sha256:f316a03e797a28e8ef4065243a0b21994553806a901d2b8e9b6f00156d3b8e20
-    records/surfaces/bldgs/shanghai--ao2016--albedo: sha256:c801beda0f1759df289c23fbf3252cfd0066e634033a756e7427e0b724f6b56a
-    records/surfaces/bldgs/shanghai--ao2016--emissivity: sha256:48ceb6512fb2a01a59c0e05dad02d9dbf1f5077ec3bce8f02f4d785de1af13ad
 assessment:
   status: curation_required
-  assessed_at: '2026-12-17T07:52:48Z'
+  assessed_at: '2026-12-23T15:31:40Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -25,80 +25,80 @@ assessment:
   method: assembled
   findings:
     name:
-      conclusion: supported
-      note: The name field of the composite reads 'City centre ', with a trailing space, its place field
-        reads beijing and its origin field Beijing, so together with the entry path archetypes/surfaces/bldgs/beijing--city-centre
-        the label identifies a Beijing city-centre building typology. The trailing space is cosmetic and
-        does not impair identification; it is shared with archetypes/surfaces/bldgs/helsinki--city-centre
-        and with no other buildings archetype.
+      conclusion: curation_required
+      note: 'The name field reads ''City centre '', with a trailing space that is cosmetic and shared
+        with archetypes/surfaces/bldgs/helsinki--city-centre. The entry path, place and origin identify
+        a Beijing building entry, but the traced source does not support the city-centre part: the values
+        are the building set of Zheng et al. (2023), whose study area is a 1 km circle around the IAP
+        tower in the 6th Ring Road area, where most impervious surfaces are residential buildings (Sect.
+        3, p. 4554). A maintainer should decide whether to rename the entry or keep the legacy name with
+        this limit stated.'
+      evidence_ids:
+      - zheng-building-inputs
     target:
       conclusion: supported
       evidence_ids:
-      - component-surfaces-bldgs-shanghai-ao2016-albedo
+      - component-surfaces-bldgs-generic-jarvi2011-albedo
       - component-surfaces-bldgs-helsinki-jarvi2014-emissivity
       - component-surfaces-bldgs-helsinki-ward2016-water-storage
       - component-surfaces-bldgs-helsinki-jarvi2011-drainage
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-beijing-zheng-y2023-buildings
-      note: 'The composite declares target land_cover.bldgs, which agrees with its position under
-        archetypes/surfaces/bldgs. Six top-level slots are populated (nine reference positions
-        across six distinct component records; no uses.construction slot is carried): the albedo,
-        emissivity, water_storage, drainage and snow_lim_patch slots each take a record declaring
-        target land_cover.bldgs, and the four ohm positions take a record declaring target
-        ohm_coefficients. records/ohm/beijing--zheng-y2023--buildings declares no season_label and
-        no wet or dry distinction, so filling summer_wet, summer_dry, winter_wet and winter_dry with
-        the one record is the only mapping its content supports. None of these records declares
-        attaches_to, which in this database appears only on the 477 records under records/profiles,
-        so slot compatibility is assessed from each component''s declared target and parameter keys
-        (ordinary surface components contribute their own parameter keys during fragment merging
-        rather than being mapped by slot name alone).'
+      note: 'The composite declares target land_cover.bldgs, which agrees with its position under archetypes/surfaces/bldgs.
+        Six top-level slots are populated (nine reference positions across six distinct component records;
+        no uses.construction slot is carried): the albedo, emissivity, water_storage, drainage and snow_lim_patch
+        slots each take a record declaring target land_cover.bldgs, and the four ohm positions take a
+        record declaring target ohm_coefficients. records/ohm/beijing--zheng-y2023--buildings declares
+        no season_label and no wet or dry distinction, so filling summer_wet, summer_dry, winter_wet and
+        winter_dry with the one record is the only mapping its content supports. None of these records
+        declares attaches_to, which in this database appears only on the 477 records under records/profiles,
+        so slot compatibility is assessed from each component''s declared target and parameter keys (ordinary
+        surface components contribute their own parameter keys during fragment merging rather than being
+        mapped by slot name alone).'
     values:
       conclusion: not_applicable
       note: The composite declares no parameters block, so it overrides no component value.
     source:
-      conclusion: not_applicable
-      note: The composite claims no composition source, and the repository records no published rationale
-        for assembling these particular records into a Beijing city centre. The sources of the components
-        belong to their own evidence assessments, not to this review.
+      conclusion: supported
+      note: The composite declares no source field, but Zheng et al. (2023) publish this building set
+        and archive it as one input row, so the selection has a published basis. The sources of the single
+        values belong to the components' own assessments.
+      evidence_ids:
+      - zheng-building-inputs
     place:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
-      - component-surfaces-bldgs-shanghai-ao2016-albedo
+      - component-surfaces-bldgs-generic-jarvi2011-albedo
       - component-surfaces-bldgs-helsinki-jarvi2014-emissivity
       - component-surfaces-bldgs-helsinki-ward2016-water-storage
       - component-surfaces-bldgs-helsinki-jarvi2011-drainage
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-beijing-zheng-y2023-buildings
-      related_records:
-      - records/surfaces/bldgs/shanghai--ao2016--emissivity
-      note: 'The composite claims place beijing. Two of the six distinct components are Chinese: the
-        Shanghai albedo (place shanghai) and the Beijing OHM record (place beijing). Emissivity,
-        water_storage, drainage and snow_lim_patch declare place generic. The legacy Central London
-        sample-run construction was removed per maintainer direction
-        (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932) because no
-        verified composition evidence connects that Central London configuration to this Beijing
-        archetype. The unused Shanghai emissivity companion and the cross-city Shanghai-to-Beijing
-        albedo transfer remain the place and selection questions requiring curation.'
+      - zheng-building-inputs
+      note: 'The composite claims place beijing. The OHM record carries place beijing and the other five
+        components are generic building-class values, so no component is borrowed from another city. Together
+        they are the building set that Zheng et al. ran for the area around the IAP tower in Beijing:
+        Supplement Table S4 and the archived NonVeg code 160 between them give the same albedo, emissivity,
+        storage, drainage, snowpack limit and OHM code. The Shanghai albedo that filled this slot before
+        was not part of that study.'
     representativeness:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
-      - component-surfaces-bldgs-shanghai-ao2016-albedo
+      - component-surfaces-bldgs-generic-jarvi2011-albedo
       - component-surfaces-bldgs-helsinki-jarvi2014-emissivity
       - component-surfaces-bldgs-helsinki-ward2016-water-storage
       - component-surfaces-bldgs-helsinki-jarvi2011-drainage
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-beijing-zheng-y2023-buildings
-      note: The composite is classed city. One of the six distinct components declares city (the Beijing OHM
-        record); four declare generic (emissivity, water_storage, drainage and snow_lim_patch); and one declares
-        site (the Shanghai CBD albedo). Extending that site value to a Beijing city composite remains an unsupported
-        extrapolation requiring curation.
+      note: The composite is classed city. The OHM record declares city and the other five components
+        declare generic, which is broader than the composite and creates no city over-claim.
     method:
       conclusion: supported
       note: An assembly of existing records into slots; the composite produces no value of its own.
     identity:
       conclusion: supported
       evidence_ids:
-      - component-surfaces-bldgs-shanghai-ao2016-albedo
+      - component-surfaces-bldgs-generic-jarvi2011-albedo
       - component-surfaces-bldgs-helsinki-jarvi2014-emissivity
       - component-surfaces-bldgs-helsinki-ward2016-water-storage
       - component-surfaces-bldgs-helsinki-jarvi2011-drainage
@@ -107,18 +107,18 @@ assessment:
       related_records:
       - archetypes/surfaces/bldgs/zurich--city-centre
       note: 'Six top-level slots are filled (nine reference positions across six distinct component records):
-        albedo, emissivity, water_storage, drainage, snow_lim_patch and the four ohm season and wetness positions,
-        which take one record apiece because records/ohm/beijing--zheng-y2023--buildings makes no season,
-        wet or dry distinction; no uses.construction slot is carried following #1198. No other archetype in
-        the repository carries an identical uses block. The nearest is archetypes/surfaces/bldgs/zurich--city-centre,
+        albedo, emissivity, water_storage, drainage, snow_lim_patch and the four ohm season and wetness
+        positions, which take one record apiece because records/ohm/beijing--zheng-y2023--buildings makes
+        no season, wet or dry distinction; no uses.construction slot is carried following #1198. No other
+        archetype in the repository carries an identical uses block. The nearest is archetypes/surfaces/bldgs/zurich--city-centre,
         which shares five of the six distinct components, including the Beijing OHM row, and differs only
-        in taking records/surfaces/bldgs/london--ward2016--albedo in place of the Shanghai row.'
+        in taking records/surfaces/bldgs/london--ward2016--albedo in place of the generic Järvi albedo.'
   evidence:
-  - id: component-surfaces-bldgs-shanghai-ao2016-albedo
-    record: records/surfaces/bldgs/shanghai--ao2016--albedo
+  - id: component-surfaces-bldgs-generic-jarvi2011-albedo
+    record: records/surfaces/bldgs/generic--jarvi2011--albedo
     role: component
-    note: Fills albedo. The record declares target land_cover.bldgs, name 'CBD roofs', place shanghai,
-      representativeness site, urban_setting central_business_district and source ao2016.
+    note: Fills albedo. The record declares target land_cover.bldgs, name Building, place generic, representativeness
+      generic, applicable_scale land_cover, source jarvi2011 and method literature.
   - id: component-surfaces-bldgs-helsinki-jarvi2014-emissivity
     record: records/surfaces/bldgs/helsinki--jarvi2014--emissivity
     role: component
@@ -127,9 +127,10 @@ assessment:
   - id: component-surfaces-bldgs-helsinki-ward2016-water-storage
     record: records/surfaces/bldgs/helsinki--ward2016--water-storage
     role: component
-    note: Fills water_storage. The stable Helsinki-path record declares target land_cover.bldgs, name Building,
-      place generic, representativeness generic, applicable_scale land_cover, source jarvi2011 and method literature.
-      Its Helsinki origin preserves migration/application lineage; the value is published as a generic Building parameter.
+    note: Fills water_storage. The stable Helsinki-path record declares target land_cover.bldgs, name
+      Building, place generic, representativeness generic, applicable_scale land_cover, source jarvi2011
+      and method literature. Its Helsinki origin preserves migration/application lineage; the value is
+      published as a generic Building parameter.
   - id: component-surfaces-bldgs-helsinki-jarvi2011-drainage
     record: records/surfaces/bldgs/helsinki--jarvi2011--drainage
     role: component
@@ -148,27 +149,48 @@ assessment:
     note: Fills the summer_wet, summer_dry, winter_wet and winter_dry ohm slots. The record declares target
       ohm_coefficients, name 'Original roof average ', place beijing, representativeness city, source
       unreferenced and method assumed, and carries no season_label.
+  - id: zheng-building-inputs
+    source: zheng-y2023
+    role: composition_source
+    locators:
+    - kind: table
+      label: Supplement Table S4, surface parameters, Bldgs column
+      page: '2'
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: Gives the building drainage parameters 10 and 3, albedo 0.15 and emissivity 0.95 used for
+        the Beijing runs. The caption credits the table to Kokkonen et al. (2019).
+    - kind: dataset
+      label: ModelRuns/Input/SUEWS_NonVeg.txt, code 160
+      url: https://doi.org/10.5281/zenodo.8012194
+      note: Carries albedo 0.15, emissivity 0.95, storage 0.25 mm, drainage equation 3 with 10 and 3,
+        snowpack limit 190 and OHM code 799 for buildings.
+    - kind: dataset
+      label: ModelRuns/Input/SUEWS_SiteSelect.txt, Beijing grid 1
+      url: https://doi.org/10.5281/zenodo.8012194
+      note: Assigns Code_Bldgs 160 to the modelled Beijing grid.
+    - kind: section
+      label: Sect. 3, Study site and measurements
+      page: '4554'
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: 'Describes the study area: a 1 km circle around the IAP tower, where most impervious surfaces
+        are residential buildings.'
   scientific_note: 'Across six top-level slots (nine reference positions, six distinct component records),
-    the assembly is structurally complete and every populated slot takes a record declared for it, so in form
-    the composition is sound. Its weakness is the provenance of place and scale. The composite claims a Beijing
-    city centre, yet only the albedo (from a site in a Shanghai central business district) and the OHM coefficients
-    (place beijing, canonical source unreferenced and method assumed) are Chinese. No composition source supports
-    transferring the site-scale Shanghai albedo to city-scale Beijing. Emissivity, snowpack_limit, water storage
-    and drainage are generic building-class or default rows (retaining Helsinki migration lineage in their stable
-    paths and origin). The legacy construction slot (records/constructions/uk--lindberg-f2020--central-london-sample-run,
+    the assembly is structurally complete and every populated slot takes a record declared for it. All
+    six carry the values that Zheng et al. (2023) used for buildings in Beijing (Supplement Table S4,
+    p. 2, and archived NonVeg code 160). The albedo was previously a Shanghai central business district
+    value of 0.18 from another study; it is now the generic 0.15 of Järvi et al. (2011), which is the
+    value in the Beijing table. Zheng et al. also ran a sensitivity test with adjusted albedos (Supplement
+    Table S5); that test is not the main configuration and is not used here. The label is a known limit:
+    the study area is a 1 km circle around the IAP tower, which the paper places in the 6th Ring Road
+    area and describes as mostly residential (Sect. 3, p. 4554), so ''City centre'' is a legacy name and
+    not a description of that area. The generic values carry no city detail of their own. The OHM record
+    keeps source unreferenced and method assumed, and its open scale question belongs to its own assessment.
+    The legacy construction slot (records/constructions/uk--lindberg-f2020--central-london-sample-run,
     retained as archived evidence) was removed per maintainer direction (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932)
-    because no verified composition evidence connects that Central London configuration to this Beijing archetype;
-    removing it leaves exported fragments unchanged because scripts/export_record.py excludes construction from
-    surface exports. Part of the remaining borrowing is forced: records/surfaces/bldgs/helsinki--jarvi2014--snow-lim
-    is the only buildings snowpack_limit record in the database, and no Chinese building water storage or drainage
-    row exists to choose instead. One part is not forced: records/surfaces/bldgs/shanghai--ao2016--emissivity
-    sits unused in the database, from the same study, site scale and Shanghai CBD setting as the albedo row
-    this composite already takes, while the emissivity slot takes a generic building-class row. The stakes run
-    wider than one archetype, because six region archetypes take this city-scale composite as their buildings
-    default, so one generic Järvi emissivity row, one generic Järvi snowpack default, generic water-storage
-    and drainage rows, and the site-scale Shanghai albedo are inherited across much of Asia, the Caribbean and
-    Oceania. A maintainer should settle the emissivity selection and the site-to-city albedo extrapolation.
-    This review does not revisit any component value.'
-  evidence_revision: sha256:f74a093775cd554c65129e3eae804ef4b0ba955cd9f4cf6bc09748a96a96e932
+    because no verified composition evidence connects that Central London configuration to this Beijing
+    archetype; scripts/export_record.py excludes construction from surface exports. Six region archetypes
+    take this composite as their buildings default, so the same generic set is inherited across much of
+    Asia, the Caribbean and Oceania. This review does not revisit any component value.'
+  evidence_revision: sha256:17c22f40ad16001a7c5d67b02c33071d641430d38e232a3d0b0853f76075b7a1
 verification:
   attestations: []

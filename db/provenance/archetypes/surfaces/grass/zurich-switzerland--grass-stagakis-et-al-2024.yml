@@ -21,7 +21,7 @@ dependency_revisions:
     records/surfaces/grass/zurich--stagakis-s2024--max-conductance: sha256:e63d8bccfa4cfef78d1a69f907a9af5aa1f3bf09a351866e0f64092b9877f6a4
 assessment:
   status: agent_assessed
-  assessed_at: '2026-08-25T15:42:23Z'
+  assessed_at: '2026-12-23T15:31:40Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -40,15 +40,14 @@ assessment:
         filling leaf_area_index, leaf_growth_power and biogen_co2. The max_vegetation_conductance record
         retains Zurich in its path and origin as application lineage, but its active place, source and
         method now follow the Helsinki/Havu fit. These four selected slots distinguish this entry from
-        its neighbours without claiming four independent Zurich determinations. One discrepancy is
-        worth recording without treating it as a composition
-        defect: db/sources.yml gives stagakis-s2024 the year 2025 and the doi 10.5194/bg-22-2133-2025,
-        while the composite''s label and the source key itself read 2024. Which year is right is a question
-        about the source registry, and AGENTS.md routes bibliographic corrections to db/sources.yml separately
-        from record and composite changes.'
+        its neighbours without claiming four independent Zurich determinations. One discrepancy is worth
+        recording without treating it as a composition defect: db/sources.yml gives stagakis-s2024 the
+        year 2025 and the doi 10.5194/bg-22-2133-2025, while the composite''s label and the source key
+        itself read 2024. Which year is right is a question about the source registry, and AGENTS.md routes
+        bibliographic corrections to db/sources.yml separately from record and composite changes.'
     target:
       conclusion: supported
-      evidence_ids: &id001
+      evidence_ids:
       - component-ohm-generic-unreferenced-grass
       - component-surfaces-grass-generic-unreferenced-porosity
       - component-surfaces-grass-helsinki-jarvi2014-phenology
@@ -82,18 +81,29 @@ assessment:
         none. Each component's own source belongs to that component's evidence assessment.
     place:
       conclusion: supported
-      evidence_ids: *id001
-      note: 'The composite declares place zurich, which db/places.yml gives as lat 47.37, lon 8.54, koppen
+      evidence_ids:
+      - component-ohm-generic-unreferenced-grass
+      - component-surfaces-grass-generic-unreferenced-porosity
+      - component-surfaces-grass-helsinki-jarvi2014-phenology
+      - component-surfaces-grass-helsinki-jarvi2014-snow-lim
+      - component-surfaces-grass-helsinki-vargo2013-albedo
+      - component-surfaces-grass-london-havu-m2024-drainage
+      - component-surfaces-grass-se-england-ward2016-emissivity
+      - component-surfaces-grass-se-england-ward2016-water-storage
+      - component-surfaces-grass-zurich-ao2018-lai
+      - component-surfaces-grass-zurich-stagakis-s2024-biogen-co2
+      - component-surfaces-grass-zurich-stagakis-s2024-lai-power
+      - component-surfaces-grass-zurich-stagakis-s2024-max-conductance
+      note: The composite declares place zurich, which db/places.yml gives as lat 47.37, lon 8.54, koppen
         Cfb. Three of the twelve components declare place zurich, filling leaf_area_index, leaf_growth_power
         and biogen_co2. Two declare place helsinki (koppen Dfb), filling max_vegetation_conductance and
-        vegetation_growth. Water_storage declares place se-england (koppen Cfb); emissivity, drainage,
-        albedo, porosity and snow_lim_patch declare place generic; and the ohm component carries
-        no place field. The leaf-area
-        component now cites Stagakis et al.''s exact SUEWS Lawn values for four Zurich parks, resolving
-        its former mismatch between a Zurich place and a Shanghai source. The drainage component is a
-        generic grass parameter published by Järvi et al.; its Havu archive locator records later reuse
-        rather than a Zurich fit. The max-conductance record similarly retains Zurich only as application
-        lineage while its active Helsinki place follows the Havu fit.'
+        vegetation_growth. Water_storage declares place swindon (koppen Cfb); emissivity, drainage, albedo,
+        porosity and snow_lim_patch declare place generic; and the ohm component carries no place field.
+        The leaf-area component now cites Stagakis et al.'s exact SUEWS Lawn values for four Zurich parks,
+        resolving its former mismatch between a Zurich place and a Shanghai source. The drainage component
+        is a generic grass parameter published by Järvi et al.; its Havu archive locator records later
+        reuse rather than a Zurich fit. The max-conductance record similarly retains Zurich only as application
+        lineage while its active Helsinki place follows the Havu fit.
     representativeness:
       conclusion: supported
       evidence_ids:
@@ -104,33 +114,55 @@ assessment:
       - component-surfaces-grass-se-england-ward2016-water-storage
       - component-surfaces-grass-helsinki-vargo2013-albedo
       - component-surfaces-grass-generic-unreferenced-porosity
-      note: >-
-        The composite declares representativeness site, matching its narrowest evidence-bearing
-        components: the biogenic CO2 and LAI-power tuples applied and evaluated at four Zurich park sites.
-        Other components declare city, regional or generic reach, while the OHM component carries no
-        representativeness.
-        The Helsinki/Havu conductance component is city evidence and therefore broader than the composite's
+      note: 'The composite declares representativeness site, matching its narrowest evidence-bearing components:
+        the biogenic CO2 and LAI-power tuples applied and evaluated at four Zurich park sites. Other components
+        declare city, regional or generic reach, while the OHM component carries no representativeness.
+        The Helsinki/Havu conductance component is city evidence and therefore broader than the composite''s
         site claim. The composite does not advertise a broader evidence reach than any component that
-        declares one.
+        declares one.'
     method:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-ohm-generic-unreferenced-grass
+      - component-surfaces-grass-generic-unreferenced-porosity
+      - component-surfaces-grass-helsinki-jarvi2014-phenology
+      - component-surfaces-grass-helsinki-jarvi2014-snow-lim
+      - component-surfaces-grass-helsinki-vargo2013-albedo
+      - component-surfaces-grass-london-havu-m2024-drainage
+      - component-surfaces-grass-se-england-ward2016-emissivity
+      - component-surfaces-grass-se-england-ward2016-water-storage
+      - component-surfaces-grass-zurich-ao2018-lai
+      - component-surfaces-grass-zurich-stagakis-s2024-biogen-co2
+      - component-surfaces-grass-zurich-stagakis-s2024-lai-power
+      - component-surfaces-grass-zurich-stagakis-s2024-max-conductance
       note: An assembly of twelve existing records into the twelve slots the vegetation archetypes use,
         and assembled is the method a composition sidecar takes. The composite produces no value of its
         own.
     identity:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-ohm-generic-unreferenced-grass
+      - component-surfaces-grass-generic-unreferenced-porosity
+      - component-surfaces-grass-helsinki-jarvi2014-phenology
+      - component-surfaces-grass-helsinki-jarvi2014-snow-lim
+      - component-surfaces-grass-helsinki-vargo2013-albedo
+      - component-surfaces-grass-london-havu-m2024-drainage
+      - component-surfaces-grass-se-england-ward2016-emissivity
+      - component-surfaces-grass-se-england-ward2016-water-storage
+      - component-surfaces-grass-zurich-ao2018-lai
+      - component-surfaces-grass-zurich-stagakis-s2024-biogen-co2
+      - component-surfaces-grass-zurich-stagakis-s2024-lai-power
+      - component-surfaces-grass-zurich-stagakis-s2024-max-conductance
       note: The uses block fills all twelve slots the vegetation archetypes use, namely albedo, emissivity,
         water_storage, leaf_area_index, leaf_growth_power, drainage, max_vegetation_conductance, porosity,
         biogen_co2, snow_lim_patch, vegetation_growth and ohm, which is the slot vocabulary every land_cover.grass,
         land_cover.dectr and land_cover.evetr archetype in the database uses, so no slot is missing. The
         ohm slot names one record in all four positions. This is the only Zurich grass composite in the
-        database and no other archetype repeats its uses block; the three nearest entries, archetypes/surfaces/grass/beijing-china--grass,
-        archetypes/surfaces/grass/helsinki-finland--grass-havu-et-al-2024 and archetypes/surfaces/grass/helsinki-finland--low-vegetation-havu-et-al-2024,
-        each differ from it in the leaf_area_index, leaf_growth_power, max_vegetation_conductance and
-        biogen_co2 slots. The Zurich study supplies evidence for three of those selections; max_vegetation_conductance
-        is the retained Zurich application instance of the Helsinki/Havu fit.
+        database and no other archetype repeats its uses block; the two nearest entries, archetypes/surfaces/grass/helsinki-finland--grass-havu-et-al-2024
+        and archetypes/surfaces/grass/helsinki-finland--low-vegetation-havu-et-al-2024, each differ from
+        it in the leaf_area_index, leaf_growth_power, max_vegetation_conductance and biogen_co2 slots.
+        The Zurich study supplies evidence for three of those selections; max_vegetation_conductance is
+        the retained Zurich application instance of the Helsinki/Havu fit.
   evidence:
   - id: component-ohm-generic-unreferenced-grass
     record: records/ohm/generic--unreferenced--grass
@@ -142,8 +174,8 @@ assessment:
     record: records/surfaces/grass/generic--unreferenced--porosity
     role: component
     note: Fills the porosity slot structurally. The assumed, unreferenced "Dummy value" adapter has an
-      empty parameters mapping and only preserved legacy -999 sentinels, so it contributes no active
-      parameter and makes no literature-value claim.
+      empty parameters mapping and only preserved legacy -999 sentinels, so it contributes no active parameter
+      and makes no literature-value claim.
   - id: component-surfaces-grass-helsinki-jarvi2014-phenology
     record: records/surfaces/grass/helsinki--jarvi2014--phenology
     role: component
@@ -174,8 +206,8 @@ assessment:
     record: records/surfaces/grass/se-england--ward2016--water-storage
     role: component
     note: Fills the water_storage slot. The stable path retains SE England migration lineage, while the
-      record declares target land_cover.grass, name "Grass", place swindon, representativeness site,
-      source ward2018 and method literature.
+      record declares target land_cover.grass, name "Grass", place swindon, representativeness site, source
+      ward2018 and method literature.
   - id: component-surfaces-grass-zurich-ao2018-lai
     record: records/surfaces/grass/zurich--ao2018--lai
     role: component
@@ -186,37 +218,36 @@ assessment:
     record: records/surfaces/grass/zurich--stagakis-s2024--biogen-co2
     role: component
     note: Fills the biogen_co2 slot. The record declares target land_cover.grass, name "Grass", place
-      zurich, representativeness site, source stagakis-s2024 and method literature. Its field-level
-      provenance preserves Bellucco's Helsinki fit for alpha and theta and Järvi's Southern Finland
-      chamber evidence for the minimum-respiration floor.
+      zurich, representativeness site, source stagakis-s2024 and method literature. Its field-level provenance
+      preserves Bellucco's Helsinki fit for alpha and theta and Järvi's Southern Finland chamber evidence
+      for the minimum-respiration floor.
   - id: component-surfaces-grass-zurich-stagakis-s2024-lai-power
     record: records/surfaces/grass/zurich--stagakis-s2024--lai-power
     role: component
     note: Fills the leaf_growth_power slot. The literature record declares target land_cover.grass, name
-      "Grass, LaiEq = 1", place zurich, representativeness site and source stagakis-s2024. Supplement Table
-      S3 publishes the exact mixed Lawn tuple; field-level provenance traces three inherited leaves to
-      Järvi et al. and retains Stagakis for the modified senescence_sdd leaf.
+      "Grass, LaiEq = 1", place zurich, representativeness site and source stagakis-s2024. Supplement
+      Table S3 publishes the exact mixed Lawn tuple; field-level provenance traces three inherited leaves
+      to Järvi et al. and retains Stagakis for the modified senescence_sdd leaf.
   - id: component-surfaces-grass-zurich-stagakis-s2024-max-conductance
     record: records/surfaces/grass/zurich--stagakis-s2024--max-conductance
     role: component
     note: Fills the max_vegetation_conductance slot. The record declares target land_cover.grass, name
       "Grass", place helsinki, representativeness city, source havu-m2024 and method fitted. Its path
       and Zurich origin preserve later application lineage rather than an independent Zurich determination.
-  scientific_note: 'Three of the twelve components declare place zurich and cite stagakis-s2024 for
-    leaf area index, leaf-growth power and the directly stated parts of the biogenic CO2 configuration;
-    the LAI-power record separately preserves Järvi provenance for its inherited leaves, and the biogenic
+  scientific_note: 'Three of the twelve components declare place zurich and cite stagakis-s2024 for leaf
+    area index, leaf-growth power and the directly stated parts of the biogenic CO2 configuration; the
+    LAI-power record separately preserves Järvi provenance for its inherited leaves, and the biogenic
     record preserves Bellucco and Järvi field provenance. The maximum-conductance component retains Zurich
-    in its path and origin but is now explicitly the fitted Helsinki/Havu value.
-    Together these four selected records distinguish the entry from its neighbours without claiming four
-    local determinations. The rest are transparent transfers: generic literature albedo, emissivity and
-    drainage and snowpack limit, a generic dummy porosity adapter, water storage from SE England and
-    phenology from Helsinki,
-    and the ohm coefficients from the unreferenced "Short grass [30]" set. Two observations belong to
-    other reviews rather than this one. db/sources.yml gives stagakis-s2024 the year 2025 while the label
-    and the source key read 2024, which is a source registry matter. The drainage component is openly generic
-    literature evidence rather than a Zurich observation. The composite now uses site representativeness
-    because its biogenic CO2 and LAI-power components are supported at the four studied park sites rather
-    than city-wide.'
-  evidence_revision: sha256:a87bb21ed01d01f01abf9bb33fc8ae2edc060c2061ca681dd8446474874215f6
+    in its path and origin but is now explicitly the fitted Helsinki/Havu value. Together these four selected
+    records distinguish the entry from its neighbours without claiming four local determinations. The
+    rest are transparent transfers: generic literature albedo, emissivity and drainage and snowpack limit,
+    a generic dummy porosity adapter, water storage from Swindon and phenology from Helsinki, and the
+    ohm coefficients from the unreferenced "Short grass [30]" set. Two observations belong to other reviews
+    rather than this one. db/sources.yml gives stagakis-s2024 the year 2025 while the label and the source
+    key read 2024, which is a source registry matter. The drainage component is openly generic literature
+    evidence rather than a Zurich observation. The composite now uses site representativeness because
+    its biogenic CO2 and LAI-power components are supported at the four studied park sites rather than
+    city-wide.'
+  evidence_revision: sha256:3684c957605ccb5e2f12127a0e9091c6063bb3787df1db7c28b0bd659dd05921
 verification:
   attestations: []

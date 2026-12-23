@@ -21,7 +21,7 @@ dependency_revisions:
     records/surfaces/evetr/zurich--stagakis-s2024--max-conductance: sha256:a3d5d5f3a9d46d81e6972ca52df735c95747056e6093d96e7ac3765b04452e64
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T23:40:00Z'
+  assessed_at: '2026-12-23T15:31:41Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -84,9 +84,8 @@ assessment:
       note: Two distinctive slots take Zurich rows (leaf_growth_power and biogen_co2). Seven components
         are generic (albedo, emissivity, leaf area index retained at its stable SE England path, drainage,
         max_vegetation_conductance, porosity and snow limit), and water storage is a site-scoped Swindon
-        value. No Zurich evergreen-tree phenology record exists; all eight evergreen-tree archetypes select
-        the Helsinki row rather than the unused SE England Ward et al. (2016) row. Moving the Swindon site
-        result into a Zurich city archetype needs an explicit composition decision.
+        value. No Zurich evergreen-tree phenology record exists; this archetype selects the Helsinki row.
+        Moving the Swindon site result into a Zurich city archetype needs an explicit composition decision.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -221,14 +220,14 @@ assessment:
   scientific_note: 'The composite takes Zurich rows for leaf_growth_power and biogen_co2 and a Helsinki
     city row where no Zurich phenology record exists; albedo, emissivity, leaf area index (retained at
     its stable SE England path), drainage, maximum conductance (retained at its stable Zurich path), porosity
-    and snow limit are generic, and water storage is a site-scoped Swindon input. The corrected Zurich leaf-growth-power
-    component is also site-scoped to four parks. Both site-to-city transfers need explicit curation. The
-    two LAI components agree on lai_type 1, the slot set is complete, and the single unlabelled coefficient
-    record across all four OHM positions is consistent with a record that declares no season. A separate
-    label-year discrepancy remains: db/sources.yml correctly records publication year 2025 for stagakis-s2024,
-    while the inherited archetype label reads 2024; any relabelling is left to a separately traced correction.
-    The corrected biogen_co2 component has three values directly supported by Supplement Table S3 and
-    three retained values whose provenance remains unresolved.'
-  evidence_revision: sha256:89ddf88e6ce7caa8820f02b58cb6907ff7cd779de1f2c17a9b68f69080988b0c
+    and snow limit are generic, and water storage is a site-scoped Swindon input. The corrected Zurich
+    leaf-growth-power component is also site-scoped to four parks. Both site-to-city transfers need explicit
+    curation. The two LAI components agree on lai_type 1, the slot set is complete, and the single unlabelled
+    coefficient record across all four OHM positions is consistent with a record that declares no season.
+    A separate label-year discrepancy remains: db/sources.yml correctly records publication year 2025
+    for stagakis-s2024, while the inherited archetype label reads 2024; any relabelling is left to a separately
+    traced correction. The corrected biogen_co2 component has three values directly supported by Supplement
+    Table S3 and three retained values whose provenance remains unresolved.'
+  evidence_revision: sha256:4179df9463160dc47cff1afd03056b91e33f7c94f700c517d5789e69d0018a31
 verification:
   attestations: []

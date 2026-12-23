@@ -17,7 +17,7 @@ dependency_revisions:
     records/surfaces/bldgs/london--ward2016--albedo: sha256:c8672d5e57524679e92d314ed210df6db2f43822e3669d986cf634d584a61df1
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T01:20:00Z'
+  assessed_at: '2026-12-23T15:31:40Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -59,7 +59,7 @@ assessment:
         for assembling these particular records into a Helsinki city centre. The sources of the components
         belong to their own evidence assessments, not to this review.
     place:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids:
       - component-surfaces-bldgs-london-ward2016-albedo
       - component-surfaces-bldgs-helsinki-jarvi2014-emissivity
@@ -68,9 +68,11 @@ assessment:
       - component-constructions-gothenburg-bjork2002-traditional-stone-neighbourhood
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-helsinki-jarvi2014-buildings
-      note: The composite claims place helsinki. One component is a Helsinki row, OHM. Emissivity, water storage,
-        drainage and snow_lim_patch are generic. Albedo declares place london and construction
-        place gothenburg; both transfers remain forced by the available record set.
+      note: The composite claims place helsinki. One component is a Helsinki row, OHM. Emissivity, water
+        storage, drainage and snow_lim_patch are generic. Albedo declares place london and construction
+        place gothenburg; the construction transfer remains forced by the available record set, while
+        the albedo transfer no longer is, because the generic Building albedo of Järvi et al. (2011) is
+        now on file.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -81,8 +83,8 @@ assessment:
       - component-constructions-gothenburg-bjork2002-traditional-stone-neighbourhood
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-helsinki-jarvi2014-buildings
-      note: The composite is classed city. Construction and OHM declare city; emissivity, water storage, drainage
-        and snow_lim_patch declare generic; and the Central London albedo declares site. The
+      note: The composite is classed city. Construction and OHM declare city; emissivity, water storage,
+        drainage and snow_lim_patch declare generic; and the Central London albedo declares site. The
         site-scale albedo is narrower than the city reach claimed by the composite. The OHM record is
         classed city but its name still identifies one measurement site, a question for that record's
         evidence assessment.
@@ -124,9 +126,10 @@ assessment:
   - id: component-surfaces-bldgs-helsinki-ward2016-water-storage
     record: records/surfaces/bldgs/helsinki--ward2016--water-storage
     role: component
-    note: Fills water_storage. The stable Helsinki-path record declares target land_cover.bldgs, name Building,
-      place generic, representativeness generic, applicable_scale land_cover, source jarvi2011 and method literature.
-      Its Helsinki origin preserves migration/application lineage; the value is published as a generic Building parameter.
+    note: Fills water_storage. The stable Helsinki-path record declares target land_cover.bldgs, name
+      Building, place generic, representativeness generic, applicable_scale land_cover, source jarvi2011
+      and method literature. Its Helsinki origin preserves migration/application lineage; the value is
+      published as a generic Building parameter.
   - id: component-surfaces-bldgs-helsinki-jarvi2011-drainage
     record: records/surfaces/bldgs/helsinki--jarvi2011--drainage
     role: component
@@ -152,23 +155,24 @@ assessment:
     note: Fills the summer_wet, summer_dry, winter_wet and winter_dry ohm slots. The record declares target
       ohm_coefficients, name 'Roof (own for SMEAR III, Helsinki) [750]', place helsinki, representativeness
       city, source unreferenced and method calculated, and carries no season_label.
-  scientific_note: 'On selection this composite is the strongest of the buildings family. One of its seven components is a Helsinki row, OHM; emissivity, water storage, drainage and
-    snowpack_limit are generic; albedo and construction are the two place transfers. Those transfers are forced rather than careless: the
-    database holds no Finnish buildings albedo record and no Finnish construction record, so a Central
-    London albedo and a Gothenburg masonry perimeter block are the closest available stand-ins, and both
-    are declared plainly in the components. Two components are city, four are generic and the London
-    albedo is site evidence, so the site albedo is stretched beyond the city reach claimed by the composite.
-    The four ohm slots correctly take one record
-    because that record declares no
-    season. What also needs a maintainer is identity. archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
+  scientific_note: On selection this composite is the strongest of the buildings family. One of its seven
+    components is a Helsinki row, OHM; emissivity, water storage, drainage and snowpack_limit are generic;
+    albedo and construction are the two place transfers. The database holds no Finnish construction record,
+    so a Gothenburg masonry perimeter block is the closest available stand-in. It holds no Finnish buildings
+    albedo either, but the generic Building albedo of Järvi et al. (2011), from the table that already
+    fills other slots here, is now on file, so the Central London albedo should be reconsidered. Both
+    transfers are declared plainly in the components. Two components are city, four are generic and the
+    London albedo is site evidence, so the site albedo is stretched beyond the city reach claimed by the
+    composite. The four ohm slots correctly take one record because that record declares no season. What
+    also needs a maintainer is identity. archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
     holds an identical uses block, so the same seven records are published as both a Helsinki city typology
     and a Sweden-wide regional one, and either one of those two claims is wrong or the two entries must
     be reconciled. Two further points a later reader should not have to rediscover. records/ohm/helsinki--jarvi2014--buildings
     is a calculated mean of earlier roof records and therefore uses source unreferenced; its Järvi 2014
-    path remains a stable legacy identity rather than a source claim. The emissivity row declares source jarvi2011, while the snowpack-limit
-    row declares source jarvi2014. And this city-scale composite
-    is the buildings default for two region archetypes, western Europe and northern Europe, which stretches
-    one Helsinki city centre across a continent. This review does not revisit any component value.'
-  evidence_revision: sha256:57eb0582eafe93856dae50528bb7589c5a51ecdd41a1d79b704a9cfdd95b9040
+    path remains a stable legacy identity rather than a source claim. The emissivity row declares source
+    jarvi2011, while the snowpack-limit row declares source jarvi2014. And this city-scale composite is
+    the buildings default for two region archetypes, western Europe and northern Europe, which stretches
+    one Helsinki city centre across a continent. This review does not revisit any component value.
+  evidence_revision: sha256:417d30a0fd37f4612098e6e9d7dcb68b6a174b82363168fc287e63151e73ebb4
 verification:
   attestations: []
