@@ -25,7 +25,7 @@ dependency_revisions:
     records/surfaces/dectr/zurich--jarvi2011--lai--deciduous-tree-sample-data-c: sha256:8f77086793cbc5ac6fd0ad512f392306d90ac4c51cc088a9667c93bdbde66f57
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T16:06:58Z'
+  assessed_at: '2026-12-23T16:33:35Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -115,10 +115,12 @@ assessment:
       note: 'Twelve distinct records fill the fifteen slot positions the deciduous-tree composites use,
         and every one of those slots is filled. The composite is distinct from its siblings, but only
         just: it shares ten of its twelve component paths with the street-trees composite and differs
-        from it in the leaf_area_index and vegetation_growth slots, so the park-versus-street distinction
-        rests on those two records. It differs from the forest-trees composite in three components. scripts/export_record.py
-        also recognises a water_state slot and db/records/surfaces/dectr holds records/surfaces/dectr/se-england--ward2016--water-state,
-        which no deciduous-tree composite references.'
+        from it in the leaf_area_index and vegetation_growth slots, so those two records carry the difference.
+        The thresholds differ because the two entries follow different studies: the 2024 run files give
+        park and street trees the same thresholds. It differs from the forest-trees composite in three
+        components. scripts/export_record.py also recognises a water_state slot and db/records/surfaces/dectr
+        holds records/surfaces/dectr/se-england--ward2016--water-state, which no deciduous-tree composite
+        references.'
       related_records:
       - archetypes/surfaces/dectr/helsinki-finland--deciduous-street-trees-havu-et-al-2022
       - archetypes/surfaces/dectr/helsinki-finland--deciduous-forest-trees-havu-et-al-2024
@@ -222,6 +224,6 @@ assessment:
     the archived Zurich sample is the intended park leaf area index and, if it is, record why. The site-scoped
     Swindon water-storage import needs the same kind of explicit rationale. The components' values remain
     subject to their own evidence assessments; this review does not revisit them.
-  evidence_revision: sha256:8113b82f0c6cbd4699ecb4d7d71d81b51014f9abd0f93b396813184182981e8f
+  evidence_revision: sha256:c79199c566669030ac872cd6d52b2bc84530ef2794c55b82bf7b7e8559d9ee8a
 verification:
   attestations: []

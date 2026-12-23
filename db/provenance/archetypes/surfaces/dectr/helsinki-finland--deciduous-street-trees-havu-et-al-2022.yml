@@ -26,7 +26,7 @@ dependency_revisions:
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T16:06:58Z'
+  assessed_at: '2026-12-23T16:33:35Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -40,6 +40,7 @@ assessment:
       - component-surfaces-dectr-helsinki-havu-m2024-lai-power
       - component-surfaces-dectr-helsinki-havu-m2024-max-conductance-dec-tree
       - havu-2022-run-inputs
+      - havu-2022-table-2
       note: 'Two things in the label do not match what the composite assembles. First, the label reads
         "Deciduous Street trees, Havu et al. 2022", and while db/sources.yml registers havu2022 (doi 10.5194/bg-19-2121-2022)
         alongside havu-m2024 (doi 10.1016/j.ufug.2024.128261) and havu-m2024-data, all three Havu components
@@ -54,7 +55,9 @@ assessment:
         swap, and a maintainer should confirm or correct it. The archived inputs of the 2022 study show
         which components follow it: the degree-day thresholds match its run files, while the senescence
         and growth rates (0.0005 and 0.002, against 0.0015 and 0.001) and the biogenic CO2 set do not.
-        Its Tilia row equals the record named "Deciduous trees - street".'
+        Its Tilia row equals the record named "Deciduous trees - street". The maximum leaf area index
+        differs too: 5.5 here, against 4.8 in the run files and in Table 2 of the article (p. 2127). The
+        maximum conductance, 3.1, is the Tilia value of that table; the Alnus site has 8.7.'
       related_records:
       - records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-street
       - archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014
@@ -207,13 +210,23 @@ assessment:
         and Alnus runs
       url: https://doi.org/10.5281/zenodo.5870101
       note: Gives BaseT 5, BaseTe 10, GDDFull 300 and SDDFull -450, growth rates 0.04 and 0.001 and senescence
-        rates -1.5 and 0.0015.
+        rates -1.5 and 0.0015, with a maximum leaf area index of 4.8.
     - kind: dataset
       label: Zenodo Havu2022_dataset.zip, Article/ModelRuns/SUEWS/Tilia/Input/SUEWS_BiogenCO2.txt, code
         26
       url: https://doi.org/10.5281/zenodo.5870101
       note: Gives alpha 0.031, beta 8.3463, theta 0.723, resp_a 0.78, resp_b 0.08 and minimum respiration
         0.6 for the Tilia street trees.
+  - id: havu-2022-table-2
+    source: havu2022
+    role: composition_source
+    locators:
+    - kind: table
+      label: Table 2, parameters of the studied street trees
+      page: '2127'
+      url: https://doi.org/10.5194/bg-19-2121-2022
+      note: Gives a maximum leaf area index of 4.80 for both sites, and a maximum conductance of 3.1 for
+        Tilia and 8.7 for Alnus.
   scientific_note: 'The assembly itself is sound: a Helsinki phenology record and a generic Järvi snowpack
     default for the climate-conditioned slots, a consistent LAI equation across the two LAI slots, explicit
     site-scoped Swindon water storage, generic literature defaults for leaf area index, emissivity and
@@ -232,6 +245,6 @@ assessment:
     to their own evidence assessments; this review does not revisit them. The 2022 run files keep the
     senescence base temperature at 10 degC, which is the value held here, so this composite does not take
     the 15 degC set of the 2024 study that the forest and park composites take.'
-  evidence_revision: sha256:44105c6cce046690dc9ca35a67197225b26af385a70c9d600fc31e5dee35bc81
+  evidence_revision: sha256:9fa58b83400cdaa4facb42d018e6450b089e9c0c11018653c9a037e47147c419
 verification:
   attestations: []
