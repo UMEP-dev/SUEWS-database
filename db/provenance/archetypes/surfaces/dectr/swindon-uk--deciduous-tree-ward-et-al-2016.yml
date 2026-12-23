@@ -25,7 +25,7 @@ dependency_revisions:
     records/surfaces/dectr/swindon--ward2016--emissivity: sha256:ce9e14157c1915bb42687e731c8248ab4940dbebbe8f9d84704a9a5fe7051eed
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T15:38:26Z'
+  assessed_at: '2026-12-23T15:49:29Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -68,11 +68,16 @@ assessment:
       note: The composite declares no parameter overrides of its own.
     source:
       conclusion: not_applicable
-      note: The composite declares no source of its own. Ward et al. (2016) publish the base temperatures
+      note: 'The composite declares no source of its own. Ward et al. (2016) publish the base temperatures
         selected here, and the v2016a input tables carry the same albedo, emissivity, storage, drainage,
         leaf-area, growth, threshold and conductance values (SUEWS_Veg.txt codes 552 and 662); they carry
-        no biogenic CO2, porosity or snowpack-limit values. Each component's own source belongs to that
-        component's evidence assessment.
+        no biogenic CO2, porosity or snowpack-limit values. The heat-storage coefficients are the exception
+        for Swindon: code 552 takes OHM code 200 in all four positions, while the entry takes the seasonal
+        codes 2011 and 2012 of code 662, which follow the seasonal coefficients of the paper (Section
+        4.4). Each component''s own source belongs to that component''s evidence assessment.'
+      evidence_ids:
+      - ward-phenology-selection
+      - release-veg-rows
     place:
       conclusion: curation_required
       evidence_ids:
@@ -83,18 +88,20 @@ assessment:
       - component-surfaces-common-se-england-ruimy1995-biogen-co2
       - ward-phenology-selection
       - release-veg-rows
-      note: The composite claims place swindon, registered in db/places.yml with Köppen class Cfb. Two
+      note: 'The composite claims place swindon, registered in db/places.yml with Köppen class Cfb. Two
         components carry place swindon (drainage and water storage) and three carry place se-england,
         which db/places.yml marks subnational (lat 51.2, lon -0.8, Köppen Cfb), reflecting the shared
         UK application lineage of Ward et al. (2016) without asserting administrative containment of Swindon
         (which lies in South West England). The emissivity, leaf area index, maximum conductance, porosity
         and snow_lim_patch records are generic and do not overreach. The vegetation_growth slot takes
         records/surfaces/dectr/se-england--ward2016--phenology, the base temperatures that Ward et al.
-        (2016) set for their two UK sites (Section 4.1, p. 7). The snow_lim_patch slot takes the generic
+        (2016) set for their two UK sites (Section 4.1, p. 7). The two degree-day totals stay at 300 and
+        -450: they were not re-derived for the new base temperatures, which schema/parameter_groups.yml
+        notes, and the v2016a rows run the same combination. The snow_lim_patch slot takes the generic
         Järvi land-cover default and creates no Helsinki-to-Swindon transfer. The biogen_co2 slot contains
         site-scoped respiration coefficients from Morgan-Monroe State Forest and a site-scoped minimum-respiration
         floor from Finland, although its Ruimy light-response pair is generic. A maintainer should settle
-        these cross-site selections.
+        these cross-site selections.'
       related_records:
       - records/surfaces/dectr/se-england--ward2016--phenology
     representativeness:
@@ -281,6 +288,6 @@ assessment:
     than identical complete site configurations. A maintainer should still settle the mixed-scope biogenic
     tuple under place and representativeness. The components' values remain subject to their own evidence
     assessments; this review does not revisit them.
-  evidence_revision: sha256:4746ec0f507dc43c86822d1280537fe462738bdcf723ca2bcda45f5e7fb34f93
+  evidence_revision: sha256:db74a2b4c0d8e439654a1862e2e667cfa4a68aeefa2b7deda7c48587e2d994e1
 verification:
   attestations: []
