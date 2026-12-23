@@ -20,12 +20,12 @@ dependency_revisions:
     records/surfaces/dectr/london--jarvi2011--porosity: sha256:a8ff5d7348b751b745fb269a4d65e3a98a81439388f987802ce7f7fd99c3dd78
     records/surfaces/dectr/london--ward2016--emissivity: sha256:1e8a4522cc509cb1c7aeb1dd71e4daf105df2ab5147814f033b7270f11f29bb3
     records/surfaces/dectr/se-england--ward2016--lai: sha256:eec9ce137d6fb9fb6e3eb88300a32f7b8a60366a43a4321d98e8f8fe74527138
-    records/surfaces/dectr/se-england--ward2016--lai-power: sha256:9c094d75226be4a5ff0014f35db22b977b77c6231fc0f823b870127065c3900b
+    records/surfaces/dectr/se-england--ward2016--lai-power: sha256:21b88574bf8a08518c7cfd25316a46999d52f21c1cd35537e25ff5684c1803f8
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
     records/surfaces/dectr/vancouver--jarvi2011--max-conductance: sha256:f4571a9f8f86075e0df82cd8e605b30d659bc63c3488a6e50fa17f4003e69fcb
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T21:27:52Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -65,9 +65,10 @@ assessment:
       note: The composite declares no parameter overrides of its own.
     source:
       conclusion: not_applicable
-      note: The composite declares no source of its own. Järvi et al. (2014) gives the leaf-growth rates
-        (Appendix A, p. 1707), and the degree-day thresholds and leaf area bounds (Table 4(b), p. 1701),
-        selected here. Each component's own source belongs to that component's evidence assessment.
+      note: The composite declares no source of its own. Järvi et al. (2014) gives the leaf-growth set
+        (Appendix A, p. 1707) from which the stored rates are derived, and the degree-day thresholds and
+        leaf area bounds (Table 4(b), p. 1701), selected here. Each component's own source belongs to
+        that component's evidence assessment.
       evidence_ids:
       - jarvi2014-leaf-rates
     place:
@@ -89,9 +90,9 @@ assessment:
         carries no place. The site-scoped Swindon water-storage import needs an explicit composition rationale.
         The drainage component is now correctly classed as the generic Järvi literature tuple; its stable
         London path and origin preserve application lineage rather than claiming London evidence. The
-        leaf-growth rates are the ones Järvi et al. (2014) set for Helsinki and Montreal (Appendix A,
-        p. 1707); the record that holds them is filed under its later use in SE England, so its place
-        and site class describe that use and not where the rates were set.
+        leaf-growth rates are derived from the ones Järvi et al. (2014) set for Helsinki and Montreal
+        (Appendix A, p. 1707); the record that holds them is filed under its later use in SE England,
+        so its place and site class describe that use and not where the rates were set.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -145,7 +146,8 @@ assessment:
     role: component
     note: Fills leaf_growth_power. The record declares target land_cover.dectr, place se-england and representativeness
       site. It is named "Deciduous Tree (SE England)", carries source jarvi2014 and declares lai.lai_type
-      1, matching the leaf_area_index component.
+      1, matching the leaf_area_index component. Its growth_gdd, senescence_sdd, gdd_base and sdd_base
+      are derived in this database from the published set and marked unreferenced.
   - id: component-surfaces-dectr-helsinki-jarvi2014-phenology
     record: records/surfaces/dectr/helsinki--jarvi2014--phenology
     role: component
@@ -220,23 +222,23 @@ assessment:
       note: Gives the degree-day thresholds and leaf area bounds used with these rates.
   scientific_note: 'This composite mixes several studies. Its label names Järvi et al. 2014, and three
     slots declare source jarvi2014: snowpack limit is a generic land-cover default, the degree-day thresholds
-    are placed at Helsinki, and the leaf growth power holds the rates that study set for Helsinki, in
-    a record filed under SE England. The leaf growth power previously came from the Havu et al. (2024)
-    record, with rates of 0.002 and 0.0005 instead of 0.001 and 0.0015. The other canopy slots come from
-    elsewhere. The biogenic CO2 set carries record-level source havu-m2024 and place Helsinki (at the
-    leaf level, it combines site-scoped Helsinki Bellucco et al. and Havu et al. 2022 leaves with a site-scoped
-    Finnish Järvi et al. 2019 respiration floor), the maximum conductance is a breuer2003 literature value
-    classed generic, the albedo is a generic Vargo literature constant, porosity is a generic implementation
-    assumption, and the four storage-heat positions take the generic mixed-forest set the other Helsinki
-    tree composites take, in place of the removed code 200 vegetation average. One choice bears directly
-    on what the composite claims to be: the mixed-deciduous typology takes the biogenic record named for
-    street trees while the street-trees typology takes the one named for trees plus grass. The site-scoped
-    Swindon water-storage import also lacks a composition rationale. The generic snowpack limit, leaf
-    area index, conductance, albedo and porosity are broader than a city and do not create a scale contradiction.
-    The unresolved component choices cannot be settled from the entries and are not faults in the stored
-    values. A maintainer should read the two Helsinki typologies against their publications together,
-    since a swap in one implies the other. The components'' values remain subject to their own evidence
-    assessments; this review does not revisit them.'
-  evidence_revision: sha256:e0c92172d80f1279726d0cf39146b143f6e57cbde18f6414e901c7a2274e402a
+    are placed at Helsinki, and the leaf growth power holds rates derived from those that study set for
+    Helsinki, in a record filed under SE England. The leaf growth power previously came from the Havu
+    et al. (2024) record, with rates of 0.002 and 0.0005 instead of 0.001 and 0.0015. The other canopy
+    slots come from elsewhere. The biogenic CO2 set carries record-level source havu-m2024 and place Helsinki
+    (at the leaf level, it combines site-scoped Helsinki Bellucco et al. and Havu et al. 2022 leaves with
+    a site-scoped Finnish Järvi et al. 2019 respiration floor), the maximum conductance is a breuer2003
+    literature value classed generic, the albedo is a generic Vargo literature constant, porosity is a
+    generic implementation assumption, and the four storage-heat positions take the generic mixed-forest
+    set the other Helsinki tree composites take, in place of the removed code 200 vegetation average.
+    One choice bears directly on what the composite claims to be: the mixed-deciduous typology takes the
+    biogenic record named for street trees while the street-trees typology takes the one named for trees
+    plus grass. The site-scoped Swindon water-storage import also lacks a composition rationale. The generic
+    snowpack limit, leaf area index, conductance, albedo and porosity are broader than a city and do not
+    create a scale contradiction. The unresolved component choices cannot be settled from the entries
+    and are not faults in the stored values. A maintainer should read the two Helsinki typologies against
+    their publications together, since a swap in one implies the other. The components'' values remain
+    subject to their own evidence assessments; this review does not revisit them.'
+  evidence_revision: sha256:8fb80e5a108a8a1b6d378edfe43e14aa404972c3497496ab3bc396f1b03aa819
 verification:
   attestations: []

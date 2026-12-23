@@ -10,7 +10,7 @@ dependency_revisions:
   places:
     zurich: sha256:ac3f30c60ab7b645281123d92f506c840b79885cbe720a54b085fc28088e1408
   records:
-    records/surfaces/dectr/zurich--stagakis-s2024--lai-power: sha256:720c62cdb681b4577473d261f8563bc7f70e6ebe5466e4d89b0f2c84c6b4234d
+    records/surfaces/dectr/zurich--stagakis-s2024--lai-power: sha256:d70ddfcb1b4407da414aa218eb16b5cbed5068fa9cb54d62f655e9d1b417f8a7
     records/surfaces/evetr/zurich--stagakis-s2024--phenology: sha256:919788bdf8e074da6633fb0f1d90fcc416d04a11d99b3e97338afae4a81dd2a6
     records/surfaces/grass/zurich--stagakis-s2024--phenology: sha256:b0a3acf9dc8ed86695b0d98e29a9d9328d9b6832bcff9b8edfea9b30643439e1
 assessment:
@@ -76,8 +76,8 @@ assessment:
       evidence_ids:
       - stagakis-table-s3
       note: The three Zurich vegetation records hold the same four values because Table S3 prints the
-        same numbers for Trees and Lawn. The growth and senescence rates from the same table are held
-        in the matching lai-power record.
+        same numbers for Trees and Lawn. The matching lai-power record holds rates derived from the growth
+        and senescence rates in the same table.
       related_records:
       - records/surfaces/evetr/zurich--stagakis-s2024--phenology
       - records/surfaces/grass/zurich--stagakis-s2024--phenology
@@ -139,15 +139,15 @@ assessment:
       url: https://doi.org/10.5194/gmd-7-1691-2014
       note: Gives GDD 300, SDD -450, TBaseGDD 5 degC and TBaseSDD 10 degC.
   scientific_note: 'The set differs from the Helsinki record only in the senescence total: -300 instead
-    of -450, so the model reaches its leaf-off threshold after a smaller accumulated total. The senescence
-    rate in the matching lai-power record, 0.0025, is marked as modified in the same table, so the two
-    belong together. The study reports that SUEWS still overestimated tree leaf area outside mid-summer
-    (p. 2147).'
-  assessed_at: '2026-12-23T16:31:06Z'
+    of -450, so SUEWS up to 2026.6.5 reaches its leaf-off threshold after a smaller accumulated total.
+    The senescence rate that the matching lai-power record starts from, 0.0025, is marked as modified
+    in the same table, so the two belong together. The study reports that SUEWS still overestimated tree
+    leaf area outside mid-summer (p. 2147).'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
     version: '1.0'
-  evidence_revision: sha256:9cdc13ccef4a9120af0f08be800c7f2f0f9995bd2dedfb2aa7b0c226cfea9060
+  evidence_revision: sha256:9cdeeae2b812dbf7a1dc86e0d0314afe6f9c36b7b422e705997765ccd4bb5c2d
 verification:
   attestations: []

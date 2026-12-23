@@ -18,12 +18,12 @@ dependency_revisions:
     records/surfaces/grass/helsinki--vargo2013--albedo: sha256:86904115545a68179ef83dab377e9f0be0280cb9f0539ddd20524e89174c6f5a
     records/surfaces/grass/se-england--havu-m2024--lai: sha256:96509a43993223e0b857d8386771de663c50062c0aa202016eb3bac6b3253ab2
     records/surfaces/grass/se-england--ward2016--emissivity: sha256:b86e994e12bd5565a64fd94450a022eef8a9d2bf62fda52847be57bdc8a9796f
-    records/surfaces/grass/se-england--ward2016--lai-power: sha256:3266861351582a53917c468883f4bd0b9f0a4282bd103dae4204e30c1b0d56d1
+    records/surfaces/grass/se-england--ward2016--lai-power: sha256:1dc3b50c41f0a560fc3d219b96c556ca8185c11c13bba1ac334064cdb137c1de
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
     records/surfaces/grass/vancouver--jarvi2011--max-conductance--unirrigated-grass: sha256:52df218984bdbac8ebf80f20543dd973e9ce379af614e7560761eeecaeb35eb2
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T21:27:51Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -80,9 +80,10 @@ assessment:
         fragment is its components merged into their slots.
     source:
       conclusion: not_applicable
-      note: The composite declares no source of its own. Järvi et al. (2014) gives the leaf-growth rates
-        (Appendix A, p. 1707), and the degree-day thresholds and leaf area bounds (Table 4(b), p. 1701),
-        selected here. Each component's own source belongs to that component's evidence assessment.
+      note: The composite declares no source of its own. Järvi et al. (2014) gives the leaf-growth set
+        (Appendix A, p. 1707) from which the stored rates are derived, and the degree-day thresholds and
+        leaf area bounds (Table 4(b), p. 1701), selected here. Each component's own source belongs to
+        that component's evidence assessment.
       evidence_ids:
       - jarvi2014-leaf-rates
     place:
@@ -104,10 +105,10 @@ assessment:
         declares place generic, origin Vancouver and source breuer2003, which db/sources.yml titles "Plant
         parameter values for models in Temperate climates". The declared fields are what this review rests
         on and they fit the slot; whether the path should carry a different place and source key belongs
-        to that record''s own evidence review. The leaf-growth rates are the ones Järvi et al. (2014)
-        set for Helsinki and Montreal (Appendix A, p. 1707); the record that holds them is filed under
-        its later use in SE England, so its place and site class describe that use and not where the rates
-        were set.'
+        to that record''s own evidence review. The leaf-growth rates are derived from the ones Järvi et
+        al. (2014) set for Helsinki and Montreal (Appendix A, p. 1707); the record that holds them is
+        filed under its later use in SE England, so its place and site class describe that use and not
+        where the rates were set.'
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -191,7 +192,8 @@ assessment:
     role: component
     note: Fills leaf_growth_power. The record declares target land_cover.grass, place se-england and representativeness
       site. It is named "Grass (SE England)", carries source jarvi2014 and declares lai.lai_type 1, matching
-      the leaf_area_index component.
+      the leaf_area_index component. Its growth_gdd, senescence_sdd, gdd_base and sdd_base are derived
+      in this database from the published set and marked unreferenced.
   - id: component-surfaces-grass-helsinki-jarvi2014-drainage
     record: records/surfaces/grass/helsinki--jarvi2014--drainage
     role: component
@@ -263,8 +265,8 @@ assessment:
     which its own evidence review must settle. The ohm slot now takes the grass-specific "Short grass
     [30]" set in all four positions, as six of the eight grass composites do, in place of the removed
     code 200 vegetation average that included bare soil and water. The leaf-growth rates previously came
-    from the Havu et al. (2024) run files, with 0.002 and 0.0005; they are now the 0.001 and 0.0015 that
-    Järvi et al. (2014) set for Helsinki.'
-  evidence_revision: sha256:f3aecd91ff0cd4622e1f3384240cb4414bfdc1ca58f7536bbd53e9313170c2ef
+    from the Havu et al. (2024) run files, with 0.002 and 0.0005; they are now derived from the 0.001
+    and 0.0015 that Järvi et al. (2014) set for Helsinki.'
+  evidence_revision: sha256:218a0a352463e453c191e98d483de0fcb8d5117ff3fcc364a5a3ccd032f74a7f
 verification:
   attestations: []

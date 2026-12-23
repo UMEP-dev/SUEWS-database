@@ -89,6 +89,10 @@ file says where things are.
 - `scripts/e2e_sample_config.py` — end-to-end proof: exported fragments
   merged into supy's sample configuration load through
   `SUEWSConfig.from_yaml` with citations intact
+- `scripts/fit_leaf_growth.py` — re-fits the growth and leaf-off rates and
+  their onset thresholds in the `--lai-power` records, so that the
+  daily-increment LAI equation follows the seasonal LAI of each published set;
+  `--check` prints the misfit of the stored values
 
 ## Naming
 

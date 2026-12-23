@@ -1,22 +1,26 @@
 provenance_record: records/surfaces/dectr/helsinki--havu-m2024--lai-power
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:84125eb22856dab494e985356ecf19d2588c12b4e20b74197b931f20be6f1c96
+record_revision: sha256:a1dc97c2dbfc9e8ab250663faf05507a723a7eac150236ec89c4a43de1f9ccf0
 dependency_revisions:
   sources:
     havu-m2024: sha256:a25f04d6f232403d69a0ef9afd1e7ecd1709ce5fc697b7ea2c29675304cc5611
     havu-m2024-data: sha256:d6b7854dbc4fbd25452c77d23e0da254bcc227da21a4bc1b1719bc05c641c124
+    nasa-power: sha256:6bbc73b014962cc0059bdce432e579696487aae924940813ef17486365351228
   places:
     helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
-  records: {}
+  records:
+    records/surfaces/dectr/helsinki--havu-m2024--phenology: sha256:04ff43dc46b191f61e515bafa18f1916bbf98234e1c860887b0becbc48cf2ee5
+    records/surfaces/dectr/helsinki--jarvi2014--phenology: sha256:ab836366727a244854af35436cab8ca9f0bada2aac79ff65e310a2cb6ef4b762
+    records/surfaces/dectr/se-england--ward2016--lai: sha256:eec9ce137d6fb9fb6e3eb88300a32f7b8a60366a43a4321d98e8f8fe74527138
+    records/surfaces/dectr/zurich--jarvi2011--lai--deciduous-tree-sample-data-c: sha256:8f77086793cbc5ac6fd0ad512f392306d90ac4c51cc088a9667c93bdbde66f57
 assessment:
   status: agent_assessed
-  assessed_at: '2026-09-02T01:00:00Z'
+  assessed_at: '2026-12-23T23:32:07Z'
   assessor:
     kind: agent
     name: provenance-audit
     version: '1.0'
-    run_url: https://github.com/UMEP-dev/SUEWS-database/issues/26
   method: literature
   findings:
     name:
@@ -35,16 +39,25 @@ assessment:
       evidence_ids:
       - published-deciduous-lai
       - archived-deciduous-lai
-      note: Supplement Table 1 publishes the four updated deciduous-tree coefficients, and archived vegetation
-        codes 831-834 store the same values with LAIEq 1 exactly.
+      - published-lai-set
+      - nasa-power-temperature
+      note: growth_lai and the selector are unchanged. growth_gdd, senescence_sdd, gdd_base and sdd_base
+        are derived in this database and are printed in no publication. scripts/fit_leaf_growth.py runs
+        the accumulated-degree-day LAI equation of SUEWS 2026.6.5 with the published set (0.04, 0.002,
+        -1.5 and 0.0005) and finds the four values with which the daily-increment equation comes closest
+        to that LAI series. Its day length is astronomical, whereas SUEWS counts the hours with sunlight.
+        senescence_lai keeps the published number -1.5. Järvi et al. (2014, Eq. A1) and the accumulated-degree-day
+        equation of SUEWS use it as a multiplier, and the daily-increment equation as an exponent, so
+        its use here is an assumption.
     source:
       conclusion: supported
       evidence_ids:
       - published-deciduous-lai
       - archived-deciduous-lai
-      note: Havu et al. directly publish the deciduous-tree tuple in the supplement. The citable Zenodo
-        model input independently proves that the published tuple is the one used by every Helsinki
-        deciduous-tree configuration.
+      note: Havu et al. (2024) published the set that the four derived values approximate. The derived
+        values carry source unreferenced, so no publication is cited for a number it does not state. senescence_lai
+        is also unreferenced, because the new equation does not use the published number in its published
+        role.
     place:
       conclusion: supported
       evidence_ids:
@@ -61,8 +74,12 @@ assessment:
       evidence_ids:
       - published-deciduous-lai
       - archived-deciduous-lai
-      note: Literature records direct transcription of the published and archived parameterisation; no
-        undocumented transformation or new database fit is required.
+      - published-lai-set
+      - nasa-power-temperature
+      note: Literature records direct transcription of the published and archived parameterisation. This
+        applies to the unchanged values. The four derived values are marked calculated and senescence_lai
+        is marked assumed. The database maintainer approved the re-fit of these records, and keeping the
+        published exponents, on 23 December 2026.
     identity:
       conclusion: supported
       evidence_ids:
@@ -73,6 +90,19 @@ assessment:
   - id: published-deciduous-lai
     source: havu-m2024
     role: parameter_source
+    parameter_paths:
+    - parameters.lai.lai_power.growth_lai
+    - parameters.lai.lai_type
+    locators:
+    - kind: supplementary
+      label: Supplement Table 1, updated LAI parameterisation for deciduous trees
+      url: https://doi.org/10.1016/j.ufug.2024.128261
+      page: '1'
+      note: Publishes growth coefficients 0.04 and 0.002 and senescence coefficients -1.5 and 0.0005 for
+        the updated deciduous-tree parameterisation.
+  - id: published-lai-set
+    source: havu-m2024
+    role: input_data
     locators:
     - kind: supplementary
       label: Supplement Table 1, updated LAI parameterisation for deciduous trees
@@ -87,12 +117,44 @@ assessment:
     - kind: dataset
       label: Zenodo Input_met.zip/Input_met/SUEWS_Veg.txt, deciduous-tree codes 831-834
       url: https://doi.org/10.5281/zenodo.10572180
-      note: Applies LAIEq 1 with growth_lai 0.04, growth_gdd 0.002, senescence_lai -1.5 and
-        senescence_sdd 0.0005 to all archived Helsinki deciduous-tree configurations.
-  scientific_note: The apparent source gap was caused by a generic audit note that discussed soil fields
-    rather than this LAI record. Havu Supplement Table 1 directly publishes the complete deciduous-tree
-    tuple, and the citable archive applies it unchanged to codes 831-834. No value, path, place or legacy
-    identity is changed.
-  evidence_revision: sha256:44f6794c0bcc54bdab8fe5621d8493ad6366a4f8ec1cf9cd0d7a41267a608010
+      note: Applies LAIEq 1 with growth_lai 0.04, growth_gdd 0.002, senescence_lai -1.5 and senescence_sdd
+        0.0005 to all archived Helsinki deciduous-tree configurations.
+  - id: nasa-power-temperature
+    source: nasa-power
+    role: input_data
+    locators:
+    - kind: dataset
+      label: Hourly 2 m air temperature (T2M), 2012-2023, at Helsinki (60.2 N, 24.96 E)
+      url: https://power.larc.nasa.gov/
+      note: Accessed on 23 December 2026. The daily means used here are stored in scripts/data/leaf_growth_temperature.csv.
+  - id: input-dectr-helsinki-havu-m2024-phenology
+    record: records/surfaces/dectr/helsinki--havu-m2024--phenology
+    role: input
+    note: Supplies the base temperatures and degree-day limits used in the fit.
+  - id: input-dectr-helsinki-jarvi2014-phenology
+    record: records/surfaces/dectr/helsinki--jarvi2014--phenology
+    role: input
+    note: Supplies the base temperatures and degree-day limits used in the fit.
+  - id: input-dectr-se-england-ward2016-lai
+    record: records/surfaces/dectr/se-england--ward2016--lai
+    role: input
+    note: Supplies the LAI limits used in the fit.
+  - id: input-dectr-zurich-jarvi2011-lai-deciduous-tree-sample-data-c
+    record: records/surfaces/dectr/zurich--jarvi2011--lai--deciduous-tree-sample-data-c
+    role: input
+    note: Supplies the LAI limits used in the fit.
+  scientific_note: 'SUEWS releases up to 2026.6.5 change LAI by the degree days accumulated since the
+    start of the season; later versions use those of the current day within fixed seasons (https://github.com/UMEP-dev/SUEWS/pull/2346).
+    The published rates belong to the first form and give a wrong or much weaker seasonal cycle in the
+    second. The stored rates and onset thresholds are therefore a translation of the published set (0.04,
+    0.002, -1.5 and 0.0005) into the second form: they follow the LAI the published set gives, not new
+    LAI observations. Root-mean-square LAI difference from that series, 2013-2023: 0.24 in Helsinki (havu-m2024
+    base temperatures, LAI 1-5.5) and 0.30 in Helsinki (havu-m2024 base temperatures, LAI 1-4.8) and 0.26
+    in Helsinki (jarvi2014 base temperatures, LAI 1-5.5). The LAI limits and base temperatures were not
+    fitted. The new equation ignores lai_type, which is kept because SUEWS 2026.6.5 and the pairing with
+    the leaf_area_index record use it, and also gdd_full and sdd_full in the matching phenology record.
+    SUEWS 2026.6.5 ignores gdd_base and sdd_base without a message. These values must not be used with
+    SUEWS 2026.6.5 or earlier.'
+  evidence_revision: sha256:807d7627de4bb96ee9a9da6db0e79faaef241eaf9e0573d4bfba4626f318fd77
 verification:
   attestations: []

@@ -10,7 +10,7 @@ dependency_revisions:
   records:
     records/surfaces/dectr/beijing--zheng-y2023--phenology: sha256:1775be3884f3f220121a425d706ba4b55b465859cb297fb885495ef7fd1f5ccd
     records/surfaces/evetr/beijing--zheng-y2023--phenology: sha256:002a7fa744e6e6f1bde1bc51a693b3f949a58212400db071b77ee17ba4d18755
-    records/surfaces/grass/beijing--zheng-y2023--lai-power: sha256:93ac2c4ac118660c4841ee1a48d16231e6d6febaec9424da604549bb93a25d98
+    records/surfaces/grass/beijing--zheng-y2023--lai-power: sha256:6688f17d4d3c2bc7e02fddc4a171c2cd7741785908259741b118d03e476ef60f
 assessment:
   status: agent_assessed
   method: fitted
@@ -66,7 +66,8 @@ assessment:
       - zheng-model-archive
       note: The three Beijing vegetation records hold the same four values because the source prescribes
         one set for all vegetation types within a case, and the archived Veg rows 991, 992 and 993 repeat
-        it. The growth and senescence rates of the same fit are held in the matching lai-power record.
+        it. The matching lai-power record holds rates derived from the growth and senescence rates of
+        the same fit.
       related_records:
       - records/surfaces/evetr/beijing--zheng-y2023--phenology
       - records/surfaces/dectr/beijing--zheng-y2023--phenology
@@ -122,14 +123,14 @@ assessment:
       url: https://doi.org/10.5194/gmd-16-4551-2023
       note: The model domain is a 1 km circle around the IAP tower; no city-wide domain is modelled.
   scientific_note: The four degree-day values belong to the same published fit as the growth and senescence
-    rates already held in the Beijing lai-power record, and the two sets are meant to be used together.
+    rates from which the Beijing lai-power record is derived, and the two sets are meant to be used together.
     The fit uses one park's satellite LAI series, so the record is site-scoped. The identical evergreen,
     deciduous and grass tuples are intentional.
-  assessed_at: '2026-12-23T15:31:40Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
     version: '1.0'
-  evidence_revision: sha256:71695b804c4f142a956ceeeedcb9d456cb856e733c8d3a072dc134877cef64ce
+  evidence_revision: sha256:7f4dbc817123b92c7d982016bce1e68de3defe88d2df82a51215ad791bab59e0
 verification:
   attestations: []

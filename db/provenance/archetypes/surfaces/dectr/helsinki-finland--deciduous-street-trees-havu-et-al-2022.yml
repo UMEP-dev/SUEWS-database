@@ -14,7 +14,7 @@ dependency_revisions:
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-grass: sha256:7c0161f18c7cc2225b24ee841c56f36b452e61c87a9f198fa297c933fa83154c
     records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-street: sha256:7a33e6f9c8d1329cf3b8e0d8e18a8944a954ac46729461720613cc7acc408d5e
-    records/surfaces/dectr/helsinki--havu-m2024--lai-power: sha256:84125eb22856dab494e985356ecf19d2588c12b4e20b74197b931f20be6f1c96
+    records/surfaces/dectr/helsinki--havu-m2024--lai-power: sha256:a1dc97c2dbfc9e8ab250663faf05507a723a7eac150236ec89c4a43de1f9ccf0
     records/surfaces/dectr/helsinki--havu-m2024--max-conductance--dec-tree: sha256:07b941c46e3c9008fbb496b51262d347ea3cf2cf599ca27d50d0757b6b06fb5f
     records/surfaces/dectr/helsinki--jarvi2014--phenology: sha256:ab836366727a244854af35436cab8ca9f0bada2aac79ff65e310a2cb6ef4b762
     records/surfaces/dectr/helsinki--jarvi2014--snow-lim: sha256:eba4a453e2edafec40bfd2ef9d0cef661aeeb9b399b09fb2a448067fd1b47ec5
@@ -26,7 +26,7 @@ dependency_revisions:
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T21:27:51Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -53,11 +53,12 @@ assessment:
         instead by archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014. A street-tree
         typology not taking the street-tree record, while a mixed-deciduous typology does, reads as a
         swap, and a maintainer should confirm or correct it. The archived inputs of the 2022 study show
-        which components follow it: the degree-day thresholds match its run files, while the senescence
-        and growth rates (0.0005 and 0.002, against 0.0015 and 0.001) and the biogenic CO2 set do not.
-        Its Tilia row equals the record named "Deciduous trees - street". The maximum leaf area index
-        differs too: 5.5 here, against 4.8 in the run files and in Table 2 of the article (p. 2127). The
-        maximum conductance, 3.1, is the Tilia value of that table; the Alnus site has 8.7.'
+        which components follow it: the degree-day thresholds match its run files, while the published
+        senescence and growth rates behind leaf_growth_power (0.0005 and 0.002, against 0.0015 and 0.001)
+        and the biogenic CO2 set do not. Its Tilia row equals the record named "Deciduous trees - street".
+        The maximum leaf area index differs too: 5.5 here, against 4.8 in the run files and in Table 2
+        of the article (p. 2127). The maximum conductance, 3.1, is the Tilia value of that table; the
+        Alnus site has 8.7.'
       related_records:
       - records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-street
       - archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014
@@ -148,7 +149,8 @@ assessment:
     role: component
     note: Fills leaf_growth_power. The record declares target land_cover.dectr, place helsinki and representativeness
       city. It is named "Deciduous Tree, LaiEq = 1", carries source havu-m2024 and declares lai.lai_type
-      1, matching the leaf_area_index component.
+      1, matching the leaf_area_index component. Its growth_gdd, senescence_sdd, gdd_base and sdd_base
+      are derived in this database from the published set and marked unreferenced.
   - id: component-surfaces-dectr-helsinki-havu-m2024-max-conductance-dec-tree
     record: records/surfaces/dectr/helsinki--havu-m2024--max-conductance--dec-tree
     role: component
@@ -248,6 +250,6 @@ assessment:
     to their own evidence assessments; this review does not revisit them. The 2022 run files keep the
     senescence base temperature at 10 degC, which is the value held here, so this composite does not take
     the 15 degC set of the 2024 study that the forest and park composites take.'
-  evidence_revision: sha256:91a5dedec8af4e2be7a01bbe6eba0c1eead353863c454a785cdb3fa29d671f0c
+  evidence_revision: sha256:7225b1657625044a1003a9696c27b53ba1a1b12c74c4b2efa4bec5c2b607c467
 verification:
   attestations: []

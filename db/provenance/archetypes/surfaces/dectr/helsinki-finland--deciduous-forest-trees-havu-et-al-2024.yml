@@ -12,7 +12,7 @@ dependency_revisions:
     archetypes/surfaces/dectr/helsinki-finland--deciduous-street-trees-havu-et-al-2022: sha256:8dcb638775c46d0e128288ab5342567b43ecf58cf50eceeb003ae97bf5b9f8db
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/dectr/helsinki--havu-m2024--biogen-co2: sha256:7b17235671febd63d328c9bf03dc29aea715bd3d344d25bfecadc1bb34e5ee1e
-    records/surfaces/dectr/helsinki--havu-m2024--lai-power: sha256:84125eb22856dab494e985356ecf19d2588c12b4e20b74197b931f20be6f1c96
+    records/surfaces/dectr/helsinki--havu-m2024--lai-power: sha256:a1dc97c2dbfc9e8ab250663faf05507a723a7eac150236ec89c4a43de1f9ccf0
     records/surfaces/dectr/helsinki--havu-m2024--max-conductance: sha256:f2a8cb35a22ceb08c1a5b909406383d8f3f2d4ec1370d734fcc1bceccf66e65e
     records/surfaces/dectr/helsinki--havu-m2024--phenology: sha256:04ff43dc46b191f61e515bafa18f1916bbf98234e1c860887b0becbc48cf2ee5
     records/surfaces/dectr/helsinki--jarvi2014--snow-lim: sha256:eba4a453e2edafec40bfd2ef9d0cef661aeeb9b399b09fb2a448067fd1b47ec5
@@ -24,7 +24,7 @@ dependency_revisions:
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T21:27:50Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -64,9 +64,9 @@ assessment:
     source:
       conclusion: not_applicable
       note: The composite declares no source of its own. The archived vegetation row 831 of Havu et al.
-        (2024) gives the growth rates and degree-day thresholds selected here; its maximum leaf area index
-        is 4.63, against 5.5 in the component selected here. Each component's own source belongs to that
-        component's evidence assessment.
+        (2024) gives the degree-day thresholds selected here and the published growth rates from which
+        leaf_growth_power is derived; its maximum leaf area index is 4.63, against 5.5 in the component
+        selected here. Each component's own source belongs to that component's evidence assessment.
       evidence_ids:
       - havu-2024-run-row
     place:
@@ -137,7 +137,8 @@ assessment:
     role: component
     note: Fills leaf_growth_power. The record declares target land_cover.dectr, place helsinki and representativeness
       city. It is named "Deciduous Tree, LaiEq = 1", carries source havu-m2024 and declares lai.lai_type
-      1, matching the leaf_area_index component.
+      1, matching the leaf_area_index component. Its growth_gdd, senescence_sdd, gdd_base and sdd_base
+      are derived in this database from the published set and marked unreferenced.
   - id: component-surfaces-dectr-helsinki-havu-m2024-max-conductance
     record: records/surfaces/dectr/helsinki--havu-m2024--max-conductance
     role: component
@@ -202,7 +203,8 @@ assessment:
       label: Zenodo Input_met.zip/Input_met/SUEWS_Veg.txt, code 831
       url: https://doi.org/10.5281/zenodo.10572180
       note: The vegetation row the study assigns to its deciduous forest surface. It holds the degree-day
-        values and, in the same row, the growth and senescence rates of the leaf_growth_power component.
+        values and, in the same row, the published growth and senescence rates from which the leaf_growth_power
+        component is derived.
   scientific_note: This is the cleanest of the eight deciduous-tree composites. Its label names Havu et
     al. 2024, and the three slots that carry the vegetation behaviour of a forest canopy take havu-m2024
     records whose record-level place is Helsinki, two of them named for a forest in their own right. At
@@ -219,6 +221,6 @@ assessment:
     for the Swindon site water-storage import, which no composite in this family carries and which the
     format expects a composition sidecar to supply. The components' values remain subject to their own
     evidence assessments; this review does not revisit them.
-  evidence_revision: sha256:7a874814ed5ca3108115f733f0e17d4809557c9def0d2ac6ebec1ca8d8a9f3b8
+  evidence_revision: sha256:ad41d3aab90c9a480a353e2710e75a05f43b41c174e54538eb94a6f9daed018e
 verification:
   attestations: []

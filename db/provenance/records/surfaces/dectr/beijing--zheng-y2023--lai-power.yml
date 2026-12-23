@@ -1,18 +1,21 @@
 provenance_record: records/surfaces/dectr/beijing--zheng-y2023--lai-power
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:309d2e790f7ed2af64375b6be7d4766cacf4b3c8e4952c3acbd616e25ebf08de
+record_revision: sha256:ca085d04fca38b1d9d5b6b26a8ec02ac03b4606a62722b40d0160101e5a47c0c
 dependency_revisions:
   sources:
+    nasa-power: sha256:6bbc73b014962cc0059bdce432e579696487aae924940813ef17486365351228
     zheng-y2023: sha256:2f35517cafbe604358ba0d6b92d9c0d82ee1718b387d32aa0d35042f6dce82e0
   places:
     beijing: sha256:405773637c27f920f15983517ea2df18402e91477d64565508eae8aed32ba22a
   records:
-    records/surfaces/evetr/beijing--zheng-y2023--lai-power: sha256:499ec6a2d278839b2eb1aa2c6361d80992e53aa74718b4c55c16a8e050f41b79
-    records/surfaces/grass/beijing--zheng-y2023--lai-power: sha256:93ac2c4ac118660c4841ee1a48d16231e6d6febaec9424da604549bb93a25d98
+    records/surfaces/dectr/beijing--ward2013--lai: sha256:0e594f9120547c56dbd483b638c381bd1063fe40ad827f0562c3f5d535755f5e
+    records/surfaces/dectr/beijing--zheng-y2023--phenology: sha256:1775be3884f3f220121a425d706ba4b55b465859cb297fb885495ef7fd1f5ccd
+    records/surfaces/evetr/beijing--zheng-y2023--lai-power: sha256:95ffcfdd343f5797a95aaf60ddad77d902a04ed3bf4e79e4c3d5b5952d941da8
+    records/surfaces/grass/beijing--zheng-y2023--lai-power: sha256:6688f17d4d3c2bc7e02fddc4a171c2cd7741785908259741b118d03e476ef60f
 assessment:
   status: agent_assessed
-  assessed_at: '2026-08-23T09:56:50Z'
+  assessed_at: '2026-12-23T23:32:07Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -36,16 +39,19 @@ assessment:
       evidence_ids:
       - zheng-parameter-publication
       - zheng-model-archive
-      note: All four coefficients now match the source exactly. Table 3 gives w1,GDD = -1.42, w2,GDD =
-        0.00258, w1,SDD = 2.0 and w2,SDD = 0.0001 for the LAI and gs_LAI cases, and the archived Veg row
-        carries LeafOffPower2 = 0.0001. The stored senescence_sdd was 0.001, which matched neither that
-        case nor the base case, and was corrected against both the article and the released model input.
+      - published-lai-set
+      - nasa-power-temperature
+      note: growth_lai, senescence_lai and the selector are unchanged. growth_gdd, senescence_sdd, gdd_base
+        and sdd_base are derived in this database and are printed in no publication. scripts/fit_leaf_growth.py
+        runs the accumulated-degree-day LAI equation of SUEWS 2026.6.5 with the published set (-1.42,
+        0.00258, 2 and 0.0001) and finds the four values with which the daily-increment equation comes
+        closest to that LAI series.
     source:
       conclusion: supported
       evidence_ids:
       - zheng-parameter-publication
-      note: 'Zheng et al. is the parameter publication for the optimised coefficients: Appendix A sets
-        out the CMA-ES workflow and Table 3 publishes the result.'
+      note: Zheng et al. (2023) published the set that the four derived values approximate. The derived
+        values carry source unreferenced, so no publication is cited for a number it does not state.
     place:
       conclusion: supported
       evidence_ids:
@@ -63,16 +69,19 @@ assessment:
       conclusion: supported
       evidence_ids:
       - zheng-parameter-publication
+      - published-lai-set
+      - nasa-power-temperature
       note: Appendix A describes a covariance matrix adaptation evolution strategy fit of the LAI sub-model
-        to the interpolated satellite LAI series.
+        to the interpolated satellite LAI series. This applies to the unchanged values. The four derived
+        values are marked calculated. The database maintainer approved the re-fit of these records, and
+        keeping the published exponents, on 23 December 2026.
     identity:
       conclusion: supported
       evidence_ids:
       - zheng-parameter-publication
-      note: 'This record holds the same four coefficients as its two sibling records, which is what the
-        source prescribes rather than an accidental duplication: Table 3 states that all vegetation types
-        use the same LAI parameters within one case, and the archived Veg rows 991, 992 and 993 repeat
-        them.'
+      note: The three Beijing vegetation records start from the same published set, because Table 3 states
+        that all vegetation types use the same LAI parameters within one case. Their derived rates differ
+        because each surface has its own LAI range.
       related_records:
       - records/surfaces/evetr/beijing--zheng-y2023--lai-power
       - records/surfaces/grass/beijing--zheng-y2023--lai-power
@@ -80,6 +89,10 @@ assessment:
   - id: zheng-parameter-publication
     source: zheng-y2023
     role: parameter_source
+    parameter_paths:
+    - parameters.lai.lai_power.growth_lai
+    - parameters.lai.lai_power.senescence_lai
+    - parameters.lai.lai_type
     locators:
     - kind: table
       label: Table 3, LAI parameters for the base case and the LAI and gs_LAI cases
@@ -104,9 +117,24 @@ assessment:
       page: 4558
       url: https://doi.org/10.5194/gmd-16-4551-2023
       note: Defines the LAI and gs_LAI cases in which the optimised parameters are used.
+  - id: published-lai-set
+    source: zheng-y2023
+    role: input_data
+    locators:
+    - kind: table
+      label: Table 3, LAI parameters for the base case and the LAI and gs_LAI cases
+      page: 4559
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: Gives w1,GDD = -1.42, w2,GDD = 0.00258, w1,SDD = 2.0 and w2,SDD = 0.0001 for the LAI and gs_LAI
+        cases, against 0.04, 0.001, -1.5 and 0.0015 for the base case, and states that all vegetation
+        types share one set within a case.
   - id: zheng-model-archive
     source: zheng-y2023
     role: compilation
+    parameter_paths:
+    - parameters.lai.lai_power.growth_lai
+    - parameters.lai.lai_power.senescence_lai
+    - parameters.lai.lai_type
     locators:
     - kind: dataset
       label: ModelRuns/Input/SUEWS_Veg.txt, code 992, columns LAIEq, LeafGrowthPower1, LeafGrowthPower2,
@@ -118,11 +146,13 @@ assessment:
       url: https://doi.org/10.5281/zenodo.8012194
       note: Assigns Code_EveTr 991, Code_DecTr 992, Code_Grass 993 and IrrigationCode 5 to the modelled
         Beijing grid, so those rows are the ones the published runs used.
-    note: The released input independently contradicts the stored senescence_sdd, so the discrepancy is
-      not a typesetting artefact in the article.
   - id: zheng-domain
     source: zheng-y2023
     role: compilation
+    parameter_paths:
+    - parameters.lai.lai_power.growth_lai
+    - parameters.lai.lai_power.senescence_lai
+    - parameters.lai.lai_type
     locators:
     - kind: section
       label: Sect. 3, Study site and measurements
@@ -130,12 +160,35 @@ assessment:
       url: https://doi.org/10.5194/gmd-16-4551-2023
       note: The model domain is a 1 km circle around the IAP tower, covering roughly 80 % of the accumulated
         flux footprint; no city-wide domain is modelled.
-  scientific_note: 'The optimised LAI coefficients are genuinely Zheng et al.''s own: Appendix A sets
-    out the CMA-ES fit and Table 3 publishes the result, so the source attribution and the method are
-    sound. The stored senescence_sdd was previously corrected to the published 0.0001. Because the fit
-    uses one park''s satellite LAI series and a 1 km domain and the paper calls the parameters site-specific,
-    this deciduous-tree record is now classified at site scale. The identical evergreen and grass sibling
-    tuples are intentional; evergreen representativeness remains tracked separately in issue 324.'
-  evidence_revision: sha256:5d2b3d9b310e40f1074353e2ead69151a9243090d39e35a19823f1cd62b1a960
+  - id: nasa-power-temperature
+    source: nasa-power
+    role: input_data
+    locators:
+    - kind: dataset
+      label: Hourly 2 m air temperature (T2M), 2012-2023, at Beijing (39.97 N, 116.37 E)
+      url: https://power.larc.nasa.gov/
+      note: Accessed on 23 December 2026. The daily means used here are stored in scripts/data/leaf_growth_temperature.csv.
+  - id: input-dectr-beijing-ward2013-lai
+    record: records/surfaces/dectr/beijing--ward2013--lai
+    role: input
+    note: Supplies the LAI limits used in the fit.
+  - id: input-dectr-beijing-zheng-y2023-phenology
+    record: records/surfaces/dectr/beijing--zheng-y2023--phenology
+    role: input
+    note: Supplies the base temperatures and degree-day limits used in the fit.
+  scientific_note: 'SUEWS releases up to 2026.6.5 change LAI by the degree days accumulated since the
+    start of the season; later versions use those of the current day within fixed seasons (https://github.com/UMEP-dev/SUEWS/pull/2346).
+    The published rates belong to the first form and give a wrong or much weaker seasonal cycle in the
+    second. The stored rates and onset thresholds are therefore a translation of the published set (-1.42,
+    0.00258, 2 and 0.0001) into the second form: they follow the LAI the published set gives, not new
+    LAI observations. Root-mean-square LAI difference from that series, 2013-2023: 0.26 in Beijing (zheng-y2023
+    base temperatures, LAI 1-5.5). The LAI limits and base temperatures were not fitted. The new equation
+    ignores lai_type, which is kept because SUEWS 2026.6.5 and the pairing with the leaf_area_index record
+    use it, and also gdd_full and sdd_full in the matching phenology record. SUEWS 2026.6.5 ignores gdd_base
+    and sdd_base without a message. These values must not be used with SUEWS 2026.6.5 or earlier. The
+    published set was itself optimised on a 2011-2016 satellite LAI series for one Beijing park. With
+    the temperatures used here, the published set reaches the maximum LAI of 5.5 in 3 of the 11 years;
+    the derived values reach it in every year.'
+  evidence_revision: sha256:f448d4b8e7912c9b0eaa51cc026923d49f7368b999294de754dbde2c5a57db65
 verification:
   attestations: []

@@ -13,7 +13,7 @@ dependency_revisions:
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/evetr/generic--unreferenced--porosity: sha256:f39fa7f5617d2a49c5716789470db32b64c93e5c011d5001318910d9cef000fa
     records/surfaces/evetr/helsinki--havu-m2024--biogen-co2: sha256:80b0696d5486c8d17a93ef23bf3bfa8a3412f038b4f2b2d14ff5eb780abc3a2c
-    records/surfaces/evetr/helsinki--havu-m2024--lai-power: sha256:beddf5d1e4afcef15fbf6dc11ad383b6101d010616cd2da763cc17eeacda788a
+    records/surfaces/evetr/helsinki--havu-m2024--lai-power: sha256:049c4506b5299c783e21d07c7df422a4144e66d3c6071de75c88007f2cf013e4
     records/surfaces/evetr/helsinki--havu-m2024--max-conductance: sha256:1e86ac3f77f74891f49a9256cdb18ac32d879e1f7a6944890efd3ba5add930ea
     records/surfaces/evetr/helsinki--havu-m2024--phenology: sha256:47694b6eaa971e42e90b54789781ad1e75b685b522815cf5dacc89a5faf66136
     records/surfaces/evetr/helsinki--jarvi2014--snow-lim: sha256:8d2ef843e57cc68d2fc0b47b5ccf70a0ff642625bf640322f49cc16498374140
@@ -24,7 +24,7 @@ dependency_revisions:
     records/surfaces/evetr/se-england--ward2016--water-storage: sha256:a229a675eb04c5412b98dbd3214105307f09ba70d90824ea4cf7df9ee90e37be
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T21:27:51Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -69,9 +69,10 @@ assessment:
     source:
       conclusion: not_applicable
       note: The composite declares no source of its own. The archived vegetation row 841 of Havu et al.
-        (2024) gives the growth rates and degree-day thresholds selected here; its leaf area bounds (4
-        and 5.1) and maximum conductance (1.7) equal those of the components selected here. Each component's
-        own source belongs to that component's evidence assessment.
+        (2024) gives the degree-day thresholds selected here and the published growth rates from which
+        leaf_growth_power is derived; its leaf area bounds (4 and 5.1) and maximum conductance (1.7) equal
+        those of the components selected here. Each component's own source belongs to that component's
+        evidence assessment.
       evidence_ids:
       - havu-2024-run-row
     place:
@@ -179,7 +180,9 @@ assessment:
     record: records/surfaces/evetr/helsinki--havu-m2024--lai-power
     role: component
     note: Fills leaf_growth_power. The record declares target land_cover.evetr, place helsinki and representativeness
-      city, and is named "Evergreen Tree, LaiEq = 1"; its source field reads jarvi2014.
+      city, and is named "Evergreen Tree, LaiEq = 1"; its source field reads jarvi2014. Its growth_gdd,
+      senescence_sdd, gdd_base and sdd_base are derived in this database from the published set and marked
+      unreferenced.
   - id: component-surfaces-evetr-london-jarvi2011-drainage
     record: records/surfaces/evetr/london--jarvi2011--drainage
     role: component
@@ -231,7 +234,8 @@ assessment:
       label: Zenodo Input_met.zip/Input_met/SUEWS_Veg.txt, code 841
       url: https://doi.org/10.5281/zenodo.10572180
       note: The vegetation row the study assigns to its evergreen forest surface. It holds the degree-day
-        values and, in the same row, the growth and senescence rates of the leaf_growth_power component.
+        values and, in the same row, the published growth and senescence rates from which the leaf_growth_power
+        component is derived.
   scientific_note: 'This is a well-formed Helsinki composite. Four slots take Helsinki rows: leaf growth
     power (jarvi2014), phenology (havu-m2024-data), and maximum conductance and forest biogenic CO2 (havu-m2024,
     with leaf-level site provenance across bellucco2017, havu-m2024 and jarvi2019). Remaining slots use
@@ -241,6 +245,6 @@ assessment:
     record fills all four OHM positions. Drainage is openly generic land-cover literature evidence. The
     phenology previously came from the Järvi et al. (2014) record, with a senescence base temperature
     of 10 degC; it is now the set in the run files of Havu et al. (2024), with 15 degC.'
-  evidence_revision: sha256:365c63cd6f9d156356129c1276b56e8f6c124f43bdf819227fc9e45600f8f8bf
+  evidence_revision: sha256:6803f399bc5b6d5e881c573111112a19d897c36feecd2f0d89bc5d6e989aa4e3
 verification:
   attestations: []

@@ -9,7 +9,7 @@ dependency_revisions:
     beijing: sha256:405773637c27f920f15983517ea2df18402e91477d64565508eae8aed32ba22a
   records:
     records/surfaces/dectr/beijing--zheng-y2023--phenology: sha256:1775be3884f3f220121a425d706ba4b55b465859cb297fb885495ef7fd1f5ccd
-    records/surfaces/evetr/beijing--zheng-y2023--lai-power: sha256:499ec6a2d278839b2eb1aa2c6361d80992e53aa74718b4c55c16a8e050f41b79
+    records/surfaces/evetr/beijing--zheng-y2023--lai-power: sha256:95ffcfdd343f5797a95aaf60ddad77d902a04ed3bf4e79e4c3d5b5952d941da8
     records/surfaces/grass/beijing--zheng-y2023--phenology: sha256:947c828f7c9bcaaf6c246704e44aebfd15c1164820223941baf08c6c95c91a7f
 assessment:
   status: agent_assessed
@@ -67,7 +67,8 @@ assessment:
       - zheng-model-archive
       note: The three Beijing vegetation records hold the same four values because the source prescribes
         one set for all vegetation types within a case, and the archived Veg rows 991, 992 and 993 repeat
-        it. The growth and senescence rates of the same fit are held in the matching lai-power record.
+        it. The matching lai-power record holds rates derived from the growth and senescence rates of
+        the same fit.
       related_records:
       - records/surfaces/dectr/beijing--zheng-y2023--phenology
       - records/surfaces/grass/beijing--zheng-y2023--phenology
@@ -123,14 +124,14 @@ assessment:
       url: https://doi.org/10.5194/gmd-16-4551-2023
       note: The model domain is a 1 km circle around the IAP tower; no city-wide domain is modelled.
   scientific_note: The four degree-day values belong to the same published fit as the growth and senescence
-    rates already held in the Beijing lai-power record, and the two sets are meant to be used together.
+    rates from which the Beijing lai-power record is derived, and the two sets are meant to be used together.
     The fit uses one park's satellite LAI series, so the record is site-scoped. The identical evergreen,
     deciduous and grass tuples are intentional.
-  assessed_at: '2026-12-23T15:31:40Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
     version: '1.0'
-  evidence_revision: sha256:f42458ecbbe35bff1dd8f9c10a217b06810c56846257c371daa1e9c573c633b4
+  evidence_revision: sha256:45c5dcbd171a69b063d917cd1fa9f35e8ecd2b11ef5fd0d300d07b0f57c48fe1
 verification:
   attestations: []
