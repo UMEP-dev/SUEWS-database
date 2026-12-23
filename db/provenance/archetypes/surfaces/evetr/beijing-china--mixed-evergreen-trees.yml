@@ -3,7 +3,8 @@ review_type: composition
 provenance_format_version: '1.0'
 record_revision: sha256:7c99d087ce9e4ff2e18919fdff48bfeca6f1fc4e44f6674d4adb63684f48e5e9
 dependency_revisions:
-  sources: {}
+  sources:
+    zheng-y2023: sha256:2f35517cafbe604358ba0d6b92d9c0d82ee1718b387d32aa0d35042f6dce82e0
   places:
     beijing: sha256:405773637c27f920f15983517ea2df18402e91477d64565508eae8aed32ba22a
   records:
@@ -21,7 +22,7 @@ dependency_revisions:
     records/surfaces/evetr/se-england--ward2016--water-storage: sha256:a229a675eb04c5412b98dbd3214105307f09ba70d90824ea4cf7df9ee90e37be
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T14:39:07Z'
+  assessed_at: '2026-12-23T14:47:43Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -70,9 +71,9 @@ assessment:
       note: The composite declares no parameters of its own, so every value it delivers is the component's.
     source:
       conclusion: not_applicable
-      note: The composite claims no composition source, and the repository records no published rationale
-        for this assembly. The components' own sources belong to their evidence assessments, not to this
-        review.
+      note: The composite declares no source of its own. Zheng et al. (2023) publish the pairing of thresholds
+        and growth rates selected here; the repository records no published rationale for the rest of
+        the assembly. Each component's own source belongs to that component's evidence assessment.
     place:
       conclusion: curation_required
       evidence_ids:
@@ -81,6 +82,7 @@ assessment:
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
       - component-surfaces-common-beijing-zheng-y2023-biogen-co2
       - component-surfaces-evetr-se-england-ward2016-water-storage
+      - zheng-selection
       note: The composite declares place beijing. Three components declare Beijing, namely leaf growth
         power, vegetation growth and maximum conductance; albedo, emissivity, leaf area index, drainage,
         porosity and snow limit are generic; water storage is a site-scoped Swindon value; and biogenic
@@ -211,6 +213,20 @@ assessment:
       target ohm_coefficients and is named "Mixed Forest [20]  McCaughey (1985)"; its source field reads
       grimmond1991b, it declares method fitted, it carries no season_label and it declares no place or
       representativeness.
+  - id: zheng-selection
+    source: zheng-y2023
+    role: composition_source
+    locators:
+    - kind: table
+      label: Table 3, LAI parameters for the base case and the LAI and gs_LAI cases
+      page: '4559'
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: Gives the thresholds and the rates of one fit. The base-case thresholds are the four values
+        this slot held before.
+    - kind: dataset
+      label: ModelRuns/Input/SUEWS_Veg.txt, code 991
+      url: https://doi.org/10.5281/zenodo.8012194
+      note: Carries thresholds 5.7, 22, 446 and -1000 with rates -1.42, 0.00258, 2 and 0.0001.
   scientific_note: 'Where Beijing evidence exists this composite uses it: leaf growth power, vegetation
     growth and maximum conductance come from rows placed at beijing and sourced to zheng-y2023. Vegetation
     growth previously took the Helsinki degree-day thresholds, which are the base case that Zheng et al.
@@ -227,6 +243,6 @@ assessment:
     is a single- species site-scale value applied by the released model in Beijing, and the biogenic CO2
     component is a Viikki site compilation inside this city-classed composite, so their scale needs explicit
     composition curation.'
-  evidence_revision: sha256:b9afda2c5105d2a5f50098a1311a1796ef29bcf1d4cc46954efe9431edd5597d
+  evidence_revision: sha256:b47d92a578063b497edb3b902705b03d2853c8b62b495715c2c5839adf1da120
 verification:
   attestations: []

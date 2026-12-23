@@ -3,7 +3,8 @@ review_type: composition
 provenance_format_version: '1.0'
 record_revision: sha256:6e0c983b2b841d4d4d8d1d63c06e2a928da689b8e5fbacd4b9936a60811acc27
 dependency_revisions:
-  sources: {}
+  sources:
+    zheng-y2023: sha256:2f35517cafbe604358ba0d6b92d9c0d82ee1718b387d32aa0d35042f6dce82e0
   places:
     beijing: sha256:405773637c27f920f15983517ea2df18402e91477d64565508eae8aed32ba22a
   records:
@@ -21,7 +22,7 @@ dependency_revisions:
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T14:39:07Z'
+  assessed_at: '2026-12-23T14:47:43Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -61,9 +62,9 @@ assessment:
       note: The composite declares no parameter overrides of its own.
     source:
       conclusion: not_applicable
-      note: The composite claims no composition source, and the repository records no published rationale
-        for this typology. The components' own sources belong to their evidence assessments, not to this
-        review.
+      note: The composite declares no source of its own. Zheng et al. (2023) publish the pairing of thresholds
+        and growth rates selected here; the repository records no published rationale for the rest of
+        the assembly. Each component's own source belongs to that component's evidence assessment.
     place:
       conclusion: curation_required
       evidence_ids:
@@ -75,6 +76,7 @@ assessment:
       - component-surfaces-dectr-london-jarvi2011-porosity
       - component-surfaces-dectr-se-england-ward2016-water-storage
       - component-surfaces-common-beijing-zheng-y2023-biogen-co2
+      - zheng-selection
       note: The composite claims place beijing, registered in db/places.yml with Koppen class Dwa, but
         only three of its twelve components carry that place. One carries place helsinki, registered Dfb;
         one carries place swindon, registered Cfb; six are generic; and the OHM record carries no place
@@ -183,9 +185,23 @@ assessment:
   - id: component-surfaces-dectr-se-england-ward2016-water-storage
     record: records/surfaces/dectr/se-england--ward2016--water-storage
     role: component
-    note: Fills water_storage. The record declares target land_cover.dectr, place se-england and representativeness
-      regional. It carries source jarvi2011 and is the store_min and store_max entry of every deciduous-tree
+    note: Fills water_storage. The record declares target land_cover.dectr, place swindon and representativeness
+      site. It carries source ward2018 and is the store_min and store_max entry of every deciduous-tree
       composite.
+  - id: zheng-selection
+    source: zheng-y2023
+    role: composition_source
+    locators:
+    - kind: table
+      label: Table 3, LAI parameters for the base case and the LAI and gs_LAI cases
+      page: '4559'
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: Gives the thresholds and the rates of one fit. The base-case thresholds are the four values
+        this slot held before.
+    - kind: dataset
+      label: ModelRuns/Input/SUEWS_Veg.txt, code 992
+      url: https://doi.org/10.5281/zenodo.8012194
+      note: Carries thresholds 5.7, 22, 446 and -1000 with rates -1.42, 0.00258, 2 and 0.0001.
   scientific_note: 'The Beijing-specific content of this typology is real but partial. Three slots take
     Beijing evidence from zheng-y2023: leaf growth power, vegetation growth and maximum conductance. Vegetation
     growth previously took the Helsinki degree-day thresholds, which are the base case that Zheng et al.
@@ -200,6 +216,6 @@ assessment:
     literature evidence and do not compound that question. A maintainer should record why the biogenic
     and water-storage transfers are acceptable for Beijing or replace those slots. The components'' values
     remain subject to their own evidence assessments; this review does not revisit them.'
-  evidence_revision: sha256:533a69a87335afda1504f701e66be30d938c61a53fe516ed70b0d41a329eacef
+  evidence_revision: sha256:8e05e01c54826494ccc53c21bcc6844112767391ef0b2cb8e33fa7e563218431
 verification:
   attestations: []

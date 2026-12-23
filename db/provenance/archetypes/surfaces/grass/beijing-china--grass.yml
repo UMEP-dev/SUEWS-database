@@ -3,7 +3,8 @@ review_type: composition
 provenance_format_version: '1.0'
 record_revision: sha256:93dab88ead91c9e328cedee331d4167c8fb5d511c3f25a3e66569f9338a6a423
 dependency_revisions:
-  sources: {}
+  sources:
+    zheng-y2023: sha256:2f35517cafbe604358ba0d6b92d9c0d82ee1718b387d32aa0d35042f6dce82e0
   places:
     beijing: sha256:405773637c27f920f15983517ea2df18402e91477d64565508eae8aed32ba22a
   records:
@@ -21,7 +22,7 @@ dependency_revisions:
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T14:39:07Z'
+  assessed_at: '2026-12-23T14:47:44Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -76,10 +77,10 @@ assessment:
         fragment is its components merged into their slots.
     source:
       conclusion: not_applicable
-      note: The composite declares no source field and asserts no parameters of its own, so there is no
-        published composition rationale to review. The archetype format does allow a composite to carry
-        a source, as the snow archetypes do for the scalars they assert themselves, and this entry carries
-        none. Each component's own source belongs to that component's evidence assessment.
+      note: The composite declares no source of its own. Zheng et al. (2023) publish the pairing of thresholds
+        and growth rates and the drainage set selected here; the repository records no published rationale
+        for the rest of the assembly. Each component's own source belongs to that component's evidence
+        assessment.
     place:
       conclusion: curation_required
       evidence_ids:
@@ -91,6 +92,7 @@ assessment:
       - component-surfaces-grass-se-england-ward2016-emissivity
       - component-surfaces-grass-helsinki-jarvi2014-drainage-grass-irrigated
       - component-surfaces-grass-se-england-ward2016-water-storage
+      - zheng-selection
       note: The composite declares place beijing. Three of twelve components carry that place; one site-scoped
         biogenic record carries place espoo, one site-scoped water-storage record carries place swindon,
         six components are generic and the OHM record carries no place. Snowpack limit and drainage are
@@ -225,6 +227,27 @@ assessment:
     note: Fills the water_storage slot. The stable path retains SE England migration lineage, while the
       record declares target land_cover.grass, name "Grass", place swindon, representativeness site, source
       ward2018 and method literature.
+  - id: zheng-selection
+    source: zheng-y2023
+    role: composition_source
+    locators:
+    - kind: table
+      label: Table 3, LAI parameters for the base case and the LAI and gs_LAI cases
+      page: '4559'
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: Gives the thresholds and the rates of one fit. The base-case thresholds are the four values
+        this slot held before.
+    - kind: table
+      label: Supplement Table S4, surface parameters, Grass column
+      page: '2'
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: Gives drainage parameters 10 and 0.013 and an irrigated fraction of 0.7. The caption credits
+        the table to Kokkonen et al. (2019).
+    - kind: dataset
+      label: ModelRuns/Input/SUEWS_Veg.txt, code 993
+      url: https://doi.org/10.5281/zenodo.8012194
+      note: Carries thresholds 5.7, 22, 446 and -1000 with rates -1.42, 0.00258, 2 and 0.0001, and drainage
+        equation 3 with 10 and 0.013.
   scientific_note: 'The slot selection is only in part a Beijing set and carries one unresolved LAI-equation
     coupling contradiction: leaf_area_index (records/surfaces/grass/se-england--ward2016--lai) declares
     lai_type 1 whereas leaf_growth_power (records/surfaces/grass/beijing--zheng-y2023--lai-power) declares
@@ -245,6 +268,6 @@ assessment:
     declares none. The site-scoped leaf_growth_power and vegetation_growth, mixed-site biogen_co2 and
     Swindon water-storage inputs inside this city-classed composite, together with the lai_type 1 vs 0
     mismatch, require explicit composition curation.'
-  evidence_revision: sha256:7fbc1f67d93bd76095d12fbaa0c92553f27d26a1961001ba0aca302a94344992
+  evidence_revision: sha256:17833c01ff39cbf1f34975bf974dbbece09f1de8b6a470a414cf12f19716897c
 verification:
   attestations: []

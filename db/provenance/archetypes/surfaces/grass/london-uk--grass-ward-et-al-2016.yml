@@ -24,7 +24,7 @@ dependency_revisions:
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
 assessment:
   status: curation_required
-  assessed_at: '2026-12-17T07:47:00Z'
+  assessed_at: '2026-12-23T14:47:44Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -50,7 +50,7 @@ assessment:
         Nothing the label claims is contradicted by the assembly.
     target:
       conclusion: supported
-      evidence_ids: &id001
+      evidence_ids:
       - component-ohm-generic-ward2016-all-vegetation
       - component-ohm-generic-ward2016-all-vegetation-code-201-x-multiplier-for-winter-2012
       - component-surfaces-common-se-england-ruimy1995-biogen-co2
@@ -114,11 +114,11 @@ assessment:
         minimum-respiration floor is site-scoped in Finland. The remaining vegetation_growth takes the
         Helsinki record. records/surfaces/grass/se-england--ward2016--phenology exists, declaring target
         land_cover.grass, place se-england, representativeness regional and source ward2016. No archetype
-        in the database references it, while all eight grass composites take the Helsinki phenology record
-        instead. The two records hold different values, so exchanging them changes a model input and this
-        review does not propose it; a maintainer should decide whether Helsinki phenology inside a Ward
-        et al. (2016) SE England composite is deliberate or an artefact of the migration, and settle the
-        question for both this entry and its counterpart at once.
+        in the database references it. This composite takes the Helsinki phenology record instead. The
+        two records hold different values, so exchanging them changes a model input and this review does
+        not propose it; a maintainer should decide whether Helsinki phenology inside a Ward et al. (2016)
+        SE England composite is deliberate or an artefact of the migration, and settle the question for
+        both this entry and its counterpart at once.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -142,13 +142,39 @@ assessment:
         that is taken under identity.'
     method:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-ohm-generic-ward2016-all-vegetation
+      - component-ohm-generic-ward2016-all-vegetation-code-201-x-multiplier-for-winter-2012
+      - component-surfaces-common-se-england-ruimy1995-biogen-co2
+      - component-surfaces-grass-generic-unreferenced-porosity
+      - component-surfaces-grass-helsinki-jarvi2014-phenology
+      - component-surfaces-grass-helsinki-jarvi2014-snow-lim
+      - component-surfaces-grass-se-england-ward2016-albedo
+      - component-surfaces-grass-se-england-ward2016-drainage
+      - component-surfaces-grass-se-england-ward2016-emissivity
+      - component-surfaces-grass-se-england-ward2016-lai
+      - component-surfaces-grass-se-england-ward2016-lai-power
+      - component-surfaces-grass-se-england-ward2016-max-conductance
+      - component-surfaces-grass-se-england-ward2016-water-storage
       note: An assembly of thirteen existing records into the twelve slots the vegetation archetypes use,
         the ohm slot taking a summer set and a winter set, and assembled is the method a composition sidecar
         takes. The composite produces no value of its own.
     identity:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-ohm-generic-ward2016-all-vegetation
+      - component-ohm-generic-ward2016-all-vegetation-code-201-x-multiplier-for-winter-2012
+      - component-surfaces-common-se-england-ruimy1995-biogen-co2
+      - component-surfaces-grass-generic-unreferenced-porosity
+      - component-surfaces-grass-helsinki-jarvi2014-phenology
+      - component-surfaces-grass-helsinki-jarvi2014-snow-lim
+      - component-surfaces-grass-se-england-ward2016-albedo
+      - component-surfaces-grass-se-england-ward2016-drainage
+      - component-surfaces-grass-se-england-ward2016-emissivity
+      - component-surfaces-grass-se-england-ward2016-lai
+      - component-surfaces-grass-se-england-ward2016-lai-power
+      - component-surfaces-grass-se-england-ward2016-max-conductance
+      - component-surfaces-grass-se-england-ward2016-water-storage
       related_records:
       - archetypes/surfaces/grass/swindon-uk--grass-ward-et-al-2016
       note: 'The uses block fills all twelve slots the vegetation archetypes use, namely albedo, emissivity,
@@ -166,13 +192,14 @@ assessment:
         in the pre-migration workbook transcript (053c004:db/veg.yml, 24240023-24240028, which already
         assigned identical component rows to 24240028 and 24240025), the SUEWS v2016a companion tables
         (SUEWS_Veg.txt codes 551-553 and 661-663 share identical vegetation-parameter columns apart from
-        OHM codes (551-553 use baseline 200 throughout, whereas 661-663 use summer 2011 and winter 2012), and SUEWS_SiteSelect.txt for London Kc references
-        code 663 with Fr_Grass = 0.03 alongside Swindon comments), and Ward et al. (2016), which applied
-        shared per-land-cover vegetation parameter selections across London (Kc) and Swindon (Sw) (Table
-        2, p. 8; Table 4, p. 13; Section 4.1, p. 7; Section 4.4, pp. 13-15; Section 5, pp. 25-26). This
-        establishes shared per-land-cover vegetation parameter selections rather than identical complete
-        site configurations (for example, within-grid water-routing proportions differed between Kc and
-        Sw in Section 3.2, p. 6). The same pair of cities repeats this in three other surfaces: archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016
+        OHM codes (551-553 use baseline 200 throughout, whereas 661-663 use summer 2011 and winter 2012),
+        and SUEWS_SiteSelect.txt for London Kc references code 663 with Fr_Grass = 0.03 alongside Swindon
+        comments), and Ward et al. (2016), which applied shared per-land-cover vegetation parameter selections
+        across London (Kc) and Swindon (Sw) (Table 2, p. 8; Table 4, p. 13; Section 4.1, p. 7; Section
+        4.4, pp. 13-15; Section 5, pp. 25-26). This establishes shared per-land-cover vegetation parameter
+        selections rather than identical complete site configurations (for example, within-grid water-routing
+        proportions differed between Kc and Sw in Section 3.2, p. 6). The same pair of cities repeats
+        this in three other surfaces: archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016
         and archetypes/surfaces/bsoil/swindon-uk--suburban-residential-ward-et-al-2016, archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016
         and archetypes/surfaces/dectr/swindon-uk--deciduous-tree-ward-et-al-2016, and archetypes/surfaces/evetr/london-uk--evergreen-tree-ward-et-al-2016
         and archetypes/surfaces/evetr/swindon-uk--evergreen-tree-ward-et-al-2016 each carry an identical
@@ -260,7 +287,7 @@ assessment:
     note: Fills the water_storage slot. The stable path retains its SE England/Ward 2016 migration lineage,
       while the record declares target land_cover.grass, name "Grass", place swindon, representativeness
       site, source ward2018 and method literature.
-  scientific_note: 'Read on its own the composite is coherent. Three of thirteen components declare source
+  scientific_note: Read on its own the composite is coherent. Three of thirteen components declare source
     ward2016; maximum conductance is a generic Breuer et al. literature value retained at its stable SE
     England path, while emissivity and leaf_area_index cite Järvi et al. (2011), and drainage and water
     storage cite Ward et al. (2018). Two components declare place se-england (reflecting the shared Ward
@@ -278,8 +305,8 @@ assessment:
     carry byte-identical uses blocks and the identical name field (both include the same two Swindon site-scoped
     hydrological inputs, so no component differentiates the two city entries); both entries are retained
     and cross-referenced under the maintainer A3 ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
-    reflecting shared inherited per-land-cover vegetation parameter selections in Ward et al. (2016)
-    rather than identical complete site configurations.'
-  evidence_revision: sha256:7fc6018439f58d9371a745cd0d4baf6b8654508df041729738a70cdbea8f97b6
+    reflecting shared inherited per-land-cover vegetation parameter selections in Ward et al. (2016) rather
+    than identical complete site configurations.
+  evidence_revision: sha256:dac4403b02a87acbd4e0a03e23f7f309d6f5e699746f46dad91c5d0d93fe2bda
 verification:
   attestations: []

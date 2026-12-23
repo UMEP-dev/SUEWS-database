@@ -17,7 +17,7 @@ dependency_revisions:
     records/surfaces/bldgs/helsinki--ward2016--water-storage: sha256:f316a03e797a28e8ef4065243a0b21994553806a901d2b8e9b6f00156d3b8e20
 assessment:
   status: agent_assessed
-  assessed_at: '2026-12-23T14:39:07Z'
+  assessed_at: '2026-12-23T14:47:44Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -55,10 +55,12 @@ assessment:
       conclusion: not_applicable
       note: The composite declares no parameters block, so it overrides no component value.
     source:
-      conclusion: not_applicable
-      note: The composite claims no composition source, and the repository records no published rationale
-        for assembling these particular records into a Beijing city centre. The sources of the components
-        belong to their own evidence assessments, not to this review.
+      conclusion: supported
+      note: The composite declares no source field, but Zheng et al. (2023) publish this building set
+        and archive it as one input row, so the selection has a published basis. The sources of the single
+        values belong to the components' own assessments.
+      evidence_ids:
+      - zheng-building-inputs
     place:
       conclusion: supported
       evidence_ids:
@@ -145,14 +147,14 @@ assessment:
       unreferenced and method assumed, and carries no season_label.
   - id: zheng-building-inputs
     source: zheng-y2023
-    role: compilation
+    role: composition_source
     locators:
     - kind: table
       label: Supplement Table S4, surface parameters, Bldgs column
       page: '2'
       url: https://doi.org/10.5194/gmd-16-4551-2023
       note: Gives the building drainage parameters 10 and 3, albedo 0.15 and emissivity 0.95 used for
-        the Beijing runs.
+        the Beijing runs. The caption credits the table to Kokkonen et al. (2019).
     - kind: dataset
       label: ModelRuns/Input/SUEWS_NonVeg.txt, code 160
       url: https://doi.org/10.5281/zenodo.8012194
@@ -162,21 +164,28 @@ assessment:
       label: ModelRuns/Input/SUEWS_SiteSelect.txt, Beijing grid 1
       url: https://doi.org/10.5281/zenodo.8012194
       note: Assigns Code_Bldgs 160 to the modelled Beijing grid.
-  scientific_note: Across six top-level slots (nine reference positions, six distinct component records),
+    - kind: section
+      label: Sect. 3, Study site and measurements
+      page: '4554'
+      url: https://doi.org/10.5194/gmd-16-4551-2023
+      note: 'Describes the study area: a 1 km circle around the IAP tower, where most buildings are residential.'
+  scientific_note: 'Across six top-level slots (nine reference positions, six distinct component records),
     the assembly is structurally complete and every populated slot takes a record declared for it. All
     six carry the values that Zheng et al. (2023) used for buildings in Beijing (Supplement Table S4,
     p. 2, and archived NonVeg code 160). The albedo was previously a Shanghai central business district
     value of 0.18 from another study; it is now the generic 0.15 of Järvi et al. (2011), which is the
     value in the Beijing table. Zheng et al. also ran a sensitivity test with adjusted albedos (Supplement
-    Table S5); that test is not the main configuration and is not used here. The study set is a 1 km area
-    around one tower, and its generic values carry no city detail of their own. The OHM record keeps source
-    unreferenced and method assumed, and its open scale question belongs to its own assessment. The legacy
-    construction slot (records/constructions/uk--lindberg-f2020--central-london-sample-run, retained as
-    archived evidence) was removed per maintainer direction (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932)
+    Table S5); that test is not the main configuration and is not used here. The label is a known limit:
+    the study area is a 1 km circle around the IAP tower, which the paper places in the 6th Ring Road
+    area and describes as mostly residential (Sect. 3, p. 4554), so ''City centre'' is a legacy name and
+    not a description of that area. The generic values carry no city detail of their own. The OHM record
+    keeps source unreferenced and method assumed, and its open scale question belongs to its own assessment.
+    The legacy construction slot (records/constructions/uk--lindberg-f2020--central-london-sample-run,
+    retained as archived evidence) was removed per maintainer direction (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932)
     because no verified composition evidence connects that Central London configuration to this Beijing
     archetype; scripts/export_record.py excludes construction from surface exports. Six region archetypes
     take this composite as their buildings default, so the same generic set is inherited across much of
-    Asia, the Caribbean and Oceania. This review does not revisit any component value.
-  evidence_revision: sha256:1e12b4ba1280bd3f393a618d48f00156fec4a3da0bc57225a90425322360fb21
+    Asia, the Caribbean and Oceania. This review does not revisit any component value.'
+  evidence_revision: sha256:3e64f393e7b069345e89f3b8043aea3d00059832eac48475722b6aa3e8676ab4
 verification:
   attestations: []
