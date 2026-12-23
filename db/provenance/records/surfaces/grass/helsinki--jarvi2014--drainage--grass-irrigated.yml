@@ -15,7 +15,7 @@ dependency_revisions:
     records/surfaces/grass/helsinki--jarvi2014--drainage: sha256:efd26d448c986d8e9b41f4a788bc5eacf3a8011f7eb3f3ba6bd15bf961f89e15
 assessment:
   status: agent_assessed
-  assessed_at: '2026-12-23T20:50:33Z'
+  assessed_at: '2026-12-23T21:17:47Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -41,16 +41,18 @@ assessment:
       - jarvi2011-table-2a
       - jarvi2011-equation-19
       - grimmond-oke-table-2
+      - suews2020a-drainage-coef2
       issue_urls:
       - https://github.com/UMEP-dev/SUEWS-database/issues/1087
       note: Table 2(a) gives irrigated grass Si 1.9 mm, D0,i 10 and b 0.013, while Section 2.5 assigns
         irrigated vegetation to Eq. 19's power-law form. The official v2020a documentation separately
         pairs DrainageEq 3 with irrigated grass. Every stored value is therefore covered without treating
-        a paper equation number as an interface selector. Grimmond and Oke (1991), the older paper, give
-        3 as the exponent for irrigated grass. With an exponent of 0.013 the power form drains about 10
-        mm h-1 whatever the amount of stored water, so the printed 0.013 is probably a misprint that repeats
-        the coefficient of the neighbouring grass column. This is an inference from the two papers; the
-        authors have not confirmed it. No entry selects this record; the one with exponent 3 is records/surfaces/grass/generic--grimmond1991a--drainage--grass-irrigated.
+        a paper equation number as an interface selector. Grimmond and Oke (1991), the older paper, and
+        the v2020a documentation (p. 63) give 3 as the exponent for irrigated grass. With an exponent
+        of 0.013 the power form drains about 10 mm h-1 whatever the amount of stored water, so the printed
+        0.013 is probably a misprint that repeats the coefficient of the neighbouring grass column. This
+        is an inference; the authors have not confirmed it. No entry selects this record; the one with
+        exponent 3 is records/surfaces/grass/generic--grimmond1991a--drainage--grass-irrigated.
     source:
       conclusion: supported
       evidence_ids:
@@ -149,11 +151,21 @@ assessment:
       page: '1745'
       url: https://doi.org/10.1029/91WR00557
       note: Gives drainage function 7, the power form, with coefficients 10 and 3.
+  - id: suews2020a-drainage-coef2
+    source: umep-dev2020a-docs
+    role: validation
+    locators:
+    - kind: section
+      label: DrainageCoef2 configuration, SUEWS_Veg.txt example values
+      page: '63'
+      url: https://suews.readthedocs.io/_/downloads/en/2020a/pdf/
+      note: Gives 3 for irrigated grass with DrainageEq 3, and 1.71 for evergreen trees, deciduous trees
+        and unirrigated grass with DrainageEq 2.
   scientific_note: The previous unresolved finding came from treating a blank in the later Järvi et al.
     (2014) compilation as missing original evidence. Järvi et al. (2011) publishes the three physical
     parameters and equation directly; official SUEWS documentation establishes the separate selector mapping.
     The source and scope metadata are corrected without changing any parameter, target, stable path, origin
     or legacy ID.
-  evidence_revision: sha256:308565f7de43ce497174a5ec49b4fee3b9e8e647f1056e0166f724f6dbedd0e7
+  evidence_revision: sha256:7135ab78dae2b4225a832279ef429b88cff3784a0557da0d346e6e6af51489c1
 verification:
   attestations: []

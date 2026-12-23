@@ -16,7 +16,7 @@ dependency_revisions:
     records/surfaces/evetr/london--jarvi2011--drainage: sha256:fa50f1584a2e5f7624a500f1d6d30383bfec6f54eeac147de6ef4720862384ca
 assessment:
   status: agent_assessed
-  assessed_at: '2026-12-23T20:50:33Z'
+  assessed_at: '2026-12-23T21:17:47Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -50,11 +50,11 @@ assessment:
       - havu-archive
       note: Breuer et al. report 1.3 mm as the median of 74 coniferous-forest interception capacities.
         Calder and Wright fit D = 0.013(exp(1.71 C) - 1) to Sitka-spruce canopy measurements. Grimmond
-        and Oke adopt D0 0.013 and b 1.71 for coniferous vegetation, Järvi et al. assemble the exact stored
-        tuple, and Havu's archived evergreen rows reproduce it unchanged. Equation 3 is the power form
-        and comes from the run files. Järvi et al. (2011, Eq. 18, p. 224) use the exponential form for
-        unirrigated vegetation, which is equation 2, so the pair stored here does not follow the paper.
-        No entry selects this record; the pair that follows the paper is records/surfaces/evetr/london--jarvi2011--drainage.
+        and Oke adopt D0 0.013 and b 1.71 for coniferous vegetation, Järvi et al. assemble the stored
+        threshold and coefficients, and Havu's archived evergreen rows reproduce them unchanged. Equation
+        3 is the power form and comes from the run files. Järvi et al. (2011, Eq. 18, p. 224) use the
+        exponential form for unirrigated vegetation, which is equation 2, so the pair stored here does
+        not follow the paper. No entry selects this record; the pair that follows the paper is records/surfaces/evetr/london--jarvi2011--drainage.
     source:
       conclusion: supported
       evidence_ids:
@@ -63,11 +63,11 @@ assessment:
       - grimmond-oke-adoption
       - jarvi-table-2
       - havu-archive
-      note: Järvi et al. are the immediate publication of the complete SUEWS tuple carried by the record's
-        single source field. The evidence list preserves the separate original storage summary and drainage
-        fit, the urban-model adoption, and Havu's later application. Järvi's footnote attributing b to
-        Grimmond et al. (1986) is not supported by that full text; Calder and Wright are the fitted-coefficient
-        source. Parameter-level provenance gives the run files for the equation selector.
+      note: Järvi et al. are the immediate publication of the storage threshold and the two coefficients.
+        The evidence list preserves the separate original storage summary and drainage fit, the urban-model
+        adoption, and Havu's later application. Järvi's footnote attributing b to Grimmond et al. (1986)
+        is not supported by that full text; Calder and Wright are the fitted-coefficient source. Parameter-level
+        provenance gives the run files for the equation selector.
     place:
       conclusion: supported
       evidence_ids:
@@ -117,7 +117,7 @@ assessment:
   evidence:
   - id: breuer-table-7
     source: breuer2003
-    role: validation
+    role: input_data
     locators:
     - kind: table
       label: Table 7, coniferous forest interception capacity
@@ -127,7 +127,7 @@ assessment:
         review; this is the original summary underlying Si, not a London or Havu measurement.
   - id: calder-wright-fit
     source: calder1986
-    role: validation
+    role: input_data
     locators:
     - kind: equation
       label: Accepted manuscript Appendix 1, abstract and Eqs. 9 and 13
@@ -196,6 +196,6 @@ assessment:
     the complete SUEWS tuple, and Havu''s archive later applies it in Helsinki configurations. Järvi''s
     b-row footnote to Grimmond et al. (1986) is not supported by that paper. The stable path and origin
     retain migration lineage; no value, source key, target or legacy identity changed.'
-  evidence_revision: sha256:4863a302f6517431e259c95f76d4004f56146fb2238b7d4f3c93b04780d78b68
+  evidence_revision: sha256:48c72c4b34b2bd8594da9e90d35e2ba13fcabd2cdfc8b8a4b22c69b9c206f796
 verification:
   attestations: []

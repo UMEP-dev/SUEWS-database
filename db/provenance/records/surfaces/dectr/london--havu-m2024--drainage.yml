@@ -16,7 +16,7 @@ dependency_revisions:
     records/surfaces/dectr/london--jarvi2011--drainage: sha256:0d44c78e8bbc720e82e4c4ba789d4c6fc0c7d3c63e8ebd0503ec9b3540d66bfc
 assessment:
   status: agent_assessed
-  assessed_at: '2026-12-23T20:50:33Z'
+  assessed_at: '2026-12-23T21:17:47Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -51,10 +51,11 @@ assessment:
       note: Breuer et al. report 0.8 mm as the median of 30 deciduous-forest interception capacities.
         Calder and Wright fit D = 0.013(exp(1.71 C) - 1) to Sitka-spruce measurements; Grimmond and Oke
         then explicitly assign D0 0.013 and b 1.71 to deciduous vegetation and state 0.8 mm for in-leaf
-        deciduous trees. Järvi assemble the exact stored upper-limit tuple, and Havu reproduce it unchanged.
-        Equation 3 is the power form and comes from the run files. Järvi et al. (2011, Eq. 18, p. 224)
-        use the exponential form for unirrigated vegetation, which is equation 2, so the pair stored here
-        does not follow the paper. No entry selects this record; the pair that follows the paper is records/surfaces/dectr/london--jarvi2011--drainage.
+        deciduous trees. Järvi assemble the stored threshold and coefficients, and Havu reproduce them
+        unchanged. Equation 3 is the power form and comes from the run files. Järvi et al. (2011, Eq.
+        18, p. 224) use the exponential form for unirrigated vegetation, which is equation 2, so the pair
+        stored here does not follow the paper. No entry selects this record; the pair that follows the
+        paper is records/surfaces/dectr/london--jarvi2011--drainage.
     source:
       conclusion: supported
       evidence_ids:
@@ -63,11 +64,11 @@ assessment:
       - grimmond-oke-adoption
       - jarvi-table-2
       - havu-archive
-      note: Järvi et al. are the immediate publication of the complete SUEWS tuple carried by the record's
-        single source field. The evidence list keeps the original deciduous storage summary, original
-        conifer drainage fit, explicit urban-model transfer to deciduous vegetation, and Havu application
-        distinct. Järvi's b-row footnote to Grimmond et al. (1986) is unsupported by that full text. Parameter-level
-        provenance gives the run files for the equation selector.
+      note: Järvi et al. are the immediate publication of the storage threshold and the two coefficients.
+        The evidence list keeps the original deciduous storage summary, original conifer drainage fit,
+        explicit urban-model transfer to deciduous vegetation, and Havu application distinct. Järvi's
+        b-row footnote to Grimmond et al. (1986) is unsupported by that full text. Parameter-level provenance
+        gives the run files for the equation selector.
     place:
       conclusion: supported
       evidence_ids:
@@ -119,7 +120,7 @@ assessment:
   evidence:
   - id: breuer-table-7
     source: breuer2003
-    role: validation
+    role: input_data
     locators:
     - kind: table
       label: Table 7, deciduous forest interception capacity
@@ -129,7 +130,7 @@ assessment:
         value carried by the record, not a London or Havu measurement.
   - id: calder-wright-fit
     source: calder1986
-    role: validation
+    role: input_data
     locators:
     - kind: equation
       label: Accepted manuscript Appendix 1, abstract and Eqs. 9 and 13
@@ -201,6 +202,6 @@ assessment:
     0.8 mm as the in-leaf storage capacity. Järvi compile the complete deciduous SUEWS tuple, and Havu
     later apply it in Helsinki. Järvi's b-row footnote to Grimmond et al. (1986) is unsupported. The stable
     path and origin retain migration lineage; no value, source key, target or legacy identity changed.
-  evidence_revision: sha256:36a418df7b9108387a237ea19e92963c6b6d26434d5df3eb7fc9eb531d5ddb02
+  evidence_revision: sha256:ff34df34a390361df9b7b804865161e1b6260262b280c1e7cd2e464380cc441b
 verification:
   attestations: []
