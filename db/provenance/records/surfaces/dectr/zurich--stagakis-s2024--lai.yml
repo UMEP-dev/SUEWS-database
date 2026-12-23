@@ -27,6 +27,7 @@ assessment:
       conclusion: supported
       evidence_ids:
       - stagakis-table-s3
+      - stagakis-scope
       note: Table S3 lists the values as SUEWS leaf-area parameters in its Trees column, which this record
         holds for land_cover.dectr. The study prints one Trees class, and p. 2140 says that a large majority
         of trees in Zurich are deciduous; it does not say how that class maps onto the two SUEWS tree
@@ -37,6 +38,7 @@ assessment:
       - stagakis-table-s3
       - stagakis-figure-b1
       - havu-table-b1
+      - jarvi2011-lai
       - suews2020a-laieq
       note: 'Table S3 gives a leaf-off wintertime value of 0.66 and a full leaf-on summertime value of
         4.8 m2 m-2. Its reference column credits them to Havu et al. (2024), whose Table B.1 prints 4.8
@@ -101,6 +103,11 @@ assessment:
       url: https://doi.org/10.5194/bg-22-2133-2025
       note: Describes the study area, four urban parks in Zurich.
     - kind: section
+      label: Section 2.4.1, Land cover, item d
+      page: '2140'
+      url: https://doi.org/10.5194/bg-22-2133-2025
+      note: States that a large majority of the trees in Zurich are deciduous.
+    - kind: section
       label: Section 3.3, Model evaluation
       page: '2147'
       url: https://doi.org/10.5194/bg-22-2133-2025
@@ -114,6 +121,16 @@ assessment:
       page: '2156'
       url: https://doi.org/10.5194/bg-22-2133-2025
       note: The SUEWS curve stays near 0.66 through both winters shown.
+  - id: stagakis-table-a1
+    source: stagakis-s2024
+    role: validation
+    locators:
+    - kind: table
+      label: Table A1, SUEWS phenology equation
+      page: '2155'
+      url: https://doi.org/10.5194/bg-22-2133-2025
+      note: Prints the leaf-off equation of the study, in which the leaf area of the previous day is raised
+        to a power.
   - id: havu-table-b1
     source: havu-m2024
     role: parameter_source
@@ -152,16 +169,16 @@ assessment:
       url: https://suews.readthedocs.io/_/downloads/en/2020a/pdf/
       note: Defines LAIEq 1 as the Järvi et al. (2014) formulation, the one the matching lai-power record
         uses.
-  scientific_note: With equation 1 the leaf area of the previous day is raised to a negative power in
-    leaf-off, which has no value at zero. Järvi et al. (2011, p. 221) already asked for a minimum above
-    zero with the earlier form of the equation. 0.66 is lower than the 1.0 that Havu et al. (2024) and
+  scientific_note: In the leaf-off equation of the study (Table A1, p. 2155) the leaf area of the previous
+    day is raised to a power, which Table S3 sets to -1.5; that has no value at zero. Järvi et al. (2011,
+    p. 221) also ask for a minimum above zero. 0.66 is lower than the 1.0 that Havu et al. (2024) and
     Järvi et al. (2011) print for deciduous trees; the difference is between studies and is not resolved
     here.
-  assessed_at: '2026-12-23T20:23:09Z'
+  assessed_at: '2026-12-23T20:47:09Z'
   assessor:
     kind: agent
     name: provenance-audit
     version: '1.0'
-  evidence_revision: sha256:71f06b993e3300c525ca96007f3d3e738ed2ee64325416ebbfd916f09ae37fc3
+  evidence_revision: sha256:67afa7e18bd9abfe57aeda556eba191676ab85c0982f4b250721e33c042d392f
 verification:
   attestations: []
