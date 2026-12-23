@@ -1,21 +1,23 @@
 provenance_record: archetypes/surfaces/evetr/helsinki-finland--evergreen-street-trees-havu-et-al-2022
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:f09cd2030a94be38383a7fa7ca77904345ca6bfa54260f8dd18fe2e588a73650
+record_revision: sha256:43ecfdbdd8fd56c6eccaae11fa83d583e72f0016e631d5ccbf38202b14fea15b
 dependency_revisions:
-  sources: {}
+  sources:
+    havu-m2024-data: sha256:d6b7854dbc4fbd25452c77d23e0da254bcc227da21a4bc1b1719bc05c641c124
+    havu2022: sha256:a3279510f3c601e95ee46e1d391eb4efa617df1244f2d3a07eeded647d789be9
   places:
     helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
   records:
-    archetypes/surfaces/evetr/helsinki-finland--evergreen-forest-trees-havu-et-al-2024: sha256:e0d05425776ad08c021daddb3a2325d57a9a951d60cd4f063caaf8bb966a19a2
-    archetypes/surfaces/evetr/helsinki-finland--evergreenpark-trees-havu-et-al-2024: sha256:b78d5d5e4d429f2988a0e09b00e36a1159d69a48d3518fb732ee9bd20b663496
+    archetypes/surfaces/evetr/helsinki-finland--evergreen-forest-trees-havu-et-al-2024: sha256:61284cdc63b548671346b313246d991fb4ce20461e7ea4609fb0415ac23ee992
+    archetypes/surfaces/evetr/helsinki-finland--evergreenpark-trees-havu-et-al-2024: sha256:c902400c59025715516d0f671a060c4844e9a1ac7e2db450da1c2566c71fe457
     archetypes/surfaces/evetr/helsinki-finland--mixed-evergreen-trees-jarvi-et-al-2014: sha256:00a4675505a7c4464c53c41816bcfd837ce356c415512c6beb4521a3a85df44f
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/evetr/generic--unreferenced--porosity: sha256:f39fa7f5617d2a49c5716789470db32b64c93e5c011d5001318910d9cef000fa
     records/surfaces/evetr/helsinki--havu-m2024--biogen-co2--evergreen-trees-street: sha256:8569731d017f27d91401e5a477ff7a156f6e136bce644f5f0e6a6fcc9d1100a7
     records/surfaces/evetr/helsinki--havu-m2024--lai-power: sha256:beddf5d1e4afcef15fbf6dc11ad383b6101d010616cd2da763cc17eeacda788a
     records/surfaces/evetr/helsinki--havu-m2024--max-conductance: sha256:1e86ac3f77f74891f49a9256cdb18ac32d879e1f7a6944890efd3ba5add930ea
-    records/surfaces/evetr/helsinki--jarvi2014--phenology: sha256:55eaa91d67c868b6bb25ba71bfbb9350cde181dd1015afdaf72a361745a18abb
+    records/surfaces/evetr/helsinki--havu-m2024--phenology: sha256:47694b6eaa971e42e90b54789781ad1e75b685b522815cf5dacc89a5faf66136
     records/surfaces/evetr/helsinki--jarvi2014--snow-lim: sha256:8d2ef843e57cc68d2fc0b47b5ccf70a0ff642625bf640322f49cc16498374140
     records/surfaces/evetr/london--havu-m2024--drainage: sha256:5d971c9b24cc831208b16b2dd8f30ca05dd8dd42da6a5c8930fba899d1ec9d2b
     records/surfaces/evetr/se-england--ward2016--albedo: sha256:fc1d092d48ddc163f7178ed91b49ae81c1b8524297d04860b1c5f993039527e8
@@ -24,7 +26,7 @@ dependency_revisions:
     records/surfaces/evetr/se-england--ward2016--water-storage: sha256:a229a675eb04c5412b98dbd3214105307f09ba70d90824ea4cf7df9ee90e37be
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T23:40:00Z'
+  assessed_at: '2026-12-23T16:06:58Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -37,6 +39,8 @@ assessment:
       - component-surfaces-evetr-helsinki-havu-m2024-biogen-co2-evergreen-trees
       - component-surfaces-evetr-helsinki-havu-m2024-lai-power
       - component-surfaces-evetr-helsinki-havu-m2024-max-conductance
+      - component-surfaces-evetr-helsinki-havu-m2024-phenology
+      - havu-2022-grid-inputs
       note: 'The composite is named "Evergreen Street trees, Havu et al. 2022". The street half is borne
         out: biogen_co2 takes records/surfaces/evetr/helsinki--havu-m2024--biogen-co2--evergreen-trees-street,
         named "Evergreen trees - street", which is what tells this composite apart from the forest and
@@ -44,9 +48,10 @@ assessment:
         havu2022 (doi 10.5194/bg-19-2121-2022) alongside havu-m2024 (doi 10.1016/j.ufug.2024.128261) and
         havu-m2024-data, the street-specific biogen_co2 and maximum-conductance components declare source
         havu-m2024 (with biogen_co2 leaf-level provenance citing bellucco2017, havu-m2024, havu-m2024-data
-        and jarvi2019, and leaf_growth_power declaring jarvi2014). Whether the label year or component
-        citations should change cannot be settled from the entries alone, so a maintainer has to settle
-        it.'
+        and jarvi2019, and leaf_growth_power declaring jarvi2014), and the degree-day thresholds declare
+        havu-m2024-data. The 2022 study modelled deciduous street trees only and its run files hold no
+        evergreen fraction, so the evergreen street configuration held here is that of the 2024 study.
+        The label year therefore looks wrong; changing the name is a maintainer decision.'
     target:
       conclusion: supported
       evidence_ids:
@@ -60,7 +65,7 @@ assessment:
       - component-surfaces-evetr-generic-unreferenced-porosity
       - component-surfaces-evetr-helsinki-havu-m2024-biogen-co2-evergreen-trees
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
-      - component-surfaces-evetr-helsinki-jarvi2014-phenology
+      - component-surfaces-evetr-helsinki-havu-m2024-phenology
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
       note: The composite declares target land_cover.evetr, and every component declares that same target
         except the four OHM positions, which take a record declaring target ohm_coefficients. leaf_area_index
@@ -74,9 +79,12 @@ assessment:
       note: The composite declares no parameters of its own, so every value it delivers is the component's.
     source:
       conclusion: not_applicable
-      note: The composite claims no composition source, and the repository records no published rationale
-        for this assembly. The components' own sources belong to their evidence assessments, not to this
-        review.
+      note: The composite declares no source of its own. The archived vegetation row 842 of Havu et al.
+        (2024) gives the growth rates and degree-day thresholds selected here; its leaf area bounds (4
+        and 5.1) and maximum conductance (1.7) equal those of the components selected here. Each component's
+        own source belongs to that component's evidence assessment.
+      evidence_ids:
+      - havu-2024-run-row
     place:
       conclusion: curation_required
       evidence_ids:
@@ -84,11 +92,13 @@ assessment:
       - component-surfaces-evetr-se-england-ward2016-albedo
       - component-surfaces-evetr-se-england-ward2016-lai
       - component-surfaces-evetr-se-england-ward2016-water-storage
-      note: 'Four components take Helsinki rows. Six components are generic (albedo, emissivity, leaf area
-        index retained at its stable SE England path, drainage, porosity and snow limit). Water storage
-        is a site-scoped Swindon value; using that site result in a Helsinki city archetype needs an explicit
-        composition decision because the database records no Helsinki alternative or published transfer
-        rationale. The OHM record carries no place.'
+      - component-surfaces-evetr-helsinki-havu-m2024-phenology
+      note: Four components take Helsinki rows. The degree-day thresholds are the Helsinki set in the
+        run files of Havu et al. (2024), with a senescence base temperature of 15 degC. Six components
+        are generic (albedo, emissivity, leaf area index retained at its stable SE England path, drainage,
+        porosity and snow limit). Water storage is a site-scoped Swindon value; using that site result
+        in a Helsinki city archetype needs an explicit composition decision because the database records
+        no Helsinki alternative or published transfer rationale. The OHM record carries no place.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -102,7 +112,7 @@ assessment:
       - component-surfaces-evetr-generic-unreferenced-porosity
       - component-surfaces-evetr-helsinki-havu-m2024-biogen-co2-evergreen-trees
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
-      - component-surfaces-evetr-helsinki-jarvi2014-phenology
+      - component-surfaces-evetr-helsinki-havu-m2024-phenology
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
       note: The composite declares representativeness city. Four Helsinki rows are city (with biogen_co2
         carrying site-level leaf provenance across Helsinki and Finland); six (albedo, emissivity, leaf
@@ -122,7 +132,7 @@ assessment:
       - component-surfaces-evetr-generic-unreferenced-porosity
       - component-surfaces-evetr-helsinki-havu-m2024-biogen-co2-evergreen-trees
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
-      - component-surfaces-evetr-helsinki-jarvi2014-phenology
+      - component-surfaces-evetr-helsinki-havu-m2024-phenology
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
       note: An assembly of existing records into slots; the composite asserts no value of its own.
     identity:
@@ -138,7 +148,7 @@ assessment:
       - component-surfaces-evetr-generic-unreferenced-porosity
       - component-surfaces-evetr-helsinki-havu-m2024-biogen-co2-evergreen-trees
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
-      - component-surfaces-evetr-helsinki-jarvi2014-phenology
+      - component-surfaces-evetr-helsinki-havu-m2024-phenology
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
       note: 'The composite fills all eleven named slots and the four OHM positions, which is the slot
         set every deciduous-tree, evergreen-tree and grass archetype in this database uses, so the assembly
@@ -148,8 +158,8 @@ assessment:
         differs from the Helsinki forest and park composites in exactly one component, biogen_co2, and
         takes the biogenic CO2 record named for street trees, so the three are distinct and correctly
         told apart. The same street record also fills the biogen_co2 slot of archetypes/surfaces/evetr/helsinki-finland--mixed-evergreen-trees-jarvi-et-al-2014,
-        which is not a duplication of this composite: the two differ in drainage and maximum
-        conductance.'
+        which is not a duplication of this composite: the two differ in drainage, maximum conductance
+        and degree-day thresholds.'
       related_records:
       - archetypes/surfaces/evetr/helsinki-finland--evergreen-forest-trees-havu-et-al-2024
       - archetypes/surfaces/evetr/helsinki-finland--evergreenpark-trees-havu-et-al-2024
@@ -187,8 +197,8 @@ assessment:
   - id: component-surfaces-evetr-london-havu-m2024-drainage
     record: records/surfaces/evetr/london--havu-m2024--drainage
     role: component
-    note: Fills drainage. The record is the generic, land-cover-scale EvergreenTree literature tuple
-      compiled by Järvi et al.; Havu's archive is retained as later Helsinki application evidence.
+    note: Fills drainage. The record is the generic, land-cover-scale EvergreenTree literature tuple compiled
+      by Järvi et al.; Havu's archive is retained as later Helsinki application evidence.
   - id: component-surfaces-evetr-helsinki-havu-m2024-max-conductance
     record: records/surfaces/evetr/helsinki--havu-m2024--max-conductance
     role: component
@@ -211,11 +221,12 @@ assessment:
     note: Fills snow_lim_patch. The stable path and origin retain Helsinki migration lineage, while the
       record declares target land_cover.evetr, name "Evergreen Tree", place generic, representativeness
       generic, applicable_scale land_cover, source jarvi2014 and method literature.
-  - id: component-surfaces-evetr-helsinki-jarvi2014-phenology
-    record: records/surfaces/evetr/helsinki--jarvi2014--phenology
+  - id: component-surfaces-evetr-helsinki-havu-m2024-phenology
+    record: records/surfaces/evetr/helsinki--havu-m2024--phenology
     role: component
-    note: Fills vegetation_growth. The record declares target land_cover.evetr, place helsinki and representativeness
-      city, and is named "Evergreen Tree"; its source field reads jarvi2014.
+    note: Fills vegetation_growth. The record declares target land_cover.evetr, place helsinki, representativeness
+      city, source havu-m2024-data and method literature. Its senescence base temperature is 15 degC;
+      the other three values equal the Järvi et al. (2014) set.
   - id: component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
     record: records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985
     role: component
@@ -223,17 +234,37 @@ assessment:
       target ohm_coefficients and is named "Mixed Forest [20]  McCaughey (1985)"; its source field reads
       grimmond1991b, it declares method fitted, it carries no season_label and it declares no place or
       representativeness.
+  - id: havu-2024-run-row
+    source: havu-m2024-data
+    role: composition_source
+    locators:
+    - kind: dataset
+      label: Zenodo Input_met.zip/Input_met/SUEWS_Veg.txt, code 842
+      url: https://doi.org/10.5281/zenodo.10572180
+      note: The vegetation row the study assigns to its evergreen street-tree surface. It holds the degree-day
+        values and, in the same row, the growth and senescence rates of the leaf_growth_power component.
+  - id: havu-2022-grid-inputs
+    source: havu2022
+    role: validation
+    locators:
+    - kind: dataset
+      label: Zenodo Havu2022_dataset.zip, Article/ModelRuns/SUEWS, SUEWS_SiteSelect.txt of the Tilia and
+        Alnus runs
+      url: https://doi.org/10.5281/zenodo.5870101
+      note: Sets the evergreen-tree fraction to zero; the trees modelled are deciduous (Tilia and Alnus).
   scientific_note: The assembly is sound and matches its sibling Helsinki composites slot for slot, with
     the street biogenic CO2 record as the component that carries the typology. The two LAI components
     agree on lai_type 1, the slot set is complete, and the four OHM positions take one coefficient record
     that declares no season. One separate question still needs a maintainer. The label cites Havu et al.
     2022 while the street-specific biogen_co2 and maximum-conductance components declare source havu-m2024
-    (even though db/sources.yml now registers havu2022 alongside havu-m2024), so whether the label year
-    or component citations should change requires adjudication. Albedo, emissivity, leaf area index (retained
-    at its stable SE England path), drainage and snowpack_limit are generic literature defaults. Porosity
-    is an unreferenced dummy component with no active parameter value. Havu's later Helsinki drainage
-    application is recorded in the drainage sidecar. Water storage is a Swindon site value used in this
-    Helsinki city typology, so the site-to-city transfer requires curation.
-  evidence_revision: sha256:4a34ffd4b47c10ef83b4c200357283233517aab0b56b49661bcf81e7740c9e57
+    (even though db/sources.yml now registers havu2022 alongside havu-m2024), and the 2022 study modelled
+    no evergreen trees, so the label year looks wrong and a maintainer should decide whether to change
+    it. Albedo, emissivity, leaf area index (retained at its stable SE England path), drainage and snowpack_limit
+    are generic literature defaults. Porosity is an unreferenced dummy component with no active parameter
+    value. Havu's later Helsinki drainage application is recorded in the drainage sidecar. Water storage
+    is a Swindon site value used in this Helsinki city typology, so the site-to-city transfer requires
+    curation. The phenology previously came from the Järvi et al. (2014) record, with a senescence base
+    temperature of 10 degC; it is now the set in the run files of Havu et al. (2024), with 15 degC.
+  evidence_revision: sha256:5caedbee11f8afd2bf594a628b3a5f887e925f315288b3021f04a80fd7cd0d66
 verification:
   attestations: []

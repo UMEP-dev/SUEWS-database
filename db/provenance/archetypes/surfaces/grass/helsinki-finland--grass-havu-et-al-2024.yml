@@ -1,19 +1,20 @@
 provenance_record: archetypes/surfaces/grass/helsinki-finland--grass-havu-et-al-2024
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:5d701b680f6c6762e9c9a877b540063da3ced7523ade8c3a3429cb77fa56e535
+record_revision: sha256:13fdb5056cdb6263135da70df00b9f78fea023df2ea23a4a4c4589f0d71180fa
 dependency_revisions:
-  sources: {}
+  sources:
+    havu-m2024-data: sha256:d6b7854dbc4fbd25452c77d23e0da254bcc227da21a4bc1b1719bc05c641c124
   places:
     helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
   records:
-    archetypes/surfaces/grass/helsinki-finland--low-vegetation-havu-et-al-2024: sha256:640c1fffbf7a952ca36154288dfec52e16fe1437e792334d081894d55e4dede7
+    archetypes/surfaces/grass/helsinki-finland--low-vegetation-havu-et-al-2024: sha256:9b8e55f17e24d606728956a3b1800c57c8bb59c8626b2c033bcf6c3e9cee7b7d
     records/ohm/generic--unreferenced--grass: sha256:cbc7a879d6bca55549668ed974825618db00e187281040aaf1cac90472c5c33b
     records/surfaces/grass/generic--unreferenced--porosity: sha256:4602e1781769cfe582816b1068d260a0157a49a45beb62be6767377eb3d60b0d
     records/surfaces/grass/helsinki--havu-m2024--biogen-co2: sha256:c173d882f4b7ed8489cf229d5a18e7b8f728b2b797e94ad74cc0a7ff1dd47912
     records/surfaces/grass/helsinki--havu-m2024--lai-power: sha256:186a3e2a4293c1356710940d1f3db34188da2015a8411e790ce9ee519d40f71a
     records/surfaces/grass/helsinki--havu-m2024--max-conductance: sha256:6df14291eededff1bdb72916a54bf805872885ad1932b600823102b164fe480b
-    records/surfaces/grass/helsinki--jarvi2014--phenology: sha256:9a2a470943f33f38ac8276258d3960020b7922e5bfdea7cd6c4128914f53b541
+    records/surfaces/grass/helsinki--havu-m2024--phenology: sha256:8ddef0f6bb4f3201ea3f9bcad2e8eaed395ebb3f0aa34f7990fabad0eb9a46e6
     records/surfaces/grass/helsinki--jarvi2014--snow-lim: sha256:a231ae2f6b10bcaa9796cd2c0c39dfb7d43f4565fcc79ddbde25358997bc19c5
     records/surfaces/grass/helsinki--vargo2013--albedo: sha256:86904115545a68179ef83dab377e9f0be0280cb9f0539ddd20524e89174c6f5a
     records/surfaces/grass/london--havu-m2024--drainage: sha256:69e6d1e8b45069dee97da41aaa90004596cda10b825b5cc6656da0b2eed0abe9
@@ -22,7 +23,7 @@ dependency_revisions:
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T00:36:42Z'
+  assessed_at: '2026-12-23T16:06:58Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -37,24 +38,25 @@ assessment:
       - component-surfaces-grass-london-havu-m2024-drainage
       - component-surfaces-grass-helsinki-havu-m2024-max-conductance
       - component-surfaces-grass-helsinki-havu-m2024-biogen-co2
+      - component-surfaces-grass-helsinki-havu-m2024-phenology
       note: The composite's name reads "Grass (Havu et al 2024)", its place reads helsinki and its origin
         reads Helsinki, Finland. Three of the twelve components declare source havu-m2024, filling leaf_area_index,
-        max_vegetation_conductance and biogen_co2; leaf_growth_power declares source havu-m2024-data. The drainage component declares
-        jarvi2011 but is present in Havu's archived configuration. Those five slots are exactly the ones
-        in which this composite differs from its neighbours, so the study named in the label
-        is the one that gives the entry its identity. The remaining slots declare other sources, vargo2013
-        for albedo, ward2016 for emissivity, ward2018 for water_storage, jarvi2014 for snow_lim_patch and vegetation_growth,
-        unreferenced for porosity and grimmond1991b for ohm; the label names the study the configuration follows rather
-        than the source of every component.
+        max_vegetation_conductance and biogen_co2; leaf_growth_power and vegetation_growth declare source
+        havu-m2024-data. The drainage component declares jarvi2011 but is present in Havu's archived configuration.
+        Those six slots are exactly the ones in which this composite differs from its neighbours, so the
+        study named in the label is the one that gives the entry its identity. The remaining slots declare
+        other sources, vargo2013 for albedo, ward2016 for emissivity, ward2018 for water_storage, jarvi2014
+        for snow_lim_patch, unreferenced for porosity and grimmond1991b for ohm; the label names the study
+        the configuration follows rather than the source of every component.
     target:
       conclusion: supported
-      evidence_ids: &id001
+      evidence_ids:
       - component-ohm-generic-unreferenced-grass
       - component-surfaces-grass-generic-unreferenced-porosity
       - component-surfaces-grass-helsinki-havu-m2024-biogen-co2
       - component-surfaces-grass-helsinki-havu-m2024-lai-power
       - component-surfaces-grass-helsinki-havu-m2024-max-conductance
-      - component-surfaces-grass-helsinki-jarvi2014-phenology
+      - component-surfaces-grass-helsinki-havu-m2024-phenology
       - component-surfaces-grass-helsinki-jarvi2014-snow-lim
       - component-surfaces-grass-helsinki-vargo2013-albedo
       - component-surfaces-grass-london-havu-m2024-drainage
@@ -76,10 +78,12 @@ assessment:
         fragment is its components merged into their slots.
     source:
       conclusion: not_applicable
-      note: The composite declares no source field and asserts no parameters of its own, so there is no
-        published composition rationale to review. The archetype format does allow a composite to carry
-        a source, as the snow archetypes do for the scalars they assert themselves, and this entry carries
-        none. Each component's own source belongs to that component's evidence assessment.
+      note: The composite declares no source of its own. The archived vegetation row 860 of Havu et al.
+        (2024) gives the growth rates and degree-day thresholds selected here; its leaf area bounds (1.6
+        and 5.9) and maximum conductance (3.7) equal those of the components selected here. Each component's
+        own source belongs to that component's evidence assessment.
+      evidence_ids:
+      - havu-2024-run-row
     place:
       conclusion: curation_required
       evidence_ids:
@@ -88,10 +92,12 @@ assessment:
       - component-surfaces-grass-se-england-ward2016-emissivity
       - component-surfaces-grass-se-england-ward2016-water-storage
       - component-surfaces-grass-london-havu-m2024-drainage
-      note: The composite declares place helsinki. Five components carry that place, one site-scoped
-        water-storage record carries place swindon, five components are generic and the OHM record carries
-        no place. Snowpack limit and drainage are generic Järvi literature inputs. The Swindon site import
-        needs an explicit composition rationale for this Helsinki typology.
+      - component-surfaces-grass-helsinki-havu-m2024-phenology
+      note: The composite declares place helsinki. Five components carry that place, one site-scoped water-storage
+        record carries place swindon, five components are generic and the OHM record carries no place.
+        Snowpack limit and drainage are generic Järvi literature inputs. The Swindon site import needs
+        an explicit composition rationale for this Helsinki typology. The degree-day thresholds are the
+        set in the run files of Havu et al. (2024), with a senescence base temperature of 15 degC.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -105,13 +111,37 @@ assessment:
         result is narrower than the city typology and needs composition-level adjudication.
     method:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-ohm-generic-unreferenced-grass
+      - component-surfaces-grass-generic-unreferenced-porosity
+      - component-surfaces-grass-helsinki-havu-m2024-biogen-co2
+      - component-surfaces-grass-helsinki-havu-m2024-lai-power
+      - component-surfaces-grass-helsinki-havu-m2024-max-conductance
+      - component-surfaces-grass-helsinki-havu-m2024-phenology
+      - component-surfaces-grass-helsinki-jarvi2014-snow-lim
+      - component-surfaces-grass-helsinki-vargo2013-albedo
+      - component-surfaces-grass-london-havu-m2024-drainage
+      - component-surfaces-grass-se-england-havu-m2024-lai
+      - component-surfaces-grass-se-england-ward2016-emissivity
+      - component-surfaces-grass-se-england-ward2016-water-storage
       note: An assembly of twelve existing records into the twelve slots the vegetation archetypes use,
         and assembled is the method a composition sidecar takes. The composite produces no value of its
         own.
     identity:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-ohm-generic-unreferenced-grass
+      - component-surfaces-grass-generic-unreferenced-porosity
+      - component-surfaces-grass-helsinki-havu-m2024-biogen-co2
+      - component-surfaces-grass-helsinki-havu-m2024-lai-power
+      - component-surfaces-grass-helsinki-havu-m2024-max-conductance
+      - component-surfaces-grass-helsinki-havu-m2024-phenology
+      - component-surfaces-grass-helsinki-jarvi2014-snow-lim
+      - component-surfaces-grass-helsinki-vargo2013-albedo
+      - component-surfaces-grass-london-havu-m2024-drainage
+      - component-surfaces-grass-se-england-havu-m2024-lai
+      - component-surfaces-grass-se-england-ward2016-emissivity
+      - component-surfaces-grass-se-england-ward2016-water-storage
       related_records:
       - archetypes/surfaces/grass/helsinki-finland--low-vegetation-havu-et-al-2024
       note: 'The uses block fills all twelve slots the vegetation archetypes use, namely albedo, emissivity,
@@ -135,8 +165,8 @@ assessment:
     record: records/surfaces/grass/generic--unreferenced--porosity
     role: component
     note: Fills the porosity slot structurally. The assumed, unreferenced "Dummy value" adapter has an
-      empty parameters mapping and only preserved legacy -999 sentinels, so it contributes no active
-      parameter and makes no literature-value claim.
+      empty parameters mapping and only preserved legacy -999 sentinels, so it contributes no active parameter
+      and makes no literature-value claim.
   - id: component-surfaces-grass-helsinki-havu-m2024-biogen-co2
     record: records/surfaces/grass/helsinki--havu-m2024--biogen-co2
     role: component
@@ -152,11 +182,12 @@ assessment:
     role: component
     note: Fills the max_vegetation_conductance slot. The record declares target land_cover.grass, name
       "Grass", place helsinki, representativeness city and source havu-m2024.
-  - id: component-surfaces-grass-helsinki-jarvi2014-phenology
-    record: records/surfaces/grass/helsinki--jarvi2014--phenology
+  - id: component-surfaces-grass-helsinki-havu-m2024-phenology
+    record: records/surfaces/grass/helsinki--havu-m2024--phenology
     role: component
-    note: Fills the vegetation_growth slot. The record declares target land_cover.grass, name "Grass",
-      place helsinki, representativeness city and source jarvi2014.
+    note: Fills vegetation_growth. The record declares target land_cover.grass, place helsinki, representativeness
+      city, source havu-m2024-data and method literature. Its senescence base temperature is 15 degC;
+      the other three values equal the Järvi et al. (2014) set.
   - id: component-surfaces-grass-helsinki-jarvi2014-snow-lim
     record: records/surfaces/grass/helsinki--jarvi2014--snow-lim
     role: component
@@ -188,24 +219,34 @@ assessment:
     record: records/surfaces/grass/se-england--ward2016--water-storage
     role: component
     note: Fills the water_storage slot. The stable path retains SE England migration lineage, while the
-      record declares target land_cover.grass, name "Grass", place swindon, representativeness site,
-      source ward2018 and method literature.
+      record declares target land_cover.grass, name "Grass", place swindon, representativeness site, source
+      ward2018 and method literature.
+  - id: havu-2024-run-row
+    source: havu-m2024-data
+    role: composition_source
+    locators:
+    - kind: dataset
+      label: Zenodo Input_met.zip/Input_met/SUEWS_Veg.txt, code 860
+      url: https://doi.org/10.5281/zenodo.10572180
+      note: The vegetation row the study assigns to its lawn surface. It holds the degree-day values and,
+        in the same row, the growth and senescence rates of the leaf_growth_power component.
   scientific_note: 'The label remains honest about the Havu-defined slots. Five of the twelve components
-    declare place helsinki; three declare source havu-m2024 and the leaf-growth-power record declares
-    havu-m2024-data. Those four Havu records plus the Järvi-sourced drainage
-    record present in Havu''s archive are precisely the five slots in which this composite differs from
-    its neighbours, so the entry is what its name says: the
-    Helsinki grass configuration of that study, with its Havu leaf-area record now correctly placed in
-    Helsinki, resting on a site-scoped Swindon water-storage value and generic emissivity, albedo and
-    snowpack-limit inputs, with Helsinki phenology,
-    and on an unreferenced generic porosity adapter and the Grimmond et al.-sourced OHM coefficients. Three Helsinki grass records
-    go unused here, the two jarvi2014 drainage records and the mixed-low-vegetation biogenic CO2 record
-    that separates this entry from its low-vegetation sibling; taking the drainage record compiled in
-    Havu''s archive rather than a jarvi2014 one keeps the composite within the study configuration while
-    crediting the original Järvi source. This entry and archetypes/surfaces/grass/helsinki-finland--low-vegetation-havu-et-al-2024
+    declare place helsinki; three declare source havu-m2024 and the leaf-growth-power and phenology records
+    declare havu-m2024-data. Those five Havu records plus the Järvi-sourced drainage record present in
+    Havu''s archive are precisely the six slots in which this composite differs from its neighbours, so
+    the entry is what its name says: the Helsinki grass configuration of that study, with its Havu leaf-area
+    record now correctly placed in Helsinki, resting on a site-scoped Swindon water-storage value and
+    generic emissivity, albedo and snowpack-limit inputs, and on an unreferenced generic porosity adapter
+    and the Grimmond et al.-sourced OHM coefficients. Three Helsinki grass records go unused here, the
+    two jarvi2014 drainage records and the mixed-low-vegetation biogenic CO2 record that separates this
+    entry from its low-vegetation sibling; taking the drainage record compiled in Havu''s archive rather
+    than a jarvi2014 one keeps the composite within the study configuration while crediting the original
+    Järvi source. This entry and archetypes/surfaces/grass/helsinki-finland--low-vegetation-havu-et-al-2024
     differ in one slot only, which is the lawn against mixed-low-vegetation distinction their names carry;
     the drainage component is now explicitly generic literature evidence with archived Helsinki reuse.
-    The Swindon site water-storage import still needs a written composition rationale.'
-  evidence_revision: sha256:b473595e1cdcef76972784d11ddd1c5048e2b8d572cb6b37a9f1023835e62d0d
+    The Swindon site water-storage import still needs a written composition rationale. The phenology previously
+    came from the Järvi et al. (2014) record, with a senescence base temperature of 10 degC; it is now
+    the set in the run files of Havu et al. (2024), with 15 degC.'
+  evidence_revision: sha256:19047e30ced086d8a9ab38644e18010bc9b0ed8ee8119e08834b4dd1db389a5b
 verification:
   attestations: []
