@@ -25,7 +25,7 @@ dependency_revisions:
     records/surfaces/dectr/swindon--ward2016--emissivity: sha256:ce9e14157c1915bb42687e731c8248ab4940dbebbe8f9d84704a9a5fe7051eed
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T15:38:26Z'
+  assessed_at: '2026-12-23T15:49:28Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -71,8 +71,12 @@ assessment:
       note: The composite declares no source of its own. Ward et al. (2016) publish the base temperatures
         selected here, and the v2016a input tables carry the same albedo, emissivity, storage, drainage,
         leaf-area, growth, threshold and conductance values (SUEWS_Veg.txt codes 552 and 662); they carry
-        no biogenic CO2, porosity or snowpack-limit values. Each component's own source belongs to that
-        component's evidence assessment.
+        no biogenic CO2, porosity or snowpack-limit values. The London row, code 662, also takes the seasonal
+        OHM codes 2011 and 2012 used here. Each component's own source belongs to that component's evidence
+        assessment.
+      evidence_ids:
+      - ward-phenology-selection
+      - release-veg-rows
     place:
       conclusion: curation_required
       evidence_ids:
@@ -95,10 +99,12 @@ assessment:
         follows the published configuration, but whether Swindon site evidence may stand for London stays
         open. The vegetation_growth slot takes records/surfaces/dectr/se-england--ward2016--phenology,
         the base temperatures that Ward et al. (2016) set for their two UK sites (Section 4.1, p. 7).
-        The snow_lim_patch slot takes the generic Järvi land-cover default and creates no Helsinki-to-London
-        transfer. The biogen_co2 slot also contains site-scoped respiration coefficients from Morgan-Monroe
-        State Forest and a site-scoped minimum respiration floor from Finland, although its Ruimy light-response
-        pair is generic. A maintainer should settle these cross-site selections.'
+        The two degree-day totals stay at 300 and -450: they were not re-derived for the new base temperatures,
+        which schema/parameter_groups.yml notes, and the v2016a rows run the same combination. The snow_lim_patch
+        slot takes the generic Järvi land-cover default and creates no Helsinki-to-London transfer. The
+        biogen_co2 slot also contains site-scoped respiration coefficients from Morgan-Monroe State Forest
+        and a site-scoped minimum respiration floor from Finland, although its Ruimy light-response pair
+        is generic. A maintainer should settle these cross-site selections.'
       related_records:
       - records/surfaces/dectr/se-england--ward2016--phenology
     representativeness:
@@ -286,6 +292,6 @@ assessment:
     than identical complete site configurations. None of this questions a stored value; all of it is selection
     and mapping, which is where a composition review can act. The components' values remain subject to
     their own evidence assessments; this review does not revisit them.
-  evidence_revision: sha256:80f83e7a43e33f0291e4541836b038b3cc43cf8ead4b2b83ad206ee532324805
+  evidence_revision: sha256:8df1bfbb5ab94ad96c12e3da7e475b86743f3cdac9300b1ab7b64574cdb4405c
 verification:
   attestations: []

@@ -25,7 +25,7 @@ dependency_revisions:
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T15:38:26Z'
+  assessed_at: '2026-12-23T15:49:29Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -89,11 +89,16 @@ assessment:
         fragment is its components merged into their slots.
     source:
       conclusion: not_applicable
-      note: The composite declares no source of its own. Ward et al. (2016) publish the base temperatures
+      note: 'The composite declares no source of its own. Ward et al. (2016) publish the base temperatures
         selected here, and the v2016a input tables carry the same albedo, emissivity, storage, drainage,
         leaf-area, growth, threshold and conductance values (SUEWS_Veg.txt codes 553 and 663); they carry
-        no biogenic CO2, porosity or snowpack-limit values. Each component's own source belongs to that
-        component's evidence assessment.
+        no biogenic CO2, porosity or snowpack-limit values. The heat-storage coefficients are the exception
+        for Swindon: code 553 takes OHM code 200 in all four positions, while the entry takes the seasonal
+        codes 2011 and 2012 of code 663, which follow the seasonal coefficients of the paper (Section
+        4.4). Each component''s own source belongs to that component''s evidence assessment.'
+      evidence_ids:
+      - ward-phenology-selection
+      - release-veg-rows
     place:
       conclusion: curation_required
       evidence_ids:
@@ -107,16 +112,18 @@ assessment:
       - release-veg-rows
       related_records:
       - records/surfaces/grass/se-england--ward2016--phenology
-      note: The composite declares place swindon, which db/places.yml gives as lat 51.56, lon -1.78, koppen
-        Cfb. Three of the thirteen components declare place se-england, which db/places.yml gives as lat
-        51.2, lon -0.8, koppen Cfb and subnational true, reflecting the shared Ward et al. (2016) UK application
-        lineage and matching Köppen class without asserting administrative containment of Swindon (which
-        lies in South West England). Drainage and water_storage declare place swindon, six components
-        are generic and the two OHM components carry no place. Snowpack limit is a generic Järvi literature
-        default. The biogen_co2 slot has mixed leaf-level scope. Its Ruimy light-response pair is generic,
-        its Schmid respiration pair is from Morgan-Monroe State Forest, and its Järvi minimum-respiration
-        floor is site-scoped in Finland. The vegetation_growth slot takes records/surfaces/grass/se-england--ward2016--phenology,
+      note: 'The composite declares place swindon, which db/places.yml gives as lat 51.56, lon -1.78,
+        koppen Cfb. Three of the thirteen components declare place se-england, which db/places.yml gives
+        as lat 51.2, lon -0.8, koppen Cfb and subnational true, reflecting the shared Ward et al. (2016)
+        UK application lineage and matching Köppen class without asserting administrative containment
+        of Swindon (which lies in South West England). Drainage and water_storage declare place swindon,
+        six components are generic and the two OHM components carry no place. Snowpack limit is a generic
+        Järvi literature default. The biogen_co2 slot has mixed leaf-level scope. Its Ruimy light-response
+        pair is generic, its Schmid respiration pair is from Morgan-Monroe State Forest, and its Järvi
+        minimum-respiration floor is site-scoped in Finland. The vegetation_growth slot takes records/surfaces/grass/se-england--ward2016--phenology,
         the base temperatures that Ward et al. (2016) set for their two UK sites (Section 4.1, p. 7).
+        The two degree-day totals stay at 300 and -450: they were not re-derived for the new base temperatures,
+        which schema/parameter_groups.yml notes, and the v2016a rows run the same combination.'
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -324,6 +331,6 @@ assessment:
     under the maintainer A3 ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
     reflecting shared inherited per-land-cover vegetation parameter selections in Ward et al. (2016) rather
     than identical complete site configurations.
-  evidence_revision: sha256:fcc100dbc7badae5c26946403d781276b57bb98959ba067c403faf1a6ef2c695
+  evidence_revision: sha256:6b5e4acc6e390936a0dba7f90e14bb5f8a2d865f86810444995f0b6167694e65
 verification:
   attestations: []
