@@ -7,7 +7,7 @@ dependency_revisions:
   places:
     zurich: sha256:ac3f30c60ab7b645281123d92f506c840b79885cbe720a54b085fc28088e1408
   records:
-    archetypes/surfaces/bldgs/beijing--city-centre: sha256:a30ca7ecf4294366472547ebc0226fdd2fdc5930f856ade9c1c7e1072296835c
+    archetypes/surfaces/bldgs/beijing--city-centre: sha256:5955b4c95c3b2d961a9715e2f9ab0b2f6bab1e5258d4970f215e05593c425ded
     archetypes/surfaces/bldgs/helsinki--kumpula: sha256:50f2ec5d1276f428c2bf9f6941c4baec1fb5e44be2a88bfd4963b63a3222ee22
     records/ohm/beijing--zheng-y2023--buildings: sha256:4ebd7373c8e5b8c1c08b5786cc227396d9a6407253c7a0d76794e9a22b15fa2c
     records/ohm/generic--unreferenced--buildings: sha256:f373e9fb5425a870ac8f6a7f413484340f7bd5d7044751c77a6de6d414ab5db7
@@ -18,7 +18,7 @@ dependency_revisions:
     records/surfaces/bldgs/london--ward2016--albedo: sha256:c8672d5e57524679e92d314ed210df6db2f43822e3669d986cf634d584a61df1
 assessment:
   status: curation_required
-  assessed_at: '2026-12-17T07:52:48Z'
+  assessed_at: '2026-12-23T14:39:07Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -29,10 +29,10 @@ assessment:
       conclusion: supported
       evidence_ids:
       - component-surfaces-bldgs-london-ward2016-albedo
-      note: 'The composite is named ''City centre'' and its albedo record is named ''Central London''. The
+      note: The composite is named 'City centre' and its albedo record is named 'Central London'. The
         label on its own does not discriminate, since archetypes/surfaces/bldgs/beijing--city-centre and
-        archetypes/surfaces/bldgs/helsinki--city-centre are both named ''City centre '' as well, and only
-        the entry path and the place field separate the three.'
+        archetypes/surfaces/bldgs/helsinki--city-centre are both named 'City centre ' as well, and only
+        the entry path and the place field separate the three.
     target:
       conclusion: supported
       evidence_ids:
@@ -70,16 +70,14 @@ assessment:
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-beijing-zheng-y2023-buildings
       note: 'The composite claims place zurich, but no selected component carries a Swiss place. Albedo
-        declares place london; emissivity, water_storage, drainage and snow_lim_patch declare place
-        generic; and OHM declares place beijing. The legacy Central London sample-run construction
-        was removed per maintainer direction
-        (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932) because no
-        verified composition evidence connects that Central London configuration to this archetype.
-        Substitution remains unavoidable because no Swiss record supplies any of the six populated
-        component slots (the only Swiss land_cover.bldgs record,
-        records/surfaces/bldgs/basel--grimmond1986--thermal-layers with place basel, carries
-        thermal_layers alone and cannot fill those slots), while the broader origin and provenance of
-        the Zurich parameter selections remain tracked separately in #1202.'
+        declares place london; emissivity, water_storage, drainage and snow_lim_patch declare place generic;
+        and OHM declares place beijing. The legacy Central London sample-run construction was removed
+        per maintainer direction (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932)
+        because no verified composition evidence connects that Central London configuration to this archetype.
+        Substitution remains unavoidable because no Swiss record supplies any of the six populated component
+        slots (the only Swiss land_cover.bldgs record, records/surfaces/bldgs/basel--grimmond1986--thermal-layers
+        with place basel, carries thermal_layers alone and cannot fill those slots), while the broader
+        origin and provenance of the Zurich parameter selections remain tracked separately in #1202.'
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -89,10 +87,10 @@ assessment:
       - component-surfaces-bldgs-helsinki-jarvi2011-drainage
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-beijing-zheng-y2023-buildings
-      note: The composite is classed city. One of the six distinct components declares city (OHM); four declare
-        generic (emissivity, water_storage, drainage and snow_lim_patch); and one declares site (the Central
-        London albedo). The site-scale albedo is narrower than the city reach claimed by the composite. This
-        site-to-city extrapolation requires curation.
+      note: The composite is classed city. One of the six distinct components declares city (OHM); four
+        declare generic (emissivity, water_storage, drainage and snow_lim_patch); and one declares site
+        (the Central London albedo). The site-scale albedo is narrower than the city reach claimed by
+        the composite. This site-to-city extrapolation requires curation.
     method:
       conclusion: supported
       evidence_ids:
@@ -109,18 +107,16 @@ assessment:
       - component-surfaces-bldgs-helsinki-jarvi2011-drainage
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-beijing-zheng-y2023-buildings
-      note: 'Six top-level slots are filled (nine reference positions across six distinct component
-        records; no uses.construction slot is carried following #1198). Its uses block is unique,
-        though it shares five of its six distinct components with each of two neighbours:
-        archetypes/surfaces/bldgs/helsinki--kumpula selects the same record in every populated slot
-        except ohm, where it takes records/ohm/helsinki--jarvi2014--buildings rather than
-        records/ohm/beijing--zheng-y2023--buildings; and
-        archetypes/surfaces/bldgs/beijing--city-centre selects the same record in every populated
-        slot except albedo, where it takes records/surfaces/bldgs/shanghai--ao2016--albedo rather
-        than records/surfaces/bldgs/london--ward2016--albedo. Thus this entry is separated from
-        helsinki--kumpula by its OHM selection and from beijing--city-centre by its albedo
-        selection. Standalone reassessment of whether this combination sustains a distinct Zurich
-        entry is deferred pending the provenance investigation tracked in #1202.'
+      note: 'Six top-level slots are filled (nine reference positions across six distinct component records;
+        no uses.construction slot is carried following #1198). Its uses block is unique, though it shares
+        five of its six distinct components with each of two neighbours: archetypes/surfaces/bldgs/helsinki--kumpula
+        selects the same record in every populated slot except ohm, where it takes records/ohm/helsinki--jarvi2014--buildings
+        rather than records/ohm/beijing--zheng-y2023--buildings; and archetypes/surfaces/bldgs/beijing--city-centre
+        selects the same record in every populated slot except albedo, where it takes records/surfaces/bldgs/generic--jarvi2011--albedo
+        rather than records/surfaces/bldgs/london--ward2016--albedo. Thus this entry is separated from
+        helsinki--kumpula by its OHM selection and from beijing--city-centre by its albedo selection.
+        Standalone reassessment of whether this combination sustains a distinct Zurich entry is deferred
+        pending the provenance investigation tracked in #1202.'
       related_records:
       - archetypes/surfaces/bldgs/beijing--city-centre
       - archetypes/surfaces/bldgs/helsinki--kumpula
@@ -138,9 +134,10 @@ assessment:
   - id: component-surfaces-bldgs-helsinki-ward2016-water-storage
     record: records/surfaces/bldgs/helsinki--ward2016--water-storage
     role: component
-    note: Fills water_storage. The stable Helsinki-path record declares target land_cover.bldgs, name Building,
-      place generic, representativeness generic, applicable_scale land_cover, source jarvi2011 and method literature.
-      Its Helsinki origin preserves migration/application lineage; the value is published as a generic Building parameter.
+    note: Fills water_storage. The stable Helsinki-path record declares target land_cover.bldgs, name
+      Building, place generic, representativeness generic, applicable_scale land_cover, source jarvi2011
+      and method literature. Its Helsinki origin preserves migration/application lineage; the value is
+      published as a generic Building parameter.
   - id: component-surfaces-bldgs-helsinki-jarvi2011-drainage
     record: records/surfaces/bldgs/helsinki--jarvi2011--drainage
     role: component
@@ -165,23 +162,24 @@ assessment:
     note: A generic calculated rooftop average available as an alternative building OHM record; it is
       not selected by this Zurich composite.
   scientific_note: 'Across six top-level slots (nine reference positions, six distinct component records),
-    Zurich''s city-centre archetype is assembled without a Swiss component. Its albedo is a London row, while
-    emissivity, water_storage, drainage and snowpack_limit are generic, and all four OHM positions take records/ohm/beijing--zheng-y2023--buildings
-    (place beijing, canonical source unreferenced and method assumed). The legacy construction slot (records/constructions/uk--lindberg-f2020--central-london-sample-run,
+    Zurich''s city-centre archetype is assembled without a Swiss component. Its albedo is a London row,
+    while emissivity, water_storage, drainage and snowpack_limit are generic, and all four OHM positions
+    take records/ohm/beijing--zheng-y2023--buildings (place beijing, canonical source unreferenced and
+    method assumed). The legacy construction slot (records/constructions/uk--lindberg-f2020--central-london-sample-run,
     retained as archived evidence) was removed per maintainer direction (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932)
-    because no verified composition evidence connects that Central London configuration to this archetype; removing
-    it leaves exported fragments unchanged because scripts/export_record.py excludes construction from surface
-    exports. Some substitution is unavoidable because no Swiss record supplies any of the six populated
-    component slots (the only Swiss land_cover.bldgs record, records/surfaces/bldgs/basel--grimmond1986--thermal-layers
-    with place basel, carries thermal_layers alone and cannot fill those slots), while twenty-seven
-    building OHM record paths (*--buildings*) exist in the database, several of them European (including Helsinki
-    and London). Slot for slot, the remaining assembly matches archetypes/surfaces/bldgs/helsinki--kumpula except
-    in OHM and matches archetypes/surfaces/bldgs/beijing--city-centre except in albedo, so it is separated from
-    those two neighbours by its OHM and albedo selections respectively. The Central London albedo is site evidence
-    applied to a city composite. The wider provenance of the Zurich parameter selections, the OHM attribution
-    and standalone reassessment of this entry''s identity are tracked separately in #1202 and remain open for
-    curation. The components'' own values remain subject to their evidence assessments; this review does not
-    revisit them.'
-  evidence_revision: sha256:d58bc9df9199070b2c973d5f08b566370d688bbbc6b4f89c6de1013391b25e36
+    because no verified composition evidence connects that Central London configuration to this archetype;
+    removing it leaves exported fragments unchanged because scripts/export_record.py excludes construction
+    from surface exports. Some substitution is unavoidable because no Swiss record supplies any of the
+    six populated component slots (the only Swiss land_cover.bldgs record, records/surfaces/bldgs/basel--grimmond1986--thermal-layers
+    with place basel, carries thermal_layers alone and cannot fill those slots), while twenty-seven building
+    OHM record paths (*--buildings*) exist in the database, several of them European (including Helsinki
+    and London). Slot for slot, the remaining assembly matches archetypes/surfaces/bldgs/helsinki--kumpula
+    except in OHM and matches archetypes/surfaces/bldgs/beijing--city-centre except in albedo, so it is
+    separated from those two neighbours by its OHM and albedo selections respectively. The Central London
+    albedo is site evidence applied to a city composite. The wider provenance of the Zurich parameter
+    selections, the OHM attribution and standalone reassessment of this entry''s identity are tracked
+    separately in #1202 and remain open for curation. The components'' own values remain subject to their
+    evidence assessments; this review does not revisit them.'
+  evidence_revision: sha256:89675186bb07e3f3370babe68753cbc5def69b4111936af772fa27e27681717c
 verification:
   attestations: []

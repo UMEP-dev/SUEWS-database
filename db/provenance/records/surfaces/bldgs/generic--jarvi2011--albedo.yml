@@ -1,0 +1,103 @@
+provenance_record: records/surfaces/bldgs/generic--jarvi2011--albedo
+review_type: evidence
+provenance_format_version: '1.0'
+record_revision: sha256:666e7ac95b1b705eb5afaf42b82eb71b31792972f858c01150612ca29073ffee
+dependency_revisions:
+  sources:
+    jarvi2011: sha256:c40522e721c027767eae1b9cd73748f954472b84ca83c411715958a70101f97f
+    jarvi2014: sha256:745a5f003c8127da65fc8fc3c76a3d1d0367e2223bb5c57abf770aa7b11f24ed
+  places:
+    generic: sha256:a8d0618a3e4abfaed2070fd449a8e967febccb3b25aa7100e35a9c40c4846408
+  records:
+    records/surfaces/bldgs/helsinki--jarvi2014--emissivity: sha256:91644f5e826604a06c9dfe9280a0d9469a2d33567ff34cae94b6367ae48b653b
+    records/surfaces/bldgs/london--ward2016--albedo: sha256:c8672d5e57524679e92d314ed210df6db2f43822e3669d986cf634d584a61df1
+assessment:
+  status: agent_assessed
+  method: literature
+  findings:
+    name:
+      conclusion: supported
+      evidence_ids:
+      - jarvi2011-table-2a
+      note: Building is the surface-class heading under which Järvi et al. publish the parameter.
+    target:
+      conclusion: supported
+      evidence_ids:
+      - jarvi2011-table-2a
+      note: Albedo is tabulated for the Building surface class.
+    values:
+      conclusion: supported
+      evidence_ids:
+      - jarvi2011-table-2a
+      - jarvi2014-table-4a
+      note: The Building column gives albedo 0.15 in Järvi et al. (2011) Table 2(a) and again in Järvi
+        et al. (2014) Table 4(a). Pavement is 0.12 in both, so the two surface classes are not interchangeable.
+    source:
+      conclusion: supported
+      evidence_ids:
+      - jarvi2011-table-2a
+      - jarvi2014-table-4a
+      note: Järvi et al. (2011) is the earliest checked publication that assigns 0.15 to the SUEWS Building
+        class. Its footnote points to Oke (1987), which was not opened for this review.
+    place:
+      conclusion: supported
+      evidence_ids:
+      - jarvi2011-table-2a
+      note: The table presents a model surface-class value, not a determination for one city. Origin records
+        the two cities where Järvi et al. evaluated the model with it.
+    representativeness:
+      conclusion: supported
+      evidence_ids:
+      - jarvi2011-table-2a
+      note: The value is published by surface type with no site-specific derivation.
+    applicable_scale:
+      conclusion: supported
+      evidence_ids:
+      - jarvi2011-table-2a
+      note: The value is tabulated for the Building surface class, so land_cover is the supported scale.
+    method:
+      conclusion: supported
+      evidence_ids:
+      - jarvi2011-table-2a
+      note: A published model parameter adopted from literature, without a new measurement or fit.
+    identity:
+      conclusion: supported
+      evidence_ids:
+      - jarvi2011-table-2a
+      note: No other buildings albedo record holds 0.15. The emissivity published in the same table column
+        is held in the related record.
+      related_records:
+      - records/surfaces/bldgs/helsinki--jarvi2014--emissivity
+      - records/surfaces/bldgs/london--ward2016--albedo
+  evidence:
+  - id: jarvi2011-table-2a
+    source: jarvi2011
+    role: parameter_source
+    locators:
+    - kind: table
+      label: Table 2(a), Building column, albedo row
+      page: '223'
+      url: https://doi.org/10.1016/j.jhydrol.2011.10.001
+      note: Publishes the SUEWS Building albedo 0.15 and marks the cell with footnote f to Oke (1987).
+  - id: jarvi2014-table-4a
+    source: jarvi2014
+    role: compilation
+    locators:
+    - kind: table
+      label: Table 4(a), Building column, albedo row
+      page: '1701'
+      url: https://doi.org/10.5194/gmd-7-1691-2014
+      note: Repeats Building albedo 0.15; the caption says unfootnoted values use the sources in Järvi
+        et al. (2011).
+  scientific_note: The generic SUEWS Building albedo. It is held once so that every archetype whose study
+    used the published Building column can take the same record. Later studies that ran SUEWS with the
+    same 0.15, such as Zheng et al. (2023) for Beijing, apply this value and are not a separate source
+    for it.
+  assessed_at: '2026-12-23T14:39:07Z'
+  assessor:
+    kind: agent
+    name: provenance-audit
+    version: '1.0'
+  evidence_revision: sha256:cef453b589b52e734cca7161e69126964651eb20b758d211dff76ca06b85fbbb
+verification:
+  attestations: []
