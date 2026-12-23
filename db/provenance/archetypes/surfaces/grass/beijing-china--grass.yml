@@ -22,7 +22,7 @@ dependency_revisions:
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T15:11:03Z'
+  assessed_at: '2026-12-23T15:21:45Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -79,9 +79,10 @@ assessment:
       conclusion: supported
       note: 'The composite declares no source field, but Zheng et al. (2023) ran this whole set in Beijing
         and archive it as one input row: Veg code 993 carries the albedo, emissivity, storage, drainage,
-        snowpack limit, leaf-area, growth, threshold and conductance values selected here, and points
-        to OHM code 30 and biogenic code 33. The sources of the single values belong to the assessments
-        of the components.'
+        snowpack limit, leaf-area bounds, growth, threshold and conductance values selected here, and
+        points to OHM code 30 and biogenic code 33. The row uses LAI equation 0, which agrees with the
+        leaf_growth_power record and not with the lai_type 1 of the leaf_area_index record. The sources
+        of the single values belong to the assessments of the components.'
       evidence_ids:
       - zheng-selection
     place:
@@ -282,6 +283,6 @@ assessment:
     declares none. The site-scoped leaf_growth_power and vegetation_growth, mixed-site biogen_co2 and
     Swindon water-storage inputs inside this city-classed composite, together with the lai_type 1 vs 0
     mismatch, require explicit composition curation.'
-  evidence_revision: sha256:9997090f125c935b5ae9821ba7a4b3f6983b934b611f7e68ee6badbc0d135d0b
+  evidence_revision: sha256:4373cf5490ecfb7364b9a0f615be471b9cf3940798d8384d32bc47ce45add590
 verification:
   attestations: []
