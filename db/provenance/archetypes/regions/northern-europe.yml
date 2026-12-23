@@ -1,13 +1,14 @@
 provenance_record: archetypes/regions/northern-europe
 review_type: composition
 provenance_format_version: '1.1'
-record_revision: sha256:42cd1c5fa096ae8dcb0396a3f06e661ab48ab9e9b0f8fb78a5a8ff34a4e164e2
+record_revision: sha256:40eb37282ac7b109f01bdcf81c00574e3189a3cf04d9216825f455df8123bfef
 dependency_revisions:
-  sources: {}
+  sources:
+    ward2016: sha256:97c6129cb1bb06cc999b0e872c8a65bcd030705ca488daa18abc881580ae1da9
   places: {}
   records:
     archetypes/snow/helsinki--snow: sha256:0359e6b231a5ede34f3794564fe631be9ed9e4255fecce0214bdfde8ba1bdb29
-    archetypes/surfaces/bldgs/helsinki--city-centre: sha256:1be8e36d5862b1bdf5930efa257243fe94077d4abcc5f62e942c65662f779d04
+    archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood: sha256:6d69dd86a2dc3e39d87a6a8945507934782021d050ca5a5eb10bf3c052e35b67
     archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016: sha256:6bdefa3d523a4201f0c44b3eb1b06fd14734a3af4e1bfbffa971021c5a62af48
     archetypes/surfaces/dectr/helsinki-finland--deciduous-street-trees-havu-et-al-2022: sha256:a4c4bccd6e7b906ee40bde8c64cf5f300f337e146d7ee2ad4d0458c30a590c0d
     archetypes/surfaces/evetr/helsinki-finland--evergreen-street-trees-havu-et-al-2022: sha256:43ecfdbdd8fd56c6eccaae11fa83d583e72f0016e631d5ccbf38202b14fea15b
@@ -22,7 +23,7 @@ dependency_revisions:
 assessment:
   status: agent_assessed
   composition_role: legacy_fallback
-  assessed_at: '2026-12-23T16:06:58Z'
+  assessed_at: '2026-12-23T19:09:35Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -38,7 +39,7 @@ assessment:
       - component-archetypes-snow-helsinki-snow
       - component-records-conductance-generic-ward2016
       - component-archetypes-surfaces-paved-helsinki-city-centre
-      - component-archetypes-surfaces-bldgs-helsinki-city-centre
+      - component-archetypes-surfaces-bldgs-sweden-stone-houses-traditional-neighbourhood
       - component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
       - component-archetypes-surfaces-grass-helsinki-finland-grass-havu-et-al-2024
       - component-archetypes-surfaces-evetr-helsinki-finland-evergreen-street-trees-havu-et-al-2022
@@ -58,7 +59,7 @@ assessment:
       - component-archetypes-snow-helsinki-snow
       - component-records-conductance-generic-ward2016
       - component-archetypes-surfaces-paved-helsinki-city-centre
-      - component-archetypes-surfaces-bldgs-helsinki-city-centre
+      - component-archetypes-surfaces-bldgs-sweden-stone-houses-traditional-neighbourhood
       - component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
       - component-archetypes-surfaces-grass-helsinki-finland-grass-havu-et-al-2024
       - component-archetypes-surfaces-evetr-helsinki-finland-evergreen-street-trees-havu-et-al-2022
@@ -93,9 +94,12 @@ assessment:
         traceability.'
     source:
       conclusion: not_applicable
-      note: The composite claims no composition source, and the repository records no published rationale
+      note: 'The composite claims no composition source, and the repository records no published rationale
         for a region-scale default; the uses block is the only statement of what a region inherits. The
-        components' own sources belong to their evidence assessments, not to this review.
+        components'' own sources belong to their evidence assessments, not to this review. One choice
+        does rest on a published comparison: the building albedo of 0.12 (Ward et al., 2016).'
+      evidence_ids:
+      - ward2016-building-albedo
     place:
       conclusion: not_applicable
       evidence_ids:
@@ -105,7 +109,7 @@ assessment:
       - component-archetypes-snow-helsinki-snow
       - component-records-conductance-generic-ward2016
       - component-archetypes-surfaces-paved-helsinki-city-centre
-      - component-archetypes-surfaces-bldgs-helsinki-city-centre
+      - component-archetypes-surfaces-bldgs-sweden-stone-houses-traditional-neighbourhood
       - component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
       - component-archetypes-surfaces-grass-helsinki-finland-grass-havu-et-al-2024
       - component-archetypes-surfaces-evetr-helsinki-finland-evergreen-street-trees-havu-et-al-2022
@@ -120,15 +124,16 @@ assessment:
         so place is not applicable at the composition level. Each component keeps its own declared place.
         Every country-assigned component except the irrigation record sits inside the composite''s named
         region (while records/conductance/generic--ward2016 carries place generic, naming no country).
-        places.yml gives helsinki country finland and gives london, swindon and se-england country united-kingdom,
-        and the country archetypes assign both countries to archetypes/regions/northern-europe through
-        region_ref, so the anthropogenic_emissions record, the soil record, the snow archetype, the snow-clearing
-        profile and all seven land_cover archetypes come from within Northern Europe. One does not: records/irrigation/vancouver--unreferenced
-        carries place vancouver, which places.yml gives country canada and the country archetypes assign
-        to archetypes/regions/north-america. records/conductance/generic--ward2016 carries place generic,
-        a row that names no country at all. Under the legacy_fallback classification, the retained Vancouver
-        irrigation component is kept for routing continuity only and is not claimed to apply to Northern
-        Europe; any future replacement across the region defaults would be a separate curation decision.'
+        places.yml gives helsinki country finland, gives sweden its own country, and gives london, swindon
+        and se-england country united-kingdom, and the country archetypes assign all three countries to
+        archetypes/regions/northern-europe through region_ref, so the anthropogenic_emissions record,
+        the soil record, the snow archetype, the snow-clearing profile and all seven land_cover archetypes
+        come from within Northern Europe. One does not: records/irrigation/vancouver--unreferenced carries
+        place vancouver, which places.yml gives country canada and the country archetypes assign to archetypes/regions/north-america.
+        records/conductance/generic--ward2016 carries place generic, a row that names no country at all.
+        Under the legacy_fallback classification, the retained Vancouver irrigation component is kept
+        for routing continuity only and is not claimed to apply to Northern Europe; any future replacement
+        across the region defaults would be a separate curation decision.'
     representativeness:
       conclusion: not_applicable
       evidence_ids:
@@ -138,7 +143,7 @@ assessment:
       - component-archetypes-snow-helsinki-snow
       - component-records-conductance-generic-ward2016
       - component-archetypes-surfaces-paved-helsinki-city-centre
-      - component-archetypes-surfaces-bldgs-helsinki-city-centre
+      - component-archetypes-surfaces-bldgs-sweden-stone-houses-traditional-neighbourhood
       - component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
       - component-archetypes-surfaces-grass-helsinki-finland-grass-havu-et-al-2024
       - component-archetypes-surfaces-evetr-helsinki-finland-evergreen-street-trees-havu-et-al-2022
@@ -153,19 +158,20 @@ assessment:
         is not applicable at the composition level. Each component keeps its own declared representativeness.
         The composite declares no representativeness of its own and serves as the fallback route for the
         12 countries whose country archetypes carry region_ref archetypes/regions/northern-europe, without
-        claiming regional-scale representativeness. Of its 13 distinct components, 10 are classed city,
+        claiming regional-scale representativeness. Of its 13 distinct components, 9 are classed city,
         1 is classed site (the London anthropogenic record, occupying one of the thirteen slot positions),
-        records/surfaces/common/se-england--ward2016--soil is classed regional and records/conductance/generic--ward2016
-        is classed generic. Every land_cover slot and the snow slot is therefore filled by a single-city
-        archetype inherited as a regional fallback (this provenance sidecar records composition_role:
-        legacy_fallback; the canonical YAML carries no representativeness field). The choice is not forced:
-        the database holds surface archetypes classed regional for land_cover.bldgs (seven of them) and
-        land_cover.paved (one), and a regional snow archetype in archetypes/snow/se-england--not-used,
-        although for land_cover.bsoil, land_cover.dectr, land_cover.evetr, land_cover.grass and land_cover.water
-        no archetype in the database is classed regional (all bsoil, dectr, evetr and water archetypes
-        are classed city, and the grass archetypes are classed city or site). Under the legacy_fallback
-        classification, those narrower component scales are disclosed rather than claimed to represent
-        the region.'
+        records/surfaces/common/se-england--ward2016--soil and the Swedish buildings entry are classed
+        regional and records/conductance/generic--ward2016 is classed generic. Every land_cover slot except
+        buildings, and the snow slot, is therefore filled by a single-city archetype inherited as a regional
+        fallback (this provenance sidecar records composition_role: legacy_fallback; the canonical YAML
+        carries no representativeness field). The buildings slot already takes one of the seven archetypes
+        classed regional for land_cover.bldgs. For paving and snow the choice is not forced either: the
+        database holds one surface archetype classed regional for land_cover.paved, and a regional snow
+        archetype in archetypes/snow/se-england--not-used, although for land_cover.bsoil, land_cover.dectr,
+        land_cover.evetr, land_cover.grass and land_cover.water no archetype in the database is classed
+        regional (all bsoil, dectr, evetr and water archetypes are classed city, and the grass archetypes
+        are classed city or site). Under the legacy_fallback classification, those narrower component
+        scales are disclosed rather than claimed to represent the region.'
     method:
       conclusion: supported
       evidence_ids:
@@ -175,7 +181,7 @@ assessment:
       - component-archetypes-snow-helsinki-snow
       - component-records-conductance-generic-ward2016
       - component-archetypes-surfaces-paved-helsinki-city-centre
-      - component-archetypes-surfaces-bldgs-helsinki-city-centre
+      - component-archetypes-surfaces-bldgs-sweden-stone-houses-traditional-neighbourhood
       - component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
       - component-archetypes-surfaces-grass-helsinki-finland-grass-havu-et-al-2024
       - component-archetypes-surfaces-evetr-helsinki-finland-evergreen-street-trees-havu-et-al-2022
@@ -193,7 +199,7 @@ assessment:
       - component-archetypes-snow-helsinki-snow
       - component-records-conductance-generic-ward2016
       - component-archetypes-surfaces-paved-helsinki-city-centre
-      - component-archetypes-surfaces-bldgs-helsinki-city-centre
+      - component-archetypes-surfaces-bldgs-sweden-stone-houses-traditional-neighbourhood
       - component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
       - component-archetypes-surfaces-grass-helsinki-finland-grass-havu-et-al-2024
       - component-archetypes-surfaces-evetr-helsinki-finland-evergreen-street-trees-havu-et-al-2022
@@ -251,11 +257,11 @@ assessment:
     role: component
     note: Fills land_cover.paved. The entry declares target land_cover.paved, place helsinki and representativeness
       city.
-  - id: component-archetypes-surfaces-bldgs-helsinki-city-centre
-    record: archetypes/surfaces/bldgs/helsinki--city-centre
+  - id: component-archetypes-surfaces-bldgs-sweden-stone-houses-traditional-neighbourhood
+    record: archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
     role: component
-    note: Fills land_cover.bldgs. The entry declares target land_cover.bldgs, place helsinki and representativeness
-      city.
+    note: Fills land_cover.bldgs. The entry declares target land_cover.bldgs, place sweden and representativeness
+      regional.
   - id: component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
     record: archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016
     role: component
@@ -287,23 +293,39 @@ assessment:
     note: Fills profiles.snow_clearing. The entry declares target profile.snow-removal, attaches_to snow.snow_profile_24hr,
       place helsinki, representativeness city, source unreferenced and method assumed; its evidence review
       identifies an archived Helsinki application schedule.
+  - id: ward2016-building-albedo
+    source: ward2016
+    role: composition_source
+    locators:
+    - kind: table
+      label: Section 4.2.2 and Table 2, original and adjusted building albedo
+      page: '8'
+      url: https://doi.org/10.1016/j.uclim.2016.05.001
+      note: Table 2 gives a building albedo of 0.15 before and 0.12 after the comparison with observed
+        albedo at the London and Swindon sites.
   scientific_note: 'Northern Europe has the largest number of in-region components across all 22 region
     defaults (eleven of thirteen). Under places.yml and the region_ref field of the country archetypes,
     every land_cover archetype, the soil record, the snow archetype, the snow-clearing profile and the
-    anthropogenic_emissions record come from Finland or the United Kingdom, both of which the database
+    anthropogenic_emissions record come from Finland, Sweden or the United Kingdom, all of which the database
     assigns to Northern Europe, and the file is one of only four region defaults with a component set
     of its own. Most components originate within the region, and the formerly crossed profiles.water_use_manual
     and profiles.water_use_automatic slots have been removed (all four existing water-use profile records
     remain preserved); with uses.irrigation still pointing to records/irrigation/vancouver--unreferenced,
     omitting wuprofm_24hr and wuprofa_24hr defaults to a uniform 1/24 hourly profile in SuPy, whereas
-    direct Rust YAML ingestion may leave them zero-initialised. Ten of the thirteen distinct components
+    direct Rust YAML ingestion may leave them zero-initialised. Nine of the thirteen distinct components
     are city-scale rows and one is a site-scale row inherited as a regional fallback (this provenance
     sidecar records composition_role: legacy_fallback; the canonical YAML carries no such field), and
     the irrigation row comes from North America. None of those is a value error, and this review does
     not touch the components'' own numbers. Following the 16 December 2026 maintainer ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
     this sidecar records composition_role: legacy_fallback (format version 1.1) with place and representativeness
     not_applicable and identity supported for routing completeness; any future component replacement would
-    be a separate curation decision.'
-  evidence_revision: sha256:57674064074075f9a4fcc5d92eb8826f589d92c33d4daae50adb1b9c93246d1f
+    be a separate curation decision. The buildings slot took archetypes/surfaces/bldgs/helsinki--city-centre
+    until that entry changed its albedo from 0.12 to 0.15. The Swedish entry holds the values the slot
+    had before, so the exported default is unchanged. Ward et al. (2016), Section 4.2.2 and Table 2 (pp.
+    7-8), lowered the building albedo from 0.15 to 0.12 after comparison with observations in London and
+    Swindon, and note that European cities may have lower bulk albedos than North American ones. The Swedish
+    entry marks its own choice of the London albedo as an open question, so this default would follow
+    if that entry changed.'
+  evidence_revision: sha256:ad189dba55f32909ded5c505116711bc3313139a1b08a4f89b5e33216d653e66
 verification:
   attestations: []

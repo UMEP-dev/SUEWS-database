@@ -1,13 +1,14 @@
 provenance_record: archetypes/regions/western-europe
 review_type: composition
 provenance_format_version: '1.1'
-record_revision: sha256:a62a9606ed5f0ab55096e764bdd359ee0c7217cb45340496bba3bd54560d67ab
+record_revision: sha256:8af94fd31f7d6fa19b9e1035fa2f405953602812afc1e5aa53dbdc75a53fd666
 dependency_revisions:
-  sources: {}
+  sources:
+    ward2016: sha256:97c6129cb1bb06cc999b0e872c8a65bcd030705ca488daa18abc881580ae1da9
   places: {}
   records:
     archetypes/snow/helsinki--snow: sha256:0359e6b231a5ede34f3794564fe631be9ed9e4255fecce0214bdfde8ba1bdb29
-    archetypes/surfaces/bldgs/helsinki--city-centre: sha256:1be8e36d5862b1bdf5930efa257243fe94077d4abcc5f62e942c65662f779d04
+    archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood: sha256:6d69dd86a2dc3e39d87a6a8945507934782021d050ca5a5eb10bf3c052e35b67
     archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016: sha256:6bdefa3d523a4201f0c44b3eb1b06fd14734a3af4e1bfbffa971021c5a62af48
     archetypes/surfaces/dectr/london-uk--deciduous-tree-ward-et-al-2016: sha256:1ed5838c5fc2d2ed24e373c262cbae42110480caa9ef2c28846e02c7dda3da2d
     archetypes/surfaces/evetr/swindon-uk--evergreen-tree-ward-et-al-2016: sha256:f3c3452ceab72be701384441ee67ef1d04168715e55bc4e832b1f2ec733af18d
@@ -22,7 +23,7 @@ dependency_revisions:
 assessment:
   status: agent_assessed
   composition_role: legacy_fallback
-  assessed_at: '2026-12-23T15:49:30Z'
+  assessed_at: '2026-12-23T19:09:35Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -38,7 +39,7 @@ assessment:
       - component-archetypes-snow-helsinki-snow
       - component-records-conductance-generic-ward2016
       - component-archetypes-surfaces-paved-zurich-city-centre
-      - component-archetypes-surfaces-bldgs-helsinki-city-centre
+      - component-archetypes-surfaces-bldgs-sweden-stone-houses-traditional-neighbourhood
       - component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
       - component-archetypes-surfaces-evetr-swindon-uk-evergreen-tree-ward-et-al-2016
       - component-archetypes-surfaces-grass-swindon-uk-grass-ward-et-al-2016
@@ -58,7 +59,7 @@ assessment:
       - component-archetypes-snow-helsinki-snow
       - component-records-conductance-generic-ward2016
       - component-archetypes-surfaces-paved-zurich-city-centre
-      - component-archetypes-surfaces-bldgs-helsinki-city-centre
+      - component-archetypes-surfaces-bldgs-sweden-stone-houses-traditional-neighbourhood
       - component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
       - component-archetypes-surfaces-evetr-swindon-uk-evergreen-tree-ward-et-al-2016
       - component-archetypes-surfaces-grass-swindon-uk-grass-ward-et-al-2016
@@ -95,9 +96,12 @@ assessment:
         traceability.'
     source:
       conclusion: not_applicable
-      note: The composite claims no composition source, and the repository records no published rationale
+      note: 'The composite claims no composition source, and the repository records no published rationale
         for a region-scale default; the uses block is the only statement of what a region inherits. The
-        components' own sources belong to their evidence assessments, not to this review.
+        components'' own sources belong to their evidence assessments, not to this review. One choice
+        does rest on a published comparison: the building albedo of 0.12 (Ward et al., 2016).'
+      evidence_ids:
+      - ward2016-building-albedo
     place:
       conclusion: not_applicable
       evidence_ids:
@@ -107,7 +111,7 @@ assessment:
       - component-archetypes-snow-helsinki-snow
       - component-records-conductance-generic-ward2016
       - component-archetypes-surfaces-paved-zurich-city-centre
-      - component-archetypes-surfaces-bldgs-helsinki-city-centre
+      - component-archetypes-surfaces-bldgs-sweden-stone-houses-traditional-neighbourhood
       - component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
       - component-archetypes-surfaces-evetr-swindon-uk-evergreen-tree-ward-et-al-2016
       - component-archetypes-surfaces-grass-swindon-uk-grass-ward-et-al-2016
@@ -123,21 +127,21 @@ assessment:
         One component sits inside the composite''s named region: archetypes/surfaces/paved/zurich--city-centre
         carries place zurich, which places.yml gives country switzerland and the country archetypes assign
         to archetypes/regions/western-europe through region_ref. The rest do not. land_cover.bldgs takes
-        archetypes/surfaces/bldgs/helsinki--city-centre, place helsinki, country finland, assigned to
-        archetypes/regions/northern-europe, so the paving and the building fabric of one nominal site
-        come from two different cities in two different regions. Only one other region default does that,
-        archetypes/regions/eastern-europe, which takes paving from london and buildings from zurich; the
-        remaining twenty take both from the same city. The bsoil and dectr archetypes and the anthropogenic_emissions
+        archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood, place sweden, assigned
+        to archetypes/regions/northern-europe, so the paving and the building fabric of one nominal site
+        come from two different places in two different regions. Only one other region default does that,
+        archetypes/regions/eastern-europe, which takes paving from london and buildings from zurich; archetypes/regions/northern-europe
+        takes paving from Helsinki and buildings from Sweden, both within its own region, and the remaining
+        nineteen take both from the same city. The bsoil and dectr archetypes and the anthropogenic_emissions
         record carry place london, the grass, evetr and water archetypes carry place swindon, and the
         soil record carries place se-england, all country united-kingdom and assigned to northern-europe;
         the snow archetype and the snow-clearing profile carry place helsinki. records/irrigation/vancouver--unreferenced
         carries place vancouver, which places.yml gives country canada and the country archetypes assign
         to archetypes/regions/north-america. records/conductance/generic--ward2016 carries place generic,
         a row that names no country at all. Zurich rows for bldgs, grass, evetr and dectr also exist in
-        the database (used by eastern-europe and southern-europe), so the mixture here reflects the retained
-        legacy selection rather than a lack of Zurich entries; under the legacy_fallback classification
-        it is not asserted as regionally representative, and any future replacement would be a separate
-        curation decision.'
+        the database (used by eastern-europe and southern-europe), so the mixture here does not come from
+        a lack of Zurich entries; under the legacy_fallback classification it is not asserted as regionally
+        representative, and any future replacement would be a separate curation decision.'
     representativeness:
       conclusion: not_applicable
       evidence_ids:
@@ -147,7 +151,7 @@ assessment:
       - component-archetypes-snow-helsinki-snow
       - component-records-conductance-generic-ward2016
       - component-archetypes-surfaces-paved-zurich-city-centre
-      - component-archetypes-surfaces-bldgs-helsinki-city-centre
+      - component-archetypes-surfaces-bldgs-sweden-stone-houses-traditional-neighbourhood
       - component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
       - component-archetypes-surfaces-evetr-swindon-uk-evergreen-tree-ward-et-al-2016
       - component-archetypes-surfaces-grass-swindon-uk-grass-ward-et-al-2016
@@ -162,19 +166,20 @@ assessment:
         is not applicable at the composition level. Each component keeps its own declared representativeness.
         The composite declares no representativeness of its own and serves as the fallback route for the
         11 countries whose country archetypes carry region_ref archetypes/regions/western-europe, without
-        claiming regional-scale representativeness. Of its 13 distinct components, 10 are classed city,
+        claiming regional-scale representativeness. Of its 13 distinct components, 9 are classed city,
         1 is classed site (the London anthropogenic record, occupying one of the thirteen slot positions),
-        records/surfaces/common/se-england--ward2016--soil is classed regional and records/conductance/generic--ward2016
-        is classed generic. Every land_cover slot and the snow slot is therefore filled by a single-city
-        archetype inherited as a regional fallback (this provenance sidecar records composition_role:
-        legacy_fallback; the canonical YAML carries no representativeness field). The choice is not forced:
-        the database holds surface archetypes classed regional for land_cover.bldgs (seven of them) and
-        land_cover.paved (one), and a regional snow archetype in archetypes/snow/se-england--not-used,
-        although for land_cover.bsoil, land_cover.dectr, land_cover.evetr, land_cover.grass and land_cover.water
-        no archetype in the database is classed regional (all bsoil, dectr, evetr and water archetypes
-        are classed city, and the grass archetypes are classed city or site). Under the legacy_fallback
-        classification, those narrower component scales are disclosed rather than claimed to represent
-        the region.'
+        records/surfaces/common/se-england--ward2016--soil and the Swedish buildings entry are classed
+        regional and records/conductance/generic--ward2016 is classed generic. Every land_cover slot except
+        buildings, and the snow slot, is therefore filled by a single-city archetype inherited as a regional
+        fallback (this provenance sidecar records composition_role: legacy_fallback; the canonical YAML
+        carries no representativeness field). The buildings slot already takes one of the seven archetypes
+        classed regional for land_cover.bldgs. For paving and snow the choice is not forced either: the
+        database holds one surface archetype classed regional for land_cover.paved, and a regional snow
+        archetype in archetypes/snow/se-england--not-used, although for land_cover.bsoil, land_cover.dectr,
+        land_cover.evetr, land_cover.grass and land_cover.water no archetype in the database is classed
+        regional (all bsoil, dectr, evetr and water archetypes are classed city, and the grass archetypes
+        are classed city or site). Under the legacy_fallback classification, those narrower component
+        scales are disclosed rather than claimed to represent the region.'
     method:
       conclusion: supported
       evidence_ids:
@@ -184,7 +189,7 @@ assessment:
       - component-archetypes-snow-helsinki-snow
       - component-records-conductance-generic-ward2016
       - component-archetypes-surfaces-paved-zurich-city-centre
-      - component-archetypes-surfaces-bldgs-helsinki-city-centre
+      - component-archetypes-surfaces-bldgs-sweden-stone-houses-traditional-neighbourhood
       - component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
       - component-archetypes-surfaces-evetr-swindon-uk-evergreen-tree-ward-et-al-2016
       - component-archetypes-surfaces-grass-swindon-uk-grass-ward-et-al-2016
@@ -202,7 +207,7 @@ assessment:
       - component-archetypes-snow-helsinki-snow
       - component-records-conductance-generic-ward2016
       - component-archetypes-surfaces-paved-zurich-city-centre
-      - component-archetypes-surfaces-bldgs-helsinki-city-centre
+      - component-archetypes-surfaces-bldgs-sweden-stone-houses-traditional-neighbourhood
       - component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
       - component-archetypes-surfaces-evetr-swindon-uk-evergreen-tree-ward-et-al-2016
       - component-archetypes-surfaces-grass-swindon-uk-grass-ward-et-al-2016
@@ -260,11 +265,11 @@ assessment:
     role: component
     note: Fills land_cover.paved. The entry declares target land_cover.paved, place zurich and representativeness
       city.
-  - id: component-archetypes-surfaces-bldgs-helsinki-city-centre
-    record: archetypes/surfaces/bldgs/helsinki--city-centre
+  - id: component-archetypes-surfaces-bldgs-sweden-stone-houses-traditional-neighbourhood
+    record: archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
     role: component
-    note: Fills land_cover.bldgs. The entry declares target land_cover.bldgs, place helsinki and representativeness
-      city.
+    note: Fills land_cover.bldgs. The entry declares target land_cover.bldgs, place sweden and representativeness
+      regional.
   - id: component-archetypes-surfaces-bsoil-london-uk-central-london-ward-et-al-2016
     record: archetypes/surfaces/bsoil/london-uk--central-london-ward-et-al-2016
     role: component
@@ -296,22 +301,38 @@ assessment:
     note: Fills profiles.snow_clearing. The entry declares target profile.snow-removal, attaches_to snow.snow_profile_24hr,
       place helsinki, representativeness city, source unreferenced and method assumed; its evidence review
       identifies an archived Helsinki application schedule.
+  - id: ward2016-building-albedo
+    source: ward2016
+    role: composition_source
+    locators:
+    - kind: table
+      label: Section 4.2.2 and Table 2, original and adjusted building albedo
+      page: '8'
+      url: https://doi.org/10.1016/j.uclim.2016.05.001
+      note: Table 2 gives a building albedo of 0.15 before and 0.12 after the comparison with observed
+        albedo at the London and Swindon sites.
   scientific_note: 'Western Europe combines components from several regions and scales in a single retained
     fallback assembly. The places are mixed: paving from Zurich, which is the only component the database
-    places inside this region, buildings from Helsinki, bare soil and deciduous trees from London, grass,
+    places inside this region, buildings from Sweden, bare soil and deciduous trees from London, grass,
     evergreen trees and water from Swindon, soil from SE England, snow from Helsinki and irrigation from
-    Vancouver. Paving and buildings from two different cities in two different regions is done by only
+    Vancouver. Paving and buildings from two different places in two different regions is done by only
     one other region default, archetypes/regions/eastern-europe. The formerly crossed profiles.water_use_manual
     and profiles.water_use_automatic slots have been removed (all four existing water-use profile records
     remain preserved); with uses.irrigation still pointing to records/irrigation/vancouver--unreferenced,
     omitting wuprofm_24hr and wuprofa_24hr defaults to a uniform 1/24 hourly profile in SuPy, whereas
-    direct Rust YAML ingestion may leave them zero-initialised. In addition, ten city-scale components
+    direct Rust YAML ingestion may leave them zero-initialised. In addition, nine city-scale components
     and one site-scale component carry a regional default. Any future replacement of these components
     would be a separate curation decision; the components'' own values remain governed by their own evidence
     assessments. Following the 16 December 2026 maintainer ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
     this sidecar records composition_role: legacy_fallback (format version 1.1) with place and representativeness
     not_applicable and identity supported for routing completeness; any future component replacement would
-    be a separate curation decision.'
-  evidence_revision: sha256:edb2e2e455ca1dbd1ce66565fcc2d3a24e854674c62aef134b8e4dfc8d16a6af
+    be a separate curation decision. The buildings slot took archetypes/surfaces/bldgs/helsinki--city-centre
+    until that entry changed its albedo from 0.12 to 0.15. The Swedish entry holds the values the slot
+    had before, so the exported default is unchanged. Ward et al. (2016), Section 4.2.2 and Table 2 (pp.
+    7-8), lowered the building albedo from 0.15 to 0.12 after comparison with observations in London and
+    Swindon, and note that European cities may have lower bulk albedos than North American ones. The Swedish
+    entry marks its own choice of the London albedo as an open question, so this default would follow
+    if that entry changed.'
+  evidence_revision: sha256:52a188516c492ec4777684278db05255bd0c21717d9f5b3b52cc87f48e8eff84
 verification:
   attestations: []

@@ -7,7 +7,9 @@ dependency_revisions:
   places:
     sweden: sha256:6ea90f635d11649358ce77ad84b1d35252306a1a3fba8ded2f78a4855d1590af
   records:
-    archetypes/surfaces/bldgs/helsinki--city-centre: sha256:1be8e36d5862b1bdf5930efa257243fe94077d4abcc5f62e942c65662f779d04
+    archetypes/surfaces/bldgs/helsinki--city-centre: sha256:18709c3a03e8ed7f9e3d3e02aa41dd6016dc25896119ac50ce2babfdefd7c968
+    archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood: sha256:4e84577f413ae9e6f0ece9fefd58c7fef6402a3d1ba9a044cab7251ef4734e27
+    archetypes/surfaces/bldgs/sweden--concrete-million-program: sha256:68d7b5429fd8741c01b624bba6fd8e12d4c0dc061ec96d7cccee397dfb4cb7d6
     records/constructions/gothenburg--bjork2002--traditional-stone-neighbourhood-city-late-1800s-early-1900s: sha256:0eb3f4dbad5a047d1ab98fd807df52d1c83cd0a56cac64e80e292ece2558e849
     records/ohm/helsinki--jarvi2014--buildings: sha256:de4cbdafdfa8a2d9266cc504cdfbb245abdc69a6ec374bd03fadcca2968e68ec
     records/surfaces/bldgs/helsinki--jarvi2011--drainage: sha256:8b1ea6eba8a0ade3232ce59438ad9b49d81e3a61b98fcd728602d8930315c094
@@ -17,7 +19,7 @@ dependency_revisions:
     records/surfaces/bldgs/london--ward2016--albedo: sha256:c8672d5e57524679e92d314ed210df6db2f43822e3669d986cf634d584a61df1
 assessment:
   status: curation_required
-  assessed_at: '2026-08-23T01:20:00Z'
+  assessed_at: '2026-12-23T16:56:36Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -71,7 +73,8 @@ assessment:
       - component-ohm-helsinki-jarvi2014-buildings
       note: The composite claims Sweden. Construction is the sole Swedish component, with place gothenburg.
         Albedo declares london; OHM declares helsinki; emissivity, water storage, drainage and snow_lim_patch
-        are generic. The London albedo choice and predominantly non-Swedish assembly remain the curation questions.
+        are generic. The London albedo choice and predominantly non-Swedish assembly remain the curation
+        questions.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -82,9 +85,9 @@ assessment:
       - component-constructions-gothenburg-bjork2002-traditional-stone-neighbourhood-city-late-1800s-early-1900s
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-helsinki-jarvi2014-buildings
-      note: The regional composite has one site component, albedo; two city components, construction
-        and OHM; and four generic components. None is regional, so the national-scale composition
-        remains a curation decision.
+      note: The regional composite has one site component, albedo; two city components, construction and
+        OHM; and four generic components. None is regional, so the national-scale composition remains
+        a curation decision.
     method:
       conclusion: supported
       evidence_ids:
@@ -93,7 +96,7 @@ assessment:
         fills all four ohm positions, so the composite draws no summer/winter and no wet/dry distinction,
         and that record declares no season_label of its own.
     identity:
-      conclusion: curation_required
+      conclusion: supported
       evidence_ids:
       - component-surfaces-bldgs-london-ward2016-albedo
       - component-surfaces-bldgs-helsinki-jarvi2014-emissivity
@@ -102,17 +105,17 @@ assessment:
       - component-constructions-gothenburg-bjork2002-traditional-stone-neighbourhood-city-late-1800s-early-1900s
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-helsinki-jarvi2014-buildings
-      note: 'All seven slots are filled, but the assembly is not unique. archetypes/surfaces/bldgs/helsinki--city-centre
-        selects exactly the same record in every slot: the same albedo, emissivity, water_storage, drainage,
-        construction and snow_lim_patch, and records/ohm/helsinki--jarvi2014--buildings in all four ohm
-        positions. The two composites differ only in their envelopes, this one declaring name ''Stone
-        Houses, Traditional Neighbourhood'', place sweden and representativeness regional and the other
-        declaring name ''City centre '', place helsinki and representativeness city. They therefore deliver
-        the same parameter set under two identities. This composite''s legacy_id, 20258001, also departs
-        from the 202400xx form every other building composite carries. A maintainer must decide whether
-        one of the two should select different components or whether one should go.'
+      note: All seven slots are filled and no other archetype carries an identical uses block. Three entries
+        share six of the seven records. archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood
+        and archetypes/surfaces/bldgs/sweden--concrete-million-program differ only in construction. archetypes/surfaces/bldgs/helsinki--city-centre
+        differs only in albedo, where it takes records/surfaces/bldgs/generic--jarvi2011--albedo, and
+        in its envelope, since this entry declares place sweden and representativeness regional. This
+        composite's legacy_id, 20258001, departs from the 202400xx form every other building composite
+        carries.
       related_records:
       - archetypes/surfaces/bldgs/helsinki--city-centre
+      - archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood
+      - archetypes/surfaces/bldgs/sweden--concrete-million-program
   evidence:
   - id: component-surfaces-bldgs-london-ward2016-albedo
     record: records/surfaces/bldgs/london--ward2016--albedo
@@ -127,9 +130,10 @@ assessment:
   - id: component-surfaces-bldgs-helsinki-ward2016-water-storage
     record: records/surfaces/bldgs/helsinki--ward2016--water-storage
     role: component
-    note: Fills water_storage. The stable Helsinki-path record declares target land_cover.bldgs, name Building,
-      place generic, representativeness generic, applicable_scale land_cover, source jarvi2011 and method literature.
-      Its Helsinki origin preserves migration/application lineage; the value is published as a generic Building parameter.
+    note: Fills water_storage. The stable Helsinki-path record declares target land_cover.bldgs, name
+      Building, place generic, representativeness generic, applicable_scale land_cover, source jarvi2011
+      and method literature. Its Helsinki origin preserves migration/application lineage; the value is
+      published as a generic Building parameter.
   - id: component-surfaces-bldgs-helsinki-jarvi2011-drainage
     record: records/surfaces/bldgs/helsinki--jarvi2011--drainage
     role: component
@@ -160,13 +164,13 @@ assessment:
     is entirely borrowed. The albedo is a London row named ''Central London'', chosen over the two generic
     archived configurations with Gothenburg lineage, neither of which describes a rendered facade. Of
     the remaining five selected records, OHM declares Helsinki, while emissivity, water storage, drainage
-    and snowpack_limit are generic. The sharper problem is uniqueness.
-    Slot for slot this composite selects the identical set to archetypes/surfaces/bldgs/helsinki--city-centre,
-    so a Swedish regional stone typology and a Finnish city centre resolve to the same parameters and
-    differ only in the labels on their envelopes. Its legacy_id, 20258001, does not share the form of
-    its siblings either, which is consistent with a later addition. Whether the duplication is intended,
-    and which of the two should change, is a curation decision; nothing here calls for a component value
-    to change, and the components'' own values remain subject to their evidence assessments.'
-  evidence_revision: sha256:60811eb3e4afa99745cf2710cfab4b544a5456e3b7382c0c0b937407894cb57d
+    and snowpack_limit are generic. Slot for slot this composite matches archetypes/surfaces/bldgs/helsinki--city-centre
+    except in albedo, so a Swedish regional stone typology and a Finnish city centre remain close. Its
+    legacy_id, 20258001, does not share the form of its siblings either, which is consistent with a later
+    addition. Nothing here calls for a component value to change, and the components'' own values remain
+    subject to their evidence assessments. The Northern Europe and Western Europe regions take this entry
+    as their buildings default, because it holds the values that default had before; they do not claim
+    that Swedish stone houses represent those regions.'
+  evidence_revision: sha256:86ad5190ae4b3344fddbd445a26651c8b73f96577f8acb94fb497e5c33d82eb9
 verification:
   attestations: []
