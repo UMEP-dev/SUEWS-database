@@ -8,6 +8,8 @@ dependency_revisions:
     sweden: sha256:6ea90f635d11649358ce77ad84b1d35252306a1a3fba8ded2f78a4855d1590af
   records:
     archetypes/surfaces/bldgs/helsinki--city-centre: sha256:18709c3a03e8ed7f9e3d3e02aa41dd6016dc25896119ac50ce2babfdefd7c968
+    archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood: sha256:4e84577f413ae9e6f0ece9fefd58c7fef6402a3d1ba9a044cab7251ef4734e27
+    archetypes/surfaces/bldgs/sweden--concrete-million-program: sha256:68d7b5429fd8741c01b624bba6fd8e12d4c0dc061ec96d7cccee397dfb4cb7d6
     records/constructions/gothenburg--bjork2002--traditional-stone-neighbourhood-city-late-1800s-early-1900s: sha256:0eb3f4dbad5a047d1ab98fd807df52d1c83cd0a56cac64e80e292ece2558e849
     records/ohm/helsinki--jarvi2014--buildings: sha256:de4cbdafdfa8a2d9266cc504cdfbb245abdc69a6ec374bd03fadcca2968e68ec
     records/surfaces/bldgs/helsinki--jarvi2011--drainage: sha256:8b1ea6eba8a0ade3232ce59438ad9b49d81e3a61b98fcd728602d8930315c094
@@ -17,7 +19,7 @@ dependency_revisions:
     records/surfaces/bldgs/london--ward2016--albedo: sha256:c8672d5e57524679e92d314ed210df6db2f43822e3669d986cf634d584a61df1
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T16:11:06Z'
+  assessed_at: '2026-12-23T16:38:04Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -103,14 +105,17 @@ assessment:
       - component-constructions-gothenburg-bjork2002-traditional-stone-neighbourhood-city-late-1800s-early-1900s
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-helsinki-jarvi2014-buildings
-      note: All seven slots are filled and no other archetype carries an identical uses block. The nearest
-        is archetypes/surfaces/bldgs/helsinki--city-centre, which takes the same emissivity, water_storage,
-        drainage, construction, snow_lim_patch and ohm records and differs only in albedo, where it takes
-        records/surfaces/bldgs/generic--jarvi2011--albedo. The two therefore differ in one value and in
-        their envelopes, this one declaring place sweden and representativeness regional. This composite's
-        legacy_id, 20258001, departs from the 202400xx form every other building composite carries.
+      note: All seven slots are filled and no other archetype carries an identical uses block. Three entries
+        share six of the seven records. archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood
+        and archetypes/surfaces/bldgs/sweden--concrete-million-program differ only in construction. archetypes/surfaces/bldgs/helsinki--city-centre
+        differs only in albedo, where it takes records/surfaces/bldgs/generic--jarvi2011--albedo, and
+        in its envelope, since this entry declares place sweden and representativeness regional. This
+        composite's legacy_id, 20258001, departs from the 202400xx form every other building composite
+        carries.
       related_records:
       - archetypes/surfaces/bldgs/helsinki--city-centre
+      - archetypes/surfaces/bldgs/sweden--brick-house-traditional-neighbourhood
+      - archetypes/surfaces/bldgs/sweden--concrete-million-program
   evidence:
   - id: component-surfaces-bldgs-london-ward2016-albedo
     record: records/surfaces/bldgs/london--ward2016--albedo
@@ -164,6 +169,6 @@ assessment:
     legacy_id, 20258001, does not share the form of its siblings either, which is consistent with a later
     addition. Nothing here calls for a component value to change, and the components'' own values remain
     subject to their evidence assessments.'
-  evidence_revision: sha256:1cfab4b33327b69ea77815f5f732fda1da0108aa2ad93ef929f6265ec4ac98f6
+  evidence_revision: sha256:fe2da02c3ba0a763c81fbda4f8f5d2c6137972a36c535848fb54ec07760b4870
 verification:
   attestations: []

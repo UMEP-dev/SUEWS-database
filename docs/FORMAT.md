@@ -847,7 +847,7 @@ target: land_cover.bldgs
 name: Kumpula
 place: helsinki
 uses:
-  albedo: records/surfaces/bldgs/london--ward2016--albedo
+  albedo: records/surfaces/bldgs/generic--jarvi2011--albedo
   emissivity: records/surfaces/bldgs/helsinki--jarvi2014--emissivity
   drainage: records/surfaces/bldgs/helsinki--jarvi2011--drainage
   ohm:
@@ -865,9 +865,9 @@ by the legacy composite row itself, e.g. the snow entries) — same rules as a
 record.
 
 Because an archetype references records, both provenance layers are
-inspectable. The Kumpula page shows that its albedo comes from a London study
+inspectable. The Kumpula page shows that its albedo is a generic building value
 and the evidence-review state of that record. A separate composition sidecar
-can document and sign off why that London value was selected for Kumpula and
+can document and sign off why that generic value was selected for Kumpula and
 how every component was mapped; it does not replace the record-level review.
 
 Region archetypes preserve the 22 routing choices in the legacy database.
@@ -974,12 +974,11 @@ renders a model-ready fragment: every value becomes supy's RefValue form
 
 ```yaml
 alb:
-  value: 0.12
+  value: 0.15
   ref:
-    ID: records/surfaces/bldgs/london--ward2016--albedo
-    DOI: 10.1016/j.uclim.2016.05.001
-    desc: Ward et al. (2016), Section 4.2.2 and Table 2, original and adjusted
-      building albedo (p. 8)
+    ID: records/surfaces/bldgs/generic--jarvi2011--albedo
+    DOI: 10.1016/j.jhydrol.2011.10.001
+    desc: Jarvi et al. (2011), Table 2(a), Building column, albedo row (p. 223)
 ```
 
 which pastes directly into a SUEWS YAML configuration under the path named

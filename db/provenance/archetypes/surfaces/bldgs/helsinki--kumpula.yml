@@ -5,11 +5,13 @@ record_revision: sha256:2978548c717b790f53b46bd818852a40b8d37fd440ff3cabec05b83e
 dependency_revisions:
   sources:
     jarvi2014: sha256:745a5f003c8127da65fc8fc3c76a3d1d0367e2223bb5c57abf770aa7b11f24ed
+    karsisto2016: sha256:7dd92f9ba77cd90b80ed0f01980e8210f9b5b835885fc8bd3b9edc989ea48cd0
   places:
     helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
   records:
+    archetypes/surfaces/bldgs/beijing--city-centre: sha256:5955b4c95c3b2d961a9715e2f9ab0b2f6bab1e5258d4970f215e05593c425ded
     archetypes/surfaces/bldgs/helsinki--city-centre: sha256:18709c3a03e8ed7f9e3d3e02aa41dd6016dc25896119ac50ce2babfdefd7c968
-    archetypes/surfaces/bldgs/zurich--city-centre: sha256:04475648d5675dcd4516e9fb978748573c7f2440435dd40d38beb9bb4d2c6569
+    archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood: sha256:6d69dd86a2dc3e39d87a6a8945507934782021d050ca5a5eb10bf3c052e35b67
     records/ohm/helsinki--jarvi2014--buildings: sha256:de4cbdafdfa8a2d9266cc504cdfbb245abdc69a6ec374bd03fadcca2968e68ec
     records/surfaces/bldgs/generic--jarvi2011--albedo: sha256:666e7ac95b1b705eb5afaf42b82eb71b31792972f858c01150612ca29073ffee
     records/surfaces/bldgs/helsinki--jarvi2011--drainage: sha256:8b1ea6eba8a0ade3232ce59438ad9b49d81e3a61b98fcd728602d8930315c094
@@ -17,8 +19,8 @@ dependency_revisions:
     records/surfaces/bldgs/helsinki--jarvi2014--snow-lim: sha256:10b16a93fcc643f7aec6b41713d228b613570e462695eff1fc1362a799534f8b
     records/surfaces/bldgs/helsinki--ward2016--water-storage: sha256:f316a03e797a28e8ef4065243a0b21994553806a901d2b8e9b6f00156d3b8e20
 assessment:
-  status: agent_assessed
-  assessed_at: '2026-12-23T16:11:06Z'
+  status: curation_required
+  assessed_at: '2026-12-23T16:38:04Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -92,7 +94,7 @@ assessment:
       conclusion: supported
       note: An assembly of existing records into slots; the composite produces no value of its own.
     identity:
-      conclusion: supported
+      conclusion: curation_required
       evidence_ids:
       - component-surfaces-bldgs-generic-jarvi2011-albedo
       - component-surfaces-bldgs-helsinki-jarvi2014-emissivity
@@ -100,18 +102,24 @@ assessment:
       - component-surfaces-bldgs-helsinki-jarvi2011-drainage
       - component-surfaces-bldgs-helsinki-jarvi2014-snow-lim
       - component-ohm-helsinki-jarvi2014-buildings
+      - karsisto2016-model-setup
       related_records:
-      - archetypes/surfaces/bldgs/zurich--city-centre
+      - archetypes/surfaces/bldgs/beijing--city-centre
       - archetypes/surfaces/bldgs/helsinki--city-centre
+      - archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood
       note: 'Six top-level slots are filled (nine reference positions across six distinct component records;
         no uses.construction slot is carried following #1198), and the four ohm positions take one record,
         consistent with records/ohm/helsinki--jarvi2014--buildings declaring no season_label. No other
-        archetype in the repository carries an identical uses block. Three selected comparisons illustrate
-        its nearest neighbours: archetypes/surfaces/bldgs/beijing--city-centre shares five of the six
-        distinct components and differs only in taking records/ohm/beijing--zheng-y2023--buildings in
-        the four ohm positions; archetypes/surfaces/bldgs/helsinki--city-centre shares all six components
-        and differs by carrying a uses.construction slot (a Gothenburg stone construction); and three
-        Swedish building archetypes share the five components other than albedo and also carry uses.construction.'
+        archetype in the repository carries an identical uses block. Three comparisons show its nearest
+        neighbours. archetypes/surfaces/bldgs/beijing--city-centre shares five of the six distinct components
+        and differs only in taking records/ohm/beijing--zheng-y2023--buildings in the four ohm positions.
+        Six of the seven Swedish building archetypes, among them archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood,
+        share the five components other than albedo and also carry uses.construction. archetypes/surfaces/bldgs/helsinki--city-centre
+        shares all six components and differs only by carrying a uses.construction slot, which surface
+        exports leave out. The two Helsinki entries therefore export the same surface values. Issue 1190
+        (https://github.com/UMEP-dev/SUEWS-database/issues/1190) asks what should set them apart, and
+        no source checked so far gives separate building values for the two sites. A maintainer has to
+        decide whether both entries should stay.'
   evidence:
   - id: component-surfaces-bldgs-generic-jarvi2011-albedo
     record: records/surfaces/bldgs/generic--jarvi2011--albedo
@@ -164,6 +172,23 @@ assessment:
       url: https://doi.org/10.5194/gmd-7-1691-2014
       note: The Helsinki areas are Kumpula, where the flux tower stands, and the Pasila and Pihlajamäki
         catchments.
+  - id: karsisto2016-model-setup
+    source: karsisto2016
+    role: composition_source
+    locators:
+    - kind: section
+      label: Section 4.1, Model runs
+      page: '405'
+      url: https://doi.org/10.1002/qj.2659
+      note: States that SUEWS ran with its own values from Järvi et al. (2011) at both Torni, in the city
+        centre, and Kumpula, and that parameters such as albedos and emissivities were defaults, not adjusted
+        to the observations. It does not print the building albedo.
+    - kind: section
+      label: Section 5.2, Net all-wave radiation
+      page: '406'
+      url: https://doi.org/10.1002/qj.2659
+      note: Reports that all three models overestimate outgoing short-wave radiation at Torni, which the
+        authors read as a surface albedo that is too high in the models.
   scientific_note: 'Across six top-level slots (nine reference positions, six distinct component records),
     Kumpula carries a local Helsinki OHM anchor: records/ohm/helsinki--jarvi2014--buildings names a specific
     measurement site in its own name field, ''Roof (own for SMEAR III, Helsinki) [750]'' (canonical source
@@ -176,9 +201,10 @@ assessment:
     because no verified composition evidence connects that Central London configuration to this Kumpula
     archetype; removing it leaves exported fragments unchanged because scripts/export_record.py excludes
     construction from surface exports. The sibling archetype archetypes/surfaces/bldgs/helsinki--city-centre
-    shares all six remaining components and retains a Gothenburg stone construction. Whether Kumpula should
-    remain without a construction slot is left to the maintainers; it does not affect the exported values.
-    This review does not revisit any component value.'
-  evidence_revision: sha256:405e1670c92a8583350dd1760f14e2582b258e22a235cfd3ea85487c0b9778b1
+    shares all six remaining components and retains a Gothenburg stone construction. Two choices are left
+    to the maintainers: how this entry and helsinki--city-centre should differ (issue 1190), and whether
+    Kumpula should remain without a construction slot, which does not affect the exported values. This
+    review does not revisit any component value.'
+  evidence_revision: sha256:129798163a4655babb411f65c54bce26d3689cb8ac8c4d656b2696a42b4c0634
 verification:
   attestations: []
