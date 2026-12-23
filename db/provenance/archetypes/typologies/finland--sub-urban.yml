@@ -7,14 +7,14 @@ dependency_revisions:
   places:
     finland: sha256:d019fee6965fbbd6e2d78764962aea1cf5d35af62b537d61d1ef6bdb26f20821
   records:
-    archetypes/surfaces/bldgs/helsinki--kumpula: sha256:50f2ec5d1276f428c2bf9f6941c4baec1fb5e44be2a88bfd4963b63a3222ee22
+    archetypes/surfaces/bldgs/helsinki--kumpula: sha256:2978548c717b790f53b46bd818852a40b8d37fd440ff3cabec05b83e2dde9b5e
     archetypes/surfaces/paved/helsinki--kumpula: sha256:785188a7f8774090886fd5184be6219225ed7eb73e4996718b3aca879f171af4
     archetypes/typologies/sweden--industrial: sha256:9a631ecc5a5e7467d7ac4e90e982208b7c493b7a1f2bd91469bbf6ce468bc64c
     archetypes/typologies/sweden--sub-urban: sha256:daee55cad6edbcd1155001fb115f37cdf34c3795d4496d38dcd9251826885ac0
     archetypes/typologies/uk--sub-urban: sha256:e70cfe9e73010624214d00bada6aeed60efbec6f80a5f3355b4670e05e3c192d
 assessment:
   status: curation_required
-  assessed_at: '2026-12-21T20:35:31Z'
+  assessed_at: '2026-12-23T16:11:06Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -23,7 +23,7 @@ assessment:
   findings:
     name:
       conclusion: supported
-      evidence_ids: &id001
+      evidence_ids:
       - component-surfaces-bldgs-helsinki-kumpula
       - component-surfaces-paved-helsinki-kumpula
       note: 'The composite is named Sub-urban and described ''Helsinki (sub-urban, mixed)'', and both
@@ -35,7 +35,9 @@ assessment:
         and is worth settling when the typology metadata is next revisited.'
     target:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-kumpula
+      - component-surfaces-paved-helsinki-kumpula
       note: 'The composite''s own target is typology, and each slot takes a component declared for it:
         the bldgs slot takes an archetype declaring target land_cover.bldgs and the paved slot an archetype
         declaring target land_cover.paved. No archetype in this database declares attaches_to, which is
@@ -52,16 +54,19 @@ assessment:
         not to this review.
     place:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-kumpula
+      - component-surfaces-paved-helsinki-kumpula
       note: The composite claims place finland, and both directly selected surface archetypes declare
         place helsinki, which db/places.yml resolves to country finland. At the typology level neither
         directly selected component declares a place outside Finland; the description identifies Helsinki
         ('Helsinki (sub-urban, mixed)') while the selected component paths and names identify Kumpula
-        (underlying parameter provenance of those surface archetypes, such as borrowed non-Finnish albedo,
-        belongs to their own composition assessments).
+        (the parameter provenance of those surface archetypes belongs to their own composition assessments).
     representativeness:
       conclusion: curation_required
-      evidence_ids: *id001
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-kumpula
+      - component-surfaces-paved-helsinki-kumpula
       note: The composite declares representativeness regional while both components declare city, so
         one neighbourhood of one city stands for a national suburban typology. The database holds no Finnish
         building or paved archetype classed regional, so the substitution was not avoidable, but the national
@@ -70,14 +75,18 @@ assessment:
         settle it once across the typology set rather than entry by entry.
     method:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-kumpula
+      - component-surfaces-paved-helsinki-kumpula
       note: An assembly of two existing archetypes into two slots; the composite produces no value of
         its own. A typology carries no seasonal or wet/dry axis, because the four OHM positions live inside
         the surface archetypes, so the only mapping made here is one archetype per slot and each slot
         receives exactly one.
     identity:
       conclusion: supported
-      evidence_ids: *id001
+      evidence_ids:
+      - component-surfaces-bldgs-helsinki-kumpula
+      - component-surfaces-paved-helsinki-kumpula
       note: 'A typology has two component slots and no others: the migration maps the legacy Types table''s
         Buildings and Paved columns into bldgs and paved and nothing else (scripts/migrate_to_records.py),
         and all thirteen entries under archetypes/typologies fill exactly those two. This composite fills
@@ -116,6 +125,6 @@ assessment:
     'Sub-urban' and described as mixed suburban; it selects nothing, but the contradiction is in the stored
     data and a maintainer should decide which of the two readings the entry means. The components' own
     compositions and values remain subject to their own assessments; this review does not revisit them.
-  evidence_revision: sha256:c0d7b63e853d9ae3ceabe4821067133f228f8e2aeefcc3d31d9e2942cf4e7818
+  evidence_revision: sha256:0c564b9d958890add47ac64f1dcee9fc8158c841d0f51c62696397a9522360e0
 verification:
   attestations: []

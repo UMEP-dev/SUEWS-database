@@ -17,7 +17,7 @@ dependency_revisions:
     records/surfaces/bldgs/helsinki--ward2016--water-storage: sha256:f316a03e797a28e8ef4065243a0b21994553806a901d2b8e9b6f00156d3b8e20
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T15:31:40Z'
+  assessed_at: '2026-12-23T16:11:06Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -110,9 +110,10 @@ assessment:
         albedo, emissivity, water_storage, drainage, snow_lim_patch and the four ohm season and wetness
         positions, which take one record apiece because records/ohm/beijing--zheng-y2023--buildings makes
         no season, wet or dry distinction; no uses.construction slot is carried following #1198. No other
-        archetype in the repository carries an identical uses block. The nearest is archetypes/surfaces/bldgs/zurich--city-centre,
-        which shares five of the six distinct components, including the Beijing OHM row, and differs only
-        in taking records/surfaces/bldgs/london--ward2016--albedo in place of the generic Järvi albedo.'
+        archetype in the repository carries an identical uses block. Two entries share five of the six
+        distinct components: archetypes/surfaces/bldgs/zurich--city-centre, which has the Beijing OHM
+        row and differs only in taking records/surfaces/bldgs/london--ward2016--albedo, and archetypes/surfaces/bldgs/helsinki--kumpula,
+        which has the generic Järvi albedo and differs only in taking records/ohm/helsinki--jarvi2014--buildings.'
   evidence:
   - id: component-surfaces-bldgs-generic-jarvi2011-albedo
     record: records/surfaces/bldgs/generic--jarvi2011--albedo
@@ -191,6 +192,6 @@ assessment:
     archetype; scripts/export_record.py excludes construction from surface exports. Six region archetypes
     take this composite as their buildings default, so the same generic set is inherited across much of
     Asia, the Caribbean and Oceania. This review does not revisit any component value.'
-  evidence_revision: sha256:17c22f40ad16001a7c5d67b02c33071d641430d38e232a3d0b0853f76075b7a1
+  evidence_revision: sha256:a59daa1ddd3922f655cce6a16566b22136309a63be17229c7df7a2cf9464f59c
 verification:
   attestations: []
