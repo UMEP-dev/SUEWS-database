@@ -1,15 +1,15 @@
 provenance_record: archetypes/surfaces/evetr/zurich-switzerland--evergreen-tree-stagakis-et-al-2024
 review_type: composition
 provenance_format_version: '1.0'
-record_revision: sha256:c791197c3c5142a3fcde14a25ddcfd7d7648ca1c4cf94b92add170e6ef6f4b2f
+record_revision: sha256:1bd566afc26641ed808bca10743a0da05d99601ce947584d294030c11e337cb2
 dependency_revisions:
-  sources: {}
+  sources:
+    stagakis-s2024: sha256:184d3eaffbf3877b3d5ca00f289ceffe7380cfd11b749de4eebf22aee5433f25
   places:
     zurich: sha256:ac3f30c60ab7b645281123d92f506c840b79885cbe720a54b085fc28088e1408
   records:
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/evetr/generic--unreferenced--porosity: sha256:f39fa7f5617d2a49c5716789470db32b64c93e5c011d5001318910d9cef000fa
-    records/surfaces/evetr/helsinki--jarvi2014--phenology: sha256:55eaa91d67c868b6bb25ba71bfbb9350cde181dd1015afdaf72a361745a18abb
     records/surfaces/evetr/helsinki--jarvi2014--snow-lim: sha256:8d2ef843e57cc68d2fc0b47b5ccf70a0ff642625bf640322f49cc16498374140
     records/surfaces/evetr/london--havu-m2024--drainage: sha256:5d971c9b24cc831208b16b2dd8f30ca05dd8dd42da6a5c8930fba899d1ec9d2b
     records/surfaces/evetr/se-england--ward2016--albedo: sha256:fc1d092d48ddc163f7178ed91b49ae81c1b8524297d04860b1c5f993039527e8
@@ -19,9 +19,10 @@ dependency_revisions:
     records/surfaces/evetr/zurich--stagakis-s2024--biogen-co2: sha256:b4cf93795fc296ca4d635cab2d8b61d56ac7c8556465a6379d751907ce9fc77a
     records/surfaces/evetr/zurich--stagakis-s2024--lai-power: sha256:c220a2f96de4fd910148fd9f81f9d71cb8450350ac0b2ecf1ac81fdf2cb744c1
     records/surfaces/evetr/zurich--stagakis-s2024--max-conductance: sha256:a3d5d5f3a9d46d81e6972ca52df735c95747056e6093d96e7ac3765b04452e64
+    records/surfaces/evetr/zurich--stagakis-s2024--phenology: sha256:919788bdf8e074da6633fb0f1d90fcc416d04a11d99b3e97338afae4a81dd2a6
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T15:31:41Z'
+  assessed_at: '2026-12-23T15:55:35Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -32,17 +33,18 @@ assessment:
       conclusion: supported
       evidence_ids:
       - component-surfaces-evetr-zurich-stagakis-s2024-lai-power
+      - component-surfaces-evetr-zurich-stagakis-s2024-phenology
       - component-surfaces-evetr-zurich-stagakis-s2024-max-conductance
       - component-surfaces-evetr-zurich-stagakis-s2024-biogen-co2
       note: 'The composite is named "Evergreen Tree Stagakis et al. 2024" and declares place zurich with
-        origin "Zurich, Switzerland". The two distinctive Zurich components are leaf_growth_power and
-        biogen_co2, which declare place zurich and source stagakis-s2024; max_vegetation_conductance retains
-        its Zurich migration path and origin while now declaring place generic, representativeness generic
-        and its Breuer et al. (2003) parameter source. The label therefore identifies the Zurich configuration
-        rather than the source of every value. One discrepancy is worth recording without overstating
-        it: db/sources.yml correctly stores stagakis-s2024 with publication year 2025 and doi 10.5194/bg-22-2133-2025,
-        while the inherited archetype label (and key name) still reads 2024. Any relabelling belongs to
-        a separately traced correction and does not change what the label identifies.'
+        origin "Zurich, Switzerland". The three distinctive Zurich components are leaf_growth_power, vegetation_growth
+        and biogen_co2, which declare place zurich and source stagakis-s2024; max_vegetation_conductance
+        retains its Zurich migration path and origin while now declaring place generic, representativeness
+        generic and its Breuer et al. (2003) parameter source. The label therefore identifies the Zurich
+        configuration rather than the source of every value. One discrepancy is worth recording without
+        overstating it: db/sources.yml correctly stores stagakis-s2024 with publication year 2025 and
+        doi 10.5194/bg-22-2133-2025, while the inherited archetype label (and key name) still reads 2024.
+        Any relabelling belongs to a separately traced correction and does not change what the label identifies.'
     target:
       conclusion: supported
       evidence_ids:
@@ -56,7 +58,7 @@ assessment:
       - component-surfaces-evetr-generic-unreferenced-porosity
       - component-surfaces-evetr-zurich-stagakis-s2024-biogen-co2
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
-      - component-surfaces-evetr-helsinki-jarvi2014-phenology
+      - component-surfaces-evetr-zurich-stagakis-s2024-phenology
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
       note: The composite declares target land_cover.evetr, and every component declares that same target
         except the four OHM positions, which take a record declaring target ohm_coefficients. leaf_area_index
@@ -70,9 +72,13 @@ assessment:
       note: The composite declares no parameters of its own, so every value it delivers is the component's.
     source:
       conclusion: not_applicable
-      note: The composite claims no composition source, and the repository records no published rationale
-        for this assembly. The components' own sources belong to their evidence assessments, not to this
-        review.
+      note: The composite declares no source of its own. Supplement Table S3 of Stagakis et al. (2025)
+        prints the growth rates and degree-day thresholds selected here, leaf-area bounds (0.66 to 4.8,
+        against 4 to 5.1 here) and part of the biogenic CO2 set; it prints no maximum conductance, albedo,
+        emissivity, storage, drainage, snowpack or heat-storage values. Each component's own source belongs
+        to that component's evidence assessment.
+      evidence_ids:
+      - stagakis-selection
     place:
       conclusion: curation_required
       evidence_ids:
@@ -80,12 +86,16 @@ assessment:
       - component-surfaces-evetr-se-england-ward2016-albedo
       - component-surfaces-evetr-se-england-ward2016-lai
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
-      - component-surfaces-evetr-helsinki-jarvi2014-phenology
-      note: Two distinctive slots take Zurich rows (leaf_growth_power and biogen_co2). Seven components
-        are generic (albedo, emissivity, leaf area index retained at its stable SE England path, drainage,
-        max_vegetation_conductance, porosity and snow limit), and water storage is a site-scoped Swindon
-        value. No Zurich evergreen-tree phenology record exists; this archetype selects the Helsinki row.
-        Moving the Swindon site result into a Zurich city archetype needs an explicit composition decision.
+      - component-surfaces-evetr-zurich-stagakis-s2024-phenology
+      - stagakis-selection
+      note: Three distinctive slots take Zurich rows (leaf_growth_power, vegetation_growth and biogen_co2).
+        Seven components are generic (albedo, emissivity, leaf area index retained at its stable SE England
+        path, drainage, max_vegetation_conductance, porosity and snow limit), and water storage is a site-scoped
+        Swindon value. The vegetation_growth slot takes records/surfaces/evetr/zurich--stagakis-s2024--phenology,
+        the four degree-day values that Stagakis et al. (2025) print for SUEWS in Zurich (Supplement Table
+        S3, Trees column, p. 3). The study prints one Trees class and does not say how it maps onto evergreen
+        trees. Moving the Swindon site result into a Zurich city archetype needs an explicit composition
+        decision.
     representativeness:
       conclusion: curation_required
       evidence_ids:
@@ -99,13 +109,13 @@ assessment:
       - component-surfaces-evetr-generic-unreferenced-porosity
       - component-surfaces-evetr-zurich-stagakis-s2024-biogen-co2
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
-      - component-surfaces-evetr-helsinki-jarvi2014-phenology
+      - component-surfaces-evetr-zurich-stagakis-s2024-phenology
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
-      note: The composite declares representativeness city. Two rows (Zurich biogen_co2 and Helsinki phenology)
-        are city; seven (albedo, emissivity, leaf area index, drainage, max_vegetation_conductance, snow
-        limit and porosity) are generic; and leaf-growth power and water storage are site-scoped results
-        from four Zurich parks and Swindon respectively. Those site-to-city transfers require human curation;
-        the OHM record carries no representativeness.
+      note: The composite declares representativeness city. One row (Zurich biogen_co2) is city; seven
+        (albedo, emissivity, leaf area index, drainage, max_vegetation_conductance, snow limit and porosity)
+        are generic; leaf-growth power and phenology are site-scoped results from four Zurich parks; and
+        water storage is a site-scoped result from Swindon. Those site-to-city transfers require human
+        curation; the OHM record carries no representativeness.
     method:
       conclusion: supported
       evidence_ids:
@@ -119,7 +129,7 @@ assessment:
       - component-surfaces-evetr-generic-unreferenced-porosity
       - component-surfaces-evetr-zurich-stagakis-s2024-biogen-co2
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
-      - component-surfaces-evetr-helsinki-jarvi2014-phenology
+      - component-surfaces-evetr-zurich-stagakis-s2024-phenology
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
       note: An assembly of existing records into slots; the composite asserts no value of its own.
     identity:
@@ -135,7 +145,7 @@ assessment:
       - component-surfaces-evetr-generic-unreferenced-porosity
       - component-surfaces-evetr-zurich-stagakis-s2024-biogen-co2
       - component-surfaces-evetr-helsinki-jarvi2014-snow-lim
-      - component-surfaces-evetr-helsinki-jarvi2014-phenology
+      - component-surfaces-evetr-zurich-stagakis-s2024-phenology
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
       note: The composite fills all eleven named slots and the four OHM positions, which is the slot set
         every deciduous-tree, evergreen-tree and grass archetype in this database uses, so the assembly
@@ -205,11 +215,12 @@ assessment:
     note: Fills snow_lim_patch. The stable path and origin retain Helsinki migration lineage, while the
       record declares target land_cover.evetr, name "Evergreen Tree", place generic, representativeness
       generic, applicable_scale land_cover, source jarvi2014 and method literature.
-  - id: component-surfaces-evetr-helsinki-jarvi2014-phenology
-    record: records/surfaces/evetr/helsinki--jarvi2014--phenology
+  - id: component-surfaces-evetr-zurich-stagakis-s2024-phenology
+    record: records/surfaces/evetr/zurich--stagakis-s2024--phenology
     role: component
-    note: Fills vegetation_growth. The record declares target land_cover.evetr, place helsinki and representativeness
-      city, and is named "Evergreen Tree"; its source field reads jarvi2014.
+    note: Fills vegetation_growth. The record declares target land_cover.evetr, place zurich, representativeness
+      site, source stagakis-s2024 and method literature. Its senescence total, -300, is the modified value
+      of the Zurich study; the other three values keep Järvi et al. provenance.
   - id: component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
     record: records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985
     role: component
@@ -217,17 +228,28 @@ assessment:
       target ohm_coefficients and is named "Mixed Forest [20]  McCaughey (1985)"; its source field reads
       grimmond1991b, it declares method fitted, it carries no season_label and it declares no place or
       representativeness.
-  scientific_note: 'The composite takes Zurich rows for leaf_growth_power and biogen_co2 and a Helsinki
-    city row where no Zurich phenology record exists; albedo, emissivity, leaf area index (retained at
-    its stable SE England path), drainage, maximum conductance (retained at its stable Zurich path), porosity
-    and snow limit are generic, and water storage is a site-scoped Swindon input. The corrected Zurich
-    leaf-growth-power component is also site-scoped to four parks. Both site-to-city transfers need explicit
-    curation. The two LAI components agree on lai_type 1, the slot set is complete, and the single unlabelled
-    coefficient record across all four OHM positions is consistent with a record that declares no season.
-    A separate label-year discrepancy remains: db/sources.yml correctly records publication year 2025
-    for stagakis-s2024, while the inherited archetype label reads 2024; any relabelling is left to a separately
-    traced correction. The corrected biogen_co2 component has three values directly supported by Supplement
-    Table S3 and three retained values whose provenance remains unresolved.'
-  evidence_revision: sha256:4179df9463160dc47cff1afd03056b91e33f7c94f700c517d5789e69d0018a31
+  - id: stagakis-selection
+    source: stagakis-s2024
+    role: composition_source
+    locators:
+    - kind: supplementary
+      label: Supplement Table S3, Parameters used by SUEWS model, Trees column
+      page: '3'
+      url: https://doi.org/10.5194/bg-22-2133-2025-supplement
+      note: Gives the degree-day values and, in the same column, the growth and senescence rates held
+        in the leaf_growth_power component.
+  scientific_note: 'The composite takes Zurich rows for leaf_growth_power, vegetation_growth and biogen_co2.
+    The phenology previously came from Helsinki, with a senescence total of -450; it is now the set the
+    Zurich study ran, with -300. Albedo, emissivity, leaf area index (retained at its stable SE England
+    path), drainage, maximum conductance (retained at its stable Zurich path), porosity and snow limit
+    are generic, and water storage is a site-scoped Swindon input. The Zurich leaf-growth-power and phenology
+    components are also site-scoped to four parks. Both site-to-city transfers need explicit curation.
+    The two LAI components agree on lai_type 1, the slot set is complete, and the single unlabelled coefficient
+    record across all four OHM positions is consistent with a record that declares no season. A separate
+    label-year discrepancy remains: db/sources.yml correctly records publication year 2025 for stagakis-s2024,
+    while the inherited archetype label reads 2024; any relabelling is left to a separately traced correction.
+    The corrected biogen_co2 component has three values directly supported by Supplement Table S3 and
+    three retained values whose provenance remains unresolved.'
+  evidence_revision: sha256:16da27f05a102ebd97219aa00f02535a17432f1951026fbd1ea91e727110e717
 verification:
   attestations: []

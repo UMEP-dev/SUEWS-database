@@ -1,0 +1,22 @@
+record: records/surfaces/grass/zurich--stagakis-s2024--phenology
+schema_version: '2026.5'
+target: land_cover.grass
+name: Grass
+place: zurich
+origin: Zurich
+representativeness: site
+source: stagakis-s2024
+method: literature
+parameters:
+  lai:
+    base_temperature: 5
+    base_temperature_senescence: 10
+    gdd_full: 300
+    sdd_full: -300
+parameter_provenance:
+  parameters.lai.base_temperature:
+    source: jarvi2011
+  parameters.lai.base_temperature_senescence:
+    source: jarvi2014
+  parameters.lai.gdd_full:
+    source: jarvi2011
