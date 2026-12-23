@@ -1,0 +1,135 @@
+provenance_record: records/surfaces/dectr/helsinki--havu-m2024--phenology
+review_type: evidence
+provenance_format_version: '1.0'
+record_revision: sha256:04ff43dc46b191f61e515bafa18f1916bbf98234e1c860887b0becbc48cf2ee5
+dependency_revisions:
+  sources:
+    havu-m2024: sha256:a25f04d6f232403d69a0ef9afd1e7ecd1709ce5fc697b7ea2c29675304cc5611
+    havu-m2024-data: sha256:d6b7854dbc4fbd25452c77d23e0da254bcc227da21a4bc1b1719bc05c641c124
+    jarvi2014: sha256:745a5f003c8127da65fc8fc3c76a3d1d0367e2223bb5c57abf770aa7b11f24ed
+  places:
+    helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
+  records:
+    records/surfaces/dectr/helsinki--jarvi2014--phenology: sha256:ab836366727a244854af35436cab8ca9f0bada2aac79ff65e310a2cb6ef4b762
+    records/surfaces/evetr/helsinki--havu-m2024--phenology: sha256:47694b6eaa971e42e90b54789781ad1e75b685b522815cf5dacc89a5faf66136
+    records/surfaces/grass/helsinki--havu-m2024--phenology: sha256:8ddef0f6bb4f3201ea3f9bcad2e8eaed395ebb3f0aa34f7990fabad0eb9a46e6
+assessment:
+  status: agent_assessed
+  method: literature
+  findings:
+    name:
+      conclusion: supported
+      evidence_ids:
+      - archived-vegetation-rows
+      note: The name is the SUEWS surface class of this record. The archived rows are labelled as Helsinki
+        deciduous-tree configurations.
+    target:
+      conclusion: supported
+      evidence_ids:
+      - archived-vegetation-rows
+      - archived-grid-assignment
+      note: The rows are SUEWS vegetation inputs, and the archived grid file assigns them to the deciduous-tree
+        surface of every grid.
+    values:
+      conclusion: supported
+      evidence_ids:
+      - archived-vegetation-rows
+      - jarvi2014-table-4b
+      note: Rows 831 (forest), 832 (street) and 833 (park lawn) all give BaseT 5, BaseTe 15, GDDFull 300
+        and SDDFull -450. Järvi et al. (2014), Table 4(b), gives the same values except for the senescence
+        base temperature, which is 10 degC there.
+    source:
+      conclusion: supported
+      evidence_ids:
+      - archived-vegetation-rows
+      - article-leaf-timing
+      note: The archived input files of Havu et al. (2024) are the direct source of the whole set. The
+        article describes leaf-on and leaf-off as driven by temperature but prints no degree-day thresholds,
+        and gives no reason for the 15 degC base temperature.
+    place:
+      conclusion: supported
+      evidence_ids:
+      - archived-grid-assignment
+      note: The archived grid file applies these rows to the modelled grids of the city of Helsinki.
+    representativeness:
+      conclusion: supported
+      evidence_ids:
+      - archived-grid-assignment
+      - article-leaf-timing
+      note: City records the reach of the archived Helsinki model configuration, which covers the city
+        on a 250 m grid. It is not a claim that the thresholds were fitted to observed leaf timing across
+        the city.
+    method:
+      conclusion: supported
+      evidence_ids:
+      - archived-vegetation-rows
+      note: The values are transcribed from the archived inputs; the database adds no fit or conversion.
+    identity:
+      conclusion: supported
+      evidence_ids:
+      - archived-vegetation-rows
+      - jarvi2014-table-4b
+      note: This record is separate from records/surfaces/dectr/helsinki--jarvi2014--phenology because
+        the senescence base temperature differs. The three Havu et al. (2024) vegetation records hold
+        the same four values because the archive uses one set for all vegetation rows it assigns.
+      related_records:
+      - records/surfaces/evetr/helsinki--havu-m2024--phenology
+      - records/surfaces/grass/helsinki--havu-m2024--phenology
+      - records/surfaces/dectr/helsinki--jarvi2014--phenology
+  evidence:
+  - id: archived-vegetation-rows
+    source: havu-m2024-data
+    role: parameter_source
+    locators:
+    - kind: dataset
+      label: Zenodo Input_met.zip/Input_met/SUEWS_Veg.txt, codes 831 (forest), 832 (street) and 833 (park
+        lawn)
+      url: https://doi.org/10.5281/zenodo.10572180
+      states_values: true
+      note: Gives BaseT 5, BaseTe 15, GDDFull 300 and SDDFull -450 in each row. Row 330 of the same file,
+        labelled Järvi et al. (2014), keeps BaseTe 10. The copy of the file in Input_rcp.zip is identical.
+  - id: archived-grid-assignment
+    source: havu-m2024-data
+    role: validation
+    locators:
+    - kind: dataset
+      label: Zenodo Input_met.zip/Input_met/SUEWS_SiteSelect.txt
+      url: https://doi.org/10.5281/zenodo.10572180
+      note: Assigns only the codes listed above to the deciduous-tree surface.
+  - id: article-leaf-timing
+    source: havu-m2024
+    role: validation
+    locators:
+    - kind: section
+      label: Section 2.3, Study area and anthropogenic emissions
+      page: '4'
+      url: https://doi.org/10.1016/j.ufug.2024.128261
+      note: Divides the Helsinki area into 250 m grids, 3819 of which are simulated.
+    - kind: section
+      label: Discussion of the 2050s scenario
+      page: '9'
+      url: https://doi.org/10.1016/j.ufug.2024.128261
+      note: Reports that warmer spring and autumn temperatures bring leaf-on forward and delay leaf-off
+        in the model; no thresholds are printed.
+  - id: jarvi2014-table-4b
+    source: jarvi2014
+    role: validation
+    locators:
+    - kind: table
+      label: Table 4(b), overall area parameter values
+      page: '1701'
+      url: https://doi.org/10.5194/gmd-7-1691-2014
+      note: Gives GDD 300, SDD -450, TBaseGDD 5 degC and TBaseSDD 10 degC.
+  scientific_note: The set differs from the earlier Helsinki record only in the senescence base temperature,
+    15 degC instead of 10. Senescence degree-days therefore start to accumulate at a higher temperature,
+    so leaf-off begins earlier in autumn for the same weather. The total of -450 was left unchanged when
+    the base temperature was raised. The archive is the only place where the study states these values,
+    and the reason for 15 degC is not published.
+  assessed_at: '2026-12-23T16:06:57Z'
+  assessor:
+    kind: agent
+    name: provenance-audit
+    version: '1.0'
+  evidence_revision: sha256:bbd2c2e8b109a4801ff493b1f13f7d5d1c1f29112a68003bee2e7c17e693c184
+verification:
+  attestations: []

@@ -3,12 +3,13 @@ review_type: composition
 provenance_format_version: '1.0'
 record_revision: sha256:a4c4bccd6e7b906ee40bde8c64cf5f300f337e146d7ee2ad4d0458c30a590c0d
 dependency_revisions:
-  sources: {}
+  sources:
+    havu2022: sha256:a3279510f3c601e95ee46e1d391eb4efa617df1244f2d3a07eeded647d789be9
   places:
     helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
   records:
-    archetypes/surfaces/dectr/helsinki-finland--deciduous-forest-trees-havu-et-al-2024: sha256:f89b056866fd9871b9466f5c5303b92d40becea175df48ae0c0977bf97ec2dc3
-    archetypes/surfaces/dectr/helsinki-finland--deciduous-park-trees-havu-et-al-2024: sha256:e3e5751edc28f021c5a75591c7442839cf888c82250d9c23c35d90eaf84ece44
+    archetypes/surfaces/dectr/helsinki-finland--deciduous-forest-trees-havu-et-al-2024: sha256:8005ad3ba7f2ad510bd44dfa47baec326cf376a9cd6547d4a8c6addf9440368f
+    archetypes/surfaces/dectr/helsinki-finland--deciduous-park-trees-havu-et-al-2024: sha256:bd55c117e163e26c748207d84d3a9b14f05533b4c51020eb494ff85c548bc777
     archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014: sha256:4de4bfd7d1350bcbb144e4f1cc2b636466306eb74ade0c8a941e524c0ca489ad
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-grass: sha256:7c0161f18c7cc2225b24ee841c56f36b452e61c87a9f198fa297c933fa83154c
@@ -25,7 +26,7 @@ dependency_revisions:
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
 assessment:
   status: curation_required
-  assessed_at: '2026-12-16T23:00:00Z'
+  assessed_at: '2026-12-23T16:33:35Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -38,7 +39,9 @@ assessment:
       - component-surfaces-dectr-helsinki-havu-m2024-biogen-co2-deciduous-trees-grass
       - component-surfaces-dectr-helsinki-havu-m2024-lai-power
       - component-surfaces-dectr-helsinki-havu-m2024-max-conductance-dec-tree
-      note: Two things in the label do not match what the composite assembles. First, the label reads
+      - havu-2022-run-inputs
+      - havu-2022-table-2
+      note: 'Two things in the label do not match what the composite assembles. First, the label reads
         "Deciduous Street trees, Havu et al. 2022", and while db/sources.yml registers havu2022 (doi 10.5194/bg-19-2121-2022)
         alongside havu-m2024 (doi 10.1016/j.ufug.2024.128261) and havu-m2024-data, all three Havu components
         selected here declare source havu-m2024 (whereas the alternative street-tree biogenic record,
@@ -49,7 +52,12 @@ assessment:
         named "Deciduous trees - street", exists under the same source and the same place and is selected
         instead by archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014. A street-tree
         typology not taking the street-tree record, while a mixed-deciduous typology does, reads as a
-        swap, and a maintainer should confirm or correct it.
+        swap, and a maintainer should confirm or correct it. The archived inputs of the 2022 study show
+        which components follow it: the degree-day thresholds match its run files, while the senescence
+        and growth rates (0.0005 and 0.002, against 0.0015 and 0.001) and the biogenic CO2 set do not.
+        Its Tilia row equals the record named "Deciduous trees - street". The maximum leaf area index
+        differs too: 5.5 here, against 4.8 in the run files and in Table 2 of the article (p. 2127). The
+        maximum conductance, 3.1, is the Tilia value of that table; the Alnus site has 8.7.'
       related_records:
       - records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-street
       - archetypes/surfaces/dectr/helsinki-finland--mixed-dec-jarvi-et-al-2014
@@ -110,15 +118,17 @@ assessment:
     identity:
       conclusion: supported
       note: Twelve distinct records fill the fifteen slot positions the deciduous-tree composites use,
-        and every one of those slots is filled. The composite shares eleven of its twelve component paths
-        with the park-trees composite, differing only in the leaf_area_index slot, and differs from the
-        forest-trees composite in two components. It is therefore distinct, but the street and park typologies
-        are separated by one record. scripts/export_record.py also recognises a water_state slot and db/records/surfaces/dectr
-        holds records/surfaces/dectr/se-england--ward2016--water-state, which no deciduous-tree composite
-        references.
+        and every one of those slots is filled. The composite shares ten of its twelve component paths
+        with the park-trees composite, differing in the leaf_area_index and vegetation_growth slots, and
+        differs from the forest-trees composite in three components. It is therefore distinct, but the
+        street and park typologies are separated by two records. scripts/export_record.py also recognises
+        a water_state slot and db/records/surfaces/dectr holds records/surfaces/dectr/se-england--ward2016--water-state,
+        which no deciduous-tree composite references.
       related_records:
       - archetypes/surfaces/dectr/helsinki-finland--deciduous-park-trees-havu-et-al-2024
       - archetypes/surfaces/dectr/helsinki-finland--deciduous-forest-trees-havu-et-al-2024
+      evidence_ids:
+      - component-surfaces-dectr-helsinki-jarvi2014-phenology
   evidence:
   - id: component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey-1985
     record: records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985
@@ -191,6 +201,32 @@ assessment:
     note: Fills water_storage. The stable record path retains its SE England/Ward 2016 migration lineage,
       but the record declares target land_cover.dectr, place swindon and representativeness site. It carries
       source ward2018 and is the store_min and store_max entry of every deciduous-tree composite.
+  - id: havu-2022-run-inputs
+    source: havu2022
+    role: validation
+    locators:
+    - kind: dataset
+      label: Zenodo Havu2022_dataset.zip, Article/ModelRuns/SUEWS, SUEWS_Veg.txt code 430 of the Tilia
+        and Alnus runs
+      url: https://doi.org/10.5281/zenodo.5870101
+      note: Gives BaseT 5, BaseTe 10, GDDFull 300 and SDDFull -450, growth rates 0.04 and 0.001 and senescence
+        rates -1.5 and 0.0015, with a maximum leaf area index of 4.8.
+    - kind: dataset
+      label: Zenodo Havu2022_dataset.zip, Article/ModelRuns/SUEWS/Tilia/Input/SUEWS_BiogenCO2.txt, code
+        26
+      url: https://doi.org/10.5281/zenodo.5870101
+      note: Gives alpha 0.031, beta 8.3463, theta 0.723, resp_a 0.78, resp_b 0.08 and minimum respiration
+        0.6 for the Tilia street trees.
+  - id: havu-2022-table-2
+    source: havu2022
+    role: composition_source
+    locators:
+    - kind: table
+      label: Table 2, parameters of the studied street trees
+      page: '2127'
+      url: https://doi.org/10.5194/bg-19-2121-2022
+      note: Gives a maximum leaf area index of 4.80 for both sites, and a maximum conductance of 3.1 for
+        Tilia and 8.7 for Alnus.
   scientific_note: 'The assembly itself is sound: a Helsinki phenology record and a generic Järvi snowpack
     default for the climate-conditioned slots, a consistent LAI equation across the two LAI slots, explicit
     site-scoped Swindon water storage, generic literature defaults for leaf area index, emissivity and
@@ -206,7 +242,9 @@ assessment:
     sits in the Järvi 2014 mixed-deciduous composite instead. Both records share a source and a place,
     so this is a selection question rather than a value question, and it is cheap for a maintainer to
     settle by reading the two typologies against the publication. The components'' values remain subject
-    to their own evidence assessments; this review does not revisit them.'
-  evidence_revision: sha256:26ef372b21ea428d2db414f5280b53b5c647498d32a2420f385c85035942613e
+    to their own evidence assessments; this review does not revisit them. The 2022 run files keep the
+    senescence base temperature at 10 degC, which is the value held here, so this composite does not take
+    the 15 degC set of the 2024 study that the forest and park composites take.'
+  evidence_revision: sha256:9fa58b83400cdaa4facb42d018e6450b089e9c0c11018653c9a037e47147c419
 verification:
   attestations: []
