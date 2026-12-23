@@ -1,0 +1,153 @@
+provenance_record: records/surfaces/dectr/zurich--stagakis-s2024--phenology
+review_type: evidence
+provenance_format_version: '1.0'
+record_revision: sha256:9150f43fbf15fe0ea12752e9d42623bcb3f687146a8021d5df093fc8061b4a90
+dependency_revisions:
+  sources:
+    jarvi2011: sha256:c40522e721c027767eae1b9cd73748f954472b84ca83c411715958a70101f97f
+    jarvi2014: sha256:745a5f003c8127da65fc8fc3c76a3d1d0367e2223bb5c57abf770aa7b11f24ed
+    stagakis-s2024: sha256:184d3eaffbf3877b3d5ca00f289ceffe7380cfd11b749de4eebf22aee5433f25
+  places:
+    zurich: sha256:ac3f30c60ab7b645281123d92f506c840b79885cbe720a54b085fc28088e1408
+  records:
+    records/surfaces/dectr/zurich--stagakis-s2024--lai-power: sha256:720c62cdb681b4577473d261f8563bc7f70e6ebe5466e4d89b0f2c84c6b4234d
+    records/surfaces/evetr/zurich--stagakis-s2024--phenology: sha256:919788bdf8e074da6633fb0f1d90fcc416d04a11d99b3e97338afae4a81dd2a6
+    records/surfaces/grass/zurich--stagakis-s2024--phenology: sha256:b0a3acf9dc8ed86695b0d98e29a9d9328d9b6832bcff9b8edfea9b30643439e1
+assessment:
+  status: agent_assessed
+  method: literature
+  findings:
+    name:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-table-s3
+      note: The name is the SUEWS surface class of this record. Table S3 publishes the four values under
+        Trees.
+    target:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-table-s3
+      - stagakis-scope
+      note: Table S3 lists the values as SUEWS leaf-area parameters in its Trees column, which this record
+        holds for land_cover.dectr. The study prints one Trees class, and p. 2140 says that a large majority
+        of trees in Zurich are deciduous; it does not say how that class maps onto the two SUEWS tree
+        surfaces.
+    values:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-table-s3
+      - jarvi2011-table-2b
+      - jarvi2014-table-4b
+      note: The Trees column of Table S3 gives GDD 300, SDD -300, Tbase,GDD 5 degC and Tbase,SDD 10 degC.
+        SDD is marked as modified from Järvi et al. (2011), which gives -450.
+    source:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-table-s3
+      - jarvi2011-table-2b
+      - jarvi2014-table-4b
+      note: Stagakis et al. (2025) publish and run the whole set and are the source of the modified SDD.
+        Parameter-level provenance gives Järvi et al. (2011) for GDD and Tbase,GDD, as Table S3 does.
+        Table S3 also credits Järvi et al. (2011) for Tbase,SDD, but that paper prints 11 degC (Table
+        2(b), p. 223); 10 degC is the value in Järvi et al. (2014), Table 4(b), p. 1701, so that leaf
+        is attributed there. The caption of that table refers values without a footnote to Järvi et al.
+        (2011); because the 2011 paper prints 11, the 2014 paper is the earliest checked publication of
+        10 degC.
+    place:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-scope
+      - stagakis-table-s3
+      note: Zurich is where the study ran and evaluated SUEWS with this set. The overrides name publication
+        sources only; every value keeps the Zurich application envelope.
+    representativeness:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-scope
+      note: The study evaluates SUEWS in four named Zurich parks, not across the city, so site is the
+        supported reach.
+    method:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-table-s3
+      note: The values are adopted as published in Table S3; the database adds no fit or conversion.
+    identity:
+      conclusion: supported
+      evidence_ids:
+      - stagakis-table-s3
+      note: The three Zurich vegetation records hold the same four values because Table S3 prints the
+        same numbers for Trees and Lawn. The growth and senescence rates from the same table are held
+        in the matching lai-power record.
+      related_records:
+      - records/surfaces/evetr/zurich--stagakis-s2024--phenology
+      - records/surfaces/grass/zurich--stagakis-s2024--phenology
+      - records/surfaces/dectr/zurich--stagakis-s2024--lai-power
+  evidence:
+  - id: stagakis-table-s3
+    source: stagakis-s2024
+    role: parameter_source
+    parameter_paths:
+    - parameters.lai.sdd_full
+    locators:
+    - kind: supplementary
+      label: Supplement Table S3, Parameters used by SUEWS model, Trees column
+      page: '3'
+      url: https://doi.org/10.5194/bg-22-2133-2025-supplement
+      states_values: true
+      note: Gives GDD 300, SDD -300, Tbase,GDD 5 degC and Tbase,SDD 10 degC, and marks SDD as modified
+        from Järvi et al. (2011).
+  - id: stagakis-scope
+    source: stagakis-s2024
+    role: validation
+    locators:
+    - kind: section
+      label: Section 2.1, Site description
+      page: '2136'
+      url: https://doi.org/10.5194/bg-22-2133-2025
+      note: Describes the study area, four urban parks in Zurich.
+    - kind: section
+      label: Section 2.4.1, Land cover, item d
+      page: '2140'
+      url: https://doi.org/10.5194/bg-22-2133-2025
+      note: States that a large majority of the trees in Zurich are deciduous.
+    - kind: section
+      label: Section 3.3, Model evaluation
+      page: '2147'
+      url: https://doi.org/10.5194/bg-22-2133-2025
+      note: SUEWS overestimated tree leaf area outside mid-summer and underestimated the mid-summer peak.
+  - id: jarvi2011-table-2b
+    source: jarvi2011
+    role: parameter_source
+    parameter_paths:
+    - parameters.lai.gdd_full
+    - parameters.lai.base_temperature
+    locators:
+    - kind: table
+      label: Table 2(b), general model run options
+      page: '223'
+      url: https://doi.org/10.1016/j.jhydrol.2011.10.001
+      note: Gives GDD 300, SDD -450, TBaseGDD 5 and TBaseSDD 11.
+  - id: jarvi2014-table-4b
+    source: jarvi2014
+    role: parameter_source
+    parameter_paths:
+    - parameters.lai.base_temperature_senescence
+    locators:
+    - kind: table
+      label: Table 4(b), overall area parameter values
+      page: '1701'
+      url: https://doi.org/10.5194/gmd-7-1691-2014
+      note: Gives GDD 300, SDD -450, TBaseGDD 5 degC and TBaseSDD 10 degC.
+  scientific_note: 'The set differs from the Helsinki record only in the senescence total: -300 instead
+    of -450, so the model reaches its leaf-off threshold after a smaller accumulated total. The senescence
+    rate in the matching lai-power record, 0.0025, is marked as modified in the same table, so the two
+    belong together. The study reports that SUEWS still overestimated tree leaf area outside mid-summer
+    (p. 2147).'
+  assessed_at: '2026-12-23T16:31:06Z'
+  assessor:
+    kind: agent
+    name: provenance-audit
+    version: '1.0'
+  evidence_revision: sha256:9cdc13ccef4a9120af0f08be800c7f2f0f9995bd2dedfb2aa7b0c226cfea9060
+verification:
+  attestations: []
