@@ -23,7 +23,7 @@ dependency_revisions:
 assessment:
   status: agent_assessed
   composition_role: legacy_fallback
-  assessed_at: '2026-12-23T16:56:36Z'
+  assessed_at: '2026-12-23T18:54:43Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -164,9 +164,10 @@ assessment:
         regional and records/conductance/generic--ward2016 is classed generic. Every land_cover slot except
         buildings, and the snow slot, is therefore filled by a single-city archetype inherited as a regional
         fallback (this provenance sidecar records composition_role: legacy_fallback; the canonical YAML
-        carries no representativeness field). The choice is not forced: the database holds surface archetypes
-        classed regional for land_cover.bldgs (seven of them) and land_cover.paved (one), and a regional
-        snow archetype in archetypes/snow/se-england--not-used, although for land_cover.bsoil, land_cover.dectr,
+        carries no representativeness field). The buildings slot already takes one of the seven archetypes
+        classed regional for land_cover.bldgs. For paving and snow the choice is not forced either: the
+        database holds one surface archetype classed regional for land_cover.paved, and a regional snow
+        archetype in archetypes/snow/se-england--not-used, although for land_cover.bsoil, land_cover.dectr,
         land_cover.evetr, land_cover.grass and land_cover.water no archetype in the database is classed
         regional (all bsoil, dectr, evetr and water archetypes are classed city, and the grass archetypes
         are classed city or site). Under the legacy_fallback classification, those narrower component
@@ -322,7 +323,7 @@ assessment:
     until that entry changed its albedo from 0.12 to 0.15. The Swedish entry holds the values the slot
     had before, so the exported default is unchanged. Ward et al. (2016), Section 4.2.2 and Table 2 (pp.
     7-8), lowered the building albedo from 0.15 to 0.12 after comparison with observations in London and
-    Swindon, and note that European cities may have lower albedos than North American ones.'
-  evidence_revision: sha256:375a7054c3570c65cd8032366372a0a4d58a606570afc4fb622ccb3cbb389c7f
+    Swindon, and note that European cities may have lower bulk albedos than North American ones.'
+  evidence_revision: sha256:a8c04241284615831c843a1153dbb58d55e6e0fd9ac25d479b7f828a461314f5
 verification:
   attestations: []

@@ -23,7 +23,7 @@ dependency_revisions:
 assessment:
   status: agent_assessed
   composition_role: legacy_fallback
-  assessed_at: '2026-12-23T16:56:36Z'
+  assessed_at: '2026-12-23T18:54:43Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -130,18 +130,20 @@ assessment:
         archetypes/surfaces/bldgs/sweden--stone-houses-traditional-neighbourhood, place sweden, assigned
         to archetypes/regions/northern-europe, so the paving and the building fabric of one nominal site
         come from two different places in two different regions. Only one other region default does that,
-        archetypes/regions/eastern-europe, which takes paving from london and buildings from zurich; the
-        remaining twenty take both from the same city. The bsoil and dectr archetypes and the anthropogenic_emissions
+        archetypes/regions/eastern-europe, which takes paving from london and buildings from zurich; archetypes/regions/northern-europe
+        takes paving from Helsinki and buildings from Sweden, both within its own region, and the remaining
+        nineteen take both from the same city. The bsoil and dectr archetypes and the anthropogenic_emissions
         record carry place london, the grass, evetr and water archetypes carry place swindon, and the
         soil record carries place se-england, all country united-kingdom and assigned to northern-europe;
         the snow archetype and the snow-clearing profile carry place helsinki. records/irrigation/vancouver--unreferenced
         carries place vancouver, which places.yml gives country canada and the country archetypes assign
         to archetypes/regions/north-america. records/conductance/generic--ward2016 carries place generic,
         a row that names no country at all. Zurich rows for bldgs, grass, evetr and dectr also exist in
-        the database (used by eastern-europe and southern-europe), so the mixture here reflects the retained
-        legacy selection rather than a lack of Zurich entries; under the legacy_fallback classification
-        it is not asserted as regionally representative, and any future replacement would be a separate
-        curation decision.'
+        the database (used by eastern-europe and southern-europe), so the mixture here does not come from
+        a lack of Zurich entries: the vegetation slots keep the legacy selection, and the buildings slot
+        keeps the values of the legacy selection through the Swedish entry; under the legacy_fallback
+        classification it is not asserted as regionally representative, and any future replacement would
+        be a separate curation decision.'
     representativeness:
       conclusion: not_applicable
       evidence_ids:
@@ -172,9 +174,10 @@ assessment:
         regional and records/conductance/generic--ward2016 is classed generic. Every land_cover slot except
         buildings, and the snow slot, is therefore filled by a single-city archetype inherited as a regional
         fallback (this provenance sidecar records composition_role: legacy_fallback; the canonical YAML
-        carries no representativeness field). The choice is not forced: the database holds surface archetypes
-        classed regional for land_cover.bldgs (seven of them) and land_cover.paved (one), and a regional
-        snow archetype in archetypes/snow/se-england--not-used, although for land_cover.bsoil, land_cover.dectr,
+        carries no representativeness field). The buildings slot already takes one of the seven archetypes
+        classed regional for land_cover.bldgs. For paving and snow the choice is not forced either: the
+        database holds one surface archetype classed regional for land_cover.paved, and a regional snow
+        archetype in archetypes/snow/se-england--not-used, although for land_cover.bsoil, land_cover.dectr,
         land_cover.evetr, land_cover.grass and land_cover.water no archetype in the database is classed
         regional (all bsoil, dectr, evetr and water archetypes are classed city, and the grass archetypes
         are classed city or site). Under the legacy_fallback classification, those narrower component
@@ -329,7 +332,7 @@ assessment:
     until that entry changed its albedo from 0.12 to 0.15. The Swedish entry holds the values the slot
     had before, so the exported default is unchanged. Ward et al. (2016), Section 4.2.2 and Table 2 (pp.
     7-8), lowered the building albedo from 0.15 to 0.12 after comparison with observations in London and
-    Swindon, and note that European cities may have lower albedos than North American ones.'
-  evidence_revision: sha256:699a8f5c9730f2b3e1b04425ace60c2c478b6e6e0981c996cfdc5ef1710ea298
+    Swindon, and note that European cities may have lower bulk albedos than North American ones.'
+  evidence_revision: sha256:679e4d64c587db81e7f273193ac883cd63b01f41fe063873233e16e7acb1ec35
 verification:
   attestations: []

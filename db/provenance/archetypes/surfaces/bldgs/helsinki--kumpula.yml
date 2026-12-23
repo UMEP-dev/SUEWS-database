@@ -20,7 +20,7 @@ dependency_revisions:
     records/surfaces/bldgs/helsinki--ward2016--water-storage: sha256:f316a03e797a28e8ef4065243a0b21994553806a901d2b8e9b6f00156d3b8e20
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T16:54:31Z'
+  assessed_at: '2026-12-23T18:54:43Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -167,7 +167,7 @@ assessment:
       page: '1701'
       url: https://doi.org/10.5194/gmd-7-1691-2014
       note: Gives building albedo 0.15 and emissivity 0.95 for the Helsinki and Montreal sites. The caption
-        takes values without a footnote from Järvi et al. (2011).
+        says that values without a footnote have the same sources as in Järvi et al. (2011).
     - kind: section
       label: Section 2.2.1, Helsinki, Finland
       page: '1695'
@@ -199,8 +199,8 @@ assessment:
     unreferenced and method calculated), and Kumpula is a named Helsinki neighbourhood rather than a generic
     city typology. Generic building-class or default rows supply emissivity, snowpack_limit, water_storage
     and drainage. The albedo is the building value of Järvi et al. (2014), Table 4(a), p. 1701, 0.15,
-    which that study takes from Järvi et al. (2011); the slot previously held the Central London value
-    of 0.12. The legacy construction slot (records/constructions/uk--lindberg-f2020--central-london-sample-run,
+    the same value as in Järvi et al. (2011), Table 2(a), p. 223; the slot previously held the Central
+    London value of 0.12. The legacy construction slot (records/constructions/uk--lindberg-f2020--central-london-sample-run,
     retained as archived evidence) was removed per maintainer direction (https://github.com/UMEP-dev/SUEWS-database/issues/1198#issuecomment-7779819932)
     because no verified composition evidence connects that Central London configuration to this Kumpula
     archetype; removing it leaves exported fragments unchanged because scripts/export_record.py excludes
@@ -209,6 +209,6 @@ assessment:
     to the maintainers: how this entry and helsinki--city-centre should differ (issue 1190), and whether
     Kumpula should remain without a construction slot, which does not affect the exported values. This
     review does not revisit any component value.'
-  evidence_revision: sha256:178e90e37137adf5d74f556c6871e7f5c68e1000e32653f7d9c2c75a4ae6abd3
+  evidence_revision: sha256:fb95378232022469edb3161eba12d061cf8b48ff04a898fbb53c12f239aa0f42
 verification:
   attestations: []

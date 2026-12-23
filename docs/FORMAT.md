@@ -871,7 +871,9 @@ can document and sign off why that generic value was selected for Kumpula and
 how every component was mapped; it does not replace the record-level review.
 
 Region archetypes preserve the 22 routing choices in the legacy database.
-They are **fallbacks**, not claims that every selected component was measured
+Northern and Western Europe depart from them in one slot: their buildings now
+come from a Swedish entry that holds the values the legacy choice had.
+All 22 are **fallbacks**, not claims that every selected component was measured
 in, or shown to represent, the named region. Several region routes carry the
 same assembly because that is how the legacy table recorded them; the migration
 preserves that fact without treating the copies as independent regional
