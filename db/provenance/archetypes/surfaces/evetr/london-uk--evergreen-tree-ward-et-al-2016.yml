@@ -19,13 +19,13 @@ dependency_revisions:
     records/surfaces/evetr/se-england--ward2016--drainage: sha256:9271895dc36ee103a1ef407655f92d9870a11a448aed10f3e9ed6646e33a13a1
     records/surfaces/evetr/se-england--ward2016--emissivity: sha256:ceb78079a770f2f28ad1e311cf345aba626ebc9fd6cb2f35e243d7e8b81c5920
     records/surfaces/evetr/se-england--ward2016--lai: sha256:f019e46fc8248467a69ff2b098ad0df20461be30f037d5aa85adf66bdb810f5c
-    records/surfaces/evetr/se-england--ward2016--lai-power: sha256:a77ba019fe475460c0bbeb9155b9a8c21e61a5ba75a5eeefa1b6845b08c67b9b
+    records/surfaces/evetr/se-england--ward2016--lai-power: sha256:99dac1c86c8af0764085ae0af86238ff3a0767c4d0bb2ffeb3c1028dba137221
     records/surfaces/evetr/se-england--ward2016--max-conductance: sha256:c1459ffd28bffa61f3e390ba9ef8f4e6be06ae854f48fd7ad661cb04cfebdff1
     records/surfaces/evetr/se-england--ward2016--phenology: sha256:594a9615b33067da997e4905e34decbf61996456a3d5aee91e8c125def55ce2c
     records/surfaces/evetr/se-england--ward2016--water-storage: sha256:a229a675eb04c5412b98dbd3214105307f09ba70d90824ea4cf7df9ee90e37be
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T15:49:28Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -78,10 +78,10 @@ assessment:
       conclusion: not_applicable
       note: The composite declares no source of its own. Ward et al. (2016) publish the base temperatures
         selected here, and the v2016a input tables carry the same albedo, emissivity, storage, drainage,
-        leaf-area, growth, threshold and conductance values (SUEWS_Veg.txt codes 551 and 661); they carry
-        no biogenic CO2, porosity or snowpack-limit values. The London row, code 661, also takes the seasonal
-        OHM codes 2011 and 2012 used here. Each component's own source belongs to that component's evidence
-        assessment.
+        leaf-area, threshold and conductance values and the published growth rates from which leaf_growth_power
+        is derived (SUEWS_Veg.txt codes 551 and 661); they carry no biogenic CO2, porosity or snowpack-limit
+        values. The London row, code 661, also takes the seasonal OHM codes 2011 and 2012 used here. Each
+        component's own source belongs to that component's evidence assessment.
       evidence_ids:
       - ward-phenology-selection
       - release-veg-rows
@@ -228,7 +228,8 @@ assessment:
     role: component
     note: Fills leaf_growth_power. The record declares target land_cover.evetr, place se-england, representativeness
       site, source jarvi2014 and method fitted. Official SUEWS documentation supplies the lai.lai_type
-      1 selector, matching the leaf_area_index component.
+      1 selector, matching the leaf_area_index component. Its growth_gdd, senescence_sdd, gdd_base and
+      sdd_base are derived in this database from the published set and marked unreferenced.
   - id: component-surfaces-evetr-se-england-ward2016-drainage
     record: records/surfaces/evetr/se-england--ward2016--drainage
     role: component
@@ -316,6 +317,6 @@ assessment:
     run cannot validate evergreen behaviour. The remaining open questions under place and representativeness
     (Swindon hydrological imports, biogen_co2 and site-to-city scale) are about selection, not about any
     component''s value. Snowpack_limit is the generic Järvi land-cover default.'
-  evidence_revision: sha256:7fa0e620c5a1821c4ceff44fde0f49533884e89cb65963a02a050ec7cb1f5c7c
+  evidence_revision: sha256:4deec7dd99a40ab1f1b3a5683f4aa38b69cf16c3cc1d7b5d93f66e97c5dacfae
 verification:
   attestations: []

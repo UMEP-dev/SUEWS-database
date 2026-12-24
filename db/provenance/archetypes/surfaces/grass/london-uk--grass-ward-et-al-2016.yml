@@ -19,13 +19,13 @@ dependency_revisions:
     records/surfaces/grass/se-england--ward2016--drainage: sha256:5f7c6201ab21d0339d4190c95a18b2d17dcfe6686033a72b82254ae3b508d353
     records/surfaces/grass/se-england--ward2016--emissivity: sha256:b86e994e12bd5565a64fd94450a022eef8a9d2bf62fda52847be57bdc8a9796f
     records/surfaces/grass/se-england--ward2016--lai: sha256:b8d69cbe17c53145876f958979c2f1004f86b7c81ac9df475b5ed74e3649c563
-    records/surfaces/grass/se-england--ward2016--lai-power: sha256:3266861351582a53917c468883f4bd0b9f0a4282bd103dae4204e30c1b0d56d1
+    records/surfaces/grass/se-england--ward2016--lai-power: sha256:1dc3b50c41f0a560fc3d219b96c556ca8185c11c13bba1ac334064cdb137c1de
     records/surfaces/grass/se-england--ward2016--max-conductance: sha256:a321e4a34608a9feeb9cb706dea5ddf183d784cd6d8761be5cc04fcf3754315e
     records/surfaces/grass/se-england--ward2016--phenology: sha256:2d70390a2e9047e423a2b9b9fbfb0e052a78f43a593d3c5a6dd96c22fc8cd8e0
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T15:49:29Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -91,10 +91,10 @@ assessment:
       conclusion: not_applicable
       note: The composite declares no source of its own. Ward et al. (2016) publish the base temperatures
         selected here, and the v2016a input tables carry the same albedo, emissivity, storage, drainage,
-        leaf-area, growth, threshold and conductance values (SUEWS_Veg.txt codes 553 and 663); they carry
-        no biogenic CO2, porosity or snowpack-limit values. The London row, code 663, also takes the seasonal
-        OHM codes 2011 and 2012 used here. Each component's own source belongs to that component's evidence
-        assessment.
+        leaf-area, threshold and conductance values and the published growth rates from which leaf_growth_power
+        is derived (SUEWS_Veg.txt codes 553 and 663); they carry no biogenic CO2, porosity or snowpack-limit
+        values. The London row, code 663, also takes the seasonal OHM codes 2011 and 2012 used here. Each
+        component's own source belongs to that component's evidence assessment.
       evidence_ids:
       - ward-phenology-selection
       - release-veg-rows
@@ -281,6 +281,8 @@ assessment:
     note: Fills the leaf_growth_power slot. The record declares target land_cover.grass, name "Grass (SE
       England)", place se-england, representativeness site, source jarvi2014 and method fitted. Official
       SUEWS documentation supplies the lai.lai_type 1 selector, matching the leaf_area_index component.
+      Its growth_gdd, senescence_sdd, gdd_base and sdd_base are derived in this database from the published
+      set and marked unreferenced.
   - id: component-surfaces-grass-se-england-ward2016-max-conductance
     record: records/surfaces/grass/se-england--ward2016--max-conductance
     role: component
@@ -334,6 +336,6 @@ assessment:
     and cross-referenced under the maintainer A3 ruling (https://github.com/UMEP-dev/SUEWS-database/issues/990#issuecomment-7762539594),
     reflecting shared inherited per-land-cover vegetation parameter selections in Ward et al. (2016) rather
     than identical complete site configurations.
-  evidence_revision: sha256:c5856010906d832b500e1c9208cc1b715d6bdcd6ae7d1ee6a3423224aa4f912f
+  evidence_revision: sha256:1a0a7409d483cd6f130d245c29415e9c9d86c6b63f5f6820f4e7214d1b69641a
 verification:
   attestations: []

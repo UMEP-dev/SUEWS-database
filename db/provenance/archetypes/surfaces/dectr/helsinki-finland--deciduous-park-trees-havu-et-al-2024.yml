@@ -12,7 +12,7 @@ dependency_revisions:
     archetypes/surfaces/dectr/helsinki-finland--deciduous-street-trees-havu-et-al-2022: sha256:8dcb638775c46d0e128288ab5342567b43ecf58cf50eceeb003ae97bf5b9f8db
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/dectr/helsinki--havu-m2024--biogen-co2--deciduous-trees-grass: sha256:7c0161f18c7cc2225b24ee841c56f36b452e61c87a9f198fa297c933fa83154c
-    records/surfaces/dectr/helsinki--havu-m2024--lai-power: sha256:84125eb22856dab494e985356ecf19d2588c12b4e20b74197b931f20be6f1c96
+    records/surfaces/dectr/helsinki--havu-m2024--lai-power: sha256:a1dc97c2dbfc9e8ab250663faf05507a723a7eac150236ec89c4a43de1f9ccf0
     records/surfaces/dectr/helsinki--havu-m2024--max-conductance--dec-tree: sha256:07b941c46e3c9008fbb496b51262d347ea3cf2cf599ca27d50d0757b6b06fb5f
     records/surfaces/dectr/helsinki--havu-m2024--phenology: sha256:04ff43dc46b191f61e515bafa18f1916bbf98234e1c860887b0becbc48cf2ee5
     records/surfaces/dectr/helsinki--jarvi2014--snow-lim: sha256:eba4a453e2edafec40bfd2ef9d0cef661aeeb9b399b09fb2a448067fd1b47ec5
@@ -25,7 +25,7 @@ dependency_revisions:
     records/surfaces/dectr/zurich--jarvi2011--lai--deciduous-tree-sample-data-c: sha256:8f77086793cbc5ac6fd0ad512f392306d90ac4c51cc088a9667c93bdbde66f57
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T21:27:50Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -63,9 +63,9 @@ assessment:
     source:
       conclusion: not_applicable
       note: The composite declares no source of its own. The archived vegetation row 833 of Havu et al.
-        (2024) gives the growth rates and degree-day thresholds selected here; its leaf area bounds, 1
-        and 4.8, equal those of the component selected here. Each component's own source belongs to that
-        component's evidence assessment.
+        (2024) gives the degree-day thresholds selected here and the published growth rates from which
+        leaf_growth_power is derived; its leaf area bounds, 1 and 4.8, equal those of the component selected
+        here. Each component's own source belongs to that component's evidence assessment.
       evidence_ids:
       - havu-2024-run-row
     place:
@@ -143,7 +143,8 @@ assessment:
     role: component
     note: Fills leaf_growth_power. The record declares target land_cover.dectr, place helsinki and representativeness
       city. It is named "Deciduous Tree, LaiEq = 1", carries source havu-m2024 and declares lai.lai_type
-      1, matching the leaf_area_index component.
+      1, matching the leaf_area_index component. Its growth_gdd, senescence_sdd, gdd_base and sdd_base
+      are derived in this database from the published set and marked unreferenced.
   - id: component-surfaces-dectr-helsinki-havu-m2024-max-conductance-dec-tree
     record: records/surfaces/dectr/helsinki--havu-m2024--max-conductance--dec-tree
     role: component
@@ -207,8 +208,8 @@ assessment:
       label: Zenodo Input_met.zip/Input_met/SUEWS_Veg.txt, code 833
       url: https://doi.org/10.5281/zenodo.10572180
       note: The vegetation row the study assigns to its deciduous park-tree (lawn) surface. It holds the
-        degree-day values and, in the same row, the growth and senescence rates of the leaf_growth_power
-        component.
+        degree-day values and, in the same row, the published growth and senescence rates from which the
+        leaf_growth_power component is derived.
   scientific_note: The park typology is coherent in its vegetation slots. Its leaf growth power, maximum
     conductance and biogenic CO2 set all come from havu-m2024 records whose record-level place is Helsinki
     (though the biogenic record combines site-scoped Helsinki Bellucco et al. leaves, calculated Havu
@@ -227,6 +228,6 @@ assessment:
     the archived Zurich sample is the intended park leaf area index and, if it is, record why. The site-scoped
     Swindon water-storage import needs the same kind of explicit rationale. The components' values remain
     subject to their own evidence assessments; this review does not revisit them.
-  evidence_revision: sha256:dda3e9e95621f061e27fb567470c8de6ad1532ccb32e7b5cc4caf945960f2cc3
+  evidence_revision: sha256:5cd217267789ab8701f339a2ff74af2afc78228b1f4923b7e67220555bb47dc9
 verification:
   attestations: []

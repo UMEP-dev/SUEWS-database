@@ -17,12 +17,12 @@ dependency_revisions:
     records/surfaces/evetr/se-england--ward2016--lai: sha256:f019e46fc8248467a69ff2b098ad0df20461be30f037d5aa85adf66bdb810f5c
     records/surfaces/evetr/se-england--ward2016--water-storage: sha256:a229a675eb04c5412b98dbd3214105307f09ba70d90824ea4cf7df9ee90e37be
     records/surfaces/evetr/zurich--stagakis-s2024--biogen-co2: sha256:b4cf93795fc296ca4d635cab2d8b61d56ac7c8556465a6379d751907ce9fc77a
-    records/surfaces/evetr/zurich--stagakis-s2024--lai-power: sha256:c220a2f96de4fd910148fd9f81f9d71cb8450350ac0b2ecf1ac81fdf2cb744c1
+    records/surfaces/evetr/zurich--stagakis-s2024--lai-power: sha256:272fa255c0eaafba6c884210087c69f0a8754c380242a43a95f650ccb93bf8df
     records/surfaces/evetr/zurich--stagakis-s2024--max-conductance: sha256:a3d5d5f3a9d46d81e6972ca52df735c95747056e6093d96e7ac3765b04452e64
     records/surfaces/evetr/zurich--stagakis-s2024--phenology: sha256:919788bdf8e074da6633fb0f1d90fcc416d04a11d99b3e97338afae4a81dd2a6
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T21:27:51Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -73,10 +73,10 @@ assessment:
     source:
       conclusion: not_applicable
       note: The composite declares no source of its own. Supplement Table S3 of Stagakis et al. (2025)
-        prints the growth rates and degree-day thresholds selected here, leaf-area bounds (0.66 to 4.8,
-        against 4 to 5.1 here) and part of the biogenic CO2 set; it prints no maximum conductance, albedo,
-        emissivity, storage, drainage, snowpack or heat-storage values. Each component's own source belongs
-        to that component's evidence assessment.
+        prints the degree-day thresholds selected here, the published growth rates from which leaf_growth_power
+        is derived, leaf-area bounds (0.66 to 4.8, against 4 to 5.1 here) and part of the biogenic CO2
+        set; it prints no maximum conductance, albedo, emissivity, storage, drainage, snowpack or heat-storage
+        values. Each component's own source belongs to that component's evidence assessment.
       evidence_ids:
       - stagakis-selection
     place:
@@ -183,9 +183,10 @@ assessment:
     record: records/surfaces/evetr/zurich--stagakis-s2024--lai-power
     role: component
     note: Fills leaf_growth_power. The record declares target land_cover.evetr, place zurich, representativeness
-      site and method literature. It is named "Evergreen Tree, LaiEq = 1", carries the exact Stagakis
-      tuple with per-leaf Järvi and SUEWS-documentation provenance, and declares lai.lai_type 1, matching
-      the leaf_area_index component.
+      site and method literature. It is named "Evergreen Tree, LaiEq = 1", carries rates derived from
+      the Stagakis set, with per-leaf Järvi and SUEWS-documentation provenance for growth_lai and the
+      selector, and declares lai.lai_type 1, matching the leaf_area_index component. Its growth_gdd, senescence_sdd,
+      gdd_base and sdd_base are derived in this database from the published set and marked unreferenced.
   - id: component-surfaces-evetr-london-jarvi2011-drainage
     record: records/surfaces/evetr/london--jarvi2011--drainage
     role: component
@@ -237,8 +238,8 @@ assessment:
       label: Supplement Table S3, Parameters used by SUEWS model, Trees column
       page: '3'
       url: https://doi.org/10.5194/bg-22-2133-2025-supplement
-      note: Gives the degree-day values and, in the same column, the growth and senescence rates held
-        in the leaf_growth_power component.
+      note: Gives the degree-day values and, in the same column, the published growth and senescence rates
+        from which the leaf_growth_power component is derived.
   scientific_note: 'The composite takes Zurich rows for leaf_growth_power, vegetation_growth and biogen_co2.
     The phenology previously came from Helsinki, with a senescence total of -450; it is now the set the
     Zurich study ran, with -300. Albedo, emissivity, leaf area index (retained at its stable SE England
@@ -251,6 +252,6 @@ assessment:
     while the inherited archetype label reads 2024; any relabelling is left to a separately traced correction.
     The corrected biogen_co2 component has three values directly supported by Supplement Table S3 and
     three retained values whose provenance remains unresolved.'
-  evidence_revision: sha256:3cb772619a18161231bf0f05ed05b7194b8834b2e2b08a8849ae29395e8e2a67
+  evidence_revision: sha256:0974100efbde21d50bd34f9f7c610ed43bb09ed07d932fb6b41b212796502b9b
 verification:
   attestations: []

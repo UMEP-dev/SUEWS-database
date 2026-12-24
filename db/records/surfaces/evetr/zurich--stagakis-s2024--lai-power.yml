@@ -12,16 +12,29 @@ parameters:
   lai:
     lai_power:
       growth_lai: 0.04
-      growth_gdd: 0.0005
+      growth_gdd: 0.00552
       senescence_lai: -1.5
-      senescence_sdd: 0.0025
+      senescence_sdd: 1.77
     lai_type: 1
+    gdd_base: 40
+    sdd_base: 0
 parameter_provenance:
   parameters.lai.lai_power.growth_lai:
     source: jarvi2014
   parameters.lai.lai_power.growth_gdd:
-    source: jarvi2011
+    source: unreferenced
+    method: calculated
   parameters.lai.lai_power.senescence_lai:
-    source: jarvi2014
+    source: unreferenced
+    method: assumed
+  parameters.lai.lai_power.senescence_sdd:
+    source: unreferenced
+    method: calculated
   parameters.lai.lai_type:
     source: umep-dev2020a-docs
+  parameters.lai.gdd_base:
+    source: unreferenced
+    method: calculated
+  parameters.lai.sdd_base:
+    source: unreferenced
+    method: calculated

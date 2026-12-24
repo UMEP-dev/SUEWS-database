@@ -18,14 +18,14 @@ dependency_revisions:
     records/surfaces/dectr/se-england--ward2016--albedo: sha256:6081a2375d5404d1fb6e687e852feeb81a6ddae44e29ffabde5db5110b8df83a
     records/surfaces/dectr/se-england--ward2016--drainage: sha256:5b45ef55373ff342dcfb8a87e25a04bcab1d167a218166b2be7fe007e360348d
     records/surfaces/dectr/se-england--ward2016--lai: sha256:eec9ce137d6fb9fb6e3eb88300a32f7b8a60366a43a4321d98e8f8fe74527138
-    records/surfaces/dectr/se-england--ward2016--lai-power: sha256:9c094d75226be4a5ff0014f35db22b977b77c6231fc0f823b870127065c3900b
+    records/surfaces/dectr/se-england--ward2016--lai-power: sha256:21b88574bf8a08518c7cfd25316a46999d52f21c1cd35537e25ff5684c1803f8
     records/surfaces/dectr/se-england--ward2016--max-conductance: sha256:c678c65ad2aea739352206f76103384fea3134b0966766d9796088e39cf40d01
     records/surfaces/dectr/se-england--ward2016--phenology: sha256:6e03c06ccebb5437ba7064249124e980afd4fd1d60238a7457fb29850640a16c
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
     records/surfaces/dectr/swindon--ward2016--emissivity: sha256:ce9e14157c1915bb42687e731c8248ab4940dbebbe8f9d84704a9a5fe7051eed
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T15:49:29Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -70,11 +70,12 @@ assessment:
       conclusion: not_applicable
       note: 'The composite declares no source of its own. Ward et al. (2016) publish the base temperatures
         selected here, and the v2016a input tables carry the same albedo, emissivity, storage, drainage,
-        leaf-area, growth, threshold and conductance values (SUEWS_Veg.txt codes 552 and 662); they carry
-        no biogenic CO2, porosity or snowpack-limit values. The heat-storage coefficients are the exception
-        for Swindon: code 552 takes OHM code 200 in all four positions, while the entry takes the seasonal
-        codes 2011 and 2012 of code 662, which follow the seasonal coefficients of the paper (Section
-        4.4). Each component''s own source belongs to that component''s evidence assessment.'
+        leaf-area, threshold and conductance values and the published growth rates from which leaf_growth_power
+        is derived (SUEWS_Veg.txt codes 552 and 662); they carry no biogenic CO2, porosity or snowpack-limit
+        values. The heat-storage coefficients are the exception for Swindon: code 552 takes OHM code 200
+        in all four positions, while the entry takes the seasonal codes 2011 and 2012 of code 662, which
+        follow the seasonal coefficients of the paper (Section 4.4). Each component''s own source belongs
+        to that component''s evidence assessment.'
       evidence_ids:
       - ward-phenology-selection
       - release-veg-rows
@@ -229,7 +230,8 @@ assessment:
     role: component
     note: Fills leaf_growth_power. The record declares target land_cover.dectr, place se-england, representativeness
       site, source jarvi2014 and method fitted. Official SUEWS documentation supplies the lai.lai_type
-      1 selector, matching the leaf_area_index component.
+      1 selector, matching the leaf_area_index component. Its growth_gdd, senescence_sdd, gdd_base and
+      sdd_base are derived in this database from the published set and marked unreferenced.
   - id: component-surfaces-dectr-se-england-ward2016-max-conductance
     record: records/surfaces/dectr/se-england--ward2016--max-conductance
     role: component
@@ -288,6 +290,6 @@ assessment:
     than identical complete site configurations. A maintainer should still settle the mixed-scope biogenic
     tuple under place and representativeness. The components' values remain subject to their own evidence
     assessments; this review does not revisit them.
-  evidence_revision: sha256:db74a2b4c0d8e439654a1862e2e667cfa4a68aeefa2b7deda7c48587e2d994e1
+  evidence_revision: sha256:1d0e583d50e87da5b69cda2232d44d30f820ba8e6ea3bfec737ecdfa81aaf52c
 verification:
   attestations: []

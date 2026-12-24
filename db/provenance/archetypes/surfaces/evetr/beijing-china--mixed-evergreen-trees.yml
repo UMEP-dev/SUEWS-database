@@ -11,7 +11,7 @@ dependency_revisions:
     records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985: sha256:115208d61458532f99020d3cf9f2b499959d85fe861d66bd2898090034bbc439
     records/surfaces/common/beijing--zheng-y2023--biogen-co2: sha256:fe8409dd99c1473eb1c77b6c8235bdec852ba64aa82bce5169dbb5dea43f75ea
     records/surfaces/evetr/beijing--ward2016--lai: sha256:4f2da50cd4b7f932be9f7abe2ce849b8836c0ed568ca4169cc520d10828c9715
-    records/surfaces/evetr/beijing--zheng-y2023--lai-power: sha256:499ec6a2d278839b2eb1aa2c6361d80992e53aa74718b4c55c16a8e050f41b79
+    records/surfaces/evetr/beijing--zheng-y2023--lai-power: sha256:95ffcfdd343f5797a95aaf60ddad77d902a04ed3bf4e79e4c3d5b5952d941da8
     records/surfaces/evetr/beijing--zheng-y2023--max-conductance: sha256:e5e11d17f2310b8bece516fa99d0705e9896f2dff31043831b2b1d56c1981469
     records/surfaces/evetr/beijing--zheng-y2023--phenology: sha256:002a7fa744e6e6f1bde1bc51a693b3f949a58212400db071b77ee17ba4d18755
     records/surfaces/evetr/generic--unreferenced--porosity: sha256:f39fa7f5617d2a49c5716789470db32b64c93e5c011d5001318910d9cef000fa
@@ -22,7 +22,7 @@ dependency_revisions:
     records/surfaces/evetr/se-england--ward2016--water-storage: sha256:a229a675eb04c5412b98dbd3214105307f09ba70d90824ea4cf7df9ee90e37be
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T21:27:51Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -73,9 +73,10 @@ assessment:
       conclusion: supported
       note: 'The composite declares no source field, but Zheng et al. (2023) ran this set, apart from
         the drainage equation, in Beijing and archive it as one input row: Veg code 991 carries the albedo,
-        emissivity, storage, drainage coefficients, snowpack limit, leaf-area, growth, threshold and conductance
-        values selected here, and points to OHM code 20 and biogenic code 26. The sources of the single
-        values belong to the assessments of the components.'
+        emissivity, storage, drainage coefficients, snowpack limit, leaf-area, threshold and conductance
+        values selected here, with the published growth rates from which leaf_growth_power is derived,
+        and points to OHM code 20 and biogenic code 26. The sources of the single values belong to the
+        assessments of the components.'
       evidence_ids:
       - zheng-selection
     place:
@@ -103,7 +104,7 @@ assessment:
       - component-surfaces-common-beijing-zheng-y2023-biogen-co2
       - component-surfaces-evetr-beijing-zheng-y2023-phenology
       note: The composite declares representativeness city. Its leaf_growth_power and vegetation_growth
-        components are classed site because both come from one fit to a single park; its max_vegetation_conductance
+        components are classed site because both go back to one fit to a single park; its max_vegetation_conductance
         component is one Pinus tabuliformis value, although the published model applies it in Beijing;
         and its biogenic CO2 component is site evidence from Viikki. Retaining those components in a city
         archetype requires an explicit composition decision. leaf_area_index is now explicitly generic
@@ -176,7 +177,9 @@ assessment:
     record: records/surfaces/evetr/beijing--zheng-y2023--lai-power
     role: component
     note: Fills leaf_growth_power. The record declares target land_cover.evetr, place beijing and representativeness
-      site, and is named "Evergreen Tree, LaiEq = 0"; its source field reads zheng-y2023.
+      site, and is named "Evergreen Tree, LaiEq = 0"; its source field reads zheng-y2023. Its growth_gdd,
+      senescence_sdd, gdd_base and sdd_base are derived in this database from the published set and marked
+      unreferenced.
   - id: component-surfaces-evetr-london-jarvi2011-drainage
     record: records/surfaces/evetr/london--jarvi2011--drainage
     role: component
@@ -211,7 +214,7 @@ assessment:
     role: component
     note: Fills vegetation_growth. The record declares target land_cover.evetr, name "Evergreen Tree",
       place beijing, representativeness site, source zheng-y2023 and method fitted. It carries the four
-      degree-day values of the fit whose rates fill leaf_growth_power.
+      degree-day values of the fit from whose rates leaf_growth_power is derived.
   - id: component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey
     record: records/ohm/generic--unreferenced--all-vegetation--mixed-forest-20-mccaughey-1985
     role: component
@@ -247,18 +250,19 @@ assessment:
   scientific_note: 'Where Beijing evidence exists this composite uses it: leaf growth power, vegetation
     growth and maximum conductance come from rows placed at beijing and sourced to zheng-y2023. Vegetation
     growth previously took the Helsinki degree-day thresholds, which are the base case that Zheng et al.
-    (2023, Table 3, p. 4559) replaced; their optimised rates and thresholds are one fit and are now used
-    together. Leaf area index is now explicitly the generic coniferous-tree literature set published by
-    Järvi et al., with its Beijing path retained only as migration lineage. Biogenic CO2 retains its stable
-    Beijing path and Zheng source but is now correctly scoped to its Viikki, Helsinki site evidence. Albedo,
-    emissivity, drainage, leaf area index and snow limit are generic literature inputs; and water storage
-    is a Swindon site result. Everything else in the assembly is coherent: the slot set is complete, the
-    two LAI components agree on lai_type 0, and the single OHM set across all four season and wetness
+    (2023, Table 3, p. 4559) replaced; their optimised rates and thresholds are one fit. The thresholds
+    are used as published and the rates are translated from the published ones for the daily-increment
+    LAI equation. Leaf area index is now explicitly the generic coniferous-tree literature set published
+    by Järvi et al., with its Beijing path retained only as migration lineage. Biogenic CO2 retains its
+    stable Beijing path and Zheng source but is now correctly scoped to its Viikki, Helsinki site evidence.
+    Albedo, emissivity, drainage, leaf area index and snow limit are generic literature inputs; and water
+    storage is a Swindon site result. Everything else in the assembly is coherent: the slot set is complete,
+    the two LAI components agree on lai_type 0, and the single OHM set across all four season and wetness
     positions matches a coefficient record that declares no season. This review does not revisit any component''s
-    values. The leaf_growth_power and vegetation_growth components are a one-park site fit, max_vegetation_conductance
+    values. The leaf_growth_power and vegetation_growth components go back to a one-park site fit, max_vegetation_conductance
     is a single- species site-scale value applied by the released model in Beijing, and the biogenic CO2
     component is a Viikki site compilation inside this city-classed composite, so their scale needs explicit
     composition curation.'
-  evidence_revision: sha256:531f0158ba42e6d4e308a2ef9cad1cfcdc1239c1ff76da8596b1c2498dfd1cf1
+  evidence_revision: sha256:d194268cc2f33683a93a321641979272698e00e78791949c258c6a5a2c993637
 verification:
   attestations: []

@@ -18,12 +18,12 @@ dependency_revisions:
     records/surfaces/dectr/se-england--ward2016--water-storage: sha256:796c6bd2400a300d567583fad2a4207d8e709153ef0bda756ef7085c30f8fc5e
     records/surfaces/dectr/zurich--stagakis-s2024--biogen-co2: sha256:f7c3fe36b5879b40a16d9f6f7e77042285e5e186d946e663b9344d7f35fbf247
     records/surfaces/dectr/zurich--stagakis-s2024--lai: sha256:fd7087c634974c6b51165edc0aa4a9299f70376f40b1e6e066e43359f18dbf99
-    records/surfaces/dectr/zurich--stagakis-s2024--lai-power: sha256:720c62cdb681b4577473d261f8563bc7f70e6ebe5466e4d89b0f2c84c6b4234d
+    records/surfaces/dectr/zurich--stagakis-s2024--lai-power: sha256:d70ddfcb1b4407da414aa218eb16b5cbed5068fa9cb54d62f655e9d1b417f8a7
     records/surfaces/dectr/zurich--stagakis-s2024--max-conductance: sha256:97f58953282d688f623209f9f891f115d668b8e69fdec1793060b057b191cbd6
     records/surfaces/dectr/zurich--stagakis-s2024--phenology: sha256:9150f43fbf15fe0ea12752e9d42623bcb3f687146a8021d5df093fc8061b4a90
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T21:27:51Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -63,10 +63,10 @@ assessment:
     source:
       conclusion: not_applicable
       note: The composite declares no source of its own. Supplement Table S3 of Stagakis et al. (2025)
-        prints the leaf-area bounds, growth rates and degree-day thresholds selected here, and part of
-        the biogenic CO2 set; it prints no maximum conductance, albedo, emissivity, storage, drainage,
-        snowpack or heat-storage values. Each component's own source belongs to that component's evidence
-        assessment.
+        prints the leaf-area bounds and degree-day thresholds selected here, the published growth rates
+        from which leaf_growth_power is derived, and part of the biogenic CO2 set; it prints no maximum
+        conductance, albedo, emissivity, storage, drainage, snowpack or heat-storage values. Each component's
+        own source belongs to that component's evidence assessment.
       evidence_ids:
       - stagakis-selection
     place:
@@ -102,7 +102,7 @@ assessment:
       - component-ohm-generic-unreferenced-all-vegetation-mixed-forest-20-mccaughey-1985
       note: The composite claims representativeness city. Five components are generic, two are city, four
         are site-scoped and the OHM component declares no class. The site-scoped records are the Zurich
-        leaf-area bounds, leaf-growth rates and degree-day thresholds, which come from one table, and
+        leaf-area bounds, leaf-growth rates and degree-day thresholds, which go back to one table, and
         the Swindon water-storage input; all are narrower than the city claim and need composition-level
         adjudication.
     method:
@@ -191,9 +191,10 @@ assessment:
     record: records/surfaces/dectr/zurich--stagakis-s2024--lai-power
     role: component
     note: Fills leaf_growth_power. The record declares target land_cover.dectr, place zurich, representativeness
-      site and method literature. It is named "Deciduous Tree, LaiEq = 1", carries the exact Stagakis
-      tuple with per-leaf Järvi and SUEWS-documentation provenance, and declares lai.lai_type 1, matching
-      the leaf_area_index component.
+      site and method literature. It is named "Deciduous Tree, LaiEq = 1", carries rates derived from
+      the Stagakis set, with per-leaf Järvi and SUEWS-documentation provenance for growth_lai and the
+      selector, and declares lai.lai_type 1, matching the leaf_area_index component. Its growth_gdd, senescence_sdd,
+      gdd_base and sdd_base are derived in this database from the published set and marked unreferenced.
   - id: component-surfaces-dectr-zurich-stagakis-s2024-max-conductance
     record: records/surfaces/dectr/zurich--stagakis-s2024--max-conductance
     role: component
@@ -207,25 +208,25 @@ assessment:
       label: Supplement Table S3, Parameters used by SUEWS model, Trees column
       page: '3'
       url: https://doi.org/10.5194/bg-22-2133-2025-supplement
-      note: Gives the leaf-area bounds, the degree-day values and, in the same column, the growth and
-        senescence rates held in the leaf_growth_power component.
+      note: Gives the leaf-area bounds, the degree-day values and, in the same column, the published growth
+        and senescence rates from which the leaf_growth_power component is derived.
   scientific_note: The Zurich-specific content is the configuration and application context rather than
-    a single common parameter source. The leaf-area, leaf-growth-power and phenology records contain the
-    values used in Zurich, and the biogenic CO2 set comes from a stagakis-s2024 record placed at Zurich;
-    maximum conductance is a Breuer 2003 literature value applied there; and albedo is a generic Vargo
-    literature constant. The LAI pair agrees on lai.lai_type 1, the targets are right and the OHM mapping
-    is the only one the entries allow. The label year and the use of site-scoped records under a city
-    entry need a decision. The label reads 2024 while db/sources.yml registers stagakis-s2024 with year
-    2025 and a 2025 Biogeosciences doi, and the composite label still says 2024. The degree-day thresholds
-    previously came from Helsinki, with a senescence total of -450; they are now the set the Zurich study
-    ran, with -300. The leaf-area minimum previously came from an archived sample without a source and
-    was 0; it is now the 0.66 that the study prints. Snowpack limit and drainage are explicit generic
-    literature evidence, while water storage is site-scoped to Swindon. The leaf-area, leaf-growth-power
-    and phenology records are site-scoped to four parks, so using them under this city-level composite
-    is a further composition decision. None of these questions touches a stored value. The components'
-    values remain subject to their own evidence assessments; this review does not revisit them. The corrected
-    biogen_co2 component has three values directly supported by Supplement Table S3 and three retained
-    values whose provenance remains unresolved.
-  evidence_revision: sha256:9b33064f6f31160eaa23fb91d9353f46aff1adc630d7abce3ed33cfe4fbdf9cc
+    a single common parameter source. The leaf-area and phenology records contain the values used in Zurich,
+    the leaf-growth-power record holds rates derived from those used there, and the biogenic CO2 set comes
+    from a stagakis-s2024 record placed at Zurich; maximum conductance is a Breuer 2003 literature value
+    applied there; and albedo is a generic Vargo literature constant. The LAI pair agrees on lai.lai_type
+    1, the targets are right and the OHM mapping is the only one the entries allow. The label year and
+    the use of site-scoped records under a city entry need a decision. The label reads 2024 while db/sources.yml
+    registers stagakis-s2024 with year 2025 and a 2025 Biogeosciences doi, and the composite label still
+    says 2024. The degree-day thresholds previously came from Helsinki, with a senescence total of -450;
+    they are now the set the Zurich study ran, with -300. The leaf-area minimum previously came from an
+    archived sample without a source and was 0; it is now the 0.66 that the study prints. Snowpack limit
+    and drainage are explicit generic literature evidence, while water storage is site-scoped to Swindon.
+    The leaf-area, leaf-growth-power and phenology records are site-scoped to four parks, so using them
+    under this city-level composite is a further composition decision. None of these questions touches
+    a stored value. The components' values remain subject to their own evidence assessments; this review
+    does not revisit them. The corrected biogen_co2 component has three values directly supported by Supplement
+    Table S3 and three retained values whose provenance remains unresolved.
+  evidence_revision: sha256:876cbd55a7c0fbaa058eef61b613d1606ede1e1988039e6f390831ee81e95fef
 verification:
   attestations: []

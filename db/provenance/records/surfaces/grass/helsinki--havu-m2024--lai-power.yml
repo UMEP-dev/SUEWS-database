@@ -1,78 +1,120 @@
 provenance_record: records/surfaces/grass/helsinki--havu-m2024--lai-power
 review_type: evidence
 provenance_format_version: '1.0'
-record_revision: sha256:186a3e2a4293c1356710940d1f3db34188da2015a8411e790ce9ee519d40f71a
+record_revision: sha256:ac3fa025e8ded227b79342638af492757daf09ab4a7d4128b956d6e896994664
 dependency_revisions:
   sources:
     havu-m2024: sha256:a25f04d6f232403d69a0ef9afd1e7ecd1709ce5fc697b7ea2c29675304cc5611
     havu-m2024-data: sha256:d6b7854dbc4fbd25452c77d23e0da254bcc227da21a4bc1b1719bc05c641c124
+    nasa-power: sha256:6bbc73b014962cc0059bdce432e579696487aae924940813ef17486365351228
   places:
     helsinki: sha256:d780f05f70d6ea2c77a3d94ec195162e64a5722f14d56049e8fb295792753a67
   records:
-    records/surfaces/dectr/helsinki--havu-m2024--lai-power: sha256:84125eb22856dab494e985356ecf19d2588c12b4e20b74197b931f20be6f1c96
+    records/surfaces/dectr/helsinki--havu-m2024--lai-power: sha256:a1dc97c2dbfc9e8ab250663faf05507a723a7eac150236ec89c4a43de1f9ccf0
+    records/surfaces/grass/helsinki--havu-m2024--phenology: sha256:8ddef0f6bb4f3201ea3f9bcad2e8eaed395ebb3f0aa34f7990fabad0eb9a46e6
+    records/surfaces/grass/se-england--havu-m2024--lai: sha256:96509a43993223e0b857d8386771de663c50062c0aa202016eb3bac6b3253ab2
 assessment:
   status: agent_assessed
-  assessed_at: '2026-08-25T21:20:00Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
     version: '1.0'
-    run_url: https://github.com/UMEP-dev/SUEWS-database/issues/226
   method: literature
   findings:
     name:
       conclusion: supported
-      evidence_ids: [archived-grass-reuse]
+      evidence_ids:
+      - archived-grass-reuse
       note: Grass, LaiEq = 1 preserves the grass configuration identity explicitly stored by the archived
-        SUEWS vegetation rows; it does not claim that the associated article derived a grass parameter set.
+        SUEWS vegetation rows; it does not claim that the associated article derived a grass parameter
+        set.
     target:
       conclusion: supported
-      evidence_ids: [archived-grass-reuse]
+      evidence_ids:
+      - archived-grass-reuse
       note: The archived rows apply the coefficients to SUEWS grass/low-vegetation land-cover inputs.
     values:
       conclusion: supported
-      evidence_ids: [archived-grass-reuse, published-tree-lineage]
-      note: The citable Zenodo configuration stores the exact four coefficients and applies them to grass.
-        The associated supplement publishes the same tuple only for updated deciduous trees, establishing
-        that the grass row is configuration reuse rather than a separately derived grass parameterisation.
+      evidence_ids:
+      - archived-grass-reuse
+      - published-tree-lineage
+      - published-lai-set
+      - nasa-power-temperature
+      note: growth_lai and the selector are unchanged. growth_gdd, senescence_sdd, gdd_base and sdd_base
+        are derived in this database and are printed in no publication. scripts/fit_leaf_growth.py runs
+        the accumulated-degree-day LAI equation of SUEWS 2026.6.5 with the published set (0.04, 0.002,
+        -1.5 and 0.0005) and finds the four values with which the daily-increment equation comes closest
+        to that LAI series. Its day length is astronomical, whereas SUEWS counts the hours with sunlight.
+        senescence_lai keeps the published number -1.5. Järvi et al. (2014, Eq. A1) and the accumulated-degree-day
+        equation of SUEWS use it as a multiplier, and the daily-increment equation as an exponent, so
+        its use here is an assumption.
     source:
       conclusion: supported
-      evidence_ids: [archived-grass-reuse, published-tree-lineage]
-      issue_urls: [https://github.com/UMEP-dev/SUEWS-database/issues/226]
-      note: The Zenodo dataset is the direct exact-value source for the executable grass configuration.
-        The journal article is retained as validation of the tuple's deciduous-tree lineage, not exported
-        as though it published a grass derivation.
+      evidence_ids:
+      - archived-grass-reuse
+      - published-tree-lineage
+      issue_urls:
+      - https://github.com/UMEP-dev/SUEWS-database/issues/226
+      note: Havu et al. (2024) published the set that the four derived values approximate. The Zenodo
+        dataset is the source of growth_lai and the selector for grass; the journal article prints the
+        same set for deciduous trees only. The derived values carry source unreferenced, so no publication
+        is cited for a number it does not state. senescence_lai is also unreferenced, because the new
+        equation does not use the published number in its published role.
     place:
       conclusion: supported
-      evidence_ids: [archived-grass-reuse]
+      evidence_ids:
+      - archived-grass-reuse
       note: The archived surface rows identify the configuration as a Helsinki application.
     representativeness:
       conclusion: supported
-      evidence_ids: [archived-grass-reuse]
+      evidence_ids:
+      - archived-grass-reuse
       note: City records the reach of the archived Helsinki model configuration, not an observational
         claim that the four coefficients were independently determined from grass across Helsinki.
     method:
       conclusion: supported
-      evidence_ids: [archived-grass-reuse, published-tree-lineage]
-      note: Literature denotes direct transcription of the citable archived configuration. No new fit or
-        grass-specific derivation is asserted.
+      evidence_ids:
+      - archived-grass-reuse
+      - published-tree-lineage
+      - published-lai-set
+      - nasa-power-temperature
+      note: Literature denotes direct transcription of the citable archived configuration. This applies
+        to the unchanged values. The four derived values are marked calculated and senescence_lai is marked
+        assumed. The database maintainer approved the re-fit of these records, and keeping the published
+        exponents, on 23 December 2026.
     identity:
       conclusion: supported
-      evidence_ids: [archived-grass-reuse, published-tree-lineage]
+      evidence_ids:
+      - archived-grass-reuse
+      - published-tree-lineage
       related_records:
       - records/surfaces/dectr/helsinki--havu-m2024--lai-power
-      note: The separate grass record is retained because the archive deliberately selects the tuple for
-        grass, while the related deciduous record preserves the parameter class described by the paper.
+      note: The separate grass record is retained because the archive deliberately selects the published
+        deciduous-tree set for grass. Its derived rates are fitted to the grass LAI range, those of the
+        deciduous record to the ranges of the deciduous entries.
   evidence:
   - id: archived-grass-reuse
     source: havu-m2024-data
     role: parameter_source
+    parameter_paths:
+    - parameters.lai.lai_power.growth_lai
+    - parameters.lai.lai_type
     locators:
     - kind: dataset
       label: Zenodo Input_met.zip/Input_met/SUEWS_Veg.txt, grass codes 860 and 865
       url: https://doi.org/10.5281/zenodo.10572180
-      note: Applies LaiEq 1 with growth_lai 0.04, growth_gdd 0.002, senescence_lai -1.5 and
-        senescence_sdd 0.0005 to the archived Helsinki grass/low-vegetation configurations.
+      note: Applies LaiEq 1 with growth_lai 0.04, growth_gdd 0.002, senescence_lai -1.5 and senescence_sdd
+        0.0005 to the archived Helsinki grass/low-vegetation configurations.
+  - id: published-lai-set
+    source: havu-m2024-data
+    role: input_data
+    locators:
+    - kind: dataset
+      label: Zenodo Input_met.zip/Input_met/SUEWS_Veg.txt, grass codes 860 and 865
+      url: https://doi.org/10.5281/zenodo.10572180
+      note: Applies LaiEq 1 with growth_lai 0.04, growth_gdd 0.002, senescence_lai -1.5 and senescence_sdd
+        0.0005 to the archived Helsinki grass/low-vegetation configurations.
   - id: published-tree-lineage
     source: havu-m2024
     role: validation
@@ -86,13 +128,33 @@ assessment:
   - id: related-deciduous-configuration
     record: records/surfaces/dectr/helsinki--havu-m2024--lai-power
     role: related
-    note: Carries the same tuple under the deciduous-tree identity described by the publication.
-  scientific_note: >-
-    The missing grass publication is not a blocker because the canonical claim is narrower: this is an
-    archived executable configuration reuse, not a grass-specific scientific determination. The public
-    Zenodo input explicitly applies the four values to grass, while the article explains their
-    deciduous-tree lineage. Using the dataset as the record source makes both roles visible without
-    inventing a grass derivation or requiring an author statement to confirm what the archived input says.
-  evidence_revision: sha256:159d8375f03d12182024b88dfefb21e0d239a656dbdc2805d85fde72b947fc64
+    note: Starts from the same published set under the deciduous-tree identity described by the publication.
+  - id: nasa-power-temperature
+    source: nasa-power
+    role: input_data
+    locators:
+    - kind: dataset
+      label: Hourly 2 m air temperature (T2M), 2012-2023, at Helsinki (60.2 N, 24.96 E)
+      url: https://power.larc.nasa.gov/
+      note: Accessed on 23 December 2026. The daily means used here are stored in scripts/data/leaf_growth_temperature.csv.
+  - id: input-grass-helsinki-havu-m2024-phenology
+    record: records/surfaces/grass/helsinki--havu-m2024--phenology
+    role: input
+    note: Supplies the base temperatures and degree-day limits used in the fit.
+  - id: input-grass-se-england-havu-m2024-lai
+    record: records/surfaces/grass/se-england--havu-m2024--lai
+    role: input
+    note: Supplies the LAI limits used in the fit.
+  scientific_note: 'SUEWS releases up to 2026.6.5 change LAI by the degree days accumulated since the
+    start of the season; later versions use those of the current day within fixed seasons (https://github.com/UMEP-dev/SUEWS/pull/2346).
+    The published rates belong to the first form and give a wrong or much weaker seasonal cycle in the
+    second. The stored rates and onset thresholds are therefore a translation of the published set (0.04,
+    0.002, -1.5 and 0.0005) into the second form: they follow the LAI the published set gives, not new
+    LAI observations. Root-mean-square LAI difference from that series, 2013-2023: 0.23 in Helsinki (havu-m2024
+    base temperatures, LAI 1.6-5.9). The LAI limits and base temperatures were not fitted. The new equation
+    ignores lai_type, which is kept because SUEWS 2026.6.5 and the pairing with the leaf_area_index record
+    use it, and also gdd_full and sdd_full in the matching phenology record. SUEWS 2026.6.5 ignores gdd_base
+    and sdd_base without a message. These values must not be used with SUEWS 2026.6.5 or earlier.'
+  evidence_revision: sha256:279f976a8e35ef73cb7b1c3f617494359d6abfea463372a6dcbe098074dd908a
 verification:
   attestations: []

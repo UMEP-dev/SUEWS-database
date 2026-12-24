@@ -12,7 +12,7 @@ dependency_revisions:
     records/ohm/generic--unreferenced--grass: sha256:cbc7a879d6bca55549668ed974825618db00e187281040aaf1cac90472c5c33b
     records/surfaces/grass/generic--unreferenced--porosity: sha256:4602e1781769cfe582816b1068d260a0157a49a45beb62be6767377eb3d60b0d
     records/surfaces/grass/helsinki--havu-m2024--biogen-co2--mixed-low-vegetation: sha256:63e2172abc245bee146a4959dee0783abb1dd065063b7a6a6e14331a4b9aa506
-    records/surfaces/grass/helsinki--havu-m2024--lai-power: sha256:186a3e2a4293c1356710940d1f3db34188da2015a8411e790ce9ee519d40f71a
+    records/surfaces/grass/helsinki--havu-m2024--lai-power: sha256:ac3fa025e8ded227b79342638af492757daf09ab4a7d4128b956d6e896994664
     records/surfaces/grass/helsinki--havu-m2024--max-conductance: sha256:6df14291eededff1bdb72916a54bf805872885ad1932b600823102b164fe480b
     records/surfaces/grass/helsinki--havu-m2024--phenology: sha256:8ddef0f6bb4f3201ea3f9bcad2e8eaed395ebb3f0aa34f7990fabad0eb9a46e6
     records/surfaces/grass/helsinki--jarvi2014--snow-lim: sha256:a231ae2f6b10bcaa9796cd2c0c39dfb7d43f4565fcc79ddbde25358997bc19c5
@@ -23,7 +23,7 @@ dependency_revisions:
     records/surfaces/grass/se-england--ward2016--water-storage: sha256:806010ec4f41f6a8abdd8ea828e77181a920350497fe6e0f6acec8b3d198ceae
 assessment:
   status: curation_required
-  assessed_at: '2026-12-23T21:27:51Z'
+  assessed_at: '2026-12-23T23:32:08Z'
   assessor:
     kind: agent
     name: provenance-audit
@@ -78,9 +78,10 @@ assessment:
     source:
       conclusion: not_applicable
       note: The composite declares no source of its own. The archived vegetation row 865 of Havu et al.
-        (2024) gives the growth rates and degree-day thresholds selected here; its leaf area bounds (1.6
-        and 5.9) and maximum conductance (3.7) equal those of the components selected here. Each component's
-        own source belongs to that component's evidence assessment.
+        (2024) gives the degree-day thresholds selected here and the published growth rates from which
+        leaf_growth_power is derived; its leaf area bounds (1.6 and 5.9) and maximum conductance (3.7)
+        equal those of the components selected here. Each component's own source belongs to that component's
+        evidence assessment.
       evidence_ids:
       - havu-2024-run-row
     place:
@@ -175,7 +176,9 @@ assessment:
     record: records/surfaces/grass/helsinki--havu-m2024--lai-power
     role: component
     note: Fills the leaf_growth_power slot. The record declares target land_cover.grass, name "Grass,
-      LaiEq = 1", place helsinki, representativeness city and source havu-m2024-data.
+      LaiEq = 1", place helsinki, representativeness city and source havu-m2024-data. Its growth_gdd,
+      senescence_sdd, gdd_base and sdd_base are derived in this database from the published set and marked
+      unreferenced.
   - id: component-surfaces-grass-helsinki-havu-m2024-max-conductance
     record: records/surfaces/grass/helsinki--havu-m2024--max-conductance
     role: component
@@ -231,7 +234,8 @@ assessment:
       label: Zenodo Input_met.zip/Input_met/SUEWS_Veg.txt, code 865
       url: https://doi.org/10.5281/zenodo.10572180
       note: The vegetation row the study assigns to its mixed low vegetation surface. It holds the degree-day
-        values and, in the same row, the growth and senescence rates of the leaf_growth_power component.
+        values and, in the same row, the published growth and senescence rates from which the leaf_growth_power
+        component is derived.
   scientific_note: The entry is the mixed-low-vegetation sibling of archetypes/surfaces/grass/helsinki-finland--grass-havu-et-al-2024
     and differs from it in one slot only, biogen_co2, where it takes records/surfaces/grass/helsinki--havu-m2024--biogen-co2--mixed-low-vegetation
     rather than the lawn record. That is a deliberate split rather than a duplication, and the names carry
@@ -243,6 +247,6 @@ assessment:
     site-scoped Swindon water-storage import needs an explicit Helsinki composition rationale. The phenology
     previously came from the Järvi et al. (2014) record, with a senescence base temperature of 10 degC;
     it is now the set in the run files of Havu et al. (2024), with 15 degC.
-  evidence_revision: sha256:bd9a53eb8d953a1de33d97405eca7dc5b89a694115e5d9fff829a88c12d11323
+  evidence_revision: sha256:75b4efef00fb19365bbef04599896c58c19b42ce3ef39503815cc847e28b4534
 verification:
   attestations: []

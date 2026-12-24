@@ -79,7 +79,8 @@ groups:
         paths: [lai.lai_type, lai.lai_min, lai.lai_max]
       - family: records/surfaces/*/*--lai-power
         paths: [lai.lai_type, lai.lai_power.growth_lai, lai.lai_power.growth_gdd,
-                lai.lai_power.senescence_lai, lai.lai_power.senescence_sdd]
+                lai.lai_power.senescence_lai, lai.lai_power.senescence_sdd,
+                lai.gdd_base, lai.sdd_base]
     enforced_by: >
       Cross-record rule in scripts/check_db.py (linkage pass): an archetype
       whose leaf_area_index and leaf_growth_power records carry different
@@ -88,6 +89,10 @@ groups:
       The growth and leaf-off power coefficients parameterise the transition
       between lai_min and lai_max under a particular LAI equation.
       Coefficients fitted for one equation do not transfer to another.
+      gdd_base and sdd_base are the degree days at which growth and leaf-off
+      start in the daily-increment equation. They are fitted together with the
+      rates, against the LAI range and base temperatures of the entries that
+      use the record.
     evidence: >
       lai_type appears in both record families. The legacy table checker
       found three mismatches: grass at Vancouver (irrigated sample run),
